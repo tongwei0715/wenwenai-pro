@@ -55,6 +55,11 @@ import 'quick_panel.dart';
 import 'session_search_page.dart' show showSessionSearch;
 import 'sessions_drawer.dart';
 import 'system_entry_host.dart';
+import '../wenwen/wenwen_bottom_dock.dart';
+import '../wenwen/wenwen_companion_tab.dart';
+import '../wenwen/wenwen_skills_tab.dart';
+import '../wenwen/wenwen_studio_tab.dart';
+import '../wenwen/wenwen_tab_state.dart';
 
 /// Home: the chat screen, with the sessions drawer pulled over it from the left.
 ///
@@ -106,6 +111,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
 
   /// 「宠物设置」 from the floating pet's menu (every tap, not deduplicated).
   StreamSubscription<void>? _petSettings;
+
+  /// 已访问过的底部主栏（首次点击时懒加载挂载，随后常驻保持滚动状态）。
+  final Set<WenWenRootTab> _visitedTabs = {WenWenRootTab.chat};
 
   @override
   void initState() {
@@ -163,6 +171,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
   void _closeQuickPanel() => _slideClosed(_quickPanel);
 
   void _revealChat(bool animate) {
+    ref.read(wenwenTabProvider.notifier).select(WenWenRootTab.chat);
     for (final side in [_drawer, _quickPanel]) {
       if (side.value == 0) continue;
       if (animate) {
@@ -314,12 +323,33 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
       });
     }
     final chat = widget.chatBuilder?.call(_onMenu) ?? ChatScreen(onOpenDrawer: _onMenu, backdrop: false);
+    final activeTab = ref.watch(wenwenTabProvider);
+    _visitedTabs.add(activeTab);
+    // 在抽屉或搜索里切换了会话时，自动切回「对话」页签展示。
+    ref.listen<String?>(currentSessionProvider, (prev, next) {
+      if (prev != next && next != null && ref.read(wenwenTabProvider) != WenWenRootTab.chat) {
+        ref.read(wenwenTabProvider.notifier).select(WenWenRootTab.chat);
+      }
+    });
+    final useBottomDock = !sidebar && widget.chatBuilder == null;
+    final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final showBottomDock = useBottomDock && !(activeTab == WenWenRootTab.chat && keyboardUp);
+    final quickPanelActiveHere = quickPanelOn && (!useBottomDock || activeTab == WenWenRootTab.chat);
+    if (!quickPanelActiveHere && _quickPanel.value > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _quickPanel.value = 0;
+      });
+    }
     // The floating pet outside the app hears every pet state.
     ref.listen<void>(petOverlayBridgeProvider, (_, _) {});
     return SafeModeNoticeListener(
       child: PhoneStopWatcher(
         child: PopScope(
-          canPop: !_open && !_quickPanelOpen && !(selecting && sidebar),
+          canPop:
+              !_open &&
+              !_quickPanelOpen &&
+              !(selecting && sidebar) &&
+              !(useBottomDock && activeTab != WenWenRootTab.chat),
           onPopInvokedWithResult: (didPop, _) {
             if (didPop) return;
             final selection = ref.read(drawerSelectionProvider.notifier);
@@ -327,8 +357,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
               _closeQuickPanel();
             } else if (selection.active) {
               selection.end();
-            } else {
+            } else if (_open) {
               _closeDrawer();
+            } else if (useBottomDock && activeTab != WenWenRootTab.chat) {
+              ref.read(wenwenTabProvider.notifier).select(WenWenRootTab.chat);
             }
           },
           child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -396,8 +428,45 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                               // areas still drag. Not 对话详情 beside it: its tabs swipe.
                               // No drawer to pull while the sidebar shows.
                               behavior: HitTestBehavior.translucent,
-                              gestures: {if (!sidebar) ..._drawerGestures, if (quickPanelOn) ..._quickPanelGestures},
-                              child: chat,
+                              gestures: {
+                                if (!sidebar) ..._drawerGestures,
+                                if (quickPanelActiveHere) ..._quickPanelGestures,
+                              },
+                              child: useBottomDock
+                                  ? Column(
+                                      children: [
+                                        Expanded(
+                                          child: MediaQuery.removePadding(
+                                            context: context,
+                                            removeBottom: showBottomDock,
+                                            child: IndexedStack(
+                                              index: activeTab.index,
+                                              children: [
+                                                chat,
+                                                _visitedTabs.contains(WenWenRootTab.skills)
+                                                    ? WenWenSkillsTab(onOpenDrawer: _onMenu)
+                                                    : const SizedBox.shrink(),
+                                                _visitedTabs.contains(WenWenRootTab.companion)
+                                                    ? WenWenCompanionTab(onOpenDrawer: _onMenu)
+                                                    : const SizedBox.shrink(),
+                                                _visitedTabs.contains(WenWenRootTab.studio)
+                                                    ? WenWenStudioTab(onOpenDrawer: _onMenu)
+                                                    : const SizedBox.shrink(),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        if (showBottomDock)
+                                          WenWenBottomDock(
+                                            current: activeTab,
+                                            onSelect: (tab) {
+                                              FocusManager.instance.primaryFocus?.unfocus();
+                                              ref.read(wenwenTabProvider.notifier).select(tab);
+                                            },
+                                          ),
+                                      ],
+                                    )
+                                  : chat,
                             ),
                             sidebar: SessionsDrawer(
                               key: const ValueKey('persistent-sidebar'),
@@ -442,7 +511,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       Positioned.fill(
                         child: RawGestureDetector(
                           behavior: HitTestBehavior.deferToChild,
-                          gestures: quickPanelOn ? _quickPanelGestures : const {},
+                          gestures: quickPanelActiveHere ? _quickPanelGestures : const {},
                           child: _DrawerOverlay(
                             animation: _quickPanel,
                             width: _quickPanelWidth(context),

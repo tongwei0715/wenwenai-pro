@@ -10,6 +10,7 @@ import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../wenwen/wenwen_empty_deck.dart';
 import 'empty_actions.dart';
 import 'widgets/whale_tail.dart';
 
@@ -59,10 +60,34 @@ class ChatSuggestion {
 }
 
 const defaultSuggestions = <ChatSuggestion>[
-  ChatSuggestion._default(AppIcons.folderOpen, 0, SuggestionTint.teal),
-  ChatSuggestion._default(AppIcons.code, 1, SuggestionTint.violet),
-  ChatSuggestion._default(AppIcons.terminal, 2, SuggestionTint.amber),
-  ChatSuggestion._default(AppIcons.tip, 3, SuggestionTint.blue),
+  ChatSuggestion(
+    AppIcons.spreadsheet,
+    '账单解析出表',
+    '请帮我解析接下来上传的账单或发票图片，提取日期、商户、品名与金额，按类别汇总成清晰表格。',
+    detail: '提取发票明细并自动分类核算',
+    tint: SuggestionTint.amber,
+  ),
+  ChatSuggestion(
+    AppIcons.phoneControl,
+    '替我操作手机',
+    '请开启或调用手机屏幕操控能力，帮我在手机上自动完成以下跨应用任务：',
+    detail: '跨应用读屏、查价与自动点击',
+    tint: SuggestionTint.teal,
+  ),
+  ChatSuggestion(
+    AppIcons.webSearch,
+    '深度联网调研',
+    '请针对以下主题进行深度联网检索与多源核验，整理核心事实并输出结构化研究报告：',
+    detail: '多源检索核验并生成研究报告',
+    tint: SuggestionTint.blue,
+  ),
+  ChatSuggestion(
+    AppIcons.terminal,
+    '自动化与脚本',
+    '请在本机工作区编写一段脚本处理数据并直接运行验证结果，任务需求如下：',
+    detail: '在本地容器中写代码并跑通验证',
+    tint: SuggestionTint.violet,
+  ),
 ];
 
 /// Tips about using DSH Go, one at a time under the suggestions. Each names
@@ -227,6 +252,24 @@ class ChatEmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
     final themeStyle = DshThemeStyle.of(context);
+    if (themeStyle.pack == null) {
+      return WenWenEmptyDeck(
+        connected: connected,
+        connecting: connecting,
+        starting: starting,
+        tidying: tidying,
+        onReconnect: onReconnect,
+        idle: idle,
+        onSuggestion: onSuggestion,
+        suggestions: suggestions,
+        tips: tips ?? defaultTips(),
+        now: now,
+        workspace: workspace,
+        onWorkspace: onWorkspace,
+        options: options,
+        tipStart: tipStart,
+      );
+    }
     final emptySpec = themeStyle.emptyState;
     final editorial = emptySpec.layout == ThemeEmptyLayout.editorial;
     final compact = emptySpec.layout == ThemeEmptyLayout.compact;

@@ -477,6 +477,7 @@ abstract final class AppIcons {
   static const team = DshGlyphs.usersThree;
   static const conversations = DshGlyphs.chats;
   static const chat = DshGlyphs.chatCircle;
+  static const tabChatActive = DshGlyphs.chatCircleFill;
   static const announcement = DshGlyphs.megaphone;
   static const nameTag = DshGlyphs.identificationBadge;
   static const botRole = DshGlyphs.briefcase;

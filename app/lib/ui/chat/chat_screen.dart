@@ -87,6 +87,8 @@ import '../shell/drawer/folder_sheets.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../wallpaper/wallpaper_backdrop.dart';
+import '../wenwen/wenwen_quick_strip.dart';
+import '../wenwen/wenwen_tab_state.dart';
 import '../workspace/workspace_switcher.dart' show showWorkspaceSheet;
 import '../workspace/workspaces_page.dart';
 import 'balance_widgets.dart';
@@ -1129,6 +1131,46 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     } finally {
       hostChanges.close();
     }
+  }
+
+  /// 快捷胶囊直达相机或文件选择，与 [＋] 面板共用完整的草稿作用域与限额校验。
+  Future<void> _pickDirectSource(AttachSource source) async {
+    final room = maxAttachments - _drafts.length;
+    if (room <= 0) {
+      _toast(appL10n.chatAttachmentLimit(maxAttachments));
+      return;
+    }
+    final scope = _draftScope;
+    final client = ref.read(activeConnectionProvider).value?.client;
+    final generation = client?.mux.generation;
+    bool ownsDraft() =>
+        mounted &&
+        identical(_draftScope, scope) &&
+        identical(ref.read(activeConnectionProvider).value?.client, client) &&
+        identical(client?.mux.generation, generation);
+    final picker = ref.read(attachmentPickerProvider);
+    final PickedAttachments picked;
+    try {
+      picked = switch (source) {
+        AttachSource.gallery => PickedAttachments(await picker.pickImages(limit: room)),
+        AttachSource.camera => PickedAttachments([?await picker.takePhoto()]),
+        AttachSource.files => await picker.pickFiles(limit: room, heldBytes: totalAttachmentBytes(_drafts)),
+      };
+    } on PlatformException catch (e) {
+      if (!ownsDraft()) return;
+      _toast(
+        e.code.contains('denied') || e.code.contains('permission')
+            ? appL10n.chatAttachmentPermission
+            : chatErrorText(e, action: appL10n.chatOpenAttachmentFailed),
+      );
+      return;
+    } catch (e) {
+      if (!ownsDraft()) return;
+      _toast(chatErrorText(e, action: appL10n.chatReadFailed));
+      return;
+    }
+    if (!ownsDraft()) return;
+    _addDrafts(picked.attachments, problem: picked.problem);
   }
 
   /// An image from the keyboard (screenshot, sticker): into the tray, not sent.
@@ -2262,7 +2304,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                   ),
                                 if (readOnly)
                                   const ReadOnlyBar()
-                                else
+                                else ...[
+                                  WenWenQuickStrip(
+                                    controller: _input,
+                                    visible:
+                                        connected &&
+                                        !running &&
+                                        !typing &&
+                                        sessionId == null &&
+                                        generate == null &&
+                                        _drafts.isEmpty,
+                                    onGenerateMedia: _enterGenerate,
+                                    onCamera: () => unawaited(_pickDirectSource(AttachSource.camera)),
+                                    onFiles: () => unawaited(
+                                      _pickDirectSource(
+                                        canStageFiles(conn, host) ? AttachSource.files : AttachSource.gallery,
+                                      ),
+                                    ),
+                                    onCall: isChild ? null : _callFromHeader,
+                                    onPhoneControl: narrow
+                                        ? () => ref.read(wenwenTabProvider.notifier).select(WenWenRootTab.skills)
+                                        : null,
+                                  ),
                                   Composer(
                                     hardwareEnterSends: ref.watch(settingsProvider.select((s) => s.hardwareEnterSends)),
                                     controller: _input,
@@ -2336,6 +2399,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                             onTap: () => _openUsage(sessionId, chat?.model),
                                           ),
                                   ),
+                                ],
                               ],
                             ),
                           ),
