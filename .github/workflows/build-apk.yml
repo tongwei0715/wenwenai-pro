@@ -1,0 +1,127 @@
+name: Build WenWenAi Pro APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: '版本号（留空则自动读取 pubspec.yaml）'
+        required: false
+        default: ''
+      publish_release:
+        description: '是否同时创建 GitHub Release'
+        type: boolean
+        required: false
+        default: true
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  JAVA_VERSION: '17'
+  RUNTIME_BASE_TAG: v1.4.1
+  TZ: Asia/Shanghai
+  DSH_MAVEN_MIRRORS: '0'
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: 1. 检出二开仓库源码
+        uses: actions/checkout@v4
+
+      - name: 2. 解析构建版本号
+        id: ver
+        run: |
+          if [ -n "${{ github.event.inputs.version_name }}" ]; then
+            VER="${{ github.event.inputs.version_name }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF#refs/tags/v}"
+          else
+            VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9.]+)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.4.1")')
+          fi
+          VER="${VER#v}"
+          TAG="v${VER}"
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Building WenWenAi Pro ${TAG} (${VER})"
+
+      - name: 3. 拉取预编译 Ubuntu 24.04 + Node.js 24 容器运行时
+        run: |
+          RT_TAG="${RUNTIME_BASE_TAG}"
+          RT_VER="${RT_TAG#v}"
+          mkdir -p /tmp/upstream_apk runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a
+          curl -fSL --retry 3 -o /tmp/upstream_apk/upstream.apk \
+            "https://github.com/ccch1mneyyy/dsh-Go/releases/download/${RT_TAG}/dsh-go-${RT_VER}-arm64.apk"
+          unzip -o -q /tmp/upstream_apk/upstream.apk "assets/runtime/*" -d runtime/out/arm64-v8a/
+          unzip -o -j -q /tmp/upstream_apk/upstream.apk \
+            "lib/arm64-v8a/libproot.so" \
+            "lib/arm64-v8a/libproot-loader.so" \
+            "lib/arm64-v8a/libtalloc.so" \
+            "lib/arm64-v8a/libandroid-shmem.so" \
+            -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/
+          unzip -o -j -q /tmp/upstream_apk/upstream.apk \
+            "lib/arm64-v8a/libtawcroot.so" \
+            -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/ || true
+          mkdir -p runtime/out-tawcroot/jniLibs/arm64-v8a
+          cp -f runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtawcroot.so runtime/out-tawcroot/jniLibs/arm64-v8a/ 2>/dev/null || true
+          if [ -f runtime/tawcroot/build.py ] && [ -f runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so ]; then
+            printf '#!/usr/bin/env python3\nimport sys\nsys.exit(0)\n' > runtime/tawcroot/build.py
+          fi
+          rm -rf /tmp/upstream_apk
+          python3 -I tooling/check_runtime_bundle.py arm64
+
+      - name: 4. 配置 JDK 17 与 Flutter
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: 5. 安装 Flutter 工具链
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 6. 校验 l10n/guide 并签名编译正式版 arm64 APK
+        run: |
+          python3 app/tool/l10n_merge.py --no-gen
+          python3 app/tool/guide_sync.py
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/android/wenwen-pro-release.p12
+          cat <<EOF > app/android/key.properties
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=../wenwen-pro-release.p12
+          EOF
+          VER="${{ steps.ver.outputs.ver }}"
+          (cd app && flutter pub get && flutter gen-l10n)
+          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star
+          rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
+          mkdir -p dist
+          cp app/build/app/outputs/flutter-apk/app-arm64-release.apk "dist/wenwen-ai-pro-${VER}-arm64.apk"
+          (cd dist && sha256sum *.apk > SHA256SUMS)
+
+      - name: 7. 上传构建产物 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wenwen-ai-pro-${{ steps.ver.outputs.ver }}-arm64
+          path: dist/*
+          retention-days: 30
+
+      - name: 8. 发布仓库内部 Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/* --clobber
+          else
+            gh release create "${TAG}" dist/* -t "问问Ai Pro ${TAG}（二开实验版）" -n "问问Ai Pro (${TAG}) · 包名 cn.wenwenai.pro · 可与正式版问问Ai 共存安装"
+          fi
