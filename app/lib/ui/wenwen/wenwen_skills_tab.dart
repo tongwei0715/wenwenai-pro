@@ -229,8 +229,8 @@ class WenWenSkillsTab extends ConsumerWidget {
         '还差一步即可操控屏幕 · 点击立即修复',
       );
     }
-    final priv = phone.status.privileged;
-    final privNote = priv != null && priv.ready
+    final bgReady = phone.status.background.effectiveReady;
+    final privNote = bgReady
         ? '已连接高权限免打扰虚拟屏 · 关键操作受护栏保护'
         : '无障碍直控运行中 · 点击配置白名单与确认方式';
     return (

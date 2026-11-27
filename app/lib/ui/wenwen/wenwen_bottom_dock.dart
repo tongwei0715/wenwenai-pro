@@ -48,70 +48,74 @@ class WenWenBottomDock extends ConsumerWidget {
     return GlassSurface(
       tier: GlassTier.chrome,
       borderRadius: BorderRadius.zero,
-      border: Border(top: BorderSide(color: hairline, width: 0.5)),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          key: const ValueKey('wenwen-bottom-dock'),
-          height: barHeight,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _DockItem(
-                    tab: WenWenRootTab.chat,
-                    selected: current == WenWenRootTab.chat,
-                    icon: AppIcons.chat,
-                    activeIcon: AppIcons.tabChatActive,
-                    label: '对话',
-                    scheme: scheme,
-                    dsh: dsh,
-                    dark: dark,
-                    onTap: () => onSelect(WenWenRootTab.chat),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: hairline, width: 0.5)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            key: const ValueKey('wenwen-bottom-dock'),
+            height: barHeight,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _DockItem(
+                      tab: WenWenRootTab.chat,
+                      selected: current == WenWenRootTab.chat,
+                      icon: AppIcons.chat,
+                      activeIcon: AppIcons.tabChatActive,
+                      label: '对话',
+                      scheme: scheme,
+                      dsh: dsh,
+                      dark: dark,
+                      onTap: () => onSelect(WenWenRootTab.chat),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _DockItem(
-                    tab: WenWenRootTab.skills,
-                    selected: current == WenWenRootTab.skills,
-                    icon: AppIcons.phoneControl,
-                    activeIcon: AppIcons.phoneControl,
-                    label: '控屏',
-                    liveDot: phoneActive,
-                    scheme: scheme,
-                    dsh: dsh,
-                    dark: dark,
-                    onTap: () => onSelect(WenWenRootTab.skills),
+                  Expanded(
+                    child: _DockItem(
+                      tab: WenWenRootTab.skills,
+                      selected: current == WenWenRootTab.skills,
+                      icon: AppIcons.phoneControl,
+                      activeIcon: AppIcons.phoneControl,
+                      label: '控屏',
+                      liveDot: phoneActive,
+                      scheme: scheme,
+                      dsh: dsh,
+                      dark: dark,
+                      onTap: () => onSelect(WenWenRootTab.skills),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _DockItem(
-                    tab: WenWenRootTab.companion,
-                    selected: current == WenWenRootTab.companion,
-                    icon: AppIcons.pet,
-                    activeIcon: AppIcons.pet,
-                    label: '伙伴',
-                    scheme: scheme,
-                    dsh: dsh,
-                    dark: dark,
-                    onTap: () => onSelect(WenWenRootTab.companion),
+                  Expanded(
+                    child: _DockItem(
+                      tab: WenWenRootTab.companion,
+                      selected: current == WenWenRootTab.companion,
+                      icon: AppIcons.pet,
+                      activeIcon: AppIcons.pet,
+                      label: '伙伴',
+                      scheme: scheme,
+                      dsh: dsh,
+                      dark: dark,
+                      onTap: () => onSelect(WenWenRootTab.companion),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _DockItem(
-                    tab: WenWenRootTab.studio,
-                    selected: current == WenWenRootTab.studio,
-                    icon: AppIcons.cordis,
-                    activeIcon: AppIcons.cordis,
-                    label: '工作台',
-                    scheme: scheme,
-                    dsh: dsh,
-                    dark: dark,
-                    onTap: () => onSelect(WenWenRootTab.studio),
+                  Expanded(
+                    child: _DockItem(
+                      tab: WenWenRootTab.studio,
+                      selected: current == WenWenRootTab.studio,
+                      icon: AppIcons.cordis,
+                      activeIcon: AppIcons.cordis,
+                      label: '工作台',
+                      scheme: scheme,
+                      dsh: dsh,
+                      dark: dark,
+                      onTap: () => onSelect(WenWenRootTab.studio),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

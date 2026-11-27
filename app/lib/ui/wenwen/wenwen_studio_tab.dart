@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_state.dart';
+import '../../state/connection_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/plugins_state.dart';
 import '../../state/sessions_state.dart';
@@ -83,7 +84,7 @@ class WenWenStudioTab extends ConsumerWidget {
         GlassIconButton(
           icon: AppIcons.settings,
           tooltip: l10n.commonSettings,
-          badge: hasNewVersion ? const UpdateBadge() : null,
+          badge: hasNewVersion ? const StatusDot(tone: StatusTone.ok, size: 7) : null,
           onPressed: () => _push(context, const SettingsScreen()),
         ),
       ],
@@ -180,7 +181,7 @@ class WenWenStudioTab extends ConsumerWidget {
                   tint: SettingsHues.help,
                   title: '系统设置与关于',
                   subtitle: '语音合成、通知提醒、后台保活与 OTA 更新检查',
-                  value: hasNewVersion ? const UpdateBadge() : null,
+                  value: hasNewVersion ? const UpdateBadge('新版本') : null,
                   onTap: () => _push(context, const SettingsScreen()),
                 ),
               ],

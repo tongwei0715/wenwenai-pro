@@ -259,7 +259,7 @@ class ChatEmptyState extends StatelessWidget {
         starting: starting,
         tidying: tidying,
         onReconnect: onReconnect,
-        idle: idle,
+        idle: this.idle,
         onSuggestion: onSuggestion,
         suggestions: suggestions,
         tips: tips ?? defaultTips(),
