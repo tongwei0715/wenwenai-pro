@@ -41,7 +41,7 @@
   "shellGetStarted": "Start",
   "shellUsagePrivacyNotice": "Use and privacy notice",
   "shellUsageTermsTitle": "Open-source license and use",
-  "shellUsageTermsBody": "Wenwen.ai Pro is an unofficial app built on DeepSeek Harness. Its source code is released under AGPL-3.0. The models, remote hosts, and plugins you choose are subject to their own terms.",
+  "shellUsageTermsBody": "Wenwen.ai Pro is an on-device AI agent app; open-source client components follow their respective licenses. The models, remote hosts, and plugins you choose are subject to their own terms.",
   "shellUsageDisclaimerTitle": "Risks and disclaimer",
   "shellUsageDisclaimerBody": "AI answers and actions can be wrong. Review important actions before running commands, editing files, or controlling your phone, and grant only the permissions you need. The software is provided as is to the extent permitted by law, without limiting your statutory rights.",
   "shellUsagePrivacyTitle": "Privacy notice",

@@ -252,8 +252,8 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    if (isBrandHome && !isDefaultGemini) ...[
-                                      const BrandMark(size: 25),
+                                    if (isBrandHome) ...[
+                                      const BrandMark(size: 24),
                                       const SizedBox(width: 8),
                                     ],
                                     Flexible(

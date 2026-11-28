@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 
 import '../theme/motion.dart';
 
-/// Gemini 极简星芒渐变色板（Google Blue → Indigo Violet → Soft Coral）。
+/// 问问Ai 专属电光蓝渐变色板（与问问双气泡品牌标同色系呼应）。
 const wenwenSparkleColors = <Color>[
-  Color(0xFF4285F4),
-  Color(0xFF7C5CFA),
-  Color(0xFFD96570),
+  Color(0xFF1E40AF),
+  Color(0xFF2F5BFF),
+  Color(0xFF0EA5E9),
 ];
 
 /// 问问Ai 四芒星标 `✦`（用于首屏问候与 AI 回复流起首，生成中自带柔和流光脉动）。

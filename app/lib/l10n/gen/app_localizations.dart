@@ -113,13 +113,13 @@ abstract class L10n {
   /// No description provided for @a11yRestoreNotice.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。'**
+  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 问问Ai Pro 里关。'**
   String get a11yRestoreNotice;
 
   /// No description provided for @a11yRestoreForceStop.
   ///
   /// In zh, this message translates to:
-  /// **'被强制停止后，重新打开 DSH Go 才能恢复。'**
+  /// **'被强制停止后，重新打开 问问Ai Pro 才能恢复。'**
   String get a11yRestoreForceStop;
 
   /// No description provided for @a11yRestoreGrant.
@@ -191,7 +191,7 @@ abstract class L10n {
   /// No description provided for @accessPickTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想让 DSH Go 帮你做哪些事'**
+  /// **'想让 问问Ai Pro 帮你做哪些事'**
   String get accessPickTitle;
 
   /// No description provided for @accessPickMessage.
@@ -461,7 +461,7 @@ abstract class L10n {
   /// No description provided for @accessPopupWhy.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控做完能回到 DSH Go'**
+  /// **'手机操控做完能回到 问问Ai Pro'**
   String get accessPopupWhy;
 
   /// No description provided for @accessVivoPopupPath.
@@ -503,7 +503,7 @@ abstract class L10n {
   /// No description provided for @accessRestrictedTap.
   ///
   /// In zh, this message translates to:
-  /// **'在无障碍里点一下「DSH 手机操控」，出现「受限制的设置」时点确定'**
+  /// **'在无障碍里点一下「问问Ai Pro 手机操控」，出现「受限制的设置」时点确定'**
   String get accessRestrictedTap;
 
   /// No description provided for @accessRestrictedMenu.
@@ -521,7 +521,7 @@ abstract class L10n {
   /// No description provided for @accessRestrictedBack.
   ///
   /// In zh, this message translates to:
-  /// **'回到无障碍，打开「DSH 手机操控」'**
+  /// **'回到无障碍，打开「问问Ai Pro 手机操控」'**
   String get accessRestrictedBack;
 
   /// No description provided for @accessRestrictedHelp.
@@ -3215,7 +3215,7 @@ abstract class L10n {
   /// No description provided for @androidShellAuthorizeHint.
   ///
   /// In zh, this message translates to:
-  /// **'先安装并启动 Shizuku，再点此按钮允许 dsh-Go。打开本页或刷新不会申请授权。'**
+  /// **'先安装并启动 Shizuku，再点此按钮允许 问问Ai Pro。打开本页或刷新不会申请授权。'**
   String get androidShellAuthorizeHint;
 
   /// No description provided for @androidShellStatus.
@@ -4667,13 +4667,13 @@ abstract class L10n {
   /// No description provided for @botsUpdateRequired.
   ///
   /// In zh, this message translates to:
-  /// **'DS Bot 需要更新'**
+  /// **'问问分身 需要更新'**
   String get botsUpdateRequired;
 
   /// No description provided for @botsInstall.
   ///
   /// In zh, this message translates to:
-  /// **'安装 DS Bot'**
+  /// **'安装 问问分身'**
   String get botsInstall;
 
   /// No description provided for @botsUpdateForPhone.
@@ -5183,13 +5183,13 @@ abstract class L10n {
   /// No description provided for @botsProjectHome.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 项目主页'**
+  /// **'问问Ai Pro 项目主页'**
   String get botsProjectHome;
 
   /// No description provided for @botsOpenSource.
   ///
   /// In zh, this message translates to:
-  /// **'开源项目'**
+  /// **'官方网站 https://wenwenai.cn'**
   String get botsOpenSource;
 
   /// No description provided for @botsPluginCatalogFailed.
@@ -5519,13 +5519,13 @@ abstract class L10n {
   /// No description provided for @botsPetDeepy.
   ///
   /// In zh, this message translates to:
-  /// **'Deepy 小鲸鱼'**
+  /// **'问问仔'**
   String get botsPetDeepy;
 
   /// No description provided for @botsPetWhaleGirl.
   ///
   /// In zh, this message translates to:
-  /// **'鲸娘'**
+  /// **'问问灵'**
   String get botsPetWhaleGirl;
 
   /// No description provided for @botsPetPinkFish.
@@ -5549,7 +5549,7 @@ abstract class L10n {
   /// No description provided for @botsPetSource.
   ///
   /// In zh, this message translates to:
-  /// **'来自 DSH-TUI'**
+  /// **'问问Ai 原创伴侣'**
   String get botsPetSource;
 
   /// No description provided for @botsPetImport.
@@ -5651,7 +5651,7 @@ abstract class L10n {
   /// No description provided for @botsPetCodexOneShot.
   ///
   /// In zh, this message translates to:
-  /// **'只播一次的动作，播完回到哪里由 DSH 决定'**
+  /// **'只播一次的动作，播完回到哪里由 问问Ai Pro 决定'**
   String get botsPetCodexOneShot;
 
   /// No description provided for @botsPetCodexMissingAuthor.
@@ -6239,7 +6239,7 @@ abstract class L10n {
   /// No description provided for @botsMobileUnsupportedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DS Bot 暂不支持手机端'**
+  /// **'问问分身 暂不支持手机端'**
   String get botsMobileUnsupportedTitle;
 
   /// No description provided for @botsMobileApiRequired.
@@ -6785,7 +6785,7 @@ abstract class L10n {
   /// No description provided for @catalogWebSummary.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方界面'**
+  /// **'问问Ai Pro 网页工作台'**
   String get catalogWebSummary;
 
   /// No description provided for @catalogPluginPanel.
@@ -7343,7 +7343,7 @@ abstract class L10n {
   /// No description provided for @chatComposerHint.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH 发消息…'**
+  /// **'给 问问Ai Pro 发消息…'**
   String get chatComposerHint;
 
   /// No description provided for @chatStopGenerating.
@@ -7679,7 +7679,7 @@ abstract class L10n {
   /// No description provided for @chatImageOffline.
   ///
   /// In zh, this message translates to:
-  /// **'未连接 DSH'**
+  /// **'未连接 问问Ai Pro'**
   String get chatImageOffline;
 
   /// No description provided for @chatImageTooLarge.
@@ -7943,7 +7943,7 @@ abstract class L10n {
   /// No description provided for @chatDownloadsFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'下载/DSH-Go 文件夹'**
+  /// **'下载/WenWenAi 文件夹'**
   String get chatDownloadsFolderHint;
 
   /// No description provided for @chatSavedToDownloadsPath.
@@ -9431,7 +9431,7 @@ abstract class L10n {
   /// No description provided for @companionAssistantChooseHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 Android 设置选中 DSH Go 小屋伙伴，再用手机的助理手势或按键唤起。'**
+  /// **'在 Android 设置选中 问问Ai Pro 小屋伙伴，再用手机的助理手势或按键唤起。'**
   String get companionAssistantChooseHint;
 
   /// No description provided for @companionAssistantSelected.
@@ -10067,7 +10067,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryUnsupportedHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中继连接时用不了，或者这台主机的 dsh-go 桥接比较旧。'**
+  /// **'经 问问远控 中继连接时用不了，或者这台主机的 问问桥接比较旧。'**
   String get companionMemoryUnsupportedHint;
 
   /// No description provided for @companionMemoryLoadFailed.
@@ -10199,7 +10199,7 @@ abstract class L10n {
   /// No description provided for @companionModeFullHint.
   ///
   /// In zh, this message translates to:
-  /// **'主机上的 DSH 引擎，带工具和手机操控'**
+  /// **'主机上的 问问Ai Pro 引擎，带工具和手机操控'**
   String get companionModeFullHint;
 
   /// No description provided for @companionLightNoKey.
@@ -13611,7 +13611,7 @@ abstract class L10n {
   /// No description provided for @companionNoticesNeedsAccess.
   ///
   /// In zh, this message translates to:
-  /// **'还差一步：允许 DSH Go 读取通知'**
+  /// **'还差一步：允许 问问Ai Pro 读取通知'**
   String get companionNoticesNeedsAccess;
 
   /// No description provided for @companionNoticesAllow.
@@ -14439,7 +14439,7 @@ abstract class L10n {
   /// No description provided for @engineAccountReturnToDsh.
   ///
   /// In zh, this message translates to:
-  /// **'登录完成后回到 DSH Go'**
+  /// **'登录完成后回到 问问Ai Pro'**
   String get engineAccountReturnToDsh;
 
   /// No description provided for @engineAccountFinishingSignIn.
@@ -14505,7 +14505,7 @@ abstract class L10n {
   /// No description provided for @engineAccountBrowserFact.
   ///
   /// In zh, this message translates to:
-  /// **'在浏览器中登录，密码不经过 DSH'**
+  /// **'在浏览器中登录，密码不经过 问问Ai Pro'**
   String get engineAccountBrowserFact;
 
   /// No description provided for @engineAccountCredentialsFact.
@@ -14685,7 +14685,7 @@ abstract class L10n {
   /// No description provided for @engineSettingsVersionRequired.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH 0.2.1 或更新版本'**
+  /// **'需要 问问Ai Pro 0.2.1 或更新版本'**
   String get engineSettingsVersionRequired;
 
   /// No description provided for @engineGeneralWebDisplay.
@@ -16389,13 +16389,13 @@ abstract class L10n {
   /// No description provided for @featuresCordisUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'这个连接看不到 Cordis'**
+  /// **'当前连接暂不支持动态微面板'**
   String get featuresCordisUnavailable;
 
   /// No description provided for @featuresCordisRemoteUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时不可用'**
+  /// **'经 问问远控 中转时不可用'**
   String get featuresCordisRemoteUnavailable;
 
   /// No description provided for @featuresCordisReadFailed.
@@ -16689,7 +16689,7 @@ abstract class L10n {
   /// No description provided for @featuresPresetCreatorDescription.
   ///
   /// In zh, this message translates to:
-  /// **'让 Agent 写插件，定制 DSH 本身'**
+  /// **'让 Agent 写插件，定制 问问Ai Pro 本身'**
   String get featuresPresetCreatorDescription;
 
   /// No description provided for @featuresHostUnreachable.
@@ -16779,7 +16779,7 @@ abstract class L10n {
   /// No description provided for @featuresJobOutputSubject.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 任务输出'**
+  /// **'问问Ai Pro 任务输出'**
   String get featuresJobOutputSubject;
 
   /// No description provided for @featuresJobOutputReadFailed.
@@ -18381,7 +18381,7 @@ abstract class L10n {
   /// No description provided for @featuresExportRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时拿不到日志，可以在电脑上的网页版导出'**
+  /// **'经 问问远控 中转时拿不到日志，可以在电脑上的网页版导出'**
   String get featuresExportRemoteHint;
 
   /// No description provided for @featuresExportShareHint.
@@ -18399,7 +18399,7 @@ abstract class L10n {
   /// No description provided for @featuresExportDownloadsHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/WenWenAi'**
   String get featuresExportDownloadsHint;
 
   /// No description provided for @featuresExportContents.
@@ -18843,7 +18843,7 @@ abstract class L10n {
   /// No description provided for @harmonyNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → DSH Go」里开启'**
+  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → 问问Ai Pro」里开启'**
   String get harmonyNotificationSettingsFailed;
 
   /// No description provided for @harmonySearchUnavailable.
@@ -18879,7 +18879,7 @@ abstract class L10n {
   /// No description provided for @harmonyCredentialsClearBody.
   ///
   /// In zh, this message translates to:
-  /// **'重试没有用。清除后，App 保存的 API key、DSH Remote 登录、SSH 密码和私钥、论坛登录都会被删除，需要重新填写或登录。已发布的分享链接还在，但这台手机上删不掉了。对话和主机列表会保留。此操作无法撤销。'**
+  /// **'重试没有用。清除后，App 保存的 API key、问问远控 登录、SSH 密码和私钥、论坛登录都会被删除，需要重新填写或登录。已发布的分享链接还在，但这台手机上删不掉了。对话和主机列表会保留。此操作无法撤销。'**
   String get harmonyCredentialsClearBody;
 
   /// No description provided for @harmonyCredentialsClearAction.
@@ -19107,7 +19107,7 @@ abstract class L10n {
   /// No description provided for @harmonyLiveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里为 DSH Go 打开通知'**
+  /// **'在系统设置里为 问问Ai Pro 打开通知'**
   String get harmonyLiveBlockedText;
 
   /// No description provided for @harmonyAlertsOffTitle.
@@ -19335,7 +19335,7 @@ abstract class L10n {
   /// No description provided for @harmonySafeRepairPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'我的 DSH 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。'**
+  /// **'我的 问问Ai Pro 正常模式出了问题（{what}）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。'**
   String harmonySafeRepairPrompt(String what);
 
   /// No description provided for @harmonyRemindersTitle.
@@ -19623,7 +19623,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsStorageDenied.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试'**
+  /// **'没有拿到存储权限。到系统设置里给 问问Ai Pro 开启「所有文件访问」后再试'**
   String get hubSettingsStorageDenied;
 
   /// No description provided for @hubSettingsRestartRequired.
@@ -19875,7 +19875,7 @@ abstract class L10n {
   /// No description provided for @hubPluginRequiresDsh.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH'**
+  /// **'需要 问问Ai Pro'**
   String get hubPluginRequiresDsh;
 
   /// No description provided for @hubPluginPackageName.
@@ -19947,7 +19947,7 @@ abstract class L10n {
   /// No description provided for @hubPluginOfficial.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方'**
+  /// **'问问Ai Pro 官方'**
   String get hubPluginOfficial;
 
   /// No description provided for @hubPluginNotLoaded.
@@ -20205,7 +20205,7 @@ abstract class L10n {
   /// No description provided for @hubInterfaceWebHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方网页版'**
+  /// **'问问Ai Pro 网页工作台'**
   String get hubInterfaceWebHint;
 
   /// No description provided for @hubInterfaceOpenWeb.
@@ -20265,13 +20265,13 @@ abstract class L10n {
   /// No description provided for @hubAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go'**
+  /// **'关于 问问Ai Pro'**
   String get hubAbout;
 
   /// No description provided for @hubAboutAuthor.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 原作者'**
+  /// **'官方网站'**
   String get hubAboutAuthor;
 
   /// No description provided for @hubAboutBilibili.
@@ -20421,7 +20421,7 @@ abstract class L10n {
   /// No description provided for @iosFilesFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'文件 App 的 DSH Go 文件夹'**
+  /// **'文件 App 的 问问Ai Pro 文件夹'**
   String get iosFilesFolderHint;
 
   /// No description provided for @iosSavingToFiles.
@@ -20445,7 +20445,7 @@ abstract class L10n {
   /// No description provided for @iosNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → DSH Go → 通知」里开启'**
+  /// **'没能打开系统设置。到「设置 → 问问Ai Pro → 通知」里开启'**
   String get iosNotificationSettingsFailed;
 
   /// No description provided for @iosVoiceSystemHint.
@@ -20463,13 +20463,13 @@ abstract class L10n {
   /// No description provided for @iosPluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。由第三方提供，DSH 官方未审核。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。由第三方提供，问问Ai Pro 官方未审核。'**
   String get iosPluginsPermissionLocalThirdParty;
 
   /// No description provided for @iosPluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。只装你信任的插件。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。只装你信任的插件。'**
   String get iosPluginsPermissionLocalTrusted;
 
   /// No description provided for @iosIconChanged.
@@ -20937,7 +20937,7 @@ abstract class L10n {
   /// No description provided for @iosSpeechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'当前连接不能用已登录账号识别通话录音（例如经 DSH Remote 中继）；请填写 DeepSeek API Key 或配置其他可用的云端识别。iOS 暂不提供本地语音模型下载。'**
+  /// **'当前连接不能用已登录账号识别通话录音（例如经 问问远控 中继）；请填写 DeepSeek API Key 或配置其他可用的云端识别。iOS 暂不提供本地语音模型下载。'**
   String get iosSpeechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @iosPhoneLinkErrorPairingRejected.
@@ -21315,7 +21315,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 DSH Go 的快捷方式；部分桌面会在它的角上加一个小标'**
+  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 问问Ai Pro 的快捷方式；部分桌面会在它的角上加一个小标'**
   String get iconShortcutNote;
 
   /// No description provided for @iconShortcutAdded.
@@ -21333,7 +21333,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNoDialog.
   ///
   /// In zh, this message translates to:
-  /// **'没有弹窗？在系统设置里允许 DSH Go 创建桌面快捷方式'**
+  /// **'没有弹窗？在系统设置里允许 问问Ai Pro 创建桌面快捷方式'**
   String get iconShortcutNoDialog;
 
   /// No description provided for @iconShortcutSettings.
@@ -21711,25 +21711,25 @@ abstract class L10n {
   /// No description provided for @livePublicRunning.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 正在干活'**
+  /// **'问问Ai Pro 正在干活'**
   String get livePublicRunning;
 
   /// No description provided for @livePublicWaiting.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在等你处理'**
+  /// **'问问Ai Pro 在等你处理'**
   String get livePublicWaiting;
 
   /// No description provided for @livePublicDone.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 做完了'**
+  /// **'问问Ai Pro 做完了'**
   String get livePublicDone;
 
   /// No description provided for @livePublicFailed.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 出错了'**
+  /// **'问问Ai Pro 出错了'**
   String get livePublicFailed;
 
   /// No description provided for @liveSettingsTitle.
@@ -21771,7 +21771,7 @@ abstract class L10n {
   /// No description provided for @liveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里为 DSH Go 打开「实时活动」（有的手机叫「在流体云中显示」）'**
+  /// **'在系统设置里为 问问Ai Pro 打开「实时活动」（有的手机叫「在流体云中显示」）'**
   String get liveBlockedText;
 
   /// No description provided for @liveStop.
@@ -21807,7 +21807,7 @@ abstract class L10n {
   /// No description provided for @liveIosBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在「设置」→「DSH Go」里打开「实时活动」'**
+  /// **'在「设置」→「问问Ai Pro」里打开「实时活动」'**
   String get liveIosBlockedText;
 
   /// No description provided for @localeTitle.
@@ -21837,7 +21837,7 @@ abstract class L10n {
   /// No description provided for @localEnvChooseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在哪里运行？'**
+  /// **'问问Ai Pro 在哪里运行？'**
   String get localEnvChooseTitle;
 
   /// No description provided for @localEnvChooseMessage.
@@ -21867,13 +21867,13 @@ abstract class L10n {
   /// No description provided for @localEnvRemoteDetail.
   ///
   /// In zh, this message translates to:
-  /// **'连接电脑或服务器上的 DSH'**
+  /// **'连接电脑或服务器上的 问问Ai Pro'**
   String get localEnvRemoteDetail;
 
   /// No description provided for @localEnvUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'这台设备暂时不能在本机运行 DSH'**
+  /// **'这台设备暂时不能在本机运行 问问Ai Pro'**
   String get localEnvUnavailable;
 
   /// No description provided for @localEnvUnsupported.
@@ -21897,7 +21897,7 @@ abstract class L10n {
   /// No description provided for @localEnvInstallMessage.
   ///
   /// In zh, this message translates to:
-  /// **'在这台手机上运行 DSH'**
+  /// **'在这台手机上运行 问问Ai Pro'**
   String get localEnvInstallMessage;
 
   /// No description provided for @localEnvFactStorage.
@@ -22059,7 +22059,7 @@ abstract class L10n {
   /// No description provided for @localEnvChooseUseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想怎么用 dsh-Go？'**
+  /// **'想怎么用 问问Ai Pro？'**
   String get localEnvChooseUseTitle;
 
   /// No description provided for @localEnvTavernTitle.
@@ -22083,7 +22083,7 @@ abstract class L10n {
   /// No description provided for @marketSectionAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'适配 DSH Go'**
+  /// **'适配 问问Ai Pro'**
   String get marketSectionAdapted;
 
   /// No description provided for @marketSectionAll.
@@ -22119,7 +22119,7 @@ abstract class L10n {
   /// No description provided for @marketTierAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'适配 DSH Go'**
+  /// **'适配 问问Ai Pro'**
   String get marketTierAdapted;
 
   /// No description provided for @marketRiskMedium.
@@ -22209,13 +22209,13 @@ abstract class L10n {
   /// No description provided for @marketFlagNotAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'未适配 DSH Go'**
+  /// **'未适配 问问Ai Pro'**
   String get marketFlagNotAdapted;
 
   /// No description provided for @marketFlagNotAdaptedBody.
   ///
   /// In zh, this message translates to:
-  /// **'没有声明 DSH Go 原生协议，在 App 里没有原生界面'**
+  /// **'没有声明 问问Ai Pro 原生协议，在 App 里没有原生界面'**
   String get marketFlagNotAdaptedBody;
 
   /// No description provided for @marketFlagOtherBody.
@@ -22275,13 +22275,13 @@ abstract class L10n {
   /// No description provided for @marketRequiresApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go'**
+  /// **'需要 问问Ai Pro'**
   String get marketRequiresApp;
 
   /// No description provided for @marketNeedsApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更高版本'**
+  /// **'需要 问问Ai Pro {version} 或更高版本'**
   String marketNeedsApp(String version);
 
   /// No description provided for @marketUpdateAvailable.
@@ -23427,7 +23427,7 @@ abstract class L10n {
   /// No description provided for @modeWorkSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'和 DSH 一起干活'**
+  /// **'和 问问Ai Pro 一起干活'**
   String get modeWorkSubtitle;
 
   /// No description provided for @modeCompanionShort.
@@ -23739,7 +23739,7 @@ abstract class L10n {
   /// No description provided for @phoneDiagnosticsSaveHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/WenWenAi'**
   String get phoneDiagnosticsSaveHint;
 
   /// No description provided for @phoneDiagnosticsNote.
@@ -24057,7 +24057,7 @@ abstract class L10n {
   /// No description provided for @phoneLogShareTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 引擎日志'**
+  /// **'问问Ai Pro 引擎日志'**
   String get phoneLogShareTitle;
 
   /// No description provided for @phoneLogCopyAll.
@@ -24237,7 +24237,7 @@ abstract class L10n {
   /// No description provided for @phoneActionLogEmptyHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 在手机上的每一步都会记在这里'**
+  /// **'问问Ai Pro 在手机上的每一步都会记在这里'**
   String get phoneActionLogEmptyHint;
 
   /// No description provided for @phoneAppRuleDeny.
@@ -24375,7 +24375,7 @@ abstract class L10n {
   /// No description provided for @phoneAlwaysAllowWarning.
   ///
   /// In zh, this message translates to:
-  /// **'开启后 DSH 可不再询问就把内容发到这些应用，发出后无法撤回。'**
+  /// **'开启后 问问Ai Pro 可不再询问就把内容发到这些应用，发出后无法撤回。'**
   String get phoneAlwaysAllowWarning;
 
   /// No description provided for @phoneAlwaysAllowConfirm.
@@ -24447,7 +24447,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuPermissionFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到授权。可以在 Shizuku 的「应用管理」里给 DSH Go 授权'**
+  /// **'没有拿到授权。可以在 Shizuku 的「应用管理」里给 问问Ai Pro 授权'**
   String get phoneDndShizukuPermissionFailed;
 
   /// No description provided for @phoneDndPairedConnect.
@@ -24651,13 +24651,13 @@ abstract class L10n {
   /// No description provided for @phoneDndRootConnected.
   ///
   /// In zh, this message translates to:
-  /// **'root 已连接。断开后要回到这里再选一次；打开「更多设置」中的「保持 root 通道」，DSH Go 才会自己再去申请。'**
+  /// **'root 已连接。断开后要回到这里再选一次；打开「更多设置」中的「保持 root 通道」，问问Ai Pro 才会自己再去申请。'**
   String get phoneDndRootConnected;
 
   /// No description provided for @phoneDndRootConnectedKept.
   ///
   /// In zh, this message translates to:
-  /// **'root 已连接。断开后 DSH Go 会自己向 root 管理器再次申请。'**
+  /// **'root 已连接。断开后 问问Ai Pro 会自己向 root 管理器再次申请。'**
   String get phoneDndRootConnectedKept;
 
   /// No description provided for @phoneDndRootRetry.
@@ -24687,13 +24687,13 @@ abstract class L10n {
   /// No description provided for @phoneDndGrantShizukuHint.
   ///
   /// In zh, this message translates to:
-  /// **'Shizuku 已在运行，还要给 DSH Go 授权。'**
+  /// **'Shizuku 已在运行，还要给 问问Ai Pro 授权。'**
   String get phoneDndGrantShizukuHint;
 
   /// No description provided for @phoneDndGrantShizuku.
   ///
   /// In zh, this message translates to:
-  /// **'授权给 DSH Go'**
+  /// **'授权给 问问Ai Pro'**
   String get phoneDndGrantShizuku;
 
   /// No description provided for @phoneDndShizukuAllSet.
@@ -24717,7 +24717,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuGranted.
   ///
   /// In zh, this message translates to:
-  /// **'已授权给 DSH Go'**
+  /// **'已授权给 问问Ai Pro'**
   String get phoneDndShizukuGranted;
 
   /// No description provided for @phoneDndShizukuCompatibility.
@@ -24759,7 +24759,7 @@ abstract class L10n {
   /// No description provided for @phoneDndStartPairingStep.
   ///
   /// In zh, this message translates to:
-  /// **'回到这里点「开始配对」，DSH 会发一条通知。'**
+  /// **'回到这里点「开始配对」，问问Ai Pro 会发一条通知。'**
   String get phoneDndStartPairingStep;
 
   /// No description provided for @phoneDndGetPairingCodeStep.
@@ -24771,7 +24771,7 @@ abstract class L10n {
   /// No description provided for @phoneDndEnterPairingCodeStep.
   ///
   /// In zh, this message translates to:
-  /// **'下拉通知栏，把配对码填进 DSH 的通知。配对成功后点「连接」。'**
+  /// **'下拉通知栏，把配对码填进 问问Ai Pro 的通知。配对成功后点「连接」。'**
   String get phoneDndEnterPairingCodeStep;
 
   /// No description provided for @phoneDndStartPairing.
@@ -24927,13 +24927,13 @@ abstract class L10n {
   /// No description provided for @phoneOpenAccessibilityFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开系统设置，请到「设置 → 无障碍」里找到 DSH'**
+  /// **'打不开系统设置，请到「设置 → 无障碍」里找到 问问Ai Pro'**
   String get phoneOpenAccessibilityFailed;
 
   /// No description provided for @phoneOpenAppInfoFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开应用信息，请到「设置 → 应用」里找到 DSH Go'**
+  /// **'打不开应用信息，请到「设置 → 应用」里找到 问问Ai Pro'**
   String get phoneOpenAppInfoFailed;
 
   /// No description provided for @phoneStopFailed.
@@ -25161,7 +25161,7 @@ abstract class L10n {
   /// No description provided for @phoneControlReadScreenHint.
   ///
   /// In zh, this message translates to:
-  /// **'看看 DSH 读到了什么，不发给模型'**
+  /// **'看看 问问Ai Pro 读到了什么，不发给模型'**
   String get phoneControlReadScreenHint;
 
   /// No description provided for @phoneControlEnableAccessibilityFirst.
@@ -25335,7 +25335,7 @@ abstract class L10n {
   /// No description provided for @phoneDisclosureIntro.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 会像你一样看屏幕、点按，帮你把事办完。开启前，先了解这几点：'**
+  /// **'问问Ai Pro 会像你一样看屏幕、点按，帮你把事办完。开启前，先了解这几点：'**
   String get phoneDisclosureIntro;
 
   /// No description provided for @phoneDisclosureRestartNote.
@@ -25407,7 +25407,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'先去「无障碍」里点一次 DSH 的开关，看到「受限制的设置」提示后点「确定」。做过这一步，下面的选项才会出现。'**
+  /// **'先去「无障碍」里点一次 问问Ai Pro 的开关，看到「受限制的设置」提示后点「确定」。做过这一步，下面的选项才会出现。'**
   String get phoneRestrictedTryAccessibility;
 
   /// No description provided for @phoneRestrictedOpenInfoStep.
@@ -25419,7 +25419,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedBackAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'回到「无障碍」，打开 DSH。'**
+  /// **'回到「无障碍」，打开 问问Ai Pro。'**
   String get phoneRestrictedBackAccessibility;
 
   /// No description provided for @phoneRestrictedMenuStep.
@@ -25431,25 +25431,25 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'先去「悬浮窗」设置里点一次 DSH Go 的开关，看到「受限制的设置」提示后点「确定」。做过这一步，下面的选项才会出现。'**
+  /// **'先去「悬浮窗」设置里点一次 问问Ai Pro 的开关，看到「受限制的设置」提示后点「确定」。做过这一步，下面的选项才会出现。'**
   String get phoneRestrictedTryOverlay;
 
   /// No description provided for @phoneRestrictedBackOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'回到「悬浮窗」设置，打开 DSH Go。'**
+  /// **'回到「悬浮窗」设置，打开 问问Ai Pro。'**
   String get phoneRestrictedBackOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早的系统大多没有这一步，直接去「悬浮窗」设置打开 DSH Go。'**
+  /// **'华为 HarmonyOS 4 及更早的系统大多没有这一步，直接去「悬浮窗」设置打开 问问Ai Pro。'**
   String get phoneRestrictedHuaweiOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早的系统大多没有这一步，直接去「无障碍」打开 DSH。'**
+  /// **'华为 HarmonyOS 4 及更早的系统大多没有这一步，直接去「无障碍」打开 问问Ai Pro。'**
   String get phoneRestrictedHuaweiAccessibility;
 
   /// No description provided for @phoneRestrictedVivoNote.
@@ -25467,7 +25467,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedOppoNote.
   ///
   /// In zh, this message translates to:
-  /// **'ColorOS 有时找不到这个选项。这时用系统自带的「文件管理」找到 DSH 的安装包，点它覆盖安装一次（不用卸载，对话和设置都在），再去开无障碍。'**
+  /// **'ColorOS 有时找不到这个选项。这时用系统自带的「文件管理」找到 问问Ai Pro 的安装包，点它覆盖安装一次（不用卸载，对话和设置都在），再去开无障碍。'**
   String get phoneRestrictedOppoNote;
 
   /// No description provided for @phoneRestrictedHuaweiNote.
@@ -25683,19 +25683,19 @@ abstract class L10n {
   /// No description provided for @phoneFailureStartup.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 启动失败'**
+  /// **'问问Ai Pro 启动失败'**
   String get phoneFailureStartup;
 
   /// No description provided for @phoneFailureCrashedEarly.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 启动后很快崩溃了'**
+  /// **'问问Ai Pro 启动后很快崩溃了'**
   String get phoneFailureCrashedEarly;
 
   /// No description provided for @phoneFailureCrashedLate.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 运行中崩溃了'**
+  /// **'问问Ai Pro 运行中崩溃了'**
   String get phoneFailureCrashedLate;
 
   /// No description provided for @phoneFailureFatal.
@@ -25815,7 +25815,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeRestoreIntro.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 会回到上次正常运行时的配置：'**
+  /// **'问问Ai Pro 会回到上次正常运行时的配置：'**
   String get phoneSafeRestoreIntro;
 
   /// No description provided for @phoneSafeRestoreSettings.
@@ -25965,7 +25965,7 @@ abstract class L10n {
   /// No description provided for @phoneAccentMist.
   ///
   /// In zh, this message translates to:
-  /// **'雾蓝'**
+  /// **'问问蓝'**
   String get phoneAccentMist;
 
   /// No description provided for @phoneAccentDaiqing.
@@ -26037,7 +26037,7 @@ abstract class L10n {
   /// No description provided for @phoneAppRulesLoosenTitle.
   ///
   /// In zh, this message translates to:
-  /// **'让 DSH 操作「{app}」？'**
+  /// **'让 问问Ai Pro 操作「{app}」？'**
   String phoneAppRulesLoosenTitle(String app);
 
   /// No description provided for @phoneAppRulesSkipStepsTitle.
@@ -26097,7 +26097,7 @@ abstract class L10n {
   /// No description provided for @phoneControlRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'「{host}」上的 DSH 操作不了这台手机，切回「本机」后可用'**
+  /// **'「{host}」上的 问问Ai Pro 操作不了这台手机，切回「本机」后可用'**
   String phoneControlRemoteHint(String host);
 
   /// No description provided for @phoneRestrictedSubtitle.
@@ -26127,7 +26127,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeRestoreAt.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 会回到 {when} 正常运行时的配置：'**
+  /// **'问问Ai Pro 会回到 {when} 正常运行时的配置：'**
   String phoneSafeRestoreAt(String when);
 
   /// No description provided for @phoneSafeRestoreDisable.
@@ -26187,7 +26187,7 @@ abstract class L10n {
   /// No description provided for @phoneAppRulesLoosenBody.
   ///
   /// In zh, this message translates to:
-  /// **'银行、支付类 App 会检测自动操作，可能限制登录甚至冻结账号；DSH 默认不输密码、不付款。'**
+  /// **'银行、支付类 App 会检测自动操作，可能限制登录甚至冻结账号；问问Ai Pro 默认不输密码、不付款。'**
   String get phoneAppRulesLoosenBody;
 
   /// No description provided for @phoneAppRulesSkipStepsBody.
@@ -26271,7 +26271,7 @@ abstract class L10n {
   /// No description provided for @phoneReturnAfterDone.
   ///
   /// In zh, this message translates to:
-  /// **'完成后返回 DSH Go'**
+  /// **'完成后返回 问问Ai Pro'**
   String get phoneReturnAfterDone;
 
   /// No description provided for @phoneReturnAfterDoneHint.
@@ -26733,7 +26733,7 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckSaved.
   ///
   /// In zh, this message translates to:
-  /// **'报告已存入下载/DSH-Go。'**
+  /// **'报告已存入下载/WenWenAi。'**
   String get phoneSelfCheckSaved;
 
   /// No description provided for @phoneSelfCheckSaveFailed.
@@ -27093,19 +27093,19 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'需要你确认时，会显示 DSH Go 卡片。卡片不可用时会尝试通知或回到 App。请在系统设置中允许手机操控通知和弹出提醒。'**
+  /// **'需要你确认时，会显示 问问Ai Pro 卡片。卡片不可用时会尝试通知或回到 App。请在系统设置中允许手机操控通知和弹出提醒。'**
   String get phoneBackgroundGuideBody;
 
   /// No description provided for @phoneBackgroundOemHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH Go 的系统权限页检查「后台弹出界面」（若提供）。允许后可改善自动返回；菜单名称随系统版本变化。'**
+  /// **'在 问问Ai Pro 的系统权限页检查「后台弹出界面」（若提供）。允许后可改善自动返回；菜单名称随系统版本变化。'**
   String get phoneBackgroundOemHint;
 
   /// No description provided for @phoneBackgroundReturnHint.
   ///
   /// In zh, this message translates to:
-  /// **'如果任务完成后没有自动返回，可点通知「任务完成 · 查看结果」。系统关闭通知或限制后台弹出时，可能需要手动打开 DSH Go。'**
+  /// **'如果任务完成后没有自动返回，可点通知「任务完成 · 查看结果」。系统关闭通知或限制后台弹出时，可能需要手动打开 问问Ai Pro。'**
   String get phoneBackgroundReturnHint;
 
   /// No description provided for @phoneBackgroundGotIt.
@@ -27129,7 +27129,7 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedUpgrade.
   ///
   /// In zh, this message translates to:
-  /// **'此版本尚不支持该特权通道，请更新 DSH Go 后使用。'**
+  /// **'此版本尚不支持该特权通道，请更新 问问Ai Pro 后使用。'**
   String get phonePrivilegedUpgrade;
 
   /// No description provided for @phonePrivilegedSui.
@@ -27195,13 +27195,13 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedRootRiskTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH Go root 权限？'**
+  /// **'给 问问Ai Pro root 权限？'**
   String get phonePrivilegedRootRiskTitle;
 
   /// No description provided for @phonePrivilegedRootRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'root 管理器（Magisk、KernelSU 或 APatch）会弹窗问你。允许后，DSH Go 以 root 运行自己的后台服务；只有打开「保持 root 通道」，断开或重启后才会自己再去申请。'**
+  /// **'root 管理器（Magisk、KernelSU 或 APatch）会弹窗问你。允许后，问问Ai Pro 以 root 运行自己的后台服务；只有打开「保持 root 通道」，断开或重启后才会自己再去申请。'**
   String get phonePrivilegedRootRiskBody;
 
   /// No description provided for @phoneKeepTitle.
@@ -27213,19 +27213,19 @@ abstract class L10n {
   /// No description provided for @phoneKeepRootDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
+  /// **'断开、重开 App 或重启手机后，问问Ai Pro 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
   String get phoneKeepRootDescription;
 
   /// No description provided for @phoneKeepSharedDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的授权自己连回去，不会替你申请授权。'**
+  /// **'断开、重开 App 或重启手机后，问问Ai Pro 用已有的授权自己连回去，不会替你申请授权。'**
   String get phoneKeepSharedDescription;
 
   /// No description provided for @phoneKeepAdbDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
+  /// **'断开、重开 App 或重启手机后，问问Ai Pro 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
   String get phoneKeepAdbDescription;
 
   /// No description provided for @phoneKeepRestoring.
@@ -27333,7 +27333,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'还没有学会的技能。手机操控办成一件事后，DSH 会起草一份，等你收下。'**
+  /// **'还没有学会的技能。手机操控办成一件事后，问问Ai Pro 会起草一份，等你收下。'**
   String get phoneSkillsEmpty;
 
   /// No description provided for @phoneSkillsDraftsEmpty.
@@ -27345,7 +27345,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。'**
+  /// **'技能是给 问问Ai Pro 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。'**
   String get phoneSkillsFootnote;
 
   /// No description provided for @phoneSkillStateActive.
@@ -27375,7 +27375,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillSourceWritten.
   ///
   /// In zh, this message translates to:
-  /// **'你让 DSH 写的'**
+  /// **'你让 问问Ai Pro 写的'**
   String get phoneSkillSourceWritten;
 
   /// No description provided for @phoneSkillUse.
@@ -27387,13 +27387,13 @@ abstract class L10n {
   /// No description provided for @phoneSkillLearnedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 学会了一个新做法'**
+  /// **'问问Ai Pro 学会了一个新做法'**
   String get phoneSkillLearnedTitle;
 
   /// No description provided for @phoneSkillUpdateTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 想改进「{name}」'**
+  /// **'问问Ai Pro 想改进「{name}」'**
   String phoneSkillUpdateTitle(String name);
 
   /// No description provided for @phoneSkillAccept.
@@ -27447,7 +27447,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillLegacyHint.
   ///
   /// In zh, this message translates to:
-  /// **'旧版存下的模板，DSH 不会用它们，可以删掉'**
+  /// **'旧版存下的模板，问问Ai Pro 不会用它们，可以删掉'**
   String get phoneSkillLegacyHint;
 
   /// No description provided for @phoneSkillDelete.
@@ -27465,7 +27465,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'删了以后 DSH 不再用它做事。'**
+  /// **'删了以后 问问Ai Pro 不再用它做事。'**
   String get phoneSkillDeleteBody;
 
   /// No description provided for @phoneSkillRestore.
@@ -27543,7 +27543,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillEditHint.
   ///
   /// In zh, this message translates to:
-  /// **'具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。'**
+  /// **'具体的人名、号码、内容写成 <参数>，问问Ai Pro 做事时会按这次的要求填进去。'**
   String get phoneSkillEditHint;
 
   /// No description provided for @phoneSkillRecent.
@@ -27687,7 +27687,7 @@ abstract class L10n {
   /// No description provided for @phoneModeAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统设置和权限页面、密码和验证码、DSH Go 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
+  /// **'系统设置和权限页面、密码和验证码、问问Ai Pro 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
   String get phoneModeAutoNote;
 
   /// No description provided for @phoneModeAutoUnlockNote.
@@ -27723,7 +27723,7 @@ abstract class L10n {
   /// No description provided for @phoneYoursOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 自身'**
+  /// **'问问Ai Pro 自身'**
   String get phoneYoursOwnApp;
 
   /// No description provided for @phoneYoursDenyList.
@@ -27771,13 +27771,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 自身'**
+  /// **'问问Ai Pro 自身'**
   String get phoneUnlockOwnApp;
 
   /// No description provided for @phoneUnlockOwnAppHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH Go 里点按和输入'**
+  /// **'在 问问Ai Pro 里点按和输入'**
   String get phoneUnlockOwnAppHint;
 
   /// No description provided for @phoneUnlockBusy.
@@ -27837,7 +27837,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockConfirmOwnAppTitle.
   ///
   /// In zh, this message translates to:
-  /// **'允许 AI 操作 DSH Go 自身？'**
+  /// **'允许 AI 操作 问问Ai Pro 自身？'**
   String get phoneUnlockConfirmOwnAppTitle;
 
   /// No description provided for @phoneUnlockCanTitle.
@@ -27921,13 +27921,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnAppCan1.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH Go 里点按和输入，包括修改设置'**
+  /// **'在 问问Ai Pro 里点按和输入，包括修改设置'**
   String get phoneUnlockOwnAppCan1;
 
   /// No description provided for @phoneUnlockOwnAppCan2.
   ///
   /// In zh, this message translates to:
-  /// **'读取 DSH Go 界面上的对话和设置'**
+  /// **'读取 问问Ai Pro 界面上的对话和设置'**
   String get phoneUnlockOwnAppCan2;
 
   /// No description provided for @phoneUnlockOwnAppRisk1.
@@ -27957,7 +27957,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockDisclaimer3.
   ///
   /// In zh, this message translates to:
-  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，DSH Go 及其开发者不承担责任。'**
+  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，问问Ai Pro 及其开发者不承担责任。'**
   String get phoneUnlockDisclaimer3;
 
   /// No description provided for @phoneUnlockDisclaimer4.
@@ -28899,7 +28899,7 @@ abstract class L10n {
   /// No description provided for @pluginsProfileTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 配置'**
+  /// **'问问Ai Pro 配置'**
   String get pluginsProfileTitle;
 
   /// No description provided for @pluginsGistTokenInvalid.
@@ -28965,7 +28965,7 @@ abstract class L10n {
   /// No description provided for @pluginsDshOfficial.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 官方'**
+  /// **'问问Ai Pro 官方'**
   String get pluginsDshOfficial;
 
   /// No description provided for @pluginsOfficialToggleOnly.
@@ -28989,7 +28989,7 @@ abstract class L10n {
   /// No description provided for @pluginsPluginsDescription.
   ///
   /// In zh, this message translates to:
-  /// **'插件能给 DSH 加工具、记忆和模型'**
+  /// **'插件能给 问问Ai Pro 加工具、记忆和模型'**
   String get pluginsPluginsDescription;
 
   /// No description provided for @pluginsBrowseMarket.
@@ -29097,7 +29097,7 @@ abstract class L10n {
   /// No description provided for @pluginsInstalledRemoteRestart.
   ///
   /// In zh, this message translates to:
-  /// **'已安装「{name}」，重启{host}上的 DSH 后生效'**
+  /// **'已安装「{name}」，重启{host}上的 问问Ai Pro 后生效'**
   String pluginsInstalledRemoteRestart(String name, String host);
 
   /// No description provided for @pluginsInstalledNamed.
@@ -29151,7 +29151,7 @@ abstract class L10n {
   /// No description provided for @pluginsBuildScriptWarning.
   ///
   /// In zh, this message translates to:
-  /// **'脚本会以 DSH 的权限在{host}上执行，能读写文件、联网。只在你信任这个插件时允许。'**
+  /// **'脚本会以 问问Ai Pro 的权限在{host}上执行，能读写文件、联网。只在你信任这个插件时允许。'**
   String pluginsBuildScriptWarning(String host);
 
   /// No description provided for @pluginsThisDevice.
@@ -29223,7 +29223,7 @@ abstract class L10n {
   /// No description provided for @pluginsCommandAfterInstall.
   ///
   /// In zh, this message translates to:
-  /// **'装好后重启那台电脑上的 DSH，再回来刷新'**
+  /// **'装好后重启那台电脑上的 问问Ai Pro，再回来刷新'**
   String get pluginsCommandAfterInstall;
 
   /// No description provided for @pluginsError.
@@ -29415,19 +29415,19 @@ abstract class L10n {
   /// No description provided for @pluginsNotDshPlugin.
   ///
   /// In zh, this message translates to:
-  /// **'不是 DSH 插件，无法加载'**
+  /// **'不是 问问Ai Pro 插件，无法加载'**
   String get pluginsNotDshPlugin;
 
   /// No description provided for @pluginsIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'与当前 DSH 版本不兼容，未加载'**
+  /// **'与当前 问问Ai Pro 版本不兼容，未加载'**
   String get pluginsIncompatible;
 
   /// No description provided for @pluginsRequiresDshVersion.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH {requiredVersion}，当前 {currentVersion}，未加载'**
+  /// **'需要 问问Ai Pro {requiredVersion}，当前 {currentVersion}，未加载'**
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion);
 
   /// No description provided for @pluginsLoadFailure.
@@ -29919,7 +29919,7 @@ abstract class L10n {
   /// No description provided for @pluginsNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → 应用 → DSH Go → 通知」里开启'**
+  /// **'没能打开系统设置。到「设置 → 应用 → 问问Ai Pro → 通知」里开启'**
   String get pluginsNotificationSettingsFailed;
 
   /// No description provided for @pluginsSystemNotificationsOff.
@@ -30273,7 +30273,7 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteRestartToApply.
   ///
   /// In zh, this message translates to:
-  /// **'重启{host}上的 DSH 后生效'**
+  /// **'重启{host}上的 问问Ai Pro 后生效'**
   String pluginsRemoteRestartToApply(String host);
 
   /// No description provided for @pluginsImportedCount.
@@ -30387,7 +30387,7 @@ abstract class L10n {
   /// No description provided for @pluginsPluginShareTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 插件'**
+  /// **'问问Ai Pro 插件'**
   String get pluginsPluginShareTitle;
 
   /// No description provided for @pluginsShareSheetOpenFailed.
@@ -30477,7 +30477,7 @@ abstract class L10n {
   /// No description provided for @pluginsUninstalledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已卸载「{title}」，重启{host}上的 DSH 后完全移除'**
+  /// **'已卸载「{title}」，重启{host}上的 问问Ai Pro 后完全移除'**
   String pluginsUninstalledRestartRemote(String title, String host);
 
   /// No description provided for @pluginsEnableFailed.
@@ -30501,7 +30501,7 @@ abstract class L10n {
   /// No description provided for @pluginsEnabledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已启用，重启{host}上的 DSH 后生效'**
+  /// **'已启用，重启{host}上的 问问Ai Pro 后生效'**
   String pluginsEnabledRestartRemote(String host);
 
   /// No description provided for @pluginsDisabledRestartLocal.
@@ -30513,37 +30513,37 @@ abstract class L10n {
   /// No description provided for @pluginsDisabledRestartRemote.
   ///
   /// In zh, this message translates to:
-  /// **'已停用，重启{host}上的 DSH 后生效'**
+  /// **'已停用，重启{host}上的 问问Ai Pro 后生效'**
   String pluginsDisabledRestartRemote(String host);
 
   /// No description provided for @pluginsRelayCommandInstruction.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时只能开关插件。在{host}的终端里运行：'**
+  /// **'经 问问远控 中转时只能开关插件。在{host}的终端里运行：'**
   String pluginsRelayCommandInstruction(String host);
 
   /// No description provided for @pluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key 和已授权的手机存储，不受工作区沙箱限制。由第三方提供，DSH 官方未审核。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key 和已授权的手机存储，不受工作区沙箱限制。由第三方提供，问问Ai Pro 官方未审核。'**
   String get pluginsPermissionLocalThirdParty;
 
   /// No description provided for @pluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key 和已授权的手机存储，不受工作区沙箱限制。只装你信任的插件。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key 和已授权的手机存储，不受工作区沙箱限制。只装你信任的插件。'**
   String get pluginsPermissionLocalTrusted;
 
   /// No description provided for @pluginsPermissionRemoteThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。由第三方提供，DSH 官方未审核。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。由第三方提供，问问Ai Pro 官方未审核。'**
   String get pluginsPermissionRemoteThirdParty;
 
   /// No description provided for @pluginsPermissionRemoteTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。只装你信任的插件。'**
+  /// **'插件以 问问Ai Pro 的权限运行：能读写文件、执行命令、读取 API Key，不受工作区沙箱限制。只装你信任的插件。'**
   String get pluginsPermissionRemoteTrusted;
 
   /// No description provided for @pluginsSelectedQrCount.
@@ -30807,7 +30807,7 @@ abstract class L10n {
   /// No description provided for @plugslotsIssueNeedsApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更新版本'**
+  /// **'需要 问问Ai Pro {version} 或更新版本'**
   String plugslotsIssueNeedsApp(String version);
 
   /// No description provided for @plugslotsIssueNewerProtocol.
@@ -31437,25 +31437,25 @@ abstract class L10n {
   /// No description provided for @remoteManagedHelp.
   ///
   /// In zh, this message translates to:
-  /// **'自动启动或复用 App 托管的 DSH；不会自动替换存活但无法复用的实例。'**
+  /// **'自动启动或复用 App 托管的 问问Ai Pro；不会自动替换存活但无法复用的实例。'**
   String get remoteManagedHelp;
 
   /// No description provided for @remoteAttachOnlyHelp.
   ///
   /// In zh, this message translates to:
-  /// **'只转发到远端 127.0.0.1 的固定端口；不启动、停止或重启 DSH。'**
+  /// **'只转发到远端 127.0.0.1 的固定端口；不启动、停止或重启 问问Ai Pro。'**
   String get remoteAttachOnlyHelp;
 
   /// No description provided for @remoteDshPort.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 端口'**
+  /// **'远端 问问Ai Pro 端口'**
   String get remoteDshPort;
 
   /// No description provided for @remoteDshToken.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 登录令牌'**
+  /// **'问问Ai Pro 登录令牌'**
   String get remoteDshToken;
 
   /// No description provided for @remoteDshTokenHelp.
@@ -31467,7 +31467,7 @@ abstract class L10n {
   /// No description provided for @remoteAttachWorkingDirectoryHelp.
   ///
   /// In zh, this message translates to:
-  /// **'既有实例不执行目录探测；请填写远端绝对路径，留空使用 DSH 默认目录。'**
+  /// **'既有实例不执行目录探测；请填写远端绝对路径，留空使用 问问Ai Pro 默认目录。'**
   String get remoteAttachWorkingDirectoryHelp;
 
   /// No description provided for @remoteSshCompression.
@@ -31485,31 +31485,31 @@ abstract class L10n {
   /// No description provided for @remoteRestartManaged.
   ///
   /// In zh, this message translates to:
-  /// **'重启托管 DSH'**
+  /// **'重启托管 问问Ai Pro'**
   String get remoteRestartManaged;
 
   /// No description provided for @remoteRestartManagedWarning.
   ///
   /// In zh, this message translates to:
-  /// **'这会停止 App 记录的远端 DSH 并重新启动，可能中断其他客户端和进行中的对话。确认没有其他人在使用后再继续。普通测试连接不会执行此操作。'**
+  /// **'这会停止 App 记录的远端 问问Ai Pro 并重新启动，可能中断其他客户端和进行中的对话。确认没有其他人在使用后再继续。普通测试连接不会执行此操作。'**
   String get remoteRestartManagedWarning;
 
   /// No description provided for @remoteErrSharedInstance.
   ///
   /// In zh, this message translates to:
-  /// **'远端托管 DSH 仍在运行，但启动命令不同或缺少有效启动日志。为保护共享实例，未自动重启；请检查配置，改用“只连接”，或在编辑主机中明确选择“重启托管 DSH”。'**
+  /// **'远端托管 问问Ai Pro 仍在运行，但启动命令不同或缺少有效启动日志。为保护共享实例，未自动重启；请检查配置，改用“只连接”，或在编辑主机中明确选择“重启托管 问问Ai Pro”。'**
   String get remoteErrSharedInstance;
 
   /// No description provided for @remoteErrAttachSettings.
   ///
   /// In zh, this message translates to:
-  /// **'请填写有效的远端 DSH 端口和登录令牌'**
+  /// **'请填写有效的远端 问问Ai Pro 端口和登录令牌'**
   String get remoteErrAttachSettings;
 
   /// No description provided for @remoteDshAttached.
   ///
   /// In zh, this message translates to:
-  /// **'已连接既有 DSH'**
+  /// **'已连接既有 问问Ai Pro'**
   String get remoteDshAttached;
 
   /// No description provided for @remoteConnectionSettings.
@@ -31545,7 +31545,7 @@ abstract class L10n {
   /// No description provided for @remoteStepStartDsh.
   ///
   /// In zh, this message translates to:
-  /// **'启动 DSH'**
+  /// **'启动 问问Ai Pro'**
   String get remoteStepStartDsh;
 
   /// No description provided for @remoteStepTunnel.
@@ -31611,13 +31611,13 @@ abstract class L10n {
   /// No description provided for @remoteErrHostRemoved.
   ///
   /// In zh, this message translates to:
-  /// **'{name}已不在你的 DSH Remote 账号下'**
+  /// **'{name}已不在你的 问问远控 账号下'**
   String remoteErrHostRemoved(String name);
 
   /// No description provided for @remoteErrRelaySignInExpired.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 登录已失效'**
+  /// **'问问远控 登录已失效'**
   String get remoteErrRelaySignInExpired;
 
   /// No description provided for @remoteErrIdentityKeyChanged.
@@ -31647,19 +31647,19 @@ abstract class L10n {
   /// No description provided for @remoteErrHostNotOwned.
   ///
   /// In zh, this message translates to:
-  /// **'主机不在你的 DSH Remote 账号下'**
+  /// **'主机不在你的 问问远控 账号下'**
   String get remoteErrHostNotOwned;
 
   /// No description provided for @remoteErrUpdateNeeded.
   ///
   /// In zh, this message translates to:
-  /// **'版本不匹配，请更新 DSH Go 和主机上的远程插件'**
+  /// **'版本不匹配，请更新 问问Ai Pro 和主机上的远程插件'**
   String get remoteErrUpdateNeeded;
 
   /// No description provided for @remoteErrVersionIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'主机上的 DSH 或远程插件需要更新'**
+  /// **'主机上的 问问Ai Pro 或远程插件需要更新'**
   String get remoteErrVersionIncompatible;
 
   /// No description provided for @remoteErrSignInTimeout.
@@ -31731,13 +31731,13 @@ abstract class L10n {
   /// No description provided for @remoteBootstrapReusePort.
   ///
   /// In zh, this message translates to:
-  /// **'复用已在运行的 DSH（端口 {port}）'**
+  /// **'复用已在运行的 问问Ai Pro（端口 {port}）'**
   String remoteBootstrapReusePort(int port);
 
   /// No description provided for @remoteBootstrapStarting.
   ///
   /// In zh, this message translates to:
-  /// **'正在远端启动 DSH…'**
+  /// **'正在远端启动 问问Ai Pro…'**
   String get remoteBootstrapStarting;
 
   /// No description provided for @remoteErrCommandNotFound.
@@ -31761,19 +31761,19 @@ abstract class L10n {
   /// No description provided for @remoteErrDshStartTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 启动超时'**
+  /// **'远端 问问Ai Pro 启动超时'**
   String get remoteErrDshStartTimeout;
 
   /// No description provided for @remoteErrDshExited.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 启动后立即退出'**
+  /// **'远端 问问Ai Pro 启动后立即退出'**
   String get remoteErrDshExited;
 
   /// No description provided for @remoteErrDshStart.
   ///
   /// In zh, this message translates to:
-  /// **'没能在远端启动 DSH'**
+  /// **'没能在远端启动 问问Ai Pro'**
   String get remoteErrDshStart;
 
   /// No description provided for @remoteExitCode.
@@ -31809,55 +31809,55 @@ abstract class L10n {
   /// No description provided for @remoteCheckingDsh.
   ///
   /// In zh, this message translates to:
-  /// **'检查远端的 DSH…'**
+  /// **'检查远端的 问问Ai Pro…'**
   String get remoteCheckingDsh;
 
   /// No description provided for @remoteErrDshPort.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 端口连不上'**
+  /// **'远端 问问Ai Pro 端口连不上'**
   String get remoteErrDshPort;
 
   /// No description provided for @remoteDshReused.
   ///
   /// In zh, this message translates to:
-  /// **'复用了远端已在运行的 DSH'**
+  /// **'复用了远端已在运行的 问问Ai Pro'**
   String get remoteDshReused;
 
   /// No description provided for @remoteDshStarted.
   ///
   /// In zh, this message translates to:
-  /// **'已在远端启动 DSH'**
+  /// **'已在远端启动 问问Ai Pro'**
   String get remoteDshStarted;
 
   /// No description provided for @remoteErrDshTokenRejected.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 拒绝了登录令牌，未自动重启；请检查令牌，或在编辑主机中明确重启托管实例'**
+  /// **'远端 问问Ai Pro 拒绝了登录令牌，未自动重启；请检查令牌，或在编辑主机中明确重启托管实例'**
   String get remoteErrDshTokenRejected;
 
   /// No description provided for @remoteErrDshSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'没能登录远端 DSH'**
+  /// **'没能登录远端 问问Ai Pro'**
   String get remoteErrDshSignIn;
 
   /// No description provided for @remoteErrDshTunnel.
   ///
   /// In zh, this message translates to:
-  /// **'没能通过隧道连接 DSH'**
+  /// **'没能通过隧道连接 问问Ai Pro'**
   String get remoteErrDshTunnel;
 
   /// No description provided for @remoteErrDshSignInExpired.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 登录已失效'**
+  /// **'远端 问问Ai Pro 登录已失效'**
   String get remoteErrDshSignInExpired;
 
   /// No description provided for @remoteErrDshStopped.
   ///
   /// In zh, this message translates to:
-  /// **'远端 DSH 已停止运行'**
+  /// **'远端 问问Ai Pro 已停止运行'**
   String get remoteErrDshStopped;
 
   /// No description provided for @remoteErrSshDisconnected.
@@ -32811,7 +32811,7 @@ abstract class L10n {
   /// No description provided for @remoteThisPhoneDsh.
   ///
   /// In zh, this message translates to:
-  /// **'这台手机上的 DSH'**
+  /// **'这台手机上的 问问Ai Pro'**
   String get remoteThisPhoneDsh;
 
   /// No description provided for @remoteRemoteLabel.
@@ -32829,7 +32829,7 @@ abstract class L10n {
   /// No description provided for @remoteRelaySwitchWarning.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 一次只连一台主机，切换会断开上一台'**
+  /// **'问问远控 一次只连一台主机，切换会断开上一台'**
   String get remoteRelaySwitchWarning;
 
   /// No description provided for @remoteConnectComputer.
@@ -32847,7 +32847,7 @@ abstract class L10n {
   /// No description provided for @remoteConnectionMethods.
   ///
   /// In zh, this message translates to:
-  /// **'通过 SSH 或 DSH Remote'**
+  /// **'通过 SSH 或 问问远控'**
   String get remoteConnectionMethods;
 
   /// No description provided for @remoteRelayLoginRequired.
@@ -32901,7 +32901,7 @@ abstract class L10n {
   /// No description provided for @remoteRestoreServer.
   ///
   /// In zh, this message translates to:
-  /// **'改回默认服务器 dsh.r2049.cn'**
+  /// **'改回默认中继节点'**
   String get remoteRestoreServer;
 
   /// No description provided for @remoteConsole.
@@ -32913,7 +32913,7 @@ abstract class L10n {
   /// No description provided for @remoteHostsIntro.
   ///
   /// In zh, this message translates to:
-  /// **'在手机上接着用电脑或服务器上的 DSH'**
+  /// **'在手机上接着用电脑或服务器上的 问问Ai Pro'**
   String get remoteHostsIntro;
 
   /// No description provided for @remoteSshHosts.
@@ -32925,7 +32925,7 @@ abstract class L10n {
   /// No description provided for @remoteSshRequirements.
   ///
   /// In zh, this message translates to:
-  /// **'需要那台主机开着 SSH，并装好 DSH'**
+  /// **'需要那台主机开着 SSH，并装好 问问Ai Pro'**
   String get remoteSshRequirements;
 
   /// No description provided for @remoteAddSshHost.
@@ -32949,7 +32949,7 @@ abstract class L10n {
   /// No description provided for @remoteWebConsoleProvider.
   ///
   /// In zh, this message translates to:
-  /// **'dsh.r2049.cn · 第三方页面'**
+  /// **'云端中继服务 · 第三方页面'**
   String get remoteWebConsoleProvider;
 
   /// No description provided for @remoteActiveHost.
@@ -33045,7 +33045,7 @@ abstract class L10n {
   /// No description provided for @remoteHostOfflineHint.
   ///
   /// In zh, this message translates to:
-  /// **'「{name}」现在不在线。在那台电脑上打开 DSH 后再试'**
+  /// **'「{name}」现在不在线。在那台电脑上打开 问问Ai Pro 后再试'**
   String remoteHostOfflineHint(String name);
 
   /// No description provided for @remoteRefreshHosts.
@@ -33075,25 +33075,25 @@ abstract class L10n {
   /// No description provided for @remoteRelaySetupHelp.
   ///
   /// In zh, this message translates to:
-  /// **'在主机的 DSH 里装好远程插件并登录'**
+  /// **'在主机的 问问Ai Pro 里装好远程插件并登录'**
   String get remoteRelaySetupHelp;
 
   /// No description provided for @remoteRelaySignOutTitle.
   ///
   /// In zh, this message translates to:
-  /// **'退出 DSH Remote？'**
+  /// **'退出 问问远控？'**
   String get remoteRelaySignOutTitle;
 
   /// No description provided for @remoteRelaySignOutBody.
   ///
   /// In zh, this message translates to:
-  /// **'这台手机会从账号中移除。主机上的 DSH 和对话不受影响，随时可以重新登录。'**
+  /// **'这台手机会从账号中移除。主机上的 问问Ai Pro 和对话不受影响，随时可以重新登录。'**
   String get remoteRelaySignOutBody;
 
   /// No description provided for @remoteRelaySignInTitle.
   ///
   /// In zh, this message translates to:
-  /// **'登录 DSH Remote'**
+  /// **'登录 问问远控'**
   String get remoteRelaySignInTitle;
 
   /// No description provided for @remoteRelaySignInHelp.
@@ -33189,7 +33189,7 @@ abstract class L10n {
   /// No description provided for @remoteDeleteHostBody.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机的设置和保存在手机上的密码、私钥都会删除。主机上的 DSH 和对话不受影响。'**
+  /// **'这台主机的设置和保存在手机上的密码、私钥都会删除。主机上的 问问Ai Pro 和对话不受影响。'**
   String get remoteDeleteHostBody;
 
   /// No description provided for @remoteErrReadKey.
@@ -33219,7 +33219,7 @@ abstract class L10n {
   /// No description provided for @remoteSshHostIntro.
   ///
   /// In zh, this message translates to:
-  /// **'连接你电脑或服务器上的 DSH'**
+  /// **'连接你电脑或服务器上的 问问Ai Pro'**
   String get remoteSshHostIntro;
 
   /// No description provided for @remoteHostBasicInfo.
@@ -33897,7 +33897,7 @@ abstract class L10n {
   /// No description provided for @remoteSshInstallCommand.
   ///
   /// In zh, this message translates to:
-  /// **'还没装 DSH？在主机上运行 {command}'**
+  /// **'还没装 问问Ai Pro？在主机上运行 {command}'**
   String remoteSshInstallCommand(String command);
 
   /// Under the DSH Remote card; project is the upstream GitHub project (liguobao/ds-harness-remote), drawn as a link.
@@ -34155,7 +34155,7 @@ abstract class L10n {
   /// No description provided for @remoteCompactHistoryHint.
   ///
   /// In zh, this message translates to:
-  /// **'支持的 DSH Remote 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。'**
+  /// **'支持的 问问远控 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。'**
   String get remoteCompactHistoryHint;
 
   /// No description provided for @searchKwRemoteCompactHistory.
@@ -34203,7 +34203,7 @@ abstract class L10n {
   /// No description provided for @remotePairNeedsDeepSeekBody.
   ///
   /// In zh, this message translates to:
-  /// **'扫码配对要先在 DSH Go 里登录 DeepSeek 账号。配对时只附带账号 ID 用来标记这台手机，不传密码、Cookie 或 Token。'**
+  /// **'扫码配对要先在 问问Ai Pro 里登录 DeepSeek 账号。配对时只附带账号 ID 用来标记这台手机，不传密码、Cookie 或 Token。'**
   String get remotePairNeedsDeepSeekBody;
 
   /// No description provided for @remotePairScanHint.
@@ -34377,7 +34377,7 @@ abstract class L10n {
   /// No description provided for @remotePairOtherServerBody.
   ///
   /// In zh, this message translates to:
-  /// **'这个二维码来自 {server}，和 DSH Go 现在用的 Remote 服务器不同。切换过去继续吗？两个服务器的登录各自保留。'**
+  /// **'这个二维码来自 {server}，和 问问Ai Pro 现在用的 Remote 服务器不同。切换过去继续吗？两个服务器的登录各自保留。'**
   String remotePairOtherServerBody(String server);
 
   /// No description provided for @remotePairSwitchServer.
@@ -34395,7 +34395,7 @@ abstract class L10n {
   /// No description provided for @remotePairErrInvalidCode.
   ///
   /// In zh, this message translates to:
-  /// **'这不是 DSH Go 的配对二维码'**
+  /// **'这不是 问问Ai Pro 的配对二维码'**
   String get remotePairErrInvalidCode;
 
   /// No description provided for @remotePairErrOtherServer.
@@ -34527,19 +34527,19 @@ abstract class L10n {
   /// No description provided for @remoteWebTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Web'**
+  /// **'问问Ai Pro Web'**
   String get remoteWebTitle;
 
   /// No description provided for @remoteWebOpening.
   ///
   /// In zh, this message translates to:
-  /// **'正在打开 DSH Web…'**
+  /// **'正在打开 问问Ai Pro Web…'**
   String get remoteWebOpening;
 
   /// No description provided for @remoteWebFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开 DSH Web'**
+  /// **'没能打开 问问Ai Pro Web'**
   String get remoteWebFailed;
 
   /// No description provided for @remoteWebRefresh.
@@ -34563,7 +34563,7 @@ abstract class L10n {
   /// No description provided for @remoteWebHostNotReady.
   ///
   /// In zh, this message translates to:
-  /// **'主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
+  /// **'主机网页版尚未就绪。请启动 问问Ai Pro Web，并将 Remote 插件更新到 0.6.6 或更新版本。'**
   String get remoteWebHostNotReady;
 
   /// No description provided for @remoteWebReconnect.
@@ -34665,7 +34665,7 @@ abstract class L10n {
   /// No description provided for @riskPetOverlayBody.
   ///
   /// In zh, this message translates to:
-  /// **'要在系统设置里为 DSH Go 打开「显示在其他应用上层」，宠物才能出现在别的 App 上。'**
+  /// **'要在系统设置里为 问问Ai Pro 打开「显示在其他应用上层」，宠物才能出现在别的 App 上。'**
   String get riskPetOverlayBody;
 
   /// No description provided for @riskPetOverlayAction.
@@ -34695,25 +34695,25 @@ abstract class L10n {
   /// No description provided for @askAiAboutApp.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go App：{question}'**
+  /// **'关于 问问Ai Pro App：{question}'**
   String askAiAboutApp(String question);
 
   /// No description provided for @askAiWithGuide.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go App：{question}\n请按附件里的使用说明回答。'**
+  /// **'关于 问问Ai Pro App：{question}\n请按附件里的使用说明回答。'**
   String askAiWithGuide(String question);
 
   /// No description provided for @askAiNoGuide.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机没有 DSH Go 使用说明，回答可能不准确'**
+  /// **'这台主机没有 问问Ai Pro 使用说明，回答可能不准确'**
   String get askAiNoGuide;
 
   /// No description provided for @askAiQuestionOverview.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 能做什么？我该从哪里开始？'**
+  /// **'问问Ai Pro 能做什么？我该从哪里开始？'**
   String get askAiQuestionOverview;
 
   /// No description provided for @askAiQuestionPhoneControl.
@@ -34941,7 +34941,7 @@ abstract class L10n {
   /// No description provided for @searchKwEngine.
   ///
   /// In zh, this message translates to:
-  /// **'引擎,运行环境,启动,停止,重启,DSH'**
+  /// **'引擎,运行环境,启动,停止,重启,问问Ai Pro'**
   String get searchKwEngine;
 
   /// No description provided for @searchKwBackground.
@@ -35031,7 +35031,7 @@ abstract class L10n {
   /// No description provided for @searchKwRemote.
   ///
   /// In zh, this message translates to:
-  /// **'远程,SSH,电脑,服务器,DSH Remote,连接电脑'**
+  /// **'远程,SSH,电脑,服务器,问问远控,连接电脑'**
   String get searchKwRemote;
 
   /// No description provided for @searchKwPermission.
@@ -35493,7 +35493,7 @@ abstract class L10n {
   /// No description provided for @searchKwAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于,版本,更新,许可,dsh-go'**
+  /// **'关于,版本,更新,许可,问问Ai'**
   String get searchKwAbout;
 
   /// No description provided for @searchKwPhoneConfirmEntry.
@@ -36303,7 +36303,7 @@ abstract class L10n {
   /// No description provided for @shellWelcomeMessage.
   ///
   /// In zh, this message translates to:
-  /// **'把 DeepSeek 智能体\n装进口袋'**
+  /// **'遇事不决，问问Ai'**
   String get shellWelcomeMessage;
 
   /// No description provided for @shellGetStarted.
@@ -36327,7 +36327,7 @@ abstract class L10n {
   /// No description provided for @shellUsageTermsBody.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 是基于 DeepSeek Harness 的非官方应用，项目源码按 AGPL-3.0 许可发布。你选择的模型、远程主机及插件适用各自的条款。'**
+  /// **'问问Ai Pro 是一款随身全能 AI 智能体应用，客户端开源部分遵循相应开源许可协议。你选择的模型、远程主机及扩展插件适用各自的服务条款。'**
   String get shellUsageTermsBody;
 
   /// No description provided for @shellUsageDisclaimerTitle.
@@ -36357,13 +36357,13 @@ abstract class L10n {
   /// No description provided for @shellUsagePrivacyStats.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 的匿名使用统计默认开启，不包含对话、文件或账号信息。你可以在「设置 › 隐私与分享」调整统计开关。'**
+  /// **'问问Ai Pro 的匿名使用统计默认开启，不包含对话、文件或账号信息。你可以在「设置 › 隐私与分享」调整统计开关。'**
   String get shellUsagePrivacyStats;
 
   /// No description provided for @shellUsagePrivacyAndroid.
   ///
   /// In zh, this message translates to:
-  /// **'关闭匿名使用统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，SDK 可独立向 Google 发送使用统计，不受 DSH Go 的匿名统计开关控制。'**
+  /// **'关闭匿名使用统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，SDK 可独立向 Google 发送使用统计，不受 问问Ai Pro 的匿名统计开关控制。'**
   String get shellUsagePrivacyAndroid;
 
   /// No description provided for @shellSearchChats.
@@ -37365,7 +37365,7 @@ abstract class L10n {
   /// No description provided for @shellConfigUnknownSlot.
   ///
   /// In zh, this message translates to:
-  /// **'当前 DSH 没有这个 slot，先保留'**
+  /// **'当前 问问Ai Pro 没有这个 slot，先保留'**
   String get shellConfigUnknownSlot;
 
   /// No description provided for @shellConfigUnseatableSlot.
@@ -37533,7 +37533,7 @@ abstract class L10n {
   /// No description provided for @shellSkillInstallPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'请在这台主机上安装 DSH Go 的界面技能 {skill}：'**
+  /// **'请在这台主机上安装 问问Ai Pro 的界面技能 {skill}：'**
   String shellSkillInstallPrompt(String skill);
 
   /// No description provided for @shellSkillInstallDirectory.
@@ -37839,7 +37839,7 @@ abstract class L10n {
   /// No description provided for @speechAccountUnusable.
   ///
   /// In zh, this message translates to:
-  /// **'已登录的账号在这里付不了 DeepSeek 语音：当前连接的 DSH 版本较旧（更新后就行），或正经 DSH Remote 中继连接。在设置里填 DeepSeek API Key 就能用'**
+  /// **'已登录的账号在这里付不了 DeepSeek 语音：当前连接的 问问Ai Pro 版本较旧（更新后就行），或正经 问问远控 中继连接。在设置里填 DeepSeek API Key 就能用'**
   String get speechAccountUnusable;
 
   /// No description provided for @speechSignIn.
@@ -38151,7 +38151,7 @@ abstract class L10n {
   /// No description provided for @speechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'通话要能识别录音。已登录的账号在这里付不了 DeepSeek 语音（当前连接的 DSH 版本较旧，或经 DSH Remote 中继）：在设置里填 DeepSeek API Key，或在设置 › 语音里下载语音模型'**
+  /// **'通话要能识别录音。已登录的账号在这里付不了 DeepSeek 语音（当前连接的 问问Ai Pro 版本较旧，或经 问问远控 中继）：在设置里填 DeepSeek API Key，或在设置 › 语音里下载语音模型'**
   String get speechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @speechCallEndNoRecognizer.
@@ -38385,13 +38385,13 @@ abstract class L10n {
   /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'{hours, plural, =0{本鱼已经在 DSH Go 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Go 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Go 里陪你 {hours} 个小时啦⁠~}}'**
+  /// **'{hours, plural, =0{问问仔已经在 问问Ai Pro 里陪你半个小时啦⁠~} =1{问问仔已经在 问问Ai Pro 里陪你一个小时啦⁠~} other{问问仔已经在 问问Ai Pro 里陪你 {hours} 个小时啦⁠~}}'**
   String starPromptTitle(int hours);
 
   /// No description provided for @starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！'**
+  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对问问仔是很大的鼓励！'**
   String get starPromptBody;
 
   /// No description provided for @starPromptPlea.
@@ -38403,7 +38403,7 @@ abstract class L10n {
   /// The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Go，本鱼也会更有干劲！'**
+  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 问问Ai Pro，问问仔也会更有干劲！'**
   String get starPromptBody2;
 
   /// No description provided for @starPromptPlea2.
@@ -38415,19 +38415,19 @@ abstract class L10n {
   /// The third ask (5 hours).
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！'**
+  /// **'问问Ai Pro 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送问问仔一颗星星吧！'**
   String get starPromptBody3;
 
   /// No description provided for @starPromptPlea3.
   ///
   /// In zh, this message translates to:
-  /// **'本鱼眼巴巴地等着呢~'**
+  /// **'问问仔眼巴巴地等着呢~'**
   String get starPromptPlea3;
 
   /// The fourth ask (10 hours).
   ///
   /// In zh, this message translates to:
-  /// **'这么久了，本鱼一直都在。如果 DSH Go 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
+  /// **'这么久了，问问仔一直都在。如果 问问Ai Pro 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
   String get starPromptBody4;
 
   /// No description provided for @starPromptPlea4.
@@ -38439,7 +38439,7 @@ abstract class L10n {
   /// The fifth and last ask (20 hours): it says so.
   ///
   /// In zh, this message translates to:
-  /// **'这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！'**
+  /// **'这是问问仔最后一次问你啦。不管点不点，问问仔都会一直陪着你。要是愿意的话，点个 Star 让问问仔开心一下吧！'**
   String get starPromptBody5;
 
   /// No description provided for @starPromptPlea5.
@@ -38469,7 +38469,7 @@ abstract class L10n {
   /// No description provided for @starSettingsTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH Go 点个 star'**
+  /// **'给 问问Ai Pro 点个 star'**
   String get starSettingsTitle;
 
   /// No description provided for @hubStartPage.
@@ -38523,7 +38523,7 @@ abstract class L10n {
   /// No description provided for @stateDiagnosticsSubject.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 诊断包'**
+  /// **'问问Ai Pro 诊断包'**
   String get stateDiagnosticsSubject;
 
   /// No description provided for @stateStoragePermission.
@@ -38961,31 +38961,31 @@ abstract class L10n {
   /// No description provided for @stateIconMist.
   ///
   /// In zh, this message translates to:
-  /// **'雾蓝'**
+  /// **'电光蓝'**
   String get stateIconMist;
 
   /// No description provided for @stateIconNight.
   ///
   /// In zh, this message translates to:
-  /// **'夜幕'**
+  /// **'曜石夜'**
   String get stateIconNight;
 
   /// No description provided for @stateIconFrost.
   ///
   /// In zh, this message translates to:
-  /// **'霜白'**
+  /// **'琉璃白'**
   String get stateIconFrost;
 
   /// No description provided for @stateIconInk.
   ///
   /// In zh, this message translates to:
-  /// **'墨'**
+  /// **'赤金甲'**
   String get stateIconInk;
 
   /// No description provided for @stateAppDisclaimer.
   ///
   /// In zh, this message translates to:
-  /// **'基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用'**
+  /// **'遇事不决，问问Ai！（官方网站 https://wenwenai.cn）'**
   String get stateAppDisclaimer;
 
   /// No description provided for @stateWallpaper.
@@ -39087,7 +39087,7 @@ abstract class L10n {
   /// No description provided for @stateBotTeamBusy.
   ///
   /// In zh, this message translates to:
-  /// **'另一个 DSH 正在使用这个团队'**
+  /// **'另一个 问问Ai Pro 正在使用这个团队'**
   String get stateBotTeamBusy;
 
   /// No description provided for @stateBotOperationFailed.
@@ -39099,7 +39099,7 @@ abstract class L10n {
   /// No description provided for @stateBotMissing.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机没有 DS Bot'**
+  /// **'这台主机没有 问问分身'**
   String get stateBotMissing;
 
   /// No description provided for @stateHostAuthFailed.
@@ -39657,7 +39657,7 @@ abstract class L10n {
   /// No description provided for @stateBundleBuiltIn.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 内置'**
+  /// **'问问Ai Pro 内置'**
   String get stateBundleBuiltIn;
 
   /// No description provided for @stateBundleHeadless.
@@ -39801,7 +39801,7 @@ abstract class L10n {
   /// No description provided for @statePluginIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件不支持当前的 DSH 版本。'**
+  /// **'这个插件不支持当前的 问问Ai Pro 版本。'**
   String get statePluginIncompatible;
 
   /// No description provided for @statePluginInstallCancelled.
@@ -39819,7 +39819,7 @@ abstract class L10n {
   /// No description provided for @statePluginIncompatibleTitle.
   ///
   /// In zh, this message translates to:
-  /// **'和当前 DSH 不兼容'**
+  /// **'和当前 问问Ai Pro 不兼容'**
   String get statePluginIncompatibleTitle;
 
   /// No description provided for @statePluginNetworkFailed.
@@ -39957,7 +39957,7 @@ abstract class L10n {
   /// No description provided for @statePluginInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'这不是 DSH 插件'**
+  /// **'这不是 问问Ai Pro 插件'**
   String get statePluginInvalid;
 
   /// No description provided for @statePluginNoEntry.
@@ -40641,13 +40641,13 @@ abstract class L10n {
   /// No description provided for @statePluginRuntimeIncompatible.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件不支持当前的 DSH 版本（{version}）。'**
+  /// **'这个插件不支持当前的 问问Ai Pro 版本（{version}）。'**
   String statePluginRuntimeIncompatible(String version);
 
   /// No description provided for @statePluginRequiredVersion.
   ///
   /// In zh, this message translates to:
-  /// **'这个插件要求 DSH {wanted}，当前是 {current}。'**
+  /// **'这个插件要求 问问Ai Pro {wanted}，当前是 {current}。'**
   String statePluginRequiredVersion(String wanted, String current);
 
   /// No description provided for @statePluginRegistryUnreachable.
@@ -40713,7 +40713,7 @@ abstract class L10n {
   /// No description provided for @stateSafeRepairPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'我的 DSH 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。'**
+  /// **'我的 问问Ai Pro 正常模式出了问题（{what}）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。'**
   String stateSafeRepairPrompt(String what);
 
   /// No description provided for @stateScheduleCreatePrompt.
@@ -40779,7 +40779,7 @@ abstract class L10n {
   /// No description provided for @appSlogan.
   ///
   /// In zh, this message translates to:
-  /// **'随时随刻，想go就Go！'**
+  /// **'遇事不决，问问Ai！'**
   String get appSlogan;
 
   /// No description provided for @statePasteEmpty.
@@ -40833,7 +40833,7 @@ abstract class L10n {
   /// No description provided for @systemActionsOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'已开启，回到 DSH Go 才能用'**
+  /// **'已开启，回到 问问Ai Pro 才能用'**
   String get systemActionsOffScreen;
 
   /// No description provided for @systemActionsConnecting.
@@ -40875,13 +40875,13 @@ abstract class L10n {
   /// No description provided for @systemActionsOnScreenTitle.
   ///
   /// In zh, this message translates to:
-  /// **'只在 DSH Go 在屏幕上时有效'**
+  /// **'只在 问问Ai Pro 在屏幕上时有效'**
   String get systemActionsOnScreenTitle;
 
   /// No description provided for @systemActionsOnScreenBody.
   ///
   /// In zh, this message translates to:
-  /// **'系统不让后台应用做这些。AI 打开别的应用后，要等你回到 DSH Go 才能接着做。'**
+  /// **'系统不让后台应用做这些。AI 打开别的应用后，要等你回到 问问Ai Pro 才能接着做。'**
   String get systemActionsOnScreenBody;
 
   /// No description provided for @systemActionsCanTitle.
@@ -41085,7 +41085,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureWhenBody.
   ///
   /// In zh, this message translates to:
-  /// **'只在对话用到、DSH Go 在屏幕上时。默认每次先问你，选了完全权限的对话不问。'**
+  /// **'只在对话用到、问问Ai Pro 在屏幕上时。默认每次先问你，选了完全权限的对话不问。'**
   String get systemActionsDisclosureWhenBody;
 
   /// No description provided for @systemActionsDisclosureWhoTitle.
@@ -41133,7 +41133,7 @@ abstract class L10n {
   /// No description provided for @systemActionsHandoffNote.
   ///
   /// In zh, this message translates to:
-  /// **'做完回到 DSH Go 点继续。继续只表示你确认了，AI 看不到其他应用里发生了什么。'**
+  /// **'做完回到 问问Ai Pro 点继续。继续只表示你确认了，AI 看不到其他应用里发生了什么。'**
   String get systemActionsHandoffNote;
 
   /// No description provided for @systemActionsHandoffFailed.
@@ -41187,7 +41187,7 @@ abstract class L10n {
   /// No description provided for @systemActionsResultOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 不在屏幕上，没有执行。'**
+  /// **'问问Ai Pro 不在屏幕上，没有执行。'**
   String get systemActionsResultOffScreen;
 
   /// No description provided for @systemActionsResultUnavailable.
@@ -43209,7 +43209,7 @@ abstract class L10n {
   /// No description provided for @tavernStorybookMadeWith.
   ///
   /// In zh, this message translates to:
-  /// **'用 DSH Go 酒馆写成'**
+  /// **'用 问问Ai Pro 酒馆写成'**
   String get tavernStorybookMadeWith;
 
   /// No description provided for @tavernStorybookContents.
@@ -48327,7 +48327,7 @@ abstract class L10n {
   /// No description provided for @updateSettingsOpenFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'到「设置 → 应用 → DSH Go」里允许「安装未知应用」，再回来安装。'**
+  /// **'到「设置 → 应用 → 问问Ai Pro」里允许「安装未知应用」，再回来安装。'**
   String get updateSettingsOpenFailedMessage;
 
   /// No description provided for @updateInstallCancelled.
@@ -48363,13 +48363,13 @@ abstract class L10n {
   /// No description provided for @updateSignatureMismatchMessage.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH Go 签名不同（多半是测试包），需要先卸载旧版再装新版。卸载会清空对话、Linux 环境和设置。'**
+  /// **'手机上的 问问Ai Pro 签名不同（多半是测试包），需要先卸载旧版再装新版。卸载会清空对话、Linux 环境和设置。'**
   String get updateSignatureMismatchMessage;
 
   /// No description provided for @updateWrongPackage.
   ///
   /// In zh, this message translates to:
-  /// **'不是 DSH 的安装包'**
+  /// **'不是 问问Ai Pro 的安装包'**
   String get updateWrongPackage;
 
   /// No description provided for @updateWrongPackageMessage.
@@ -48387,7 +48387,7 @@ abstract class L10n {
   /// No description provided for @updateDowngradeBlockedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH 比这个安装包还新。'**
+  /// **'手机上的 问问Ai Pro 比这个安装包还新。'**
   String get updateDowngradeBlockedMessage;
 
   /// No description provided for @updateIncompatible.
@@ -48477,7 +48477,7 @@ abstract class L10n {
   /// No description provided for @updateInstallKeepsData.
   ///
   /// In zh, this message translates to:
-  /// **'安装时 DSH Go 会退出，对话和设置都会保留'**
+  /// **'安装时 问问Ai Pro 会退出，对话和设置都会保留'**
   String get updateInstallKeepsData;
 
   /// No description provided for @updateNoCompatiblePackage.
@@ -48543,7 +48543,7 @@ abstract class L10n {
   /// No description provided for @updateAllowInstall.
   ///
   /// In zh, this message translates to:
-  /// **'允许 DSH Go 安装应用'**
+  /// **'允许 问问Ai Pro 安装应用'**
   String get updateAllowInstall;
 
   /// No description provided for @updateAllowInstallMessage.
@@ -48597,7 +48597,7 @@ abstract class L10n {
   /// No description provided for @updateExportApkMessage.
   ///
   /// In zh, this message translates to:
-  /// **'会把这次下载并校验过的安装包复制到「下载/DSH-Go」，可以用 MT 管理器之类的工具重新签名后再装。\n\n重新签名后，手机上的签名和官方包不同，App 内更新会一直提示「签名不一致」，以后每次更新都要这样手动重签安装。\n\n如果只是系统拦着装不上（小米等机型），先试「安装路线」里的 Shizuku 或本机 ADB，那条路不用重新签名。'**
+  /// **'会把这次下载并校验过的安装包复制到「下载/WenWenAi」，可以用 MT 管理器之类的工具重新签名后再装。\n\n重新签名后，手机上的签名和官方包不同，App 内更新会一直提示「签名不一致」，以后每次更新都要这样手动重签安装。\n\n如果只是系统拦着装不上（小米等机型），先试「安装路线」里的 Shizuku 或本机 ADB，那条路不用重新签名。'**
   String get updateExportApkMessage;
 
   /// No description provided for @updateExportApkDone.
@@ -48675,13 +48675,13 @@ abstract class L10n {
   /// No description provided for @usageStatsSection.
   ///
   /// In zh, this message translates to:
-  /// **'改进 DSH Go'**
+  /// **'改进 问问Ai Pro'**
   String get usageStatsSection;
 
   /// No description provided for @usageStatsFooter.
   ///
   /// In zh, this message translates to:
-  /// **'这个开关只控制 dsh-go 自身的统计：各功能使用次数（含酒馆消息、伙伴小屋、语音通话）、模型回复报告的 token 数、版本、手机品牌和型号、系统版本，不含对话、角色卡、文件和账号；它不控制 Google ML Kit SDK 的统计。'**
+  /// **'这个开关只控制 问问Ai 自身的统计：各功能使用次数（含酒馆消息、伙伴小屋、语音通话）、模型回复报告的 token 数、版本、手机品牌和型号、系统版本，不含对话、角色卡、文件和账号；它不控制 Google ML Kit SDK 的统计。'**
   String get usageStatsFooter;
 
   /// No description provided for @usageNoticeBody.
@@ -48693,7 +48693,7 @@ abstract class L10n {
   /// No description provided for @usageUpgradeNotice.
   ///
   /// In zh, this message translates to:
-  /// **'新增匿名使用统计，帮助改进 DSH Go。\n不含对话和个人信息'**
+  /// **'新增匿名使用统计，帮助改进 问问Ai Pro。\n不含对话和个人信息'**
   String get usageUpgradeNotice;
 
   /// No description provided for @usageV4Welcome.
@@ -49749,7 +49749,7 @@ abstract class L10n {
   /// No description provided for @viewTipSwitchHost.
   ///
   /// In zh, this message translates to:
-  /// **'点侧栏底部的主机名，可以切到电脑上的 DSH'**
+  /// **'点侧栏底部的主机名，可以切到电脑上的 问问Ai Pro'**
   String get viewTipSwitchHost;
 
   /// No description provided for @viewTipPasteImage.
@@ -49803,7 +49803,7 @@ abstract class L10n {
   /// No description provided for @viewTipShareIn.
   ///
   /// In zh, this message translates to:
-  /// **'在别的 App 里分享文字或图片给 DSH Go，会填进新对话'**
+  /// **'在别的 App 里分享文字或图片给 问问Ai Pro，会填进新对话'**
   String get viewTipShareIn;
 
   /// No description provided for @viewTipShareSelect.
@@ -49923,7 +49923,7 @@ abstract class L10n {
   /// No description provided for @viewEmptySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'今天想做点什么？'**
+  /// **'遇事不决，随时吩咐问问仔替你干活'**
   String get viewEmptySubtitle;
 
   /// No description provided for @viewEmptyStarting.
@@ -50223,7 +50223,7 @@ abstract class L10n {
   /// No description provided for @viewContinueHeader.
   ///
   /// In zh, this message translates to:
-  /// **'> 分享的 DSH Go 对话 · {value}\n'**
+  /// **'> 分享的 问问Ai Pro 对话 · {value}\n'**
   String viewContinueHeader(String value);
 
   /// No description provided for @viewContinueUser.
@@ -50319,7 +50319,7 @@ abstract class L10n {
   /// No description provided for @viewShareLinkText.
   ///
   /// In zh, this message translates to:
-  /// **'「{first}」· DSH Go 对话\n{second}'**
+  /// **'「{first}」· 问问Ai Pro 对话\n{second}'**
   String viewShareLinkText(String first, String second);
 
   /// No description provided for @viewShareEmpty.
@@ -50343,7 +50343,7 @@ abstract class L10n {
   /// No description provided for @viewShareFileHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH Go 里回放、接着聊'**
+  /// **'在 问问Ai Pro 里回放、接着聊'**
   String get viewShareFileHint;
 
   /// No description provided for @viewShareWebHint.
@@ -50565,19 +50565,19 @@ abstract class L10n {
   /// No description provided for @viewShareProjectQr.
   ///
   /// In zh, this message translates to:
-  /// **'项目主页二维码'**
+  /// **'问问Ai 官方网站二维码'**
   String get viewShareProjectQr;
 
   /// No description provided for @viewShareBrandLine.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH · 扫码获取'**
+  /// **'遇事不决，问问Ai · 扫码访问官网'**
   String get viewShareBrandLine;
 
   /// No description provided for @viewShareBrandLineNoQr.
   ///
   /// In zh, this message translates to:
-  /// **'手机上的 DSH'**
+  /// **'遇事不决，问问Ai · wenwenai.cn'**
   String get viewShareBrandLineNoQr;
 
   /// No description provided for @viewShareSteps.
@@ -50655,7 +50655,7 @@ abstract class L10n {
   /// No description provided for @viewSharePluginTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 插件「{value}」'**
+  /// **'问问Ai Pro 插件「{value}」'**
   String viewSharePluginTitle(String value);
 
   /// No description provided for @viewShareInstallCommand.
@@ -51783,7 +51783,7 @@ abstract class L10n {
   /// No description provided for @webTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH 网页版'**
+  /// **'问问Ai Pro 网页工作台'**
   String get webTitle;
 
   /// No description provided for @webSshAppOnly.
@@ -51795,7 +51795,7 @@ abstract class L10n {
   /// No description provided for @webRelayUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时打不开网页版，请在那台电脑上打开'**
+  /// **'经 问问远控 中转时打不开网页版，请在那台电脑上打开'**
   String get webRelayUnavailable;
 
   /// No description provided for @webSshHost.
@@ -52005,7 +52005,7 @@ abstract class L10n {
   /// No description provided for @webTargetCordisMissing.
   ///
   /// In zh, this message translates to:
-  /// **'没找到 Cordis 面板，插件可能已经移除'**
+  /// **'未找到该动态微面板，对应插件可能已移除'**
   String get webTargetCordisMissing;
 
   /// No description provided for @webTargetNewChatFailed.
@@ -52191,7 +52191,7 @@ abstract class L10n {
   /// No description provided for @workshopMinApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更新的版本。'**
+  /// **'需要 问问Ai Pro {version} 或更新的版本。'**
   String workshopMinApp(String version);
 
   /// No description provided for @workshopInstalledVersion.

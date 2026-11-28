@@ -45,7 +45,6 @@ import '../share/share_entry.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../web/mode_home.dart';
-import '../wenwen/wenwen_sparkle.dart';
 import '../wenwen/wenwen_treasure_box.dart';
 import '../workspace/text_prompt.dart';
 import '../workspace/workspace_switcher.dart';
@@ -171,24 +170,7 @@ class SessionsDrawer extends ConsumerWidget {
                       const Expanded(
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                WenWenSparkle(size: 18),
-                                SizedBox(width: 8),
-                                Text(
-                                  '问问Ai',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: -0.3,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          child: FittedBox(fit: BoxFit.scaleDown, child: BrandLockup(height: 19)),
                         ),
                       ),
                       // 模式 and 网页模式, quietly: the one solid element stays 新对话.

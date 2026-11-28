@@ -283,7 +283,7 @@
     <string name="safe_config_busy">Another program is changing the plugin configuration. Try again later</string>
     <!-- service -->
     <string name="service_stopped_channel">Engine stopped</string>
-    <string name="service_stopped_title">Local DSH stopped</string>
+    <string name="service_stopped_title">Local engine stopped</string>
     <string name="service_updating">Updating runtime</string>
     <string name="service_preparing">Preparing runtime</string>
     <string name="install_alert_channel">Runtime</string>
@@ -291,14 +291,14 @@
     <string name="install_ready_text">Tap to continue</string>
     <string name="install_failed_title">Runtime install failed</string>
     <string name="install_failed_text">Tap to see what happened</string>
-    <string name="service_channel">Local DSH engine</string>
-    <string name="service_channel_description">Status of the local DeepSeek Harness runtime</string>
-    <string name="service_starting_safe">Starting local DSH in Safe mode…</string>
-    <string name="service_starting">Starting local DSH…</string>
-    <string name="service_running_safe">Local DSH in Safe mode (plugins off)</string>
-    <string name="service_running">Local DSH is running</string>
+    <string name="service_channel">Local Wenwen engine</string>
+    <string name="service_channel_description">Status of the local Wenwen agent runtime</string>
+    <string name="service_starting_safe">Starting local engine in Safe mode…</string>
+    <string name="service_starting">Starting local engine…</string>
+    <string name="service_running_safe">Local engine in Safe mode (plugins off)</string>
+    <string name="service_running">Wenwen engine is running</string>
     <string name="service_stopping">Stopping…</string>
-    <string name="service_title">Local DSH</string>
+    <string name="service_title">Wenwen Engine</string>
     <string name="service_stop_phone">Stop phone control</string>
     <string name="service_stop">Stop engine</string>
     <string name="service_package_checksum_failed">Runtime verification failed (SHA-256 mismatch). Reinstall the app</string>

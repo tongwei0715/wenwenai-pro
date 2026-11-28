@@ -18,7 +18,7 @@ import '../../theme/theme.dart';
 import '../dsh_ui/dsh_ui.dart';
 import '../../plugins/native/message_plugin_menu.dart';
 import '../../share/share_entry.dart' show shareReply;
-import '../../wenwen/wenwen_sparkle.dart';
+import '../../shell/brand_mark.dart';
 import '../render/markdown_body.dart';
 import 'message_actions.dart';
 import 'message_selection.dart';
@@ -207,7 +207,7 @@ class _AssistantMessageState extends State<AssistantMessage> {
                   ? const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        WenWenSparkle(size: 18, spinning: true),
+                        BrandMark(size: 20),
                         SizedBox(width: 8),
                         TypingIndicator(),
                       ],
@@ -230,7 +230,7 @@ class _AssistantMessageState extends State<AssistantMessage> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                WenWenSparkle(size: 18, spinning: streaming),
+                const BrandMark(size: 20),
                 const SizedBox(width: 7),
                 Text(
                   '问问Ai',

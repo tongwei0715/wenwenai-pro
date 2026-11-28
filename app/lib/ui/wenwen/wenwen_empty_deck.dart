@@ -8,6 +8,7 @@ import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
 import '../common/status_dot.dart';
+import '../shell/brand_mark.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'wenwen_sparkle.dart';
@@ -105,13 +106,10 @@ class WenWenEmptyDeck extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    WenWenSparkle(
-                      size: 28,
-                      spinning: starting || connecting,
-                    ),
+                    const BrandMark(size: 40),
                     const SizedBox(height: 16),
                     WenWenGradientText(
-                      '$greeting',
+                      greeting,
                       style: theme.textTheme.headlineMedium?.copyWith(
                         fontSize: 30,
                         height: 1.2,

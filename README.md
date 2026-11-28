@@ -21,3 +21,7 @@
 - `app/android/` — Android 原生层（无障碍操控、Shizuku 虚拟屏、悬浮窗桌宠、Proot 容器服务等 Kotlin 插件）
 - `brand_assets/` — 问问仔像素桌宠原图与品牌视觉资源
 - `.github/workflows/build-apk.yml` — 云端一键编译签名 APK 流水线（支持手动 `workflow_dispatch` 或推送 `v*` Tag 触发）
+
+## 跨 AI 接力开发文档
+
+- **[AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md)** — **Grok Bot / Muse AI / Gemini Web 接力开发必读手册**（含二开提交演进、当前改动状态、合同审核/公文写作/DESIGN.md 待办实现蓝图、核心源码地图与构建约束）。
