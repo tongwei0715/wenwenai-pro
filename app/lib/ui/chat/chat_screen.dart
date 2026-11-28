@@ -87,9 +87,6 @@ import '../shell/drawer/folder_sheets.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../wallpaper/wallpaper_backdrop.dart';
-import '../wenwen/wenwen_quick_strip.dart';
-import '../wenwen/wenwen_tab_state.dart';
-import '../wenwen/wenwen_treasure_box.dart';
 import '../workspace/workspace_switcher.dart' show showWorkspaceSheet;
 import '../workspace/workspaces_page.dart';
 import 'balance_widgets.dart';
@@ -1929,7 +1926,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         ? Padding(
                             padding: EdgeInsets.only(top: headerHeight, bottom: _ChatLayout.overlap),
                             child: Align(
-                              alignment: const Alignment(0, -0.25),
+                              alignment: const Alignment(0, -0.14),
                               child: SingleChildScrollView(
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -2306,30 +2303,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 if (readOnly)
                                   const ReadOnlyBar()
                                 else ...[
-                                  WenWenQuickStrip(
-                                    controller: _input,
-                                    visible:
-                                        connected &&
-                                        !running &&
-                                        !typing &&
-                                        sessionId == null &&
-                                        generate == null &&
-                                        _drafts.isEmpty,
-                                    onTreasureBox: () => Navigator.of(context).push(
-                                      MaterialPageRoute<void>(builder: (_) => const WenWenTreasureBoxPage()),
-                                    ),
-                                    onGenerateMedia: _enterGenerate,
-                                    onCamera: () => unawaited(_pickDirectSource(AttachSource.camera)),
-                                    onFiles: () => unawaited(
-                                      _pickDirectSource(
-                                        canStageFiles(conn, host) ? AttachSource.files : AttachSource.gallery,
-                                      ),
-                                    ),
-                                    onCall: isChild ? null : _callFromHeader,
-                                    onPhoneControl: narrow
-                                        ? () => ref.read(wenwenTabProvider.notifier).select(WenWenRootTab.skills)
-                                        : null,
-                                  ),
                                   Composer(
                                     hardwareEnterSends: ref.watch(settingsProvider.select((s) => s.hardwareEnterSends)),
                                     controller: _input,

@@ -136,19 +136,30 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final themeStyle = DshThemeStyle.of(context);
-    final headerButtonStyle = themeStyle.headerGlass(colors);
+    final isBrandHome = widget.onTitleTap == null;
+    final isDefaultGemini = themeStyle.pack == null;
+    final headerButtonStyle = isDefaultGemini
+        ? const GlassStyle(
+            fill: Colors.transparent,
+            fallbackFill: Colors.transparent,
+            hairline: Colors.transparent,
+            hairlineWidth: 0,
+            rim: Colors.transparent,
+            blurSigma: 0,
+            shadows: [],
+          )
+        : themeStyle.headerGlass(colors);
     final top = MediaQuery.paddingOf(context).top;
     final barHeight = ChatHeader.barHeightOf(context);
     final pillHeight = ChatHeader.pillHeightOf(context);
     final baseTitleStyle = theme.textTheme.titleSmall?.copyWith(
-      fontSize: 15,
+      fontSize: isBrandHome && isDefaultGemini ? 18 : 15,
       height: 1.3,
-      fontWeight: widget.onTitleTap == null ? FontWeight.w700 : null,
-      letterSpacing: widget.onTitleTap == null ? -0.25 : null,
+      fontWeight: isBrandHome ? FontWeight.w600 : null,
+      letterSpacing: isBrandHome ? -0.25 : null,
     );
     final titleStyle = baseTitleStyle == null ? null : themeStyle.headerTitleTextStyle(baseTitleStyle);
     final statusStyle = theme.textTheme.labelSmall?.copyWith(fontSize: 11, height: 1.25);
-    final isBrandHome = widget.onTitleTap == null;
     final effectiveTitle = isBrandHome ? AppInfo.wordmark : widget.title;
     final isWenWenPack = themeStyle.pack?.id.startsWith('wenwen-') ?? false;
     final effectiveStatus = isWenWenPack ? _mechaStatusOf(widget.status) : widget.status;
@@ -226,7 +237,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                         key: const ValueKey('chat-title-pill'),
                         constraints: BoxConstraints(minHeight: math.max(40, pillHeight - 4)),
                         child: Padding(
-                          padding: EdgeInsets.only(left: isBrandHome ? 10 : _pillPadding),
+                          padding: EdgeInsets.only(left: isBrandHome ? 6 : _pillPadding),
                           // A new title or status, or the clock coming and
                           // going, glides the pill to its new width instead
                           // of snapping.
@@ -241,7 +252,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    if (isBrandHome) ...[
+                                    if (isBrandHome && !isDefaultGemini) ...[
                                       const BrandMark(size: 25),
                                       const SizedBox(width: 8),
                                     ],
@@ -252,7 +263,12 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           HeaderTitleText(effectiveTitle, style: titleStyle),
-                                          _StatusLine(
+                                          if (!(isBrandHome &&
+                                              isDefaultGemini &&
+                                              effectiveStatus.tone == StatusTone.ok &&
+                                              effectiveSessionStatus == null &&
+                                              widget.detail == null))
+                                            _StatusLine(
                                             status: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [

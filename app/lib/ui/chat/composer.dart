@@ -420,7 +420,7 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
                     : widget.waitHint ??
                           (widget.running && !waiting
                               ? l10n.chatGeneratingSteerHint
-                              : widget.placeholder ?? themeHint ?? l10n.chatComposerHint),
+                              : widget.placeholder ?? themeHint ?? '向 问问Ai 提问'),
             };
             final leading = dictating
                 ? VoiceCancelKey(key: const ValueKey('voice-cancel'), onPressed: voice!.cancel)
@@ -658,23 +658,35 @@ class _ComposerGlass extends StatelessWidget {
         ? _opened
         : themeStyle.scaledBorderRadius(AppShape.lg);
     final scheme = Theme.of(context).colorScheme;
-    final GlassStyle? variantStyle = switch (themeStyle.components.composerStyle) {
-      ThemeComposerStyle.floatingGlass => null,
-      ThemeComposerStyle.solidPaper => GlassStyle(
-        fill: scheme.surfaceContainerLowest,
-        fallbackFill: scheme.surfaceContainerLowest,
-        hairline: scheme.outlineVariant,
-        hairlineWidth: themeStyle.borderWidth.clamp(0.5, 2.5),
-        rim: Colors.transparent,
-      ),
-      ThemeComposerStyle.outlined => GlassStyle(
-        fill: scheme.surface.withValues(alpha: 0.92),
-        fallbackFill: scheme.surface,
-        hairline: scheme.outline,
-        hairlineWidth: themeStyle.borderWidth.clamp(1.0, 2.5),
-        rim: Colors.transparent,
-      ),
-    };
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final geminiTonal = dark ? const Color(0xFF1E1F20) : const Color(0xFFF0F4F9);
+    final GlassStyle? variantStyle = themeStyle.pack == null
+        ? GlassStyle(
+            fill: geminiTonal,
+            fallbackFill: geminiTonal,
+            hairline: Colors.transparent,
+            hairlineWidth: 0,
+            rim: Colors.transparent,
+            blurSigma: 0,
+            shadows: const [],
+          )
+        : switch (themeStyle.components.composerStyle) {
+            ThemeComposerStyle.floatingGlass => null,
+            ThemeComposerStyle.solidPaper => GlassStyle(
+              fill: scheme.surfaceContainerLowest,
+              fallbackFill: scheme.surfaceContainerLowest,
+              hairline: scheme.outlineVariant,
+              hairlineWidth: themeStyle.borderWidth.clamp(0.5, 2.5),
+              rim: Colors.transparent,
+            ),
+            ThemeComposerStyle.outlined => GlassStyle(
+              fill: scheme.surface.withValues(alpha: 0.92),
+              fallbackFill: scheme.surface,
+              hairline: scheme.outline,
+              hairlineWidth: themeStyle.borderWidth.clamp(1.0, 2.5),
+              rim: Colors.transparent,
+            ),
+          };
     final fill = themeStyle.composerFill;
     final border = themeStyle.composerBorder;
     final overrideStyle = fill == null && border == null

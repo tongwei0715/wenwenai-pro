@@ -148,11 +148,25 @@ class ModelChip extends ConsumerWidget {
     final quick = AppMotion.of(context, AppMotion.quick);
     final em = MediaQuery.textScalerOf(context).scale(13);
     final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
+    final themeStyle = DshThemeStyle.of(context);
+    final isDefaultGemini = themeStyle.pack == null;
+    final dark = theme.brightness == Brightness.dark;
+    final geminiPillColor = dark ? const Color(0xFF1E1F20) : const Color(0xFFF0F4F9);
     void open() => showModelSheet(context, current: effective, onSelected: onSelected);
     return GlassSurface(
       tier: GlassTier.chrome,
       // Built by the screen, not by the header, so it asks for the header's glass itself.
-      style: DshThemeStyle.of(context).headerGlass(theme.colorScheme),
+      style: isDefaultGemini
+          ? GlassStyle(
+              fill: geminiPillColor,
+              fallbackFill: geminiPillColor,
+              hairline: Colors.transparent,
+              hairlineWidth: 0,
+              rim: Colors.transparent,
+              blurSigma: 0,
+              shadows: const [],
+            )
+          : themeStyle.headerGlass(theme.colorScheme),
       stadium: true,
       grouped: grouped,
       onTap: open,
@@ -165,7 +179,7 @@ class ModelChip extends ConsumerWidget {
         onTap: open,
         excludeSemantics: true,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 44),
+          constraints: BoxConstraints(minHeight: isDefaultGemini ? 36 : 44),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(_padStart, 0, _padEnd, 0),
             child: SmoothSize(

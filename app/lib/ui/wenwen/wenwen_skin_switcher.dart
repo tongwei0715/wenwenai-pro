@@ -35,12 +35,11 @@ class _SkinOption {
 const _officialSkins = <_SkinOption>[
   _SkinOption(
     id: null,
-    title: '问问电光',
-    subtitle: '深海蓝金 · 旗舰玻璃',
-    bgTop: Color(0xFF1E3A8A),
-    bgBottom: Color(0xFF0F172A),
-    accent: Color(0xFF60A5FA),
-    linkedPetId: 'wenwen-mecha',
+    title: 'Gemini 极简',
+    subtitle: '纯净留白 · 星芒默认',
+    bgTop: Color(0xFFFFFFFF),
+    bgBottom: Color(0xFFF0F4F9),
+    accent: Color(0xFF4285F4),
   ),
   _SkinOption(
     id: 'wenwen-crimson-markw',

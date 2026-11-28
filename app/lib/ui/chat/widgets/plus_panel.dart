@@ -39,10 +39,12 @@ import '../../common/sheet_navigator.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../features/feature_format.dart';
 import '../../features/permission_page.dart' show confirmPermission, writePermissionDefault;
-import '../../phone/phone_control_screen.dart' show PhoneConfirmModeText;
+import '../../phone/phone_control_screen.dart' show PhoneConfirmModeText, PhoneControlScreen;
 import '../../phone/system_actions_page.dart';
+import '../../settings/settings_widgets.dart' show SettingsIcon;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../wenwen/wenwen_treasure_box.dart';
 
 /// Where a picked attachment comes from.
 enum AttachSource { gallery, camera, files }
@@ -161,6 +163,36 @@ class _PlusRoot extends ConsumerWidget {
           ),
         ),
         const _PluginTools(),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: PlusPanelMetrics.side),
+          child: ListPageCard(
+            children: [
+              ListPageRow(
+                leading: const SettingsIcon(AppIcons.featured, tint: 1),
+                title: '问问百宝箱',
+                subtitle: '跨端比价、报销出表、定时早报等可视化微应用',
+                chevron: true,
+                onTap: () {
+                  final nav = Navigator.of(context, rootNavigator: true);
+                  Navigator.pop(context);
+                  nav.push(MaterialPageRoute<void>(builder: (_) => const WenWenTreasureBoxPage()));
+                },
+              ),
+              ListPageRow(
+                leading: const SettingsIcon(AppIcons.phoneControl, tint: 4),
+                title: '手机屏幕操控',
+                subtitle: '配置无障碍跑腿与跨应用自动化权限',
+                chevron: true,
+                onTap: () {
+                  final nav = Navigator.of(context, rootNavigator: true);
+                  Navigator.pop(context);
+                  nav.push(MaterialPageRoute<void>(builder: (_) => const PhoneControlScreen()));
+                },
+              ),
+            ],
+          ),
+        ),
         if (sessionId != null) ...[const SizedBox(height: 16), _ThisChatCard(sessionId: sessionId)],
         if (phoneOn) ...[const SizedBox(height: 24), const _PhoneCard()],
         if (ref.watch(operatingSystemProvider) == 'ohos' &&

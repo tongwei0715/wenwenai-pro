@@ -27,8 +27,6 @@ import '../../state/read_list_identity.dart';
 import '../../state/workspaces_state.dart';
 import '../bots/bots_page.dart' show BotsPage, UnreadBadge;
 import '../chat/media/media_format.dart' show chatTitleShown;
-import '../companion/companion_drawer_row.dart';
-import '../companion/companion_page.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
 import '../common/pressable.dart';
@@ -37,6 +35,7 @@ import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
 import '../onboarding/local_install.dart';
 import '../modes/mode_switch.dart';
+import '../phone/phone_control_screen.dart';
 import '../remote/host_status.dart';
 import '../remote/host_switcher.dart' show showHostSheet;
 import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
@@ -46,6 +45,8 @@ import '../share/share_entry.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../web/mode_home.dart';
+import '../wenwen/wenwen_sparkle.dart';
+import '../wenwen/wenwen_treasure_box.dart';
 import '../workspace/text_prompt.dart';
 import '../workspace/workspace_switcher.dart';
 import '../workspace/workspaces_page.dart';
@@ -170,7 +171,24 @@ class SessionsDrawer extends ConsumerWidget {
                       const Expanded(
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: FittedBox(fit: BoxFit.scaleDown, child: BrandLockup(height: 19)),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                WenWenSparkle(size: 18),
+                                SizedBox(width: 8),
+                                Text(
+                                  '问问Ai',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: -0.3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                       // 模式 and 网页模式, quietly: the one solid element stays 新对话.
@@ -197,13 +215,16 @@ class SessionsDrawer extends ConsumerWidget {
         onClose: onClose,
         trailing: switcher ? null : _ViewOptionsKey(onClose: onClose, besideSearch: true),
       ),
-      // 伙伴小屋 has a fixed place here, whatever list or host is showing.
-      CompanionDrawerRow(
-        onTap: () {
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CompanionPage(sections: true)));
-          // Close once the page covers us, so "back" lands on the chat.
+      _WenWenDrawerGems(
+        onTreasureBox: () {
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WenWenTreasureBoxPage()));
           Future<void>.delayed(AppMotion.slow, onClose);
         },
+        onPhoneControl: () {
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhoneControlScreen()));
+          Future<void>.delayed(AppMotion.slow, onClose);
+        },
+        onAllFeatures: () => onOpen(DrawerDestination.features),
       ),
       // The workspace switcher (once the host's workspace list has
       // arrived) and the list's options, then the status filters. With no
@@ -1154,6 +1175,116 @@ class _RoundButton extends StatelessWidget {
         onLongPress: hold,
         excludeSemantics: true,
         child: button,
+      ),
+    );
+  }
+}
+
+/// Gemini 抽屉顶部轻量快捷区（对标 Gemini Gems 入口：无边框、极简紧凑三行）。
+class _WenWenDrawerGems extends StatelessWidget {
+  const _WenWenDrawerGems({
+    required this.onTreasureBox,
+    required this.onPhoneControl,
+    required this.onAllFeatures,
+  });
+
+  final VoidCallback onTreasureBox;
+  final VoidCallback onPhoneControl;
+  final VoidCallback onAllFeatures;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(SessionsDrawer.contentEdge, 4, SessionsDrawer.contentEdge, 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _GemRow(
+            icon: AppIcons.featured,
+            iconColor: scheme.primary,
+            label: '场景百宝箱',
+            onTap: onTreasureBox,
+          ),
+          _GemRow(
+            icon: AppIcons.phoneControl,
+            iconColor: scheme.onSurfaceVariant,
+            label: '手机屏幕操控',
+            onTap: onPhoneControl,
+          ),
+          _GemRow(
+            icon: AppIcons.allFeatures,
+            iconColor: scheme.onSurfaceVariant,
+            label: '技能与全部功能',
+            onTap: onAllFeatures,
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+            child: Divider(
+              height: 1,
+              thickness: 0.5,
+              color: theme.colorScheme.outlineVariant.withValues(alpha: 0.55),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GemRow extends StatelessWidget {
+  const _GemRow({
+    required this.icon,
+    required this.iconColor,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        borderRadius: const BorderRadius.all(Radius.circular(22)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                Icon(icon, size: 18, color: iconColor),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

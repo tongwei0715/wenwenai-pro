@@ -122,26 +122,26 @@ class AppAccent {
 
   // ══ 预设 ══════════════════════════════════════════════════════════════
 
-  /// 默认:雾蓝。DeepSeek 色相,低彩度。
+  /// 默认:Gemini 极简蓝灰调。
   static const mist = AppAccent(
     id: 'mist',
-    seed: Color(0xFF2F5BFF),
-    pressed: Color(0xFF1E44D8),
-    container: Color(0xFFDCE5FF),
-    onContainer: Color(0xFF142868),
-    bubble: Color(0xFFD8E3FF),
-    glow: Color(0xFF9BB6FF),
-    seedDark: Color(0xFF7B9CFF),
-    pressedDark: Color(0xFF6488F5),
-    onSeedDark: Color(0xFF0C1838),
-    containerDark: Color(0xFF24366E),
-    onContainerDark: Color(0xFFDCE5FF),
-    bubbleDark: Color(0xFF222C4A),
-    glowDark: Color(0xFF4262B8),
+    seed: Color(0xFF0B57D0),
+    pressed: Color(0xFF0842A0),
+    container: Color(0xFFD3E3FD),
+    onContainer: Color(0xFF041E49),
+    bubble: Color(0xFFE9EEF6),
+    glow: Color(0xFFF0F4F9),
+    seedDark: Color(0xFFA8C7FA),
+    pressedDark: Color(0xFF8AB4F8),
+    onSeedDark: Color(0xFF062E6F),
+    containerDark: Color(0xFF0842A0),
+    onContainerDark: Color(0xFFD3E3FD),
+    bubbleDark: Color(0xFF282A2C),
+    glowDark: Color(0xFF131314),
     tintHue: NeutralTones.baseHue,
-    tintChroma: 1.05,
-    haze: Color(0xFFFFEAB3),
-    hazeDark: Color(0xFF4A412A),
+    tintChroma: 1.0,
+    haze: Color(0xFFF8FAFD),
+    hazeDark: Color(0xFF131314),
   );
 
   /// 黛青:墨蓝偏青(238°),比雾蓝沉一档(L 0.47),彩度收到 0.085。

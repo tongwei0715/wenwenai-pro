@@ -32,62 +32,42 @@ import 'surfaces.dart';
 /// 走 [NeutralTones](同明度、换色调),界面代码一律从主题取色,不直接用
 /// 这些常量;暮紫 tertiary 和错误色是语义色,不随配色转。
 abstract final class DshPalette {
-  // ══ 浅色:晨雾 ══════════════════════════════════════════
-  /// 页面渐变顶 · 晨雾蓝(与 DSH 官方 deepseek-50 同族)。
-  static const mistTop = Color(0xFFEBF1FE);
+  // ══ 浅色:Gemini 纯净白昼 ══════════════════════════════════
+  static const mistTop = Color(0xFFFFFFFF);
+  static const mistBottom = Color(0xFFF8FAFD);
+  static const mist = Color(0xFFFFFFFF);
 
-  /// 页面渐变底 · 近白微紫。
-  static const mistBottom = Color(0xFFF6F7FC);
+  static const mistLowest = Color(0xFFFFFFFF);
+  static const mistLow = Color(0xFFF8FAFD);
+  static const mistContainer = Color(0xFFF0F4F9);
+  static const mistHigh = Color(0xFFE9EEF6);
+  static const mistHighest = Color(0xFFDDE3EA);
 
-  /// 不透明页面底(渐变的中值;无法铺渐变时用)。
-  static const mist = Color(0xFFF0F4FD);
-
-  /// 面色阶梯(不透明),玻璃关闭或 M3 组件需要实色时用。
-  static const mistLowest = Color(0xFFFBFCFF);
-  static const mistLow = Color(0xFFF6F9FE);
-  static const mistContainer = Color(0xFFEEF1F9);
-  static const mistHigh = Color(0xFFE7EBF4);
-  static const mistHighest = Color(0xFFDFE4EE);
-
-  /// 主文字 · 深墨蓝(对所有浅色面 ≥ 13)。
-  static const ink = Color(0xFF1E232E);
-
-  /// 次级文字(≥ 6.2)。
-  static const inkMuted = Color(0xFF4F5562);
-
-  /// 三级文字 · 时间戳、摘要、占位符(≥ 4.6,仍可承载信息)。
-  static const inkFaint = Color(0xFF646974);
-
-  /// 禁用 / 纯装饰(约 2.5,**不得**承载必要信息)。
-  static const inkGhost = Color(0xFFA1A5AC);
-
-  /// 输入框等交互边界(非文字对比 ≥ 3)。
-  static const outlineLight = Color(0xFF7E838D);
-
-  /// 分割线 / 发丝描边(装饰性)。
-  static const ruleLight = Color(0xFFDCE0E8);
-
-  /// 冷墨阴影基色:阴影带一点蓝,比纯黑阴影干净。
+  static const ink = Color(0xFF1F1F1F);
+  static const inkMuted = Color(0xFF444746);
+  static const inkFaint = Color(0xFF5E5E5E);
+  static const inkGhost = Color(0xFF9AA0A6);
+  static const outlineLight = Color(0xFF747775);
+  static const ruleLight = Color(0xFFE1E3E1);
   static const shadowInk = Color(0xFF0B152D);
 
-  // ══ 深色:深海石板 ══════════════════════════════════════
-  static const nightTop = Color(0xFF1D222C);
-  static const nightBottom = Color(0xFF1B1C23);
-  static const night = Color(0xFF1C1F28);
-  static const nightLowest = Color(0xFF14171E);
-  static const nightLow = Color(0xFF232730);
-  static const nightContainer = Color(0xFF272C36);
-  static const nightHigh = Color(0xFF2D323C);
-  static const nightHighest = Color(0xFF343944);
+  // ══ 深色:Gemini 深邃曜黑 (#131314) ════════════════════════
+  static const nightTop = Color(0xFF131314);
+  static const nightBottom = Color(0xFF131314);
+  static const night = Color(0xFF131314);
+  static const nightLowest = Color(0xFF0E0E0F);
+  static const nightLow = Color(0xFF1E1F20);
+  static const nightContainer = Color(0xFF282A2C);
+  static const nightHigh = Color(0xFF333537);
+  static const nightHighest = Color(0xFF3C4043);
 
-  /// 主文字 · 雾白(不是纯白,对深色面 ≥ 10.5)。
-  static const paper = Color(0xFFE6E9F0);
-  static const paperMuted = Color(0xFFB6BBC5);
-  static const paperFaint = Color(0xFF9A9EA9);
-  static const paperGhost = Color(0xFF656971);
-  static const outlineDark = Color(0xFF737781);
-  static const ruleDark = Color(0xFF343841);
-  static const shadowNight = Color(0xFF03060D);
+  static const paper = Color(0xFFE3E3E3);
+  static const paperMuted = Color(0xFFC4C7C5);
+  static const paperFaint = Color(0xFF8E918F);
+  static const paperGhost = Color(0xFF5E5E5E);
+  static const outlineDark = Color(0xFF8E918F);
+  static const ruleDark = Color(0xFF2D2F31);
+  static const shadowNight = Color(0xFF000000);
 
   // ══ 中性辅助色(两套共用的语义角色) ═════════════════════
   /// 浅色 secondary · 板岩蓝灰:次要按钮、未选中强调。
@@ -340,8 +320,8 @@ class NeutralTones {
     shadowNight: DshPalette.shadowNight,
     slateLift: DshPalette.slateLift,
     onSlateLift: DshPalette.onSlateLift,
-    smoke: Color(0xFF292E39),
-    sheetDark: Color(0xFF232832),
+    smoke: Color(0xFF1E1F20),
+    sheetDark: Color(0xFF1E1F20),
     codeWellDark: Color(0xFF14171E),
     codeWellHeaderDark: Color(0xFF1A1E26),
     codeWellBorderDark: Color(0xFF2F333A),

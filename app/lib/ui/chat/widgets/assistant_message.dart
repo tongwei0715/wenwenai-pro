@@ -18,6 +18,7 @@ import '../../theme/theme.dart';
 import '../dsh_ui/dsh_ui.dart';
 import '../../plugins/native/message_plugin_menu.dart';
 import '../../share/share_entry.dart' show shareReply;
+import '../../wenwen/wenwen_sparkle.dart';
 import '../render/markdown_body.dart';
 import 'message_actions.dart';
 import 'message_selection.dart';
@@ -191,6 +192,7 @@ class _AssistantMessageState extends State<AssistantMessage> {
     final reasoning = item.reasoning.trim();
     final streaming = item.streaming;
 
+    final showGeminiHeader = DshThemeStyle.of(context).pack == null;
     if (text.isEmpty && reasoning.isEmpty) {
       if (streaming) {
         return _HandOff(
@@ -199,7 +201,19 @@ class _AssistantMessageState extends State<AssistantMessage> {
             key: const ValueKey('dots'),
             alignment: Alignment.centerLeft,
             heightFactor: 1,
-            child: Semantics(label: l10n.chatReplying, child: const TypingIndicator()),
+            child: Semantics(
+              label: l10n.chatReplying,
+              child: showGeminiHeader
+                  ? const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        WenWenSparkle(size: 18, spinning: true),
+                        SizedBox(width: 8),
+                        TypingIndicator(),
+                      ],
+                    )
+                  : const TypingIndicator(),
+            ),
           ),
         );
       }
@@ -210,6 +224,25 @@ class _AssistantMessageState extends State<AssistantMessage> {
     final reply = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (showGeminiHeader)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                WenWenSparkle(size: 18, spinning: streaming),
+                const SizedBox(width: 7),
+                Text(
+                  '问问Ai',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ],
+            ),
+          ),
         if (reasoning.isNotEmpty) ...[
           _thinkingPill(reasoning, streaming && text.isEmpty, streaming),
           if (text.isNotEmpty && !_textAfterThinking) const SizedBox(height: 8),

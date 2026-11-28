@@ -50,8 +50,8 @@ enum PetOverlayFraming {
 @immutable
 class PetPrefs {
   const PetPrefs({
-    this.packId = defaultPetId,
-    this.packExplicit = true,
+    this.packId = noPetId,
+    this.packExplicit = false,
     this.size = PetSize.medium,
     this.customHeight = 30,
     this.quiet = false,
@@ -159,11 +159,8 @@ class PetPrefsController extends Notifier<PetPrefs> {
 
   @override
   PetPrefs build() {
-    ref.listen(performanceDefaultsProvider.select((p) => p.petEnabled), (_, next) {
-      if (!state.packExplicit) state = state.copyWith(packId: next ? defaultPetId : noPetId);
-    });
     _loaded = _load();
-    return const PetPrefs(packExplicit: false);
+    return const PetPrefs(packId: noPetId, packExplicit: false);
   }
 
   Future<void> _load() async {
@@ -189,11 +186,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
         // A corrupt framing preference cannot change the renderer default.
       }
       state = PetPrefs(
-        packId: explicit
-            ? pack!
-            : ref.read(performanceDefaultsProvider).petEnabled
-            ? defaultPetId
-            : noPetId,
+        packId: explicit ? pack! : noPetId,
         packExplicit: explicit,
         size: PetSize.fromName(prefs.getString(keys.size)),
         customHeight: _customHeight(prefs.getDouble(keys.customHeight)),
