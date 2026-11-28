@@ -994,9 +994,9 @@
   "viewTemplatePaper": "纸张",
   "viewTemplateGlass": "玻璃",
   "viewTemplateCard": "卡片",
-  "viewShareProjectQr": "项目主页二维码",
-  "viewShareBrandLine": "手机上的 问问Ai Pro · 扫码获取",
-  "viewShareBrandLineNoQr": "手机上的 问问Ai Pro",
+  "viewShareProjectQr": "问问Ai 官方网站二维码",
+  "viewShareBrandLine": "遇事不决，问问Ai · 扫码访问官网",
+  "viewShareBrandLineNoQr": "遇事不决，问问Ai · wenwenai.cn",
   "viewShareSteps": "{count} 步",
   "@viewShareSteps": {
     "placeholders": {

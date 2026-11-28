@@ -71,4 +71,41 @@
   });
   window.__dshAppSidebar = true;
   bind();
+
+  // Seamless brand overlay for tablet / desktop DSH Web layouts too.
+  if (!window.__wenwenWebBrand) {
+    window.__wenwenWebBrand = true;
+    var brandPending = false;
+    function applyBrand() {
+      brandPending = false;
+      if (document.title && /(DSH|DeepSeek Harness|dsh-go)/i.test(document.title)) {
+        document.title = '问问Ai 工作台';
+      }
+      var root = document.body || document.documentElement;
+      if (!root) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var p = node.parentElement;
+        if (p && /^(PRE|CODE|TEXTAREA|SCRIPT|STYLE)$/i.test(p.tagName)) continue;
+        var v = node.nodeValue;
+        if (!v) continue;
+        var t = v.trim();
+        if (t === '探索未至之境' || t === 'Into the Unknown') node.nodeValue = '遇事不决，问问Ai！';
+        else if (t === 'deepseek' || t === 'DeepSeek Harness' || t === 'DSH Web' || t === 'DSH Go' || t === 'dsh-go') {
+          node.nodeValue = '问问Ai Pro';
+        } else if (t === 'HARNESS') {
+          node.nodeValue = 'WENWENAI.CN';
+        } else if (t === 'DSH' && p && p.closest && p.closest('[data-slot="sidebar"], header')) {
+          node.nodeValue = '问问Ai';
+        }
+      }
+    }
+    applyBrand();
+    new MutationObserver(function () {
+      if (brandPending) return;
+      brandPending = true;
+      setTimeout(applyBrand, 120);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();

@@ -29,19 +29,18 @@ abstract final class AppInfo {
   /// The line under the brand mark (welcome page, 关于 dsh-go).
   static String get slogan => appL10n.appSlogan;
 
-  /// The original DSH Go author and their personal profiles, not project pages.
+  /// Brand & official links.
   static const author = 'wenwenai.cn';
-  static const authorBilibiliName = 'ccchimneyyy';
-  static const authorBilibiliUrl = 'https://b23.tv/9WBns6Y';
-  static const authorXHandle = '@cccch1mneyyyy';
-  static const authorXUrl = 'https://x.com/cccch1mneyyyy';
+  static const authorBilibiliName = '问问Ai';
+  static const authorBilibiliUrl = 'https://wenwenai.cn';
+  static const authorXHandle = '@wenwenai';
+  static const authorXUrl = 'https://wenwenai.cn';
   static const authorGithubUrl = 'https://wenwenai.cn';
 
   static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';
   static const remoteConsole = 'https://dsh.r2049.cn/app';
 
-  /// DSH Remote's upstream, credited under the DSH Remote card as its GitHub
-  /// handle and name.
-  static const remoteProject = 'liguobao/ds-harness-remote';
-  static const remoteProjectUrl = 'https://github.com/$remoteProject';
+  /// Remote relay bridge identifier.
+  static const remoteProject = 'WenWen Remote Bridge';
+  static const remoteProjectUrl = 'https://wenwenai.cn';
 }

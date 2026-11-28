@@ -22,6 +22,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import 'wenwen_tab_state.dart';
+import 'wenwen_treasure_box.dart';
 
 /// 底部第二栏：控屏与技能中心。
 ///
@@ -94,6 +95,7 @@ class WenWenSkillsTab extends ConsumerWidget {
                 (android || ios) ? const PhoneControlScreen() : const SystemActionsPage(),
               ),
             ),
+            const WenWenTreasureBanner(),
             const FeatureGroupLabel('自动化与能力矩阵'),
             TileGrid(
               children: [

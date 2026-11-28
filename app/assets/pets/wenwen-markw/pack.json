@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "id": "wenwen-markw",
+  "name": "Mark-W · 赤金战甲",
+  "author": "wenwenai.cn",
+  "license": "问问Ai (wenwenai.cn) 原创机甲智能体形象",
+  "source": "https://wenwenai.cn",
+  "pixelArt": false,
+  "scale": 2,
+  "canvas": {
+    "w": 120,
+    "h": 120
+  },
+  "anchor": {
+    "x": 60,
+    "baseline": 114
+  },
+  "contentBox": {
+    "x": 14,
+    "y": 10,
+    "w": 92,
+    "h": 104
+  },
+  "hitBoxes": {
+    "default": {
+      "x": 14,
+      "y": 10,
+      "w": 92,
+      "h": 104
+    },
+    "wide": {
+      "x": 8,
+      "y": 4,
+      "w": 104,
+      "h": 112
+    },
+    "sleeping": {
+      "x": 14,
+      "y": 16,
+      "w": 92,
+      "h": 98
+    },
+    "byAnim": {},
+    "wideAnims": [
+      "happy",
+      "swim",
+      "wave"
+    ],
+    "sleepingAnims": [
+      "sleep"
+    ]
+  },
+  "animations": {
+    "idle": {
+      "sheet": "idle.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 1440,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 180
+        },
+        {
+          "i": 1,
+          "ms": 180
+        },
+        {
+          "i": 2,
+          "ms": 180
+        },
+        {
+          "i": 3,
+          "ms": 180
+        },
+        {
+          "i": 4,
+          "ms": 180
+        },
+        {
+          "i": 5,
+          "ms": 180
+        },
+        {
+          "i": 6,
+          "ms": 180
+        },
+        {
+          "i": 7,
+          "ms": 180
+        }
+      ]
+    },
+    "think": {
+      "sheet": "think.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 1200,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 150
+        },
+        {
+          "i": 1,
+          "ms": 150
+        },
+        {
+          "i": 2,
+          "ms": 150
+        },
+        {
+          "i": 3,
+          "ms": 150
+        },
+        {
+          "i": 4,
+          "ms": 150
+        },
+        {
+          "i": 5,
+          "ms": 150
+        },
+        {
+          "i": 6,
+          "ms": 150
+        },
+        {
+          "i": 7,
+          "ms": 150
+        }
+      ]
+    },
+    "type": {
+      "sheet": "type.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 880,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 110
+        },
+        {
+          "i": 1,
+          "ms": 110
+        },
+        {
+          "i": 2,
+          "ms": 110
+        },
+        {
+          "i": 3,
+          "ms": 110
+        },
+        {
+          "i": 4,
+          "ms": 110
+        },
+        {
+          "i": 5,
+          "ms": 110
+        },
+        {
+          "i": 6,
+          "ms": 110
+        },
+        {
+          "i": 7,
+          "ms": 110
+        }
+      ]
+    },
+    "happy": {
+      "sheet": "happy.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": false,
+      "ms": 960,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 120
+        },
+        {
+          "i": 1,
+          "ms": 120
+        },
+        {
+          "i": 2,
+          "ms": 120
+        },
+        {
+          "i": 3,
+          "ms": 120
+        },
+        {
+          "i": 4,
+          "ms": 120
+        },
+        {
+          "i": 5,
+          "ms": 120
+        },
+        {
+          "i": 6,
+          "ms": 120
+        },
+        {
+          "i": 7,
+          "ms": 120
+        }
+      ]
+    },
+    "wave": {
+      "sheet": "wave.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 1120,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 140
+        },
+        {
+          "i": 1,
+          "ms": 140
+        },
+        {
+          "i": 2,
+          "ms": 140
+        },
+        {
+          "i": 3,
+          "ms": 140
+        },
+        {
+          "i": 4,
+          "ms": 140
+        },
+        {
+          "i": 5,
+          "ms": 140
+        },
+        {
+          "i": 6,
+          "ms": 140
+        },
+        {
+          "i": 7,
+          "ms": 140
+        }
+      ]
+    },
+    "sleep": {
+      "sheet": "sleep.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 1920,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 240
+        },
+        {
+          "i": 1,
+          "ms": 240
+        },
+        {
+          "i": 2,
+          "ms": 240
+        },
+        {
+          "i": 3,
+          "ms": 240
+        },
+        {
+          "i": 4,
+          "ms": 240
+        },
+        {
+          "i": 5,
+          "ms": 240
+        },
+        {
+          "i": 6,
+          "ms": 240
+        },
+        {
+          "i": 7,
+          "ms": 240
+        }
+      ]
+    },
+    "cry": {
+      "sheet": "cry.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 1200,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 150
+        },
+        {
+          "i": 1,
+          "ms": 150
+        },
+        {
+          "i": 2,
+          "ms": 150
+        },
+        {
+          "i": 3,
+          "ms": 150
+        },
+        {
+          "i": 4,
+          "ms": 150
+        },
+        {
+          "i": 5,
+          "ms": 150
+        },
+        {
+          "i": 6,
+          "ms": 150
+        },
+        {
+          "i": 7,
+          "ms": 150
+        }
+      ]
+    },
+    "swim": {
+      "sheet": "swim.png",
+      "frameW": 200,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 6,
+        "w": 100,
+        "h": 108
+      },
+      "loop": true,
+      "ms": 960,
+      "frames": [
+        {
+          "i": 0,
+          "ms": 120
+        },
+        {
+          "i": 1,
+          "ms": 120
+        },
+        {
+          "i": 2,
+          "ms": 120
+        },
+        {
+          "i": 3,
+          "ms": 120
+        },
+        {
+          "i": 4,
+          "ms": 120
+        },
+        {
+          "i": 5,
+          "ms": 120
+        },
+        {
+          "i": 6,
+          "ms": 120
+        },
+        {
+          "i": 7,
+          "ms": 120
+        }
+      ]
+    }
+  },
+  "idlePool": {
+    "everyMs": {
+      "mean": 90000,
+      "min": 35000,
+      "max": 220000
+    },
+    "anims": [
+      {
+        "anim": "wave",
+        "ms": 1120,
+        "weight": 1
+      },
+      {
+        "anim": "happy",
+        "ms": 960,
+        "weight": 1
+      }
+    ]
+  },
+  "states": {
+    "idle": [
+      "idle"
+    ],
+    "thinking": [
+      "think"
+    ],
+    "working": [
+      "type"
+    ],
+    "juggling": [
+      "type"
+    ],
+    "error": [
+      "cry"
+    ],
+    "attention": [
+      "happy"
+    ],
+    "notification": [
+      "wave"
+    ],
+    "sweeping": [
+      "swim"
+    ],
+    "carrying": [
+      "swim"
+    ],
+    "sleeping": [
+      "sleep"
+    ],
+    "waking": [
+      "happy"
+    ],
+    "roam": [
+      "swim"
+    ]
+  },
+  "bonus": {},
+  "tiers": {},
+  "timings": {},
+  "reactions": {
+    "tapLeft": "wave",
+    "tapRight": "happy",
+    "tickle": "happy",
+    "annoyed": "cry",
+    "drag": "swim"
+  },
+  "roam": {
+    "anim": "swim",
+    "faces": "front"
+  },
+  "sleep": {
+    "afterMs": 60000
+  }
+}

@@ -756,7 +756,7 @@
       }
     }
   },
-  "pluginsRelayCommandInstruction": "经 DSH Remote 中转时只能开关插件。在{host}的终端里运行：",
+  "pluginsRelayCommandInstruction": "经 问问远控 中转时只能开关插件。在{host}的终端里运行：",
   "@pluginsRelayCommandInstruction": {
     "placeholders": {
       "host": {

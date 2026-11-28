@@ -463,8 +463,8 @@
       }
     }
   },
-  "botsUpdateRequired": "DS Bot 需要更新",
-  "botsInstall": "安装 DS Bot",
+  "botsUpdateRequired": "问问分身 需要更新",
+  "botsInstall": "安装 问问分身",
   "botsUpdateForPhone": "新版才能在手机上用",
   "botsInstallDescription": "一组长期在线的 Bot，各有记忆和分工",
   "botsInstallOnHost": "在{host}上装好后就能用",
@@ -1055,7 +1055,7 @@
       }
     }
   },
-  "botsMobileUnsupportedTitle": "DS Bot 暂不支持手机端",
+  "botsMobileUnsupportedTitle": "问问分身 暂不支持手机端",
   "botsMobileApiRequired": "可先在网页版中使用",
   "botsMobileApiMissing": "手机端暂不支持，可先在网页版中使用",
   "botsCreationConnectionChanged": "连接已变化，请重新打开创建页面后再操作。"

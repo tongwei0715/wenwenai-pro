@@ -29,6 +29,7 @@ import '../theme/app_icons.dart';
 import '../update/update_tiles.dart' show UpdateBadge;
 import '../web/dsh_web_launcher.dart';
 import '../workspace/workspaces_page.dart';
+import 'wenwen_skin_switcher.dart';
 
 /// 底部第四栏：随身工作台与系统设置枢纽。
 ///
@@ -111,6 +112,8 @@ class WenWenStudioTab extends ConsumerWidget {
                 onManage: () => _push(context, const RemoteScreen()),
               ),
             ),
+            const SizedBox(height: 12),
+            const WenWenOfficialSkinStrip(),
             const FeatureGroupLabel('开发与生产力套件'),
             TileGrid(
               children: [

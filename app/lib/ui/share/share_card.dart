@@ -961,12 +961,46 @@ class _Footer extends StatelessWidget {
     final ink = onField ? Colors.white : scheme.onSurface;
     final muted = onField ? Colors.white.withValues(alpha: 0.80) : colors.textTertiary;
     final code = ShareCard.qrFor(link);
+    final badgeBg = onField
+        ? Colors.white.withValues(alpha: 0.16)
+        : scheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? 0.18 : 0.08);
+    final badgeFg = onField ? Colors.white : scheme.primary;
     final brand = Column(
       key: const ValueKey('share-brand'),
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        BrandLockup(fontSize: word, label: AppInfo.name, color: ink, glyphColor: onField ? Colors.white : null),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: BrandLockup(
+                fontSize: word,
+                label: AppInfo.name,
+                color: ink,
+                glyphColor: onField ? Colors.white : null,
+              ),
+            ),
+            const SizedBox(width: 8),
+            DecoratedBox(
+              decoration: ShapeDecoration(
+                color: badgeBg,
+                shape: const StadiumBorder(),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                child: Text(
+                  'wenwenai.cn',
+                  style: AppType.monoLabel(color: badgeFg).copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 3),
         Padding(
           // Under the word, not the glyph.

@@ -5,13 +5,13 @@ import '../../l10n/l10n.dart';
 import '../../pets/pet_signals.dart' show petTakesWhaleProvider;
 import '../chat/empty_actions.dart';
 import '../chat/empty_state.dart';
-import '../chat/widgets/whale_tail.dart';
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
 import '../common/status_dot.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'wenwen_mecha_avatar.dart';
 
 /// 问问Ai Pro 新对话首屏：品牌问候横幅舱 + 2×2 连续超椭圆能力矩阵。
 ///
@@ -321,34 +321,47 @@ class _HeroBannerCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Consumer(
-                    builder: (context, ref, child) => AnimatedOpacity(
-                      opacity: ref.watch(petTakesWhaleProvider) ? 0 : 1,
-                      duration: AppMotion.of(context, AppMotion.standard),
-                      curve: AppMotion.std,
-                      child: child,
-                    ),
-                    child: DecoratedBox(
-                      decoration: ShapeDecoration(
-                        color: pedestalFill,
-                        shape: SquircleBorder(
-                          borderRadius: AppShape.radiusLg,
-                          side: BorderSide(
-                            color: scheme.primary.withValues(alpha: dark ? 0.24 : 0.14),
-                            width: 0.5,
+                    builder: (context, ref, _) {
+                      final hideForPet = ref.watch(petTakesWhaleProvider);
+                      final variant = ref.watch(effectiveMechaVariantProvider);
+                      final isMarkW = variant == WenWenMechaVariant.crimsonMarkW;
+                      return AnimatedOpacity(
+                        opacity: hideForPet ? 0 : 1,
+                        duration: AppMotion.of(context, AppMotion.standard),
+                        curve: AppMotion.std,
+                        child: Pressable(
+                          haptic: false,
+                          child: GestureDetector(
+                            onTap: hideForPet ? null : () => toggleWenWenMechaVariant(context, ref),
+                            child: Tooltip(
+                              message: '点按切换机甲形态（钛金电光 / 赤金战甲）',
+                              child: DecoratedBox(
+                                decoration: ShapeDecoration(
+                                  color: isMarkW
+                                      ? const Color(0xFFB91C1C).withValues(alpha: dark ? 0.22 : 0.10)
+                                      : pedestalFill,
+                                  shape: RoundedSuperellipseBorder(
+                                    borderRadius: AppShape.radiusLg,
+                                    side: BorderSide(
+                                      color: isMarkW
+                                          ? const Color(0xFFF59E0B).withValues(alpha: dark ? 0.36 : 0.24)
+                                          : scheme.primary.withValues(alpha: dark ? 0.24 : 0.14),
+                                      width: 0.5,
+                                    ),
+                                  ),
+                                ),
+                                child: SizedBox.square(
+                                  dimension: 72,
+                                  child: Center(
+                                    child: WenWenMechaAvatar(size: 54, variant: variant),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                      child: const SizedBox.square(
-                        dimension: 70,
-                        child: Center(
-                          child: WhaleTail(
-                            still: true,
-                            height: 52,
-                            color: Color(0xFFFFFFFF),
-                          ),
-                        ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ],
               ),

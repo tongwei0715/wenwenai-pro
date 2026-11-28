@@ -13,6 +13,7 @@ class WenWenQuickStrip extends StatelessWidget {
     super.key,
     required this.controller,
     required this.visible,
+    required this.onTreasureBox,
     required this.onGenerateMedia,
     required this.onCamera,
     required this.onFiles,
@@ -22,6 +23,7 @@ class WenWenQuickStrip extends StatelessWidget {
 
   final ValueListenable<TextEditingValue> controller;
   final bool visible;
+  final VoidCallback onTreasureBox;
   final VoidCallback onGenerateMedia;
   final VoidCallback onCamera;
   final VoidCallback onFiles;
@@ -49,9 +51,15 @@ class WenWenQuickStrip extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _QuickChip(
+                          icon: AppIcons.featured,
+                          label: '百宝箱',
+                          accent: true,
+                          onTap: onTreasureBox,
+                        ),
+                        const SizedBox(width: 7),
+                        _QuickChip(
                           icon: AppIcons.generateMedia,
                           label: '图像生成',
-                          accent: true,
                           onTap: onGenerateMedia,
                         ),
                         const SizedBox(width: 7),

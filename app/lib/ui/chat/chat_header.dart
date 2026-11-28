@@ -150,7 +150,12 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final statusStyle = theme.textTheme.labelSmall?.copyWith(fontSize: 11, height: 1.25);
     final isBrandHome = widget.onTitleTap == null;
     final effectiveTitle = isBrandHome ? AppInfo.wordmark : widget.title;
-    final titleFloor = _titleFloor(context, statusStyle, isBrandHome: isBrandHome);
+    final isWenWenPack = themeStyle.pack?.id.startsWith('wenwen-') ?? false;
+    final effectiveStatus = isWenWenPack ? _mechaStatusOf(widget.status) : widget.status;
+    final effectiveSessionStatus = isWenWenPack && widget.sessionStatus != null
+        ? _mechaStatusOf(widget.sessionStatus!)
+        : widget.sessionStatus;
+    final titleFloor = _titleFloor(context, statusStyle, status: effectiveStatus, isBrandHome: isBrandHome);
     // The schedule clock widens the pill by this much over its plain right
     // padding, while the bar can afford it (see [_HeaderRow]).
     final scheduled = ref.watch(headerSchedulesProvider.select((s) => s.shown));
@@ -251,13 +256,13 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                             status: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                StatusDot(tone: widget.status.tone, size: _dot),
+                                                StatusDot(tone: effectiveStatus.tone, size: _dot),
                                                 const SizedBox(width: _dotGap),
                                                 Flexible(
                                                   child: _StatusLabel(
-                                                    status: widget.status,
+                                                    status: effectiveStatus,
                                                     style: statusStyle?.copyWith(
-                                                      color: widget.status.tone == StatusTone.warn
+                                                      color: effectiveStatus.tone == StatusTone.warn
                                                           ? dsh.warning
                                                           : dsh.textTertiary,
                                                     ),
@@ -265,7 +270,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                                 ),
                                               ],
                                             ),
-                                            detail: switch ((widget.sessionStatus, widget.detail)) {
+                                            detail: switch ((effectiveSessionStatus, widget.detail)) {
                                               (final session?, _) => _StatusLabel(
                                                 status: session,
                                                 prefix: ' · ',
@@ -373,13 +378,30 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
   static const _dot = 6.0;
   static const _dotGap = 5.0;
 
+  static HeaderStatus _mechaStatusOf(HeaderStatus raw) {
+    final mapped = switch (raw.label) {
+      '生成中' => '机甲推演中',
+      '正在启动…' || '正在启动' => '引擎唤醒中…',
+      '正在连接…' || '正在连接' => '链路握手中…',
+      '正在同步…' || '正在同步' => '神经同步中…',
+      _ => null,
+    };
+    if (mapped == null) return raw;
+    return HeaderStatus(raw.tone, mapped, spoken: raw.spoken ?? raw.label);
+  }
+
   /// The least the title pill keeps against the model chip: the title's first
   /// four characters (or all of a shorter one) and the whole status line, the
   /// host's name included, up to eight characters' width.
-  double _titleFloor(BuildContext context, TextStyle? statusStyle, {bool isBrandHome = false}) {
+  double _titleFloor(
+    BuildContext context,
+    TextStyle? statusStyle, {
+    required HeaderStatus status,
+    bool isBrandHome = false,
+  }) {
     final scaler = MediaQuery.textScalerOf(context);
     _statusPainter
-      ..text = TextSpan(text: widget.status.label, style: DefaultTextStyle.of(context).style.merge(statusStyle))
+      ..text = TextSpan(text: status.label, style: DefaultTextStyle.of(context).style.merge(statusStyle))
       ..textDirection = Directionality.of(context)
       ..textScaler = scaler
       ..layout();

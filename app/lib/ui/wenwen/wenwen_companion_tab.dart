@@ -5,10 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../bots/bots_page.dart';
-import '../chat/widgets/whale_tail.dart';
 import '../common/feature_tile.dart';
 import '../common/list_page_row.dart';
 import '../common/pressable.dart';
+import '../common/segmented_pill.dart';
 import '../common/status_dot.dart';
 import '../common/tile_grid.dart';
 import '../companion/companion_page.dart';
@@ -21,6 +21,7 @@ import '../tavern/tavern_home_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../workshop/workshop_screen.dart';
+import 'wenwen_mecha_avatar.dart';
 import 'wenwen_tab_state.dart';
 
 /// 底部第三栏：伙伴与酒馆剧场。
@@ -143,7 +144,7 @@ class WenWenCompanionTab extends ConsumerWidget {
   }
 }
 
-class _MascotStageHeroCard extends StatelessWidget {
+class _MascotStageHeroCard extends ConsumerWidget {
   const _MascotStageHeroCard({
     required this.onEnterRoom,
     required this.onOpenPetSettings,
@@ -153,17 +154,21 @@ class _MascotStageHeroCard extends StatelessWidget {
   final VoidCallback onOpenPetSettings;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
     final dark = theme.brightness == Brightness.dark;
+    final variant = ref.watch(effectiveMechaVariantProvider);
+    final isMarkW = variant == WenWenMechaVariant.crimsonMarkW;
     final rim = dark
         ? Colors.white.withValues(alpha: 0.10)
         : scheme.onSurface.withValues(alpha: 0.07);
-    final pedestalFill = dark
-        ? scheme.primary.withValues(alpha: 0.16)
-        : scheme.primaryContainer.withValues(alpha: 0.65);
+    final pedestalFill = isMarkW
+        ? const Color(0xFFB91C1C).withValues(alpha: dark ? 0.22 : 0.10)
+        : (dark
+            ? scheme.primary.withValues(alpha: 0.16)
+            : scheme.primaryContainer.withValues(alpha: 0.65));
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -178,7 +183,8 @@ class _MascotStageHeroCard extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  scheme.primary.withValues(alpha: dark ? 0.14 : 0.08),
+                  (isMarkW ? const Color(0xFFDC2626) : scheme.primary)
+                      .withValues(alpha: dark ? 0.15 : 0.08),
                   Colors.transparent,
                 ],
               ),
@@ -212,7 +218,7 @@ class _MascotStageHeroCard extends StatelessWidget {
                                     const StatusDot(tone: StatusTone.ok, size: 6),
                                     const SizedBox(width: 6),
                                     Text(
-                                      '问问仔常驻陪伴',
+                                      isMarkW ? '赤金战甲 Mark-W 执勤中' : '钛金电光机甲 · 常驻智脑',
                                       style: theme.textTheme.labelSmall?.copyWith(
                                         color: scheme.primary,
                                         fontWeight: FontWeight.w600,
@@ -224,7 +230,7 @@ class _MascotStageHeroCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              '伙伴专属互动小屋',
+                              '机甲智脑与伙伴舱',
                               style: theme.textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: -0.3,
@@ -232,7 +238,7 @@ class _MascotStageHeroCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '记住你的偏好与日常节奏，支持语音播报、心情互动与贴心提醒。',
+                              '支持双形态机甲桌宠切换、全屏伴侣语音倾诉、长期记忆与日程守护。',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: dsh.textTertiary,
                                 height: 1.45,
@@ -243,47 +249,55 @@ class _MascotStageHeroCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 14),
                       GestureDetector(
-                        onTap: onEnterRoom,
+                        onTap: () => toggleWenWenMechaVariant(context, ref),
                         child: DecoratedBox(
                           decoration: ShapeDecoration(
                             color: pedestalFill,
-                            shape: SquircleBorder(
+                            shape: RoundedSuperellipseBorder(
                               borderRadius: AppShape.radiusLg,
                               side: BorderSide(
-                                color: scheme.primary.withValues(alpha: dark ? 0.28 : 0.16),
+                                color: isMarkW
+                                    ? const Color(0xFFF59E0B).withValues(alpha: dark ? 0.36 : 0.22)
+                                    : scheme.primary.withValues(alpha: dark ? 0.28 : 0.16),
                                 width: 0.5,
                               ),
                             ),
                           ),
-                          child: const SizedBox.square(
-                            dimension: 80,
+                          child: SizedBox.square(
+                            dimension: 84,
                             child: Center(
-                              child: WhaleTail(
-                                still: true,
-                                height: 60,
-                                color: Color(0xFFFFFFFF),
-                              ),
+                              child: WenWenMechaAvatar(size: 62, variant: variant),
                             ),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
+                  SegmentedPill<WenWenMechaVariant>(
+                    expand: true,
+                    segments: const [
+                      PillSegment(WenWenMechaVariant.cyberTitanium, '钛金电光机甲'),
+                      PillSegment(WenWenMechaVariant.crimsonMarkW, '赤金战甲 Mark-W'),
+                    ],
+                    selected: variant,
+                    onChanged: (next) => switchWenWenMechaVariant(context, ref, next),
+                  ),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: onEnterRoom,
                           icon: const Icon(AppIcons.companionInvite, size: 18),
-                          label: const Text('进入伙伴小屋'),
+                          label: const Text('进入伴侣小屋'),
                         ),
                       ),
                       const SizedBox(width: 10),
                       OutlinedButton.icon(
                         onPressed: onOpenPetSettings,
                         icon: const Icon(AppIcons.pet, size: 18),
-                        label: const Text('悬浮桌宠'),
+                        label: const Text('桌宠与悬浮窗'),
                       ),
                     ],
                   ),

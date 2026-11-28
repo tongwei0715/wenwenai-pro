@@ -252,7 +252,8 @@ class ChatEmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
     final themeStyle = DshThemeStyle.of(context);
-    if (themeStyle.pack == null) {
+    final packId = themeStyle.pack?.id;
+    if (packId == null || packId.startsWith('wenwen-')) {
       return WenWenEmptyDeck(
         connected: connected,
         connecting: connecting,

@@ -292,7 +292,7 @@ final featureSections = <FeatureSection>[
     ),
     FeatureItem.localized(
       id: 'cordis',
-      title: (_) => 'Cordis',
+      title: (_) => '动态微面板',
       summary: (l10n) => l10n.catalogCordisSummary,
       icon: AppIcons.cordis,
       native: (id) => CordisPage(sessionId: id),
@@ -339,7 +339,7 @@ final featureSections = <FeatureSection>[
     ),
     FeatureItem.localized(
       id: 'ds-bot',
-      title: (_) => 'DS Bot',
+      title: (_) => '问问分身',
       summary: (l10n) => l10n.catalogBotSummary,
       icon: AppIcons.bot,
       native: (_) => const BotsPage(),

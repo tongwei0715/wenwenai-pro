@@ -174,8 +174,8 @@
   "botsNamedWorking": "{name} is working",
   "botsNamesWorking": "{names} are working",
   "botsMemberCount": "{count, plural, =1{1 member} other{{count} members}}",
-  "botsUpdateRequired": "DS Bot needs an update",
-  "botsInstall": "Install DS Bot",
+  "botsUpdateRequired": "WenWen Bot needs an update",
+  "botsInstall": "Install WenWen Bot",
   "botsUpdateForPhone": "Update to use it on your phone",
   "botsInstallDescription": "Always-on bots, each with its own memory and role",
   "botsInstallOnHost": "Install on {host} to get started",
@@ -450,7 +450,7 @@
       }
     }
   },
-  "botsMobileUnsupportedTitle": "DS Bot isn't on mobile yet",
+  "botsMobileUnsupportedTitle": "WenWen Bot isn't on mobile yet",
   "botsMobileApiRequired": "Use it in Wenwen.ai Pro Web for now",
   "botsMobileApiMissing": "Not on mobile yet. Use it in Wenwen.ai Pro Web for now",
   "botsCreationConnectionChanged": "The connection changed. Reopen this form to create on the current host."

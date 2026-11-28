@@ -1,0 +1,694 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../common/app_sheet.dart';
+import '../common/capsule_chip.dart';
+import '../common/pressable.dart';
+import '../common/sheet_title_bar.dart';
+import '../common/tile_grid.dart';
+import '../settings/settings_widgets.dart';
+import '../shell/page_frame.dart';
+import '../theme/app_icons.dart';
+import '../theme/theme.dart';
+import 'wenwen_tab_state.dart';
+
+/// 问问百宝箱：可视化微应用场景卡定义（支持本地预置 + https://wenwenai.cn/pro/cards.json 静默热更）。
+class WenWenWorkflowField {
+  const WenWenWorkflowField({
+    required this.id,
+    required this.label,
+    this.hint = '',
+    this.options = const [],
+    this.defaultValue = '',
+    this.multiline = false,
+  });
+
+  final String id;
+  final String label;
+  final String hint;
+
+  /// 非空时渲染为点选胶囊组；为空时渲染为文本输入框。
+  final List<String> options;
+  final String defaultValue;
+  final bool multiline;
+
+  static WenWenWorkflowField? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final id = raw['id']?.toString().trim() ?? '';
+    final label = raw['label']?.toString().trim() ?? '';
+    if (id.isEmpty || label.isEmpty) return null;
+    final opts = raw['options'] is List
+        ? [for (final o in raw['options'] as List) o.toString().trim()]
+            .where((s) => s.isNotEmpty)
+            .toList()
+        : const <String>[];
+    return WenWenWorkflowField(
+      id: id,
+      label: label,
+      hint: raw['hint']?.toString() ?? '',
+      options: opts,
+      defaultValue: raw['defaultValue']?.toString() ?? (opts.isNotEmpty ? opts.first : ''),
+      multiline: raw['multiline'] == true,
+    );
+  }
+}
+
+class WenWenWorkflowCard {
+  const WenWenWorkflowCard({
+    required this.id,
+    required this.category,
+    required this.title,
+    required this.subtitle,
+    required this.iconName,
+    required this.tint,
+    required this.fields,
+    required this.promptTemplate,
+    this.badge,
+  });
+
+  final String id;
+  final String category;
+  final String title;
+  final String subtitle;
+  final String iconName;
+  final int tint;
+  final String? badge;
+  final List<WenWenWorkflowField> fields;
+
+  /// 使用 `{{fieldId}}` 占位符拼装结构化高质量指令。
+  final String promptTemplate;
+
+  IconData get icon => switch (iconName) {
+        'phone' => AppIcons.phoneControl,
+        'table' => AppIcons.spreadsheet,
+        'alarm' => AppIcons.automation,
+        'web' => AppIcons.webSearch,
+        'code' => AppIcons.terminal,
+        'todo' => AppIcons.todo,
+        'write' => AppIcons.write,
+        'shield' => AppIcons.permissions,
+        'travel' => AppIcons.travel,
+        'chart' => AppIcons.chart,
+        _ => AppIcons.featured,
+      };
+
+  String buildPrompt(Map<String, String> values) {
+    var out = promptTemplate;
+    for (final field in fields) {
+      final v = (values[field.id] ?? field.defaultValue).trim();
+      out = out.replaceAll('{{${field.id}}}', v.isEmpty ? '（未额外指定）' : v);
+    }
+    return out.trim();
+  }
+
+  static WenWenWorkflowCard? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final id = raw['id']?.toString().trim() ?? '';
+    final title = raw['title']?.toString().trim() ?? '';
+    final tpl = raw['promptTemplate']?.toString().trim() ?? '';
+    if (id.isEmpty || title.isEmpty || tpl.isEmpty) return null;
+    final parsedFields = <WenWenWorkflowField>[
+      if (raw['fields'] is List)
+        for (final f in raw['fields'] as List) ?WenWenWorkflowField.tryParse(f),
+    ];
+    return WenWenWorkflowCard(
+      id: id,
+      category: raw['category']?.toString().trim() ?? '精选推荐',
+      title: title,
+      subtitle: raw['subtitle']?.toString().trim() ?? '',
+      iconName: raw['icon']?.toString().trim() ?? 'featured',
+      tint: (raw['tint'] is num) ? (raw['tint'] as num).toInt() : 0,
+      badge: raw['badge']?.toString().trim(),
+      fields: parsedFields,
+      promptTemplate: tpl,
+    );
+  }
+}
+
+/// 内置 10 款高频旗舰场景微应用卡片。
+const builtInWenWenWorkflows = <WenWenWorkflowCard>[
+  WenWenWorkflowCard(
+    id: 'cross-app-price',
+    category: '手机跑腿',
+    title: '全网跨端比价官',
+    subtitle: '自动唤起购物与外卖应用检索规格与到手价',
+    iconName: 'phone',
+    tint: 4,
+    badge: '控屏热门',
+    fields: [
+      WenWenWorkflowField(
+        id: 'item',
+        label: '想比价的商品或外卖',
+        hint: '例如：iPhone 16 Pro 256G 原色钛金属 / 生椰拿铁两杯',
+      ),
+      WenWenWorkflowField(
+        id: 'strategy',
+        label: '比价偏好',
+        options: ['最低到手价优先', '官方自营正品优先', '最快配送时效优先'],
+        defaultValue: '最低到手价优先',
+      ),
+    ],
+    promptTemplate:
+        '请调用手机屏幕操控能力，帮我针对「{{item}}」进行跨应用检索比价（偏好：{{strategy}}）。请汇总各平台的商品规格、优惠后到手价、运费及时效，最后用清晰的对比表格给出购买建议。',
+  ),
+  WenWenWorkflowCard(
+    id: 'invoice-excel',
+    category: '效率办公',
+    title: '发票报销核算出表',
+    subtitle: '提取多张截图或 PDF 明细，精准求和并导出表格',
+    iconName: 'table',
+    tint: 2,
+    badge: '容器算力',
+    fields: [
+      WenWenWorkflowField(
+        id: 'scene',
+        label: '报销类型',
+        options: ['差旅交通与住宿', '团队餐饮团建', '日常办公采购', '混合项目支出'],
+        defaultValue: '差旅交通与住宿',
+      ),
+      WenWenWorkflowField(
+        id: 'format',
+        label: '输出形式',
+        options: ['Markdown表格 + 生成CSV文件', '仅输出分类汇总表'],
+        defaultValue: 'Markdown表格 + 生成CSV文件',
+      ),
+    ],
+    promptTemplate:
+        '我将上传「{{scene}}」相关的发票或账单文件。请逐一提取开票日期、商户名称、明细项目、税额与价税合计，使用本机 Python 精确校验总金额，并按「{{format}}」输出报销清单。',
+  ),
+  WenWenWorkflowCard(
+    id: 'morning-briefing',
+    category: '效率办公',
+    title: '早八行业情报定时官',
+    subtitle: '每天准点联网巡检关键赛道，生成精炼内参推送',
+    iconName: 'alarm',
+    tint: 1,
+    badge: '定时任务',
+    fields: [
+      WenWenWorkflowField(
+        id: 'topic',
+        label: '关注的行业或关键词',
+        hint: '例如：大模型Agent、跨境电商、新能源与宏观财经',
+        defaultValue: 'AI 大模型与科技创业',
+      ),
+      WenWenWorkflowField(
+        id: 'time',
+        label: '每日推送时间',
+        options: ['每天 08:00', '每天 08:30', '每天 09:00', '每天 21:30 晚报'],
+        defaultValue: '每天 08:30',
+      ),
+    ],
+    promptTemplate:
+        '请帮我创建一个「{{time}}」执行的定时自动化任务：联网检索过去 24 小时关于「{{topic}}」的重要新闻、产品发布与数据变化，去重核验后提炼成 5 条高信息密度简报（每条附一句话商业洞察）。',
+  ),
+  WenWenWorkflowCard(
+    id: 'viral-copywriting',
+    category: '自媒体搞钱',
+    title: '爆款图文与短视频脚本',
+    subtitle: '黄金 3 秒钩子 + 痛点拆解 + 高互动评论区引导',
+    iconName: 'write',
+    tint: 7,
+    fields: [
+      WenWenWorkflowField(
+        id: 'platform',
+        label: '发布平台',
+        options: ['小红书高赞种草图文', '抖音/视频号 60 秒口播', '公众号深度干货长文'],
+        defaultValue: '小红书高赞种草图文',
+      ),
+      WenWenWorkflowField(
+        id: 'subject',
+        label: '核心产品或分享主题',
+        hint: '例如：用问问Ai十分钟搞定一周竞品周报',
+      ),
+    ],
+    promptTemplate:
+        '请作为资深新媒体操盘手，围绕主题「{{subject}}」创作一篇适配「{{platform}}」的爆款内容：1. 给出 5 个高点击率备选标题；2. 编写完整正文或分镜台词（含前 3 秒强留存钩子）；3. 附带热门标签与评论区置顶互动话术。',
+  ),
+  WenWenWorkflowCard(
+    id: 'app-patrol',
+    category: '手机跑腿',
+    title: '跨应用通知与待办巡检',
+    subtitle: '替你浏览指定应用动态，过滤噪音只留关键事项',
+    iconName: 'phone',
+    tint: 5,
+    fields: [
+      WenWenWorkflowField(
+        id: 'apps',
+        label: '要巡检的应用或页面',
+        hint: '例如：工作群未读消息、物流进度、店铺后台数据',
+      ),
+      WenWenWorkflowField(
+        id: 'focus',
+        label: '汇报重点',
+        options: ['仅列出需我拍板/回复的事项', '完整动态摘要 + 紧急度排序'],
+        defaultValue: '仅列出需我拍板/回复的事项',
+      ),
+    ],
+    promptTemplate:
+        '请使用手机屏幕操控能力依次查看「{{apps}}」，读取最新状态后按「{{focus}}」为我整理一份清爽的巡检简报（请勿擅自发送任何消息或点击付款按钮）。',
+  ),
+  WenWenWorkflowCard(
+    id: 'deep-research',
+    category: '深度科研',
+    title: '多源交叉核验投研报告',
+    subtitle: '自动搜索权威来源、对比正反观点并附带出处链接',
+    iconName: 'web',
+    tint: 0,
+    fields: [
+      WenWenWorkflowField(
+        id: 'query',
+        label: '调研课题或公司/技术',
+        hint: '例如：2026 端侧 AI 智能体硬件生态与商业化路径',
+      ),
+      WenWenWorkflowField(
+        id: 'depth',
+        label: '报告规格',
+        options: ['3分钟高管速览版', '深度结构化分析（含数据对比表）'],
+        defaultValue: '深度结构化分析（含数据对比表）',
+      ),
+    ],
+    promptTemplate:
+        '请针对课题「{{query}}」开展多轮联网深度检索与交叉验证，按「{{depth}}」输出报告：涵盖核心现状、关键玩家对比表、技术/商业壁垒、潜在风险及信息来源出处。',
+  ),
+  WenWenWorkflowCard(
+    id: 'meeting-action',
+    category: '效率办公',
+    title: '杂乱纪要秒变行动表',
+    subtitle: '提炼三句话结论、卡点风险与带截止日的 Todo',
+    iconName: 'todo',
+    tint: 3,
+    fields: [
+      WenWenWorkflowField(
+        id: 'style',
+        label: '整理风格',
+        options: ['向上汇报精简版', '项目组落地执行表（含责任人列）'],
+        defaultValue: '项目组落地执行表（含责任人列）',
+      ),
+      WenWenWorkflowField(
+        id: 'raw',
+        label: '粘贴会议记录或语音转写草稿（可留空进对话再发）',
+        hint: '直接粘贴杂乱文字，或留空后在对话里上传录音/文档…',
+        multiline: true,
+      ),
+    ],
+    promptTemplate:
+        '请按「{{style}}」帮我重构以下会议纪要：\n1. 核心结论（不超过3条）；\n2. 关键分歧与风险预警；\n3. 可执行行动清单表格（事项 / 负责人 / 优先级 / 建议节点）。\n\n原始材料：\n{{raw}}',
+  ),
+  WenWenWorkflowCard(
+    id: 'python-data-lab',
+    category: '深度科研',
+    title: '本机数据清洗与图表室',
+    subtitle: '在 Ubuntu 容器内写代码跑通统计分析并出图',
+    iconName: 'chart',
+    tint: 6,
+    fields: [
+      WenWenWorkflowField(
+        id: 'goal',
+        label: '数据处理目标',
+        options: ['清洗异常值并生成趋势图', '多表合并汇总导出新表', '编写自动化批处理脚本'],
+        defaultValue: '清洗异常值并生成趋势图',
+      ),
+      WenWenWorkflowField(
+        id: 'note',
+        label: '数据说明或具体指标',
+        hint: '例如：按月统计各渠道销售额环比与TOP10单品',
+      ),
+    ],
+    promptTemplate:
+        '请在本机工作区使用 Python 完成「{{goal}}」（具体指标要求：{{note}}）。请直接运行脚本验证无报错，展示关键统计结论并将生成的结果文件或图表呈现给我。',
+  ),
+  WenWenWorkflowCard(
+    id: 'contract-shield',
+    category: '生活管家',
+    title: '合同排雷与高情商谈判',
+    subtitle: '逐条揪出隐形霸王条款，给出有利修改措辞',
+    iconName: 'shield',
+    tint: 5,
+    fields: [
+      WenWenWorkflowField(
+        id: 'role',
+        label: '我的立场',
+        options: ['我是签约个人/乙方（防坑维权）', '我是采购方/甲方（控风险保交付）', '房屋租赁签约审查'],
+        defaultValue: '我是签约个人/乙方（防坑维权）',
+      ),
+      WenWenWorkflowField(
+        id: 'focus',
+        label: '重点关注',
+        hint: '例如：违约金上限、知识产权归属、结款周期',
+        defaultValue: '付款节点、违约责任与解约条件',
+      ),
+    ],
+    promptTemplate:
+        '我将发给你一份合同或协议文本。请站在「{{role}}」立场（重点关注：{{focus}}），逐条排查潜藏的不对等风险条款，标注风险等级（高/中/低），并直接给出可直接复制替换的修改后条款话术。',
+  ),
+  WenWenWorkflowCard(
+    id: 'smart-itinerary',
+    category: '生活管家',
+    title: '反特种兵松弛感路书',
+    subtitle: '顺路不折腾、地道馆子与实时预算精细规划',
+    iconName: 'travel',
+    tint: 4,
+    fields: [
+      WenWenWorkflowField(
+        id: 'dest',
+        label: '目的地与天数',
+        hint: '例如：泉州 3 天 2 晚 / 京都红叶季 5 天',
+      ),
+      WenWenWorkflowField(
+        id: 'vibe',
+        label: '出行偏好',
+        options: ['松弛感小众不排队', '本地老饕美食暴走', '带父母/小朋友轻松游'],
+        defaultValue: '松弛感小众不排队',
+      ),
+    ],
+    promptTemplate:
+        '请帮我定制一份「{{dest}}」的「{{vibe}}」旅行路书：按天规划完全顺路、不走回头路的动线，推荐本地人常去的口碑餐厅（避开纯网红坑），并附带交通衔接建议与分项预算表。',
+  ),
+];
+
+/// 优先加载官网 `https://wenwenai.cn/pro/cards.json` 云端热更卡片，失败或未部署时零延迟回退本地精选库。
+final wenwenWorkflowsProvider = FutureProvider<List<WenWenWorkflowCard>>((ref) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+  try {
+    final req = await client
+        .getUrl(Uri.parse('https://wenwenai.cn/pro/cards.json'))
+        .timeout(const Duration(seconds: 4));
+    req.headers.set(HttpHeaders.acceptHeader, 'application/json');
+    final resp = await req.close().timeout(const Duration(seconds: 4));
+    if (resp.statusCode == 200) {
+      final body = await resp.transform(utf8.decoder).join().timeout(const Duration(seconds: 4));
+      final decoded = jsonDecode(body);
+      final rawList = decoded is Map ? decoded['cards'] : decoded;
+      if (rawList is List) {
+        final remote = [for (final item in rawList) ?WenWenWorkflowCard.tryParse(item)];
+        if (remote.isNotEmpty) return remote;
+      }
+    }
+  } catch (_) {
+    // 官网未放置 cards.json 或离线时静默使用内置精选库
+  } finally {
+    client.close(force: true);
+  }
+  return builtInWenWenWorkflows;
+});
+
+/// 打开单个微应用卡片的可视化参数配置抽屉。
+Future<void> showWenWenWorkflowSheet(
+  BuildContext context,
+  WidgetRef ref,
+  WenWenWorkflowCard card,
+) {
+  HapticFeedback.selectionClick();
+  return showAppSheet<void>(
+    context,
+    isScrollControlled: true,
+    builder: (sheetCtx) => _WorkflowConfigSheet(card: card, parentRef: ref),
+  );
+}
+
+class _WorkflowConfigSheet extends StatefulWidget {
+  const _WorkflowConfigSheet({
+    required this.card,
+    required this.parentRef,
+  });
+
+  final WenWenWorkflowCard card;
+  final WidgetRef parentRef;
+
+  @override
+  State<_WorkflowConfigSheet> createState() => _WorkflowConfigSheetState();
+}
+
+class _WorkflowConfigSheetState extends State<_WorkflowConfigSheet> {
+  late final Map<String, String> _choices = {
+    for (final f in widget.card.fields)
+      if (f.options.isNotEmpty) f.id: f.defaultValue,
+  };
+  late final Map<String, TextEditingController> _controllers = {
+    for (final f in widget.card.fields)
+      if (f.options.isEmpty) f.id: TextEditingController(text: f.defaultValue),
+  };
+
+  @override
+  void dispose() {
+    for (final c in _controllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _launch() {
+    final values = <String, String>{
+      ..._choices,
+      for (final entry in _controllers.entries) entry.key: entry.value.text,
+    };
+    final prompt = widget.card.buildPrompt(values);
+    Navigator.of(context).pop();
+    composeInWenWenChat(
+      widget.parentRef,
+      prompt,
+      note: '已装填「${widget.card.title}」指令，确认无误即可发送',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final dsh = DshColors.of(context);
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetTitleBar(widget.card.title),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      widget.card.subtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                    ),
+                    const SizedBox(height: 16),
+                    for (final field in widget.card.fields) ...[
+                      Text(
+                        field.label,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: scheme.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      if (field.options.isNotEmpty)
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final opt in field.options)
+                              CapsuleChoiceChip(
+                                label: opt,
+                                selected: _choices[field.id] == opt,
+                                onSelected: () {
+                                  HapticFeedback.selectionClick();
+                                  setState(() => _choices[field.id] = opt);
+                                },
+                              ),
+                          ],
+                        )
+                      else
+                        TextField(
+                          controller: _controllers[field.id],
+                          minLines: field.multiline ? 3 : 1,
+                          maxLines: field.multiline ? 5 : 2,
+                          decoration: InputDecoration(
+                            hintText: field.hint,
+                            filled: true,
+                            fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                            border: OutlineInputBorder(
+                              borderRadius: AppShape.radiusMd,
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 16),
+                    ],
+                    const SizedBox(height: 4),
+                    FilledButton.icon(
+                      onPressed: _launch,
+                      icon: const Icon(AppIcons.running, size: 18),
+                      label: const Text('装填至问问机甲开跑'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 问问百宝箱全屏工坊页。
+class WenWenTreasureBoxPage extends ConsumerStatefulWidget {
+  const WenWenTreasureBoxPage({super.key});
+
+  @override
+  ConsumerState<WenWenTreasureBoxPage> createState() => _WenWenTreasureBoxPageState();
+}
+
+class _WenWenTreasureBoxPageState extends ConsumerState<WenWenTreasureBoxPage> {
+  String _selectedCategory = '全部';
+
+  @override
+  Widget build(BuildContext context) {
+    final asyncCards = ref.watch(wenwenWorkflowsProvider);
+    final cards = asyncCards.value ?? builtInWenWenWorkflows;
+    final categories = <String>{'全部', for (final c in cards) c.category}.toList();
+    final filtered = _selectedCategory == '全部'
+        ? cards
+        : [for (final c in cards) if (c.category == _selectedCategory) c];
+
+    return AppPage.list(
+      title: '问问百宝箱',
+      subtitle: const Text('点选场景微应用，填两项参数即刻驱动容器与控屏'),
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Row(
+            children: [
+              for (final (i, cat) in categories.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                CapsuleChoiceChip(
+                  label: cat,
+                  selected: _selectedCategory == cat,
+                  onSelected: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedCategory = cat);
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+        TileGrid(
+          children: [
+            for (final card in filtered)
+              FeatureCard(
+                icon: card.icon,
+                tint: card.tint,
+                badge: card.badge ?? card.category,
+                title: card.title,
+                subtitle: card.subtitle,
+                onTap: () => unawaited(showWenWenWorkflowSheet(context, ref, card)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// 嵌入在「控屏与技能」顶部的问问百宝箱精选入口横幅。
+class WenWenTreasureBanner extends ConsumerWidget {
+  const WenWenTreasureBanner({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final dsh = DshColors.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final rim = dark
+        ? Colors.white.withValues(alpha: 0.10)
+        : scheme.onSurface.withValues(alpha: 0.08);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Pressable(
+        child: GlassSurface(
+          tier: GlassTier.card,
+          borderRadius: AppShape.radiusLg,
+          child: Material(
+            type: MaterialType.transparency,
+            shape: RoundedSuperellipseBorder(
+              borderRadius: AppShape.radiusLg,
+              side: BorderSide(color: rim, width: 0.5),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const WenWenTreasureBoxPage()),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+                child: Row(
+                  children: [
+                    const SettingsIcon(AppIcons.featured, tint: 1),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                '问问百宝箱 · 场景工作流工坊',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              DecoratedBox(
+                                decoration: ShapeDecoration(
+                                  color: scheme.primary.withValues(alpha: dark ? 0.22 : 0.10),
+                                  shape: const StadiumBorder(),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  child: Text(
+                                    '10+ 微应用',
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      fontSize: 10.5,
+                                      color: scheme.primary,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '告别手写复杂提示词，可视化点选参数一键驱动控屏与脚本',
+                            style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

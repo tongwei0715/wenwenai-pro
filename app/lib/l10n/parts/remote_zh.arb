@@ -38,7 +38,7 @@
   "remoteErrHostNotInAccount": "账号下找不到这台主机",
   "remoteHostFallback": "这台主机",
   "remoteErrHostOffline": "主机现在不在线",
-  "remoteErrHostRemoved": "{name}已不在你的 DSH Remote 账号下",
+  "remoteErrHostRemoved": "{name}已不在你的 问问远控 账号下",
   "@remoteErrHostRemoved": {
     "placeholders": {
       "name": {
@@ -46,12 +46,12 @@
       }
     }
   },
-  "remoteErrRelaySignInExpired": "DSH Remote 登录已失效",
+  "remoteErrRelaySignInExpired": "问问远控 登录已失效",
   "remoteErrIdentityKeyChanged": "主机身份密钥和上次不一致",
   "remoteErrIdentityUnconfirmed": "还没有确认主机身份指纹",
   "remoteErrConnectionReplaced": "远程连接已被替换",
   "remoteErrHostRejected": "主机拒绝了连接",
-  "remoteErrHostNotOwned": "主机不在你的 DSH Remote 账号下",
+  "remoteErrHostNotOwned": "主机不在你的 问问远控 账号下",
   "remoteErrUpdateNeeded": "版本不匹配，请更新 问问Ai Pro 和主机上的远程插件",
   "remoteErrVersionIncompatible": "主机上的 问问Ai Pro 或远程插件需要更新",
   "remoteErrSignInTimeout": "登录超时",
@@ -577,10 +577,10 @@
       }
     }
   },
-  "remoteRelaySwitchWarning": "DSH Remote 一次只连一台主机，切换会断开上一台",
+  "remoteRelaySwitchWarning": "问问远控 一次只连一台主机，切换会断开上一台",
   "remoteConnectComputer": "连接电脑或服务器",
   "remoteManageHosts": "管理远程主机",
-  "remoteConnectionMethods": "通过 SSH 或 DSH Remote",
+  "remoteConnectionMethods": "通过 SSH 或 问问远控",
   "remoteRelayLoginRequired": "填写服务器地址、邮箱和密码",
   "remoteErrSignIn": "没能登录",
   "remoteSelfHostedServer": "自建服务器",
@@ -589,7 +589,7 @@
   "remoteServerAddress": "服务器地址",
   "remoteEmail": "邮箱",
   "remotePassword": "密码",
-  "remoteRestoreServer": "改回默认服务器 dsh.r2049.cn",
+  "remoteRestoreServer": "改回默认中继节点",
   "remoteConsole": "远程控制台",
   "remoteHostsIntro": "在手机上接着用电脑或服务器上的 问问Ai Pro",
   "remoteSshHosts": "SSH 主机",
@@ -597,7 +597,7 @@
   "remoteAddSshHost": "添加 SSH 主机",
   "remoteSshDirect": "不经过第三方服务器",
   "remoteWebConsole": "网页版远程控制台",
-  "remoteWebConsoleProvider": "dsh.r2049.cn · 第三方页面",
+  "remoteWebConsoleProvider": "云端中继服务 · 第三方页面",
   "remoteActiveHost": "正在使用「{name}」",
   "@remoteActiveHost": {
     "placeholders": {
@@ -654,9 +654,9 @@
   "remoteErrHostsRetry": "没能获取主机列表 · 轻点重试",
   "remoteNoHosts": "还没有主机",
   "remoteRelaySetupHelp": "在主机的 问问Ai Pro 里装好远程插件并登录",
-  "remoteRelaySignOutTitle": "退出 DSH Remote？",
+  "remoteRelaySignOutTitle": "退出 问问远控？",
   "remoteRelaySignOutBody": "这台手机会从账号中移除。主机上的 问问Ai Pro 和对话不受影响，随时可以重新登录。",
-  "remoteRelaySignInTitle": "登录 DSH Remote",
+  "remoteRelaySignInTitle": "登录 问问远控",
   "remoteRelaySignInHelp": "无需配置网络，连接端到端加密",
   "remoteBrowserSignIn": "在浏览器中登录",
   "remoteSignInWithProvider": "使用 {provider} 登录",
@@ -1073,6 +1073,6 @@
   "remoteNetworkIceProtocol": "ICE 协议",
   "remoteCompactHistory": "精简历史",
   "remoteErrHistoryModeChanged": "主机已不支持精简历史，请切换到其他主机后再连回来，或重启 App，重新加载历史",
-  "remoteCompactHistoryHint": "支持的 DSH Remote 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。",
+  "remoteCompactHistoryHint": "支持的 问问远控 主机会精简历史工具详情，实时回复和审批不变。切换主机或重启 App 后生效；旧主机仍传输完整历史。",
   "searchKwRemoteCompactHistory": "精简 简洁 历史 工具 传输 流量 远程 compact slim lite"
 }
