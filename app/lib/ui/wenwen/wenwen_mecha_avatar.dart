@@ -117,7 +117,8 @@ class _WenWenMechaAvatarState extends ConsumerState<WenWenMechaAvatar>
 
   @override
   Widget build(BuildContext context) {
-    final resolved = widget.variant ?? ref.watch(effectiveMechaVariantProvider);
+    final WenWenMechaVariant resolved =
+        widget.variant ?? ref.watch<WenWenMechaVariant>(effectiveMechaVariantProvider);
     return ExcludeSemantics(
       child: SizedBox(
         width: widget.size,
