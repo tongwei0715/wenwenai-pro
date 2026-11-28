@@ -155,10 +155,10 @@ class WenWenEmptyDeck extends StatelessWidget {
                         spacing: 10,
                         runSpacing: 10,
                         children: [
-                          for (final (idx, s) in suggestions.take(4).indexed)
+                          for (final s in suggestions.take(4))
                             _GeminiSuggestionChip(
-                              icon: _iconForIndex(idx),
-                              label: s.title,
+                              icon: s.icon,
+                              label: s.label,
                               fill: pillFill,
                               enabled: connected,
                               onTap: () {
@@ -249,13 +249,6 @@ class WenWenEmptyDeck extends StatelessWidget {
       ),
     );
   }
-
-  static IconData _iconForIndex(int index) => switch (index % 4) {
-    0 => AppIcons.write,
-    1 => AppIcons.webSearch,
-    2 => AppIcons.code,
-    _ => AppIcons.todo,
-  };
 }
 
 class _GeminiSuggestionChip extends StatelessWidget {
