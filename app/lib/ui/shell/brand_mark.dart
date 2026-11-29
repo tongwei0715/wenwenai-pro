@@ -1,10 +1,8 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-import 'brand_glyph.g.dart';
 
 /// 问问Ai (wenwenai.cn) 方案 C 品牌图标组件（一问一答·对称叙事版，1:1 比例）。
 class BrandMark extends StatelessWidget {

@@ -1,14 +1,11 @@
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../state/connection_state.dart';
 import '../../state/providers_state.dart';
-import '../../state/read_list_cache.dart';
 import '../../state/read_list_identity.dart';
 import '../common/brief_notice.dart';
 import '../common/pressable.dart';
@@ -22,14 +19,12 @@ class _ProviderPreset {
     required this.badge,
     required this.name,
     required this.baseUrl,
-    this.api = ProviderApi.openaiCompletions,
     this.featured = false,
   });
 
   final String badge;
   final String name;
   final String baseUrl;
-  final ProviderApi api;
   final bool featured;
 }
 
@@ -74,7 +69,7 @@ class WenWenProviderGuideCard extends ConsumerWidget {
           builder: (_) => ProviderFormPage(
             presetName: preset.name,
             presetBaseUrl: preset.baseUrl,
-            presetApi: preset.api,
+            presetApi: ProviderApi.openaiCompletions,
           ),
         ),
       );

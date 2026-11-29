@@ -18,45 +18,20 @@ import 'widgets/whale_tail.dart';
 class ChatSuggestion {
   const ChatSuggestion(this.icon, String label, String prompt, {this._detail, this.tint = SuggestionTint.blue})
     : _label = label,
-      _prompt = prompt,
-      _defaultIndex = null;
-
-  const ChatSuggestion._default(this.icon, this._defaultIndex, this.tint) : _label = null, _prompt = null, _detail = null;
+      _prompt = prompt;
 
   final IconData icon;
   final SuggestionTint tint;
-  final String? _label;
-  final String? _prompt;
+  final String _label;
+  final String _prompt;
   final String? _detail;
-  final int? _defaultIndex;
 
-  String get label =>
-      _label ??
-      switch (_defaultIndex) {
-        0 => appL10n.viewSuggestWorkspace,
-        1 => appL10n.viewSuggestWordCount,
-        2 => appL10n.viewSuggestNode,
-        _ => appL10n.viewSuggestGit,
-      };
+  String get label => _label;
 
   /// One line under the title: what the suggestion will do.
-  String? get detail => _defaultIndex == null
-      ? _detail
-      : switch (_defaultIndex) {
-          0 => appL10n.viewSuggestWorkspaceHint,
-          1 => appL10n.viewSuggestWordCountHint,
-          2 => appL10n.viewSuggestNodeHint,
-          _ => appL10n.viewSuggestGitHint,
-        };
+  String? get detail => _detail;
 
-  String get prompt =>
-      _prompt ??
-      switch (_defaultIndex) {
-        0 => appL10n.viewSuggestWorkspacePrompt,
-        1 => appL10n.viewSuggestWordCountPrompt,
-        2 => appL10n.viewSuggestNodePrompt,
-        _ => appL10n.viewSuggestGitPrompt,
-      };
+  String get prompt => _prompt;
 }
 
 const defaultSuggestions = <ChatSuggestion>[
@@ -264,7 +239,7 @@ class ChatEmptyState extends StatelessWidget {
         onSuggestion: onSuggestion,
         suggestions: suggestions,
         tips: tips ?? defaultTips(),
-        now: now,
+        now: now ?? chatClock(),
         workspace: workspace,
         onWorkspace: onWorkspace,
         options: options,

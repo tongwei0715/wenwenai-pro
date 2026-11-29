@@ -59,7 +59,7 @@ class WenWenEmptyDeck extends StatelessWidget {
 
     final retry = connected ? null : onReconnect;
     final idleAction = connected || retry != null ? null : idle;
-    final greeting = greetingFor(now ?? chatClock());
+    final greeting = greetingFor(now ?? DateTime.now());
 
     final String secondLine = connected
         ? '今天想让我帮你做点什么？'

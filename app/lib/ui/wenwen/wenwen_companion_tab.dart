@@ -8,7 +8,6 @@ import '../bots/bots_page.dart';
 import '../common/feature_tile.dart';
 import '../common/list_page_row.dart';
 import '../common/pressable.dart';
-import '../common/segmented_pill.dart';
 import '../common/status_dot.dart';
 import '../common/tile_grid.dart';
 import '../companion/companion_page.dart';
