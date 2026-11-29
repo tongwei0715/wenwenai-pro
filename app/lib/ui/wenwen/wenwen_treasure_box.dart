@@ -92,6 +92,9 @@ class WenWenWorkflowCard {
         'todo' => AppIcons.todo,
         'write' => AppIcons.write,
         'shield' => AppIcons.permissions,
+        'contract' => AppIcons.verified,
+        'document' => AppIcons.document,
+        'design' => AppIcons.theme,
         'travel' => AppIcons.travel,
         'chart' => AppIcons.chart,
         _ => AppIcons.featured,
@@ -130,8 +133,120 @@ class WenWenWorkflowCard {
   }
 }
 
-/// 内置 10 款高频旗舰场景微应用卡片。
+/// 内置 12 款高频旗舰场景微应用卡片（前 3 款为专业技能/设计系统旗舰卡）。
 const builtInWenWenWorkflows = <WenWenWorkflowCard>[
+  WenWenWorkflowCard(
+    id: 'contract-shield',
+    category: '专业法务',
+    title: '合同审核 Pro',
+    subtitle: '七步专业审核 · 8 维风险评分 · 直接可替换的修订条款',
+    iconName: 'contract',
+    tint: 5,
+    badge: '专业技能',
+    fields: [
+      WenWenWorkflowField(
+        id: 'stance',
+        label: '审查立场',
+        options: ['甲方/采购方', '乙方/服务方', '中立第三方', '个人维权/租房劳务'],
+        defaultValue: '乙方/服务方',
+      ),
+      WenWenWorkflowField(
+        id: 'contractType',
+        label: '合同类型',
+        options: ['采购/销售', '技术开发/SaaS', '劳务/雇佣', '租赁/合作', '通用商事'],
+        defaultValue: '通用商事',
+      ),
+      WenWenWorkflowField(
+        id: 'rigor',
+        label: '审查尺度',
+        options: ['强力护盘', '商业平衡', '快速排雷'],
+        defaultValue: '商业平衡',
+      ),
+      WenWenWorkflowField(
+        id: 'focus',
+        label: '重点关注与背景说明',
+        hint: '例如：违约金上限、知识产权归属、结款周期；也可留空，进入对话后直接发送合同文件',
+        multiline: true,
+      ),
+    ],
+    promptTemplate:
+        '请先读取并严格遵循 `\$DSH_HOME/skills/contract-review-pro/SKILL.md`，按「合同审核 Pro」的完整七步专业审核执行：立场确认 → 框架审阅 → 通用+专项门禁 → 8 维风险评分 → 可直接替换的修订条款与汇总报告。\n\n审查立场：{{stance}}\n合同类型：{{contractType}}\n审查尺度：{{rigor}}\n重点关注与背景：{{focus}}\n\n请按该 SKILL 的模板逐条输出：风险点、风险等级、修订条款与最终建议。',
+  ),
+  WenWenWorkflowCard(
+    id: 'official-document-pro',
+    category: '效率办公',
+    title: '公文写作与润色',
+    subtitle: '规范文种模板 · 去 AI 味 · 质量评分 Rubric 把关',
+    iconName: 'document',
+    tint: 3,
+    badge: '专业技能',
+    fields: [
+      WenWenWorkflowField(
+        id: 'docType',
+        label: '公文文种',
+        options: ['通知', '请示', '报告', '函', '会议纪要', '领导讲话稿', '工作总结'],
+        defaultValue: '通知',
+      ),
+      WenWenWorkflowField(
+        id: 'mode',
+        label: '任务模式',
+        options: ['从零规范起草', '深度润色 + 去 AI 味', '公文格式与措辞体检'],
+        defaultValue: '从零规范起草',
+      ),
+      WenWenWorkflowField(
+        id: 'style',
+        label: '行文风格',
+        options: ['庄重权威', '务实精炼', '向上汇报'],
+        defaultValue: '庄重权威',
+      ),
+      WenWenWorkflowField(
+        id: 'content',
+        label: '核心事实要点或待润色草稿',
+        hint: '例如：关于开展 XX 工作的通知要点 / 直接粘贴待润色草稿',
+        multiline: true,
+      ),
+    ],
+    promptTemplate:
+        '请先读取并严格遵循 `\$DSH_HOME/skills/official-document/SKILL.md`，按其结构模板、去 AI 味（anti-AI + humanizer）与质量评分 Rubric 产出终稿。\n\n公文文种：{{docType}}\n任务模式：{{mode}}\n行文风格：{{style}}\n核心事实要点或待润色草稿：\n{{content}}\n\n请输出格式规范、措辞得体、无 AI 味的高质量公文终稿。',
+  ),
+  WenWenWorkflowCard(
+    id: 'web-design-studio',
+    category: '创意设计',
+    title: '网页与 UI 设计工坊',
+    subtitle: '六套顶尖设计系统 Token · 反 AI 廉价感红线',
+    iconName: 'design',
+    tint: 6,
+    badge: '设计系统',
+    fields: [
+      WenWenWorkflowField(
+        id: 'genre',
+        label: '视觉设计流派',
+        options: [
+          'Linear 暗黑极简',
+          'Stripe 精致商务',
+          'Vercel 锋利黑白',
+          'Apple 留白叙事',
+          'Notion 温润文档',
+          'Editorial 杂志编辑风',
+        ],
+        defaultValue: 'Linear 暗黑极简',
+      ),
+      WenWenWorkflowField(
+        id: 'form',
+        label: '交付形态',
+        options: ['单文件响应式 HTML', 'SaaS 官网落地页', '移动端卡片/海报', '数据仪表盘'],
+        defaultValue: '单文件响应式 HTML',
+      ),
+      WenWenWorkflowField(
+        id: 'brief',
+        label: '页面主题与核心内容',
+        hint: '例如：为「星河 SaaS」做一个官网落地页，主推自动化数据分析',
+        multiline: true,
+      ),
+    ],
+    promptTemplate:
+        '请先读取 `\$DSH_HOME/skills/web-design-studio/SKILL.md`，并加载所选流派的对应规范文档，严格按该设计系统的 Token 产出高审美代码。\n\n视觉设计流派：{{genre}}\n交付形态：{{form}}\n页面主题与核心内容：\n{{brief}}\n\n请输出一个自包含的响应式 HTML（内联 CSS，含排版层级、精准色值、留白节奏、明暗适配与微交互），并规避 AI 紫蓝渐变廉价感。',
+  ),
   WenWenWorkflowCard(
     id: 'cross-app-price',
     category: '手机跑腿',
@@ -321,30 +436,6 @@ const builtInWenWenWorkflows = <WenWenWorkflowCard>[
     ],
     promptTemplate:
         '请在本机工作区使用 Python 完成「{{goal}}」（具体指标要求：{{note}}）。请直接运行脚本验证无报错，展示关键统计结论并将生成的结果文件或图表呈现给我。',
-  ),
-  WenWenWorkflowCard(
-    id: 'contract-shield',
-    category: '生活管家',
-    title: '合同排雷与高情商谈判',
-    subtitle: '逐条揪出隐形霸王条款，给出有利修改措辞',
-    iconName: 'shield',
-    tint: 5,
-    fields: [
-      WenWenWorkflowField(
-        id: 'role',
-        label: '我的立场',
-        options: ['我是签约个人/乙方（防坑维权）', '我是采购方/甲方（控风险保交付）', '房屋租赁签约审查'],
-        defaultValue: '我是签约个人/乙方（防坑维权）',
-      ),
-      WenWenWorkflowField(
-        id: 'focus',
-        label: '重点关注',
-        hint: '例如：违约金上限、知识产权归属、结款周期',
-        defaultValue: '付款节点、违约责任与解约条件',
-      ),
-    ],
-    promptTemplate:
-        '我将发给你一份合同或协议文本。请站在「{{role}}」立场（重点关注：{{focus}}），逐条排查潜藏的不对等风险条款，标注风险等级（高/中/低），并直接给出可直接复制替换的修改后条款话术。',
   ),
   WenWenWorkflowCard(
     id: 'smart-itinerary',
@@ -662,7 +753,7 @@ class WenWenTreasureBanner extends ConsumerWidget {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                   child: Text(
-                                    '10+ 微应用',
+                                    '${builtInWenWenWorkflows.length} 款微应用',
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       fontSize: 10.5,
                                       color: scheme.primary,

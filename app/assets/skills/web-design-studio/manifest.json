@@ -1,0 +1,12 @@
+{
+  "name": "web-design-studio",
+  "files": {
+    "SKILL.md": "SKILL.md",
+    "style_linear.md": "styles/style_linear.md",
+    "style_stripe.md": "styles/style_stripe.md",
+    "style_vercel.md": "styles/style_vercel.md",
+    "style_apple.md": "styles/style_apple.md",
+    "style_notion.md": "styles/style_notion.md",
+    "style_editorial.md": "styles/style_editorial.md"
+  }
+}

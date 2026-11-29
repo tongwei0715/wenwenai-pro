@@ -1,0 +1,10 @@
+{
+  "name": "official-document",
+  "files": {
+    "SKILL.md": "SKILL.md",
+    "README.md": "README.md",
+    "LICENSE": "LICENSE",
+    "examples.md": "examples.md",
+    "tests.md": "tests.md"
+  }
+}

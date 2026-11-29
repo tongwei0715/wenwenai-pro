@@ -56,6 +56,20 @@ const companionAdaptSkillName = 'companion-adapt';
 /// can run them on the host.
 const petThemeSkillName = 'pet-theme';
 
+/// The sixth: professional contract review (7-step workflow, gates, risk
+/// scoring, Track Changes + HTML report). Ships flat under
+/// assets/skills/contract-review-pro/ with a manifest.json mapping each file
+/// into the skill folder.
+const contractReviewSkillName = 'contract-review-pro';
+
+/// The seventh: Chinese official-document drafting, revision and
+/// anti-AI/humanizer pass. Ships flat under assets/skills/official-document/.
+const officialDocumentSkillName = 'official-document';
+
+/// The eighth: web & UI design studio powered by curated DESIGN.md style tokens.
+/// Ships flat under assets/skills/web-design-studio/.
+const webDesignStudioSkillName = 'web-design-studio';
+
 /// The managed line inside SKILL.md's front matter.
 const uiSkillManagedMarker = '# dsh-go:managed';
 
@@ -182,6 +196,9 @@ final extraSkillLoadersProvider = Provider<List<UiSkillBundleLoader>>((ref) {
     () => loadUiSkillBundle(null, supportSkillName),
     () => loadUiSkillBundle(null, companionAdaptSkillName),
     () => loadUiSkillBundle(null, petThemeSkillName),
+    () => loadUiSkillBundle(null, contractReviewSkillName),
+    () => loadUiSkillBundle(null, officialDocumentSkillName),
+    () => loadUiSkillBundle(null, webDesignStudioSkillName),
   ];
 });
 
