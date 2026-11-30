@@ -28,6 +28,7 @@ import 'pet_sprite.dart';
 
 /// Names for the picker before a pack has loaded (and for 不显示).
 Map<String, String> get petNames => {
+  'wenwen-muse': 'Muse 绒绒',
   'wenwen-mecha': '钛金电光机甲',
   'wenwen-markw': '赤金战甲 Mark-W',
   'deepy-whale': appL10n.botsPetDeepy,
