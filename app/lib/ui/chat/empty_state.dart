@@ -8,11 +8,11 @@ import '../../l10n/l10n.dart';
 import '../../pets/pet_signals.dart' show petTakesWhaleProvider;
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
+import '../shell/brand_mark.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../wenwen/wenwen_empty_deck.dart';
 import 'empty_actions.dart';
-import 'widgets/whale_tail.dart';
 
 /// 一条建议:一枚带色底的线性小图标 + 标题 + 一行说明,点了把 [prompt] 填进输入条。
 class ChatSuggestion {
@@ -442,7 +442,7 @@ class ChatEmptyState extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all((compact ? 8 : 10) * scale),
-        child: WhaleTail(still: true, height: (compact ? 20 : 26) * scale, color: scheme.primary),
+        child: BrandMark(size: (compact ? 20 : 26) * scale),
       ),
     );
     final glyph = emptySpec.heroGlyph;
@@ -450,11 +450,7 @@ class ChatEmptyState extends StatelessWidget {
     TextStyle glyphStyle(double size, Color color) =>
         theme.textTheme.displaySmall!.copyWith(fontSize: size * scale, height: 1.1, color: color);
     return switch (emptySpec.heroStyle) {
-      ThemeHeroStyle.whale => const WhaleTail(
-                        still: true,
-                        height: 68,
-        color: Color(0xFFFFFFFF),
-      ),
+      ThemeHeroStyle.whale => BrandMark(size: 68),
       ThemeHeroStyle.glyph when glyph != null => Text(glyph, style: glyphStyle(compact ? 32 : 40, scheme.primary)),
       ThemeHeroStyle.seal when glyph != null => Transform.rotate(
         angle: -4 * math.pi / 180,
