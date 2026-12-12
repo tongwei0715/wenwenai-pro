@@ -76,6 +76,7 @@ jobs:
             -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/ || true
           mkdir -p runtime/out-tawcroot/jniLibs/arm64-v8a
           cp -f runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtawcroot.so runtime/out-tawcroot/jniLibs/arm64-v8a/ 2>/dev/null || true
+          echo '{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}' > runtime/out-tawcroot/manifest.json
           rm -rf /tmp/upstream_apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
