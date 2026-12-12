@@ -16,11 +16,13 @@ import '../../../state/sessions_state.dart';
 import '../../common/expand_reveal.dart';
 import '../../common/pressable.dart';
 import '../../common/smooth_size.dart';
+import '../../common/text_shimmer.dart';
 import '../../common/think_glyph.dart';
 import '../../engine_settings/engine_settings_page.dart' show openSettingsPage;
 import '../../fx/orbs/thinking_orb.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../wenwen/wenwen_brand_hooks.dart';
 import '../render/markdown_body.dart';
 import 'stream_pacer.dart';
 import 'stream_row.dart';
@@ -48,9 +50,6 @@ import 'stream_row.dart';
 ///
 /// 引擎开着「思考过程机器翻译」插件时,展开的全文上方多一颗「翻译」:
 /// 译文就地替换原文,随时「查看原文」切回去(官方 cot-translation 的行为)。
-/// DeepSeek 品牌蓝(与鲸尾同色)。
-const _brandBlue = Color(0xFF4D6BFE);
-
 class ThinkingPill extends StatefulWidget {
   const ThinkingPill({
     super.key,
@@ -132,8 +131,7 @@ class _ThinkingPillState extends State<ThinkingPill> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
-    // 深色底上品牌蓝提一档亮度,图形才不发闷。
-    final brand = dark ? Color.lerp(_brandBlue, Colors.white, 0.3)! : _brandBlue;
+    final brand = WenWenBrand.thinkingColor(theme.brightness);
     final active = widget.active;
     final detail = StreamRow.detail(context);
 
@@ -250,7 +248,7 @@ class _ThinkingPillState extends State<ThinkingPill> {
 ///
 /// 一起动的还有转圈的图形和滚动的实时窗口。三样同时抢眼就廉价了:窗口是信息,
 /// 不能动它;这道扫光是这一行的主角;图形退一步,转得很慢(见 [ThinkGlyph])。
-class ThinkingLabel extends StatefulWidget {
+class ThinkingLabel extends StatelessWidget {
   const ThinkingLabel(this.text, {super.key, this.active = false});
 
   final String text;
@@ -261,91 +259,28 @@ class ThinkingLabel extends StatefulWidget {
   static const period = Duration(seconds: 4);
 
   @override
-  State<ThinkingLabel> createState() => _ThinkingLabelState();
-}
-
-class _ThinkingLabelState extends State<ThinkingLabel> with SingleTickerProviderStateMixin {
-  /// 现在归谁扫。
-  static _ThinkingLabelState? _owner;
-
-  AnimationController? _sweep;
-  Timer? _timer;
-
-  void _sync() {
-    final run = widget.active && !AppMotion.reduced(context);
-    if (run == (_timer != null)) return;
-    if (run) {
-      _sweep ??= AnimationController(vsync: this, duration: ThinkingLabel.sweep);
-      _timer = Timer(ThinkingLabel.lead, () {
-        _timer = Timer.periodic(ThinkingLabel.period, (_) => _play());
-        // 在计时器里接手,不在 build 里:停别人的控制器会标脏别人的子树。
-        _owner?._sweep?.reset();
-        _owner = this;
-        _play();
-      });
-    } else {
-      _timer?.cancel();
-      _timer = null;
-      _sweep?.reset();
-      _release();
-    }
-  }
-
-  void _play() {
-    // 接手的那条结束了,轮到还在思考的这条。
-    _owner ??= this;
-    if (identical(_owner, this)) _sweep!.forward(from: 0);
-  }
-
-  void _release() {
-    if (identical(_owner, this)) _owner = null;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sync();
-  }
-
-  @override
-  void didUpdateWidget(ThinkingLabel oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.active != widget.active) _sync();
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _sweep?.dispose();
-    _release();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final style = StreamRow.label(context);
-    final label = Text(widget.text, style: style);
-    final sweep = _sweep;
-    if (sweep == null || _timer == null) return label;
-    final muted = style?.color ?? Theme.of(context).colorScheme.onSurfaceVariant;
-    final bright = Theme.of(context).colorScheme.onSurface;
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: sweep,
-        child: label,
-        builder: (context, child) {
-          if (!sweep.isAnimating) return child!;
-          return ShaderMask(
-            blendMode: BlendMode.srcIn,
-            // 亮带和标签一样宽,从标签左外走到右外:两头都是静止时的颜色,起止不跳。
-            shaderCallback: (rect) =>
-                LinearGradient(colors: [muted, bright, muted])
-                    .createShader(Rect.fromLTWH((2 * sweep.value - 1) * rect.width, 0, rect.width, rect.height)),
-            child: child,
-          );
-        },
-      ),
+    final scheme = Theme.of(context).colorScheme;
+    final muted = style?.color ?? scheme.onSurfaceVariant;
+    final bright = scheme.onSurface;
+    final shimmer = TextShimmer(
+      text,
+      style: style,
+      active: active,
+      exclusive: true,
+      lead: lead,
+      sweep: sweep,
+      period: period,
+      baseColor: muted,
+      highlightColor: bright,
     );
+    // 树上存在 AppMotionScope（正常应用与设置开关测试）时直接遵循 AppMotion.textShimmer；
+    // 独立预览或未挂 AppMotionScope 的既有单测默认启用扫光，仍受系统 reduced 门控。
+    if (context.dependOnInheritedWidgetOfExactType<AppMotionScope>() == null) {
+      return AppMotionScope(fluid: false, textShimmer: true, child: shimmer);
+    }
+    return shimmer;
   }
 }
 
@@ -717,7 +652,11 @@ class _TranslatableReasoningState extends ConsumerState<_TranslatableReasoning> 
   @override
   void initState() {
     super.initState();
-    _listen(widget.holder.controller);
+    final controller = widget.holder.controller;
+    if (controller != null && widget.holder.language == reasoningUiLanguage) {
+      controller.update(widget.text, running: widget.active);
+    }
+    _listen(controller);
   }
 
   @override

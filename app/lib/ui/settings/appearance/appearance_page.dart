@@ -11,16 +11,19 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../state/android_features.dart';
 import '../../../state/appearance_state.dart';
 import '../../../state/settings_state.dart';
 import '../../../ui_config/ui_config.dart';
+import '../../../wallpaper/wallpaper_import.dart';
 import '../../common/expand_reveal.dart';
 import '../../common/pressable.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../wenwen/wenwen_skin_switcher.dart';
 import '../settings_widgets.dart';
 import 'app_icon_picker.dart';
 import 'hue_slider.dart';
@@ -89,6 +92,7 @@ class AppearancePage extends ConsumerWidget {
     return AppPage.list(
       title: l10n.pluginsTheme,
       children: [
+        if (includeThemePacks) const WenWenOfficialSkinStrip(),
         SettingsSection(
           title: l10n.hubThemeLightDark,
           children: [SpotAnchor(spot: Spots.darkMode, child: const ThemeModePicker())],
@@ -119,7 +123,7 @@ class AppearancePage extends ConsumerWidget {
         ),
         SettingsSection(
           title: l10n.wallpaperTitle,
-          footer: Text(l10n.wallpaperFooter),
+          footer: Text(WallpaperImport.videosHere ? l10n.wallpaperFooterMedia : l10n.wallpaperFooter),
           children: [SpotAnchor(spot: Spots.wallpaper, child: const WallpaperSection())],
         ),
         if (includeThemePacks)
@@ -270,11 +274,17 @@ class _ModeTile extends StatelessWidget {
       children: [
         AspectRatio(
           aspectRatio: 0.8,
-          child: CustomPaint(
-            foregroundPainter: _RingPainter(
-              color: scheme.primary.withValues(alpha: selected ? 1 : 0),
-              width: ring,
-              radius: AppShape.md + ring + gap,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: selected ? 1.0 : 0.0),
+            duration: AppMotion.of(context, AppMotion.quick),
+            curve: AppMotion.std,
+            builder: (context, ringAlpha, child) => CustomPaint(
+              foregroundPainter: _RingPainter(
+                color: scheme.primary.withValues(alpha: ringAlpha),
+                width: ring,
+                radius: AppShape.md + ring + gap,
+              ),
+              child: child,
             ),
             child: Padding(
               padding: const EdgeInsets.all(room),
@@ -809,7 +819,7 @@ class _WallpaperRow extends ConsumerWidget {
         title: l10n.pluginsFollowWallpaper,
         value: AccentDot(color: seed),
         onTap: () => set(!on),
-        trailing: Switch.adaptive(value: on, onChanged: set),
+        trailing: Switch.adaptive(value: on, onChanged: feelToggle(set)),
       ),
     );
   }

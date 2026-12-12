@@ -102,6 +102,11 @@ abstract final class AppIcons {
   static const save = DshGlyphs.downloadSimple;
   static const preview = DshGlyphs.eye;
 
+  /// An SVG preview's backdrop: light, dark, checkered.
+  static const previewBackdrop = DshGlyphs.circleHalf;
+  static const skipBack = DshGlyphs.arrowCounterClockwise;
+  static const skipForward = DshGlyphs.arrowClockwise;
+
   /// 操作完成的回执:已复制、已保存。
   static const done = DshGlyphs.check;
 
@@ -285,8 +290,10 @@ abstract final class AppIcons {
   static const fileNew = DshGlyphs.filePlus;
   static const diff = DshGlyphs.gitDiff;
 
-  /// 工作区分支的 PR（侧栏信息）；字体里还没有 PR 专用字形，先用分叉。
-  static const pullRequest = DshGlyphs.gitFork;
+  /// 工作区分支的 PR（侧栏信息）：开着、草稿、已关闭用它，靠颜色分；已合并用
+  /// [pullRequestMerged]。
+  static const pullRequest = DshGlyphs.gitPullRequest;
+  static const pullRequestMerged = DshGlyphs.gitMerge;
   static const pdf = DshGlyphs.filePdf;
   static const image = DshGlyphs.image;
   static const videoFile = DshGlyphs.fileVideo;
@@ -404,6 +411,16 @@ abstract final class AppIcons {
 
   /// 「给 dsh-go 点个 star」: the project on GitHub (ui/star/).
   static const starProject = DshGlyphs.star;
+
+  /// 鲸屿: the little cabin a stargazer owns (ui/whale_island/).
+  static const whaleIsland = DshGlyphs.house;
+
+  /// 伙伴小屋's 门廊: neighbors, their companions' visits, her outfit card (ui/companion/social/).
+  static const porch = DshGlyphs.doorOpen;
+  static const porchActive = DshGlyphs.doorOpenFill;
+
+  /// 门廊: the postcards neighbors' companions left.
+  static const postcards = DshGlyphs.envelopeOpen;
   static const important = DshGlyphs.sealWarning;
   static const theme = DshGlyphs.palette;
   static const textSize = DshGlyphs.textAa;
@@ -417,6 +434,12 @@ abstract final class AppIcons {
 
   /// 设置 › 宠物.
   static const pet = DshGlyphs.smiley;
+
+  /// 精简模式's 伙伴小屋 (the mode keeps [pet]).
+  static const companionRoom = DshGlyphs.heart;
+
+  /// 精简模式: what is put away, swept aside.
+  static const slimMode = DshGlyphs.broom;
 
   /// 模式 › 酒馆 (role play).
   static const tavern = DshGlyphs.bookOpen;
@@ -480,7 +503,6 @@ abstract final class AppIcons {
   static const team = DshGlyphs.usersThree;
   static const conversations = DshGlyphs.chats;
   static const chat = DshGlyphs.chatCircle;
-  static const tabChatActive = DshGlyphs.chatCircleFill;
   static const announcement = DshGlyphs.megaphone;
   static const nameTag = DshGlyphs.identificationBadge;
   static const botRole = DshGlyphs.briefcase;

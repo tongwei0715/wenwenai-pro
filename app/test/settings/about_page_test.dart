@@ -1,16 +1,23 @@
-import 'dart:ui' show SemanticsAction;
+import 'dart:async';
 
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/state/easter_egg_state.dart';
 import 'package:dsh_app/state/star_prompt.dart';
 import 'package:dsh_app/state/update_state.dart';
 import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';
+import 'package:dsh_app/ui/settings/stargazer_plaque.dart' show WhaleIslandSettingsBanner;
+import 'package:dsh_app/ui/star/star_prompt_dialog.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
+import 'package:dsh_app/ui/whale_island/whale_island_stage_sheet.dart';
 import 'package:dsh_app/update/version.dart';
+import 'package:dsh_app/whale_island/whale_island_client.dart';
+import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
 
@@ -29,18 +36,13 @@ class _StarStore implements StarPromptStore {
   Future<void> write(StarPromptRecord record) async => writes.add(record);
 }
 
-const _profiles = [
-  ('about-author-bilibili', 'https://b23.tv/9WBns6Y'),
-  ('about-author-x', 'https://x.com/cccch1mneyyyy'),
-  ('about-author-github', 'https://github.com/ccch1mneyyy'),
-];
-
 void main() {
   late List<Uri> opened;
   late _StarStore store;
   late Future<bool> Function(Uri) opener;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     opened = [];
     store = _StarStore();
     opener = (uri) async {
@@ -87,108 +89,179 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> tap(WidgetTester tester, String key) async {
-    final row = find.byKey(ValueKey(key));
-    await tester.ensureVisible(row);
-    await tester.pumpAndSettle();
-    await tester.tap(row);
-    await tester.pumpAndSettle();
-  }
-
   for (final locale in AppLocale.supported) {
     for (final brightness in Brightness.values) {
-      testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
+      testWidgets('WenWenAi Pro AboutPage fits 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
-        final english = locale == AppLocale.en;
-        expect(find.text(english ? 'Original author of DSH Go' : 'DSH Go 原作者'), findsOneWidget);
-        expect(find.text('ccch1mneyyy'), findsOneWidget);
-        expect(find.text('ccchimneyyy'), findsOneWidget);
-        expect(find.text('@cccch1mneyyyy'), findsOneWidget);
-        expect(find.text('@ccch1mneyyy'), findsOneWidget);
         expect(find.text('1.0.2 (42)'), findsOneWidget);
-        expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
-        expect(find.text(english ? 'Bilibili profile' : 'B站主页'), findsOneWidget);
-        expect(find.text(english ? 'X profile' : 'X 主页'), findsOneWidget);
-        expect(find.text(english ? 'GitHub profile' : 'GitHub 主页'), findsOneWidget);
-
-        for (final (key, _) in _profiles) {
-          final row = find.byKey(ValueKey(key));
-          await tester.ensureVisible(row);
-          await tester.pumpAndSettle();
-          expect(tester.getSize(row).height, greaterThanOrEqualTo(64));
-          expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
-          expect(tester.takeException(), isNull, reason: 'No overflow at $key');
-        }
-        final disclaimer = find.text(
-          english ? 'Built on DeepSeek Harness · Unofficial DeepSeek app' : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
-        );
-        await tester.ensureVisible(disclaimer);
+        expect(find.text('https://wenwenai.cn'), findsOneWidget);
+        final row = find.byKey(const ValueKey('about-official-website'));
+        await tester.ensureVisible(row);
         await tester.pumpAndSettle();
-        expect(disclaimer.hitTestable(), findsOneWidget);
+        expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
         expect(tester.takeException(), isNull);
       });
     }
   }
 
-  testWidgets('each profile opens its exact personal URL without finishing the star prompt', (tester) async {
-    await pump(tester);
-    for (final (key, _) in _profiles) {
-      await tap(tester, key);
-    }
-    expect(opened.map((uri) => uri.toString()), _profiles.map((profile) => profile.$2));
-    expect(store.writes, isEmpty);
-  });
+  testWidgets('tapping official website opens wenwenai.cn or falls back to clipboard', (tester) async {
+    String? copied;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
 
-  testWidgets('the separate project star still opens the repository', (tester) async {
     await pump(tester);
-    await tap(tester, 'settings-star');
-    expect(opened.map((uri) => uri.toString()), ['https://github.com/ccch1mneyyy/dsh-go']);
-    expect(store.writes.last.finished, isTrue);
-  });
+    await tester.tap(find.byKey(const ValueKey('about-official-website')));
+    await tester.pumpAndSettle();
+    expect(opened.map((u) => u.toString()), ['https://wenwenai.cn']);
 
-  testWidgets('no browser copies the original B23 URL and reports it', (tester) async {
-    String? clipboard;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') clipboard = (call.arguments as Map)['text'] as String?;
-      return null;
-    });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
     opener = (_) async => false;
-    await pump(tester);
-    await tap(tester, 'about-author-bilibili');
-    expect(clipboard, 'https://b23.tv/9WBns6Y');
-    expect(find.text('没能打开浏览器，网址已复制'), findsOneWidget);
-    expect(store.writes, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('about-official-website')));
+    await tester.pumpAndSettle();
+    expect(copied, 'https://wenwenai.cn');
   });
 
-  testWidgets('browser and clipboard exceptions report failure without claiming a copy', (tester) async {
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') throw PlatformException(code: 'no-clipboard');
-      return null;
-    });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
-    opener = (_) async => throw PlatformException(code: 'no-browser');
-    await pump(tester, locale: AppLocale.en);
-    await tap(tester, 'about-author-x');
-    expect(find.text(lookupL10n(AppLocale.en).stateBrowserOpenFailed), findsOneWidget);
-    expect(find.text(lookupL10n(AppLocale.en).shellBrowserUrlCopied), findsNothing);
+  testWidgets('WhaleIslandSettingsBanner renders unlit and lit states and opens 360° stage', (tester) async {
+    AppLocale.use(AppLocale.zhCN);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+
+    final container = ProviderContainer(
+      overrides: [
+        whaleIslandStageBuilderProvider.overrideWithValue((_, _, events) => _ReadyFakeStage(events: events)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: withTestFonts(buildLightTheme()),
+          locale: AppLocale.zhCN,
+          supportedLocales: AppLocale.supported,
+          localizationsDelegates: L10n.localizationsDelegates,
+          home: const Scaffold(body: SingleChildScrollView(child: WhaleIslandSettingsBanner())),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('settings-whale-island-banner')), findsOneWidget);
+    expect(find.text('鲸屿 · 专属 3D 小屋'), findsOneWidget);
+    expect(find.text('点 Star 领取'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('settings-whale-island-banner')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whale-island-stage-sheet')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('whale-island-stage-close')));
+    await tester.pumpAndSettle();
+
+    container.read(easterEggProvider.notifier).recordWhaleIslandClaim(
+      const WhaleIslandClaimResult(
+        serialNo: 42,
+        githubId: 4242,
+        handle: 'flyingfish_dev',
+        dna: WhaleIslandDna.defaultPreview,
+        dnaHash: 'hash_42',
+        claimedAt: '2026-12-01T08:00:00Z',
+        totalClaimed: 42,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('NO. 00042'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('profiles are announced as actionable links', (tester) async {
-    final semantics = tester.ensureSemantics();
-    try {
-      await pump(tester, locale: AppLocale.en);
-      for (final (key, _) in _profiles) {
-        final row = find.byKey(ValueKey(key));
-        await tester.ensureVisible(row);
-        await tester.pumpAndSettle();
-        final node = tester.getSemantics(row);
-        expect(node.flagsCollection.isLink, isTrue);
-        expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
-      }
-    } finally {
-      semantics.dispose();
-    }
+  testWidgets('StarPromptDialog embeds Whale Island preview card and opens 360° stage on tap', (tester) async {
+    AppLocale.use(AppLocale.zhCN);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 780);
+    addTearDown(tester.view.reset);
+
+    StarPromptChoice? result;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          whaleIslandStageBuilderProvider.overrideWithValue((_, _, events) => _ReadyFakeStage(events: events)),
+        ],
+        child: MaterialApp(
+          theme: withTestFonts(buildLightTheme()),
+          locale: AppLocale.zhCN,
+          supportedLocales: AppLocale.supported,
+          localizationsDelegates: L10n.localizationsDelegates,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () async {
+                    result = await showDialog<StarPromptChoice>(
+                      context: context,
+                      builder: (_) => const StarPromptDialog(hours: 0),
+                    );
+                  },
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('star-whale-island-preview')), findsOneWidget);
+    expect(find.byKey(const ValueKey('star-whale-island-preview-btn')), findsOneWidget);
+    expect(find.text('点亮 Star，领走你的全球唯一 3D 小屋'), findsOneWidget);
+    expect(find.text('先逛 3D 小屋'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('star-whale-island-preview')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whale-island-stage-sheet')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('whale-island-stage-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('star-go')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('star-go')));
+    await tester.pumpAndSettle();
+    expect(result, StarPromptChoice.star);
+    expect(tester.takeException(), isNull);
   });
+}
+
+class _ReadyFakeStage extends StatefulWidget {
+  const _ReadyFakeStage({required this.events});
+
+  final WhaleIslandStageEvents events;
+
+  @override
+  State<_ReadyFakeStage> createState() => _ReadyFakeStageState();
+}
+
+class _ReadyFakeStageState extends State<_ReadyFakeStage> {
+  @override
+  void initState() {
+    super.initState();
+    scheduleMicrotask(widget.events.onReady);
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
 }

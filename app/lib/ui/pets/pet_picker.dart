@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../pets/pet_library.dart';
 import '../../pets/pet_pack.dart';
@@ -21,6 +22,7 @@ import '../../pets/pet_prefs.dart';
 import '../../pets/pet_signals.dart';
 import '../../pets/pet_state.dart';
 import '../bots/bot_sheets.dart' show confirmDelete;
+import '../common/app_dialog.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
@@ -28,14 +30,16 @@ import 'pet_sprite.dart';
 
 /// Names for the picker before a pack has loaded (and for 不显示).
 Map<String, String> get petNames => {
-  'wenwen-muse': 'Muse 绒绒',
-  'wenwen-mecha': '钛金电光机甲',
-  'wenwen-markw': '赤金战甲 Mark-W',
+  'wenwen-muse': appL10n.wenwenPetMuse,
+  'wenwen-mecha': appL10n.wenwenPetMecha,
+  'wenwen-markw': appL10n.wenwenPetMarkW,
   'deepy-whale': appL10n.botsPetDeepy,
   'whale-girl': appL10n.botsPetWhaleGirl,
   'pink-fish': appL10n.botsPetPinkFish,
   noPetId: appL10n.botsPetNone,
 };
+
+const _wenwenBuiltInPets = ['wenwen-muse', 'wenwen-mecha', 'wenwen-markw'];
 
 /// Picks a pack zip: a file the importer can read. Null when cancelled.
 final petPackPickerProvider = Provider<Future<File?> Function()>(
@@ -139,7 +143,7 @@ class _PetPickerState extends ConsumerState<PetPicker> {
     }
   }
 
-  Future<void> _showCodexWarnings(PetPack pack, List<String> warnings) => showDialog<void>(
+  Future<void> _showCodexWarnings(PetPack pack, List<String> warnings) => showAppDialog<void>(
     context: context,
     builder: (dialog) {
       final l10n = dialog.l10n;
@@ -171,6 +175,7 @@ class _PetPickerState extends ConsumerState<PetPicker> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final ok = await confirmDelete(context, title: l10n.botsPetRemoveTitle(pack.name), body: l10n.botsPetRemoveBody);
     if (!ok || !mounted) return;
+    Feel.thud();
     try {
       // On failure the pet stays, chosen again if it was (UserPetsController.remove).
       await ref.read(userPetsProvider.notifier).remove(pack.id);
@@ -183,8 +188,12 @@ class _PetPickerState extends ConsumerState<PetPicker> {
   Widget build(BuildContext context) {
     final selected = ref.watch(petPrefsProvider.select((p) => p.packId));
     final brought = ref.watch(userPetsProvider).value ?? const <PetPack>[];
+    final shownBuiltIns = [
+      ..._wenwenBuiltInPets,
+      if (builtInPets.contains(selected) && !_wenwenBuiltInPets.contains(selected)) selected,
+    ];
     final tiles = <Widget>[
-      for (final id in builtInPets) _Option(id: id, selected: id == selected, onTap: () => _pick(id)),
+      for (final id in shownBuiltIns) _Option(id: id, selected: id == selected, onTap: () => _pick(id)),
       for (final pack in brought)
         _Option(
           id: pack.id,

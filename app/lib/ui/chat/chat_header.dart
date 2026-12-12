@@ -12,17 +12,22 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/agents_state.dart' show headerAgentsProvider;
 import '../../state/app_info.dart';
 import '../../state/header_schedule_state.dart';
+import '../../state/sessions_state.dart' show currentSessionProvider;
 import '../agents/header_agents.dart';
 import '../common/fluid_bits.dart';
+import '../common/progressive_blur.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
+import '../common/text_scramble.dart';
 import '../shell/adaptive/adaptive_scaffold.dart' show AdaptiveChrome;
 import '../shell/adaptive/detail_panel_keys.dart';
 import '../shell/brand_mark.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../wenwen/wenwen_brand_hooks.dart';
 import 'header_schedule.dart';
 import 'model_sheet.dart' show ModelChip;
 
@@ -59,6 +64,7 @@ class ChatHeader extends ConsumerStatefulWidget {
     this.detail,
     this.trailing,
     this.onOpenDrawer,
+    this.back,
     this.onTitleTap,
     this.onNewChat,
     this.onCall,
@@ -79,6 +85,9 @@ class ChatHeader extends ConsumerStatefulWidget {
   /// Null: the title has the room.
   final Widget? trailing;
   final VoidCallback? onOpenDrawer;
+
+  /// Set when the chat was opened over another page: 「‹」 back to it.
+  final HeaderBack? back;
   final VoidCallback? onTitleTap;
   final VoidCallback? onNewChat;
 
@@ -136,7 +145,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final themeStyle = DshThemeStyle.of(context);
-    final isBrandHome = widget.onTitleTap == null;
+    final isBrandHome = widget.onTitleTap == null && widget.back == null;
     final isDefaultGemini = themeStyle.pack == null;
     final headerButtonStyle = isDefaultGemini
         ? const GlassStyle(
@@ -161,11 +170,10 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final titleStyle = baseTitleStyle == null ? null : themeStyle.headerTitleTextStyle(baseTitleStyle);
     final statusStyle = theme.textTheme.labelSmall?.copyWith(fontSize: 11, height: 1.25);
     final effectiveTitle = isBrandHome ? AppInfo.wordmark : widget.title;
-    final isWenWenPack = themeStyle.pack?.id.startsWith('wenwen-') ?? false;
-    final effectiveStatus = isWenWenPack ? _mechaStatusOf(widget.status) : widget.status;
-    final effectiveSessionStatus = isWenWenPack && widget.sessionStatus != null
-        ? _mechaStatusOf(widget.sessionStatus!)
-        : widget.sessionStatus;
+    final effectiveStatus = WenWenBrand.headerStatus(context, widget.status);
+    final effectiveSessionStatus = widget.sessionStatus == null
+        ? null
+        : WenWenBrand.headerStatus(context, widget.sessionStatus!);
     final titleFloor = _titleFloor(context, statusStyle, status: effectiveStatus, isBrandHome: isBrandHome);
     // The schedule clock widens the pill by this much over its plain right
     // padding, while the bar can afford it (see [_HeaderRow]).
@@ -174,7 +182,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     // Wide windows: next to the rail (it has its own ≡) the key goes, and ≡
     // says what it does there (fold or unfold the list).
     final chrome = AdaptiveChrome.maybeOf(context);
-    // The stack is only as tall as the bar; the fade runs 12dp past it, so it
+    // The stack is only as tall as the bar; the fade runs 14dp past it, so it
     // must not clip (a clipped fade is a hard line right under the pills).
     return Stack(
       clipBehavior: Clip.none,
@@ -187,8 +195,39 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
               ? const SizedBox.shrink()
               : ValueListenableBuilder<double>(
                   valueListenable: widget.scrolledUnder!,
-                  builder: (context, t, child) => Opacity(opacity: t, child: child),
-                  child: TopFade(height: top + barHeight + 12),
+                  builder: (context, t, child) {
+                    if (t <= 0) return const SizedBox.shrink();
+                    final fadeHeight = top + barHeight + 24;
+                    final feather = math.min(fadeHeight, 56.0);
+                    final blurHeight = math.min(fadeHeight, feather + 6.0);
+                    final blurTop = fadeHeight - blurHeight;
+                    return SizedBox(
+                      height: fadeHeight,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          // Align ProgressiveBlur 1:1 with TopFade's visible feather zone
+                          // (+6dp tucked behind the solid status-bar veil) and keep it
+                          // outside Opacity so BackdropFilter samples the chat pass directly.
+                          Positioned(
+                            top: blurTop,
+                            left: 0,
+                            right: 0,
+                            height: blurHeight,
+                            child: ProgressiveBlur(
+                              key: const ValueKey('chat-top-progressive-blur'),
+                              direction: AxisDirection.up,
+                              height: blurHeight,
+                              maxSigma: 8,
+                              intensity: t,
+                            ),
+                          ),
+                          Opacity(opacity: t, child: child),
+                        ],
+                      ),
+                    );
+                  },
+                  child: TopFade(height: top + barHeight + 24, feather: math.min(top + barHeight + 24, 56.0)),
                 ),
         ),
         Padding(
@@ -203,20 +242,21 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                 children: [
                   // A subagent conversation shows 「‹ 上级对话」 here.
                   HeaderLeadSlot(
+                    back: widget.back,
                     menu: !(chrome?.showsMenuKey ?? true)
                         ? const SizedBox.shrink()
                         : SizedBox.square(
                             key: const ValueKey('chat-menu'),
-                            dimension: 40,
+                            dimension: 44,
                             child: GlassSurface(
                               tier: GlassTier.chrome,
                               style: headerButtonStyle,
-                              borderRadius: AppShape.radiusMd,
+                              circle: true,
                               grouped: true,
                               onTap: widget.onOpenDrawer,
                               child: Tooltip(
                                 message: chrome?.menuTooltip ?? l10n.chatChats,
-                                child: Center(child: Icon(AppIcons.menu, size: 20, color: colors.onSurface)),
+                                child: Center(child: Icon(AppIcons.menu, size: 22, color: colors.onSurface)),
                               ),
                             ),
                           ),
@@ -227,7 +267,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                     child: GlassSurface(
                       tier: GlassTier.chrome,
                       style: headerButtonStyle,
-                      borderRadius: AppShape.radiusMd,
+                      stadium: true,
                       grouped: true,
                       onTap: widget.onTitleTap,
                       // At least the 44 of the round key and the model
@@ -235,7 +275,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                       // or the schedule clock, concentric with the end.
                       child: ConstrainedBox(
                         key: const ValueKey('chat-title-pill'),
-                        constraints: BoxConstraints(minHeight: math.max(40, pillHeight - 4)),
+                        constraints: BoxConstraints(minHeight: pillHeight),
                         child: Padding(
                           padding: EdgeInsets.only(left: isBrandHome ? 6 : _pillPadding),
                           // A new title or status, or the clock coming and
@@ -262,50 +302,50 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          HeaderTitleText(effectiveTitle, style: titleStyle),
+                                          _ChatHeaderTitle(effectiveTitle, style: titleStyle),
                                           if (!(isBrandHome &&
                                               isDefaultGemini &&
                                               effectiveStatus.tone == StatusTone.ok &&
                                               effectiveSessionStatus == null &&
                                               widget.detail == null))
                                             _StatusLine(
-                                            status: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                StatusDot(tone: effectiveStatus.tone, size: _dot),
-                                                const SizedBox(width: _dotGap),
-                                                Flexible(
-                                                  child: _StatusLabel(
-                                                    status: effectiveStatus,
-                                                    style: statusStyle?.copyWith(
-                                                      color: effectiveStatus.tone == StatusTone.warn
-                                                          ? dsh.warning
-                                                          : dsh.textTertiary,
+                                              status: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  StatusDot(tone: effectiveStatus.tone, size: _dot),
+                                                  const SizedBox(width: _dotGap),
+                                                  Flexible(
+                                                    child: _StatusLabel(
+                                                      status: effectiveStatus,
+                                                      style: statusStyle?.copyWith(
+                                                        color: effectiveStatus.tone == StatusTone.warn
+                                                            ? dsh.warning
+                                                            : dsh.textTertiary,
+                                                      ),
                                                     ),
                                                   ),
+                                                ],
+                                              ),
+                                              detail: switch ((effectiveSessionStatus, widget.detail)) {
+                                                (final session?, _) => _StatusLabel(
+                                                  status: session,
+                                                  prefix: ' · ',
+                                                  style: statusStyle?.copyWith(
+                                                    color: session.tone == StatusTone.warn ? dsh.warning : dsh.textTertiary,
+                                                  ),
                                                 ),
-                                              ],
+                                                (_, final detail?) => FluidTextSwap(
+                                                  value: detail,
+                                                  child: Text(
+                                                    ' · $detail',
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: statusStyle?.copyWith(color: dsh.textTertiary),
+                                                  ),
+                                                ),
+                                                _ => const SizedBox.shrink(),
+                                              },
                                             ),
-                                            detail: switch ((effectiveSessionStatus, widget.detail)) {
-                                              (final session?, _) => _StatusLabel(
-                                                status: session,
-                                                prefix: ' · ',
-                                                style: statusStyle?.copyWith(
-                                                  color: session.tone == StatusTone.warn ? dsh.warning : dsh.textTertiary,
-                                                ),
-                                              ),
-                                              (_, final detail?) => FluidTextSwap(
-                                                value: detail,
-                                                child: Text(
-                                                  ' · $detail',
-                                                  maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: statusStyle?.copyWith(color: dsh.textTertiary),
-                                                ),
-                                              ),
-                                              _ => const SizedBox.shrink(),
-                                            },
-                                          ),
                                         ],
                                       ),
                                     ),
@@ -334,25 +374,29 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (widget.onCall case final onCall?)
-                        Padding(
-                          padding: const EdgeInsets.only(left: HeaderTrailingSlot.gap),
-                          child: SizedBox.square(
-                            key: const ValueKey('chat-call'),
-                            dimension: 40,
-                            child: GlassSurface(
-                              tier: GlassTier.chrome,
-                              style: headerButtonStyle,
-                              borderRadius: AppShape.radiusMd,
-                              grouped: true,
-                              onTap: onCall,
-                              child: Tooltip(
-                                message: l10n.speechCallTile,
-                                child: Center(child: Icon(AppIcons.call, size: 19.5, color: colors.onSurface)),
+                      SmoothSize(
+                        duration: AppMotion.of(context, AppMotion.quick),
+                        child: widget.onCall == null
+                            ? const SizedBox.shrink()
+                            : Padding(
+                                padding: const EdgeInsets.only(left: HeaderTrailingSlot.gap),
+                                child: SizedBox.square(
+                                  key: const ValueKey('chat-call'),
+                                  dimension: 44,
+                                  child: GlassSurface(
+                                    tier: GlassTier.chrome,
+                                    style: headerButtonStyle,
+                                    circle: true,
+                                    grouped: true,
+                                    onTap: widget.onCall,
+                                    child: Tooltip(
+                                      message: l10n.speechCallTile,
+                                      child: Center(child: Icon(AppIcons.call, size: 21, color: colors.onSurface)),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        ),
+                      ),
                       SmoothSize(
                         duration: AppMotion.of(context, AppMotion.quick),
                         child: widget.onNewChat == null
@@ -361,16 +405,16 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                 padding: const EdgeInsets.only(left: HeaderTrailingSlot.gap),
                                 child: SizedBox.square(
                                   key: const ValueKey('chat-new-chat'),
-                                  dimension: 40,
+                                  dimension: 44,
                                   child: GlassSurface(
                                     tier: GlassTier.chrome,
                                     style: headerButtonStyle,
-                                    borderRadius: AppShape.radiusMd,
+                                    circle: true,
                                     grouped: true,
                                     onTap: widget.onNewChat,
                                     child: Tooltip(
                                       message: l10n.commonNewChat,
-                                      child: Center(child: Icon(AppIcons.newChat, size: 20, color: colors.onSurface)),
+                                      child: Center(child: Icon(AppIcons.newChat, size: 22, color: colors.onSurface)),
                                     ),
                                   ),
                                 ),
@@ -394,18 +438,6 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
   static const _dot = 6.0;
   static const _dotGap = 5.0;
 
-  static HeaderStatus _mechaStatusOf(HeaderStatus raw) {
-    final mapped = switch (raw.label) {
-      '生成中' => '机甲推演中',
-      '正在启动…' || '正在启动' => '引擎唤醒中…',
-      '正在连接…' || '正在连接' => '链路握手中…',
-      '正在同步…' || '正在同步' => '神经同步中…',
-      _ => null,
-    };
-    if (mapped == null) return raw;
-    return HeaderStatus(raw.tone, mapped, spoken: raw.spoken ?? raw.label);
-  }
-
   /// The least the title pill keeps against the model chip: the title's first
   /// four characters (or all of a shorter one) and the whole status line, the
   /// host's name included, up to eight characters' width.
@@ -413,7 +445,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     BuildContext context,
     TextStyle? statusStyle, {
     required HeaderStatus status,
-    bool isBrandHome = false,
+    required bool isBrandHome,
   }) {
     final scaler = MediaQuery.textScalerOf(context);
     _statusPainter
@@ -791,6 +823,25 @@ class _RenderStatusLine extends RenderBox
       defaultHitTestChildren(result, position: position);
 }
 
+/// 顶栏标题文字：开启 `AppMotion.textScramble` 时零抖动解码过渡，关闭时保持原 [HeaderTitleText]。
+class _ChatHeaderTitle extends ConsumerWidget {
+  const _ChatHeaderTitle(this.title, {this.style});
+
+  final String title;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!AppMotion.textScramble(context)) {
+      return HeaderTitleText(title, style: style);
+    }
+    final sessionId = ref.watch(currentSessionProvider);
+    final parent = sessionId == null ? null : ref.watch(headerAgentsProvider(sessionId)).parent;
+    final shown = parent?.label ?? title;
+    return TextScramble(shown, style: style, maxLines: 1, overflow: TextOverflow.ellipsis);
+  }
+}
+
 class _StatusLabel extends StatelessWidget {
   const _StatusLabel({required this.status, required this.style, this.prefix = ''});
 
@@ -799,14 +850,20 @@ class _StatusLabel extends StatelessWidget {
   final String prefix;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    liveRegion: true,
-    label: status.spoken ?? status.label,
-    excludeSemantics: true,
-    child: FluidTextSwap(
-      value: status.label,
-      child: Text('$prefix${status.label}', maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final full = '$prefix${status.label}';
+    final child = AppMotion.textScramble(context)
+        ? TextScramble(full, style: style, maxLines: 1, overflow: TextOverflow.ellipsis)
+        : FluidTextSwap(
+            value: status.label,
+            child: Text(full, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+          );
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: status.spoken ?? status.label,
+      excludeSemantics: true,
+      child: child,
+    );
+  }
 }

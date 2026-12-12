@@ -6,7 +6,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../state/app_info.dart';
@@ -18,7 +17,7 @@ import 'usage_ledger.dart';
 const _endpointOverride = String.fromEnvironment('DSH_USAGE_ENDPOINT');
 
 /// The share host's endpoint (services/share-worker), contracts v1 to v3.
-final defaultUsageEndpoint = Uri.parse('https://go.dshtui.com/api/usage/v1');
+final defaultUsageEndpoint = Uri.parse('https://go.chimneys.ai/api/usage/v1');
 
 /// [defaultUsageEndpoint], or the build's override when it is usable.
 Uri get usageEndpoint => usageEndpointFrom(_endpointOverride) ?? defaultUsageEndpoint;
@@ -42,7 +41,7 @@ Uri? usageEndpointFrom(String text) {
 /// pointed at a test endpoint. Debug runs and tests stay out of the numbers
 /// (tests switch it on where they check it).
 abstract final class UsageBuild {
-  static bool active = kReleaseMode || usageEndpointFrom(_endpointOverride) != null;
+  static bool active = false;
 }
 
 /// One POST; a seam so tests never touch the network.

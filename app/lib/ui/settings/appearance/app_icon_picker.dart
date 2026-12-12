@@ -214,8 +214,10 @@ class AppIconArt {
   static const end = Offset(100.43, 113.87);
 
   static AppIconArt of(AppIcon icon) => switch (icon) {
+    // The default icon; on the phone its glyph is the original art, here the
+    // brand master's glass (the same fit).
     AppIcon.mist => const AppIconArt._(Color(0xFF3B66FF), Color(0xFF1E40AF), AppIconGlyph.glassDark),
-    AppIcon.night => const AppIconArt._(Color(0xFF1B2544), Color(0xFF0A0F20), AppIconGlyph.glassDark),
+    AppIcon.night => const AppIconArt._(Color(0xFF2C3D6C), Color(0xFF0C122D), AppIconGlyph.glassDark),
     AppIcon.frost => const AppIconArt._(Color(0xFFFCFDFF), Color(0xFFDDE5F8), AppIconGlyph.glassLight),
     // 赤金甲 Mark-W 机甲限定桌面图标
     AppIcon.ink => const AppIconArt._(Color(0xFFB91C1C), Color(0xFF450A0A), AppIconGlyph.mono, Color(0xFFFDE68A)),
@@ -310,32 +312,29 @@ class _IconPainter extends CustomPainter {
       canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(56.5, 50, 9.5, 3.8), const Radius.circular(1.2)), eyePaint);
     } else {
       final isFrost = icon == AppIcon.frost;
+      canvas
+        ..save()
+        ..translate(54, 54)
+        ..scale(0.738)
+        ..translate(-60, -60);
       final leftColor = isFrost ? const Color(0xFF2F5BFF) : const Color(0xFFFFCC40);
       final lineColor = isFrost ? const Color(0xFFFFFFFF) : const Color(0xFF14213D);
       final rightColor = isFrost ? const Color(0xFFFFCC40) : const Color(0xFFFFFFFF);
       final qColor = isFrost ? const Color(0xFF14213D) : const Color(0xFF2F5BFF);
       final pLeft = Paint()..color = leftColor;
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(28, 28, 30, 23), const Radius.circular(8)), pLeft);
-      final lineP = Paint()
-        ..color = lineColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.8
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(const Offset(35, 37), const Offset(50, 37), lineP);
-      canvas.drawLine(const Offset(35, 43), const Offset(44, 43), lineP);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)), pLeft);
+      canvas.drawPath(Path()..moveTo(24, 50)..lineTo(39, 61)..lineTo(25.5, 70)..close(), pLeft);
+      final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeCap = StrokeCap.round;
+      canvas.drawLine(const Offset(36, 39), const Offset(60, 39), lineP);
+      canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), lineP);
       final pRight = Paint()..color = rightColor;
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(44, 42, 32, 25), const Radius.circular(8)), pRight);
-      final qPaint = Paint()
-        ..color = qColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.0
-        ..strokeCap = StrokeCap.round;
-      final qPath = Path()
-        ..moveTo(56, 51)
-        ..cubicTo(56, 47, 64, 47, 64, 51.5)
-        ..cubicTo(64, 54.5, 60, 55, 60, 58);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(46, 43, 50, 40), const Radius.circular(13)), pRight);
+      canvas.drawPath(Path()..moveTo(74, 82)..lineTo(85, 82)..lineTo(90.5, 92.5)..close(), pRight);
+      final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 5.0..strokeCap = StrokeCap.round;
+      final qPath = Path()..moveTo(64.5, 57.5)..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
       canvas.drawPath(qPath, qPaint);
-      canvas.drawCircle(const Offset(60, 62.5), 1.9, Paint()..color = qColor);
+      canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = qColor);
+      canvas.restore();
     }
     canvas
       ..restore()

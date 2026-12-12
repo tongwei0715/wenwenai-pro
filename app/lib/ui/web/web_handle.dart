@@ -49,7 +49,6 @@ class WebMarkButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     // The mark at the weight of the page's other glyphs (22 wide in a 44
     // key), centred on its ink rather than its box.
     final mark = size * 0.5 / BrandMark.aspect;
@@ -68,7 +67,7 @@ class WebMarkButton extends StatelessWidget {
             child: Center(
               child: Transform.translate(
                 offset: BrandMark.opticalShift(mark),
-                child: BrandMark(size: mark, color: scheme.onSurface),
+                child: BrandMark(size: mark * 1.18, tile: true),
               ),
             ),
           ),
@@ -122,7 +121,7 @@ class _HandleSheet extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SheetTitleBar('问问Ai Pro'),
+          const SheetTitleBar('问问Ai'),
           SheetGroup(
             margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
             children: [

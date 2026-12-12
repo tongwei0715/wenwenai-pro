@@ -172,7 +172,7 @@ class ShareExporter {
   String fileName() {
     final t = _clock();
     String two(int n) => n.toString().padLeft(2, '0');
-    return 'dsh-go-${t.year}${two(t.month)}${two(t.day)}-${two(t.hour)}${two(t.minute)}${two(t.second)}.png';
+    return 'wenwen-ai-${t.year}${two(t.month)}${two(t.day)}-${two(t.hour)}${two(t.minute)}${two(t.second)}.png';
   }
 
   /// Writes [png] into the cache's `share/` (keeping only the last few).
@@ -199,10 +199,25 @@ class ShareExporter {
     ),
   );
 
-  /// Into the shared pictures the album shows (`Download/DSH-Go`, indexed as an
+  /// Into the shared pictures the album shows (`Download/WenWenAi`, indexed as an
   /// image by MediaStore); returns where it landed.
-  Future<String> save(File image) =>
-      files.saveToDownloads(image.path, name: image.uri.pathSegments.last, mime: 'image/png');
+  Future<String> save(Uint8List png) async {
+    final dir = await Directory('${(await _cacheRoot()).path}/share').create(recursive: true);
+    // A reopened page can export again before the album reads its first source.
+    final operation = await dir.createTemp('save-');
+    try {
+      final name = fileName();
+      final file = File('${operation.path}/$name');
+      await file.writeAsBytes(png, flush: true);
+      return await files.saveToDownloads(file.path, name: name, mime: 'image/png');
+    } finally {
+      try {
+        await operation.delete(recursive: true);
+      } catch (_) {
+        // Keep the native save result if the cache entry cannot be removed.
+      }
+    }
+  }
 }
 
 final shareExporterProvider = Provider<ShareExporter>((ref) => ShareExporter(files: ref.watch(filesChannelProvider)));

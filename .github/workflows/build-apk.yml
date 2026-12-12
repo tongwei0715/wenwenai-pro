@@ -22,7 +22,7 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v1.4.1
+  RUNTIME_BASE_TAG: v1.8.2
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
 
@@ -49,7 +49,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VER="${GITHUB_REF#refs/tags/v}"
           else
-            VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9.]+)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.4.1")')
+            VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9.]+)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.7.0")')
           fi
           VER="${VER#v}"
           TAG="v${VER}"
@@ -76,9 +76,6 @@ jobs:
             -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/ || true
           mkdir -p runtime/out-tawcroot/jniLibs/arm64-v8a
           cp -f runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtawcroot.so runtime/out-tawcroot/jniLibs/arm64-v8a/ 2>/dev/null || true
-          if [ -f runtime/tawcroot/build.py ] && [ -f runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so ]; then
-            printf '#!/usr/bin/env python3\nimport sys\nsys.exit(0)\n' > runtime/tawcroot/build.py
-          fi
           rm -rf /tmp/upstream_apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
@@ -108,7 +105,7 @@ jobs:
           EOF
           VER="${{ steps.ver.outputs.ver }}"
           (cd app && flutter pub get && flutter gen-l10n)
-          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star
+          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
           mkdir -p dist
           cp app/build/app/outputs/flutter-apk/app-arm64-release.apk "dist/wenwen-ai-pro-${VER}-arm64.apk"

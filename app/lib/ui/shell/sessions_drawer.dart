@@ -8,9 +8,9 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
@@ -23,19 +23,25 @@ import '../../state/drawer_view_state.dart';
 import '../../state/session_attention_state.dart';
 import '../../state/session_deletion_state.dart';
 import '../../state/sessions_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/read_list_identity.dart';
 import '../../state/workspaces_state.dart';
 import '../bots/bots_page.dart' show BotsPage, UnreadBadge;
 import '../chat/media/media_format.dart' show chatTitleShown;
+import '../companion/companion_drawer_row.dart';
+import '../companion/companion_page.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
 import '../common/pressable.dart';
+import '../common/scroll_edge_fade.dart';
 import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
+import '../engine/file_sharing_actions.dart';
+import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
 import '../modes/mode_switch.dart';
-import '../phone/phone_control_screen.dart';
+import '../phone/phone_control_screen.dart' show PhoneControlScreen;
 import '../remote/host_status.dart';
 import '../remote/host_switcher.dart' show showHostSheet;
 import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
@@ -44,7 +50,7 @@ import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/mode_home.dart';
+import '../wenwen/wenwen_brand_hooks.dart';
 import '../wenwen/wenwen_treasure_box.dart';
 import '../workspace/text_prompt.dart';
 import '../workspace/workspace_switcher.dart';
@@ -151,6 +157,10 @@ class SessionsDrawer extends ConsumerWidget {
     // read-only list it is keeping on screen meanwhile.
     final switcher =
         ref.watch(workspacesProvider.select((s) => s.ready)) || ref.watch(drawerScopeProvider)?.readOnly == true;
+    // 精简模式: her row goes with her room, and 模式 with the last mode besides 工作
+    // (网页界面 is still in 设置 › 界面).
+    final companion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    final modes = ref.watch(slimModeProvider.select((s) => s.modes.length > 1));
     final top = <Widget>[
       AnimatedSwitcher(
         duration: quick,
@@ -173,16 +183,13 @@ class SessionsDrawer extends ConsumerWidget {
                           child: FittedBox(fit: BoxFit.scaleDown, child: BrandLockup(height: 19)),
                         ),
                       ),
-                      // 模式 and 网页模式, quietly: the one solid element stays 新对话.
-                      const ModeKey(),
-                      const SizedBox(width: 8),
-                      const WebModeKey(tier: GlassTier.pill),
-                      const SizedBox(width: 8),
+                      // 模式 (网页界面 is in it), quietly: the one solid element stays 新对话.
+                      if (modes) ...[const ModeKey(), const SizedBox(width: 8)],
                       // When even the lockup's room is not enough, 新对话
                       // keeps its glyph and lets its words go.
                       NewChatButton(
                         onTap: newChat,
-                        compact: NewChatButton.widthOf(context) > box.maxWidth - (36 + 8 + 36 + 8),
+                        compact: NewChatButton.widthOf(context) > box.maxWidth - (modes ? 36 + 8 : 0),
                       ),
                     ],
                   ),
@@ -193,11 +200,16 @@ class SessionsDrawer extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
         onDetails: () => onOpen(DrawerDestination.engine),
       ),
+      RootMaintenanceBanner(
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+        onDetails: () => onOpen(DrawerDestination.engine),
+      ),
       SessionSearchBar(
         onClose: onClose,
         trailing: switcher ? null : _ViewOptionsKey(onClose: onClose, besideSearch: true),
       ),
-      _WenWenDrawerGems(
+      WenWenDrawerGems(
+        horizontalEdge: SessionsDrawer.contentEdge,
         onTreasureBox: () {
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WenWenTreasureBoxPage()));
           Future<void>.delayed(AppMotion.slow, onClose);
@@ -208,6 +220,15 @@ class SessionsDrawer extends ConsumerWidget {
         },
         onAllFeatures: () => onOpen(DrawerDestination.features),
       ),
+      // 伙伴小屋 has a fixed place here, whatever list or host is showing.
+      if (companion)
+        CompanionDrawerRow(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CompanionPage(sections: true)));
+            // Close once the page covers us, so "back" lands on the chat.
+            Future<void>.delayed(AppMotion.slow, onClose);
+          },
+        ),
       // The workspace switcher (once the host's workspace list has
       // arrived) and the list's options, then the status filters. With no
       // switcher the options sit beside the search bar instead of alone on an
@@ -231,7 +252,7 @@ class SessionsDrawer extends ConsumerWidget {
         child: const DrawerFilterBar(),
       ),
     ];
-    final list = _EdgeFade(
+    final list = ScrollEdgeFade(
       child: _SessionList(onClose: onClose, now: now),
     );
 
@@ -455,35 +476,6 @@ class _ViewOptionsKey extends ConsumerWidget {
   }
 }
 
-/// Soft top and bottom edges on the list, so rows fade into the header and
-/// the identity bar instead of being cut. At rest nothing is under either fade
-/// (the list's own padding is deeper).
-class _EdgeFade extends StatelessWidget {
-  const _EdgeFade({required this.child});
-
-  final Widget child;
-
-  static const _top = 10.0;
-  static const _bottom = 16.0;
-
-  @override
-  Widget build(BuildContext context) {
-    return ShaderMask(
-      blendMode: BlendMode.dstIn,
-      shaderCallback: (rect) {
-        final h = rect.height <= 0 ? 1.0 : rect.height;
-        return LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
-          stops: [0, (_top / h).clamp(0.0, 0.5), (1 - _bottom / h).clamp(0.5, 1.0), 1],
-        ).createShader(rect);
-      },
-      child: child,
-    );
-  }
-}
-
 class _SessionList extends ConsumerWidget {
   const _SessionList({required this.onClose, this.now});
 
@@ -573,8 +565,9 @@ class _SessionList extends ConsumerWidget {
   ) async {
     final title = sessionTitle(s);
     final workspaces = ref.read(workspacesProvider);
-    final pinned = workspaces.pinnedSessionIds.contains(s.sessionId);
-    final inFolder = ref.read(drawerViewProvider).folderOf.containsKey(s.sessionId);
+    final organization = ref.read(drawerOrganizationProvider);
+    final pinned = organization.isPinned(s.sessionId);
+    final inFolder = organization.folderIdFor(s.sessionId) != null;
     final action = await showAppSheet<String>(
       context,
       isScrollControlled: true,
@@ -644,7 +637,10 @@ class _SessionList extends ConsumerWidget {
       case 'pin' || 'unpin':
         try {
           final notifier = ref.read(workspacesProvider.notifier);
-          await (action == 'pin' ? notifier.pinSession(s.sessionId) : notifier.unpinSession(s.sessionId));
+          for (final id in organization.pinTargets(s.sessionId)) {
+            if (!context.mounted || deletionOwner?.isCurrent(ref) != true) return;
+            await (action == 'pin' ? notifier.pinSession(id) : notifier.unpinSession(id));
+          }
         } catch (_) {
           messenger?.showSnackBar(
             SnackBar(content: Text(action == 'pin' ? appL10n.shellPinFailed : appL10n.shellUnpinFailed)),
@@ -713,35 +709,40 @@ class DsBotDrawerRow extends ConsumerWidget {
       ].join(l10n.shellSemanticsSeparator),
       onTap: onTap,
       excludeSemantics: true,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: shape,
-          child: SizedBox(
-            height: 44,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Row(
-                children: [
-                  Icon(AppIcons.bot, size: 20, color: scheme.onSurfaceVariant),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'DS Bot',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: 15,
-                        height: 1.4,
-                        color: scheme.onSurface,
-                        fontWeight: FontWeight.w500,
+      child: Pressable(
+        scale: 0.985,
+        behavior: HitTestBehavior.translucent,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            splashFactory: rowSplash(context),
+            customBorder: shape,
+            child: SizedBox(
+              height: 44,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  children: [
+                    Icon(AppIcons.bot, size: 20, color: scheme.onSurfaceVariant),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'DS Bot',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontSize: 15,
+                          height: 1.4,
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                  ),
-                  if (running) ...[const SizedBox(width: 10), const StatusDot(tone: StatusTone.busy, size: 7)],
-                  if (unread > 0) ...[const SizedBox(width: 10), UnreadBadge(unread)],
-                ],
+                    if (running) ...[const SizedBox(width: 10), const StatusDot(tone: StatusTone.busy, size: 7)],
+                    if (unread > 0) ...[const SizedBox(width: 10), UnreadBadge(unread)],
+                  ],
+                ),
               ),
             ),
           ),
@@ -874,6 +875,18 @@ class _EmptyState extends ConsumerWidget {
     final host = ref.watch(activeHostProvider);
     if (!host.isLocal) return _RemoteEmptyState(host: host);
     final status = ref.watch(localRuntimeProvider.select((s) => s.status));
+    if (status.rootMaintenanceEnabled) {
+      return _Centered(
+        child: EmptyView(
+          compact: true,
+          icon: AppIcons.tool,
+          title: l10n.fileSharingBannerTitle,
+          message: l10n.fileSharingBannerBody,
+          actionLabel: l10n.fileSharingBannerExitAndStart,
+          onAction: () => unawaited(FileSharingActions.disableRootMaintenance(context, restart: true)),
+        ),
+      );
+    }
     if (EngineFailureCard.visibleFor(status)) {
       return const SingleChildScrollView(padding: EdgeInsets.fromLTRB(10, 8, 10, 16), child: EngineFailureCard());
     }
@@ -986,7 +999,7 @@ class IdentityBar extends ConsumerWidget {
   final VoidCallback? onLocalDetails;
 
   /// 全部功能: what there is to do now. (网页版 is in 全部功能, in 设置 ›
-  /// 界面 and on the brand row's switch.)
+  /// 界面 and in 模式.)
   final VoidCallback onFeatures;
   final VoidCallback onSettings;
 
@@ -1140,7 +1153,7 @@ class _RoundButton extends StatelessWidget {
     if (hold != null) {
       button = GestureDetector(
         onLongPress: () {
-          unawaited(HapticFeedback.mediumImpact());
+          Feel.press();
           hold();
         },
         child: button,
@@ -1157,116 +1170,6 @@ class _RoundButton extends StatelessWidget {
         onLongPress: hold,
         excludeSemantics: true,
         child: button,
-      ),
-    );
-  }
-}
-
-/// Gemini 抽屉顶部轻量快捷区（对标 Gemini Gems 入口：无边框、极简紧凑三行）。
-class _WenWenDrawerGems extends StatelessWidget {
-  const _WenWenDrawerGems({
-    required this.onTreasureBox,
-    required this.onPhoneControl,
-    required this.onAllFeatures,
-  });
-
-  final VoidCallback onTreasureBox;
-  final VoidCallback onPhoneControl;
-  final VoidCallback onAllFeatures;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(SessionsDrawer.contentEdge, 4, SessionsDrawer.contentEdge, 6),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _GemRow(
-            icon: AppIcons.featured,
-            iconColor: scheme.primary,
-            label: '场景百宝箱',
-            onTap: onTreasureBox,
-          ),
-          _GemRow(
-            icon: AppIcons.phoneControl,
-            iconColor: scheme.onSurfaceVariant,
-            label: '手机屏幕操控',
-            onTap: onPhoneControl,
-          ),
-          _GemRow(
-            icon: AppIcons.allFeatures,
-            iconColor: scheme.onSurfaceVariant,
-            label: '技能与全部功能',
-            onTap: onAllFeatures,
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
-            child: Divider(
-              height: 1,
-              thickness: 0.5,
-              color: theme.colorScheme.outlineVariant.withValues(alpha: 0.55),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GemRow extends StatelessWidget {
-  const _GemRow({
-    required this.icon,
-    required this.iconColor,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      label: label,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: InkWell(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        borderRadius: const BorderRadius.all(Radius.circular(22)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 40),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              children: [
-                Icon(icon, size: 18, color: iconColor),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

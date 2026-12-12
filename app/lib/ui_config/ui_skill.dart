@@ -56,18 +56,9 @@ const companionAdaptSkillName = 'companion-adapt';
 /// can run them on the host.
 const petThemeSkillName = 'pet-theme';
 
-/// The sixth: professional contract review (7-step workflow, gates, risk
-/// scoring, Track Changes + HTML report). Ships flat under
-/// assets/skills/contract-review-pro/ with a manifest.json mapping each file
-/// into the skill folder.
+/// Bundled WenWenAi Pro skills.
 const contractReviewSkillName = 'contract-review-pro';
-
-/// The seventh: Chinese official-document drafting, revision and
-/// anti-AI/humanizer pass. Ships flat under assets/skills/official-document/.
 const officialDocumentSkillName = 'official-document';
-
-/// The eighth: web & UI design studio powered by curated DESIGN.md style tokens.
-/// Ships flat under assets/skills/web-design-studio/.
 const webDesignStudioSkillName = 'web-design-studio';
 
 /// The managed line inside SKILL.md's front matter.
@@ -116,9 +107,11 @@ Future<UiSkillBundle> loadUiSkillBundle([UiAssetReader? read, String name = uiSk
     if (harmony != null)
       for (final MapEntry(key: asset, value: target) in harmony.entries) '$target': '$asset',
   };
-  return UiSkillBundle({
-    for (final MapEntry(key: target, value: asset) in assets.entries) target: await reader('$assetDir$asset'),
-  }, name: name);
+  final loaded = await Future.wait([
+    for (final MapEntry(key: target, value: asset) in assets.entries)
+      reader('$assetDir$asset').then((text) => MapEntry(target, text)),
+  ]);
+  return UiSkillBundle(Map.fromEntries(loaded), name: name);
 }
 
 /// Whether [skillMd] still carries the managed line in its front matter.

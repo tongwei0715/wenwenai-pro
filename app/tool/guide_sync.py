@@ -43,7 +43,7 @@ NAV = re.compile(r'^<!-- nav: ([A-Za-z][A-Za-z0-9_]*(?:,[A-Za-z][A-Za-z0-9_]*)*)
 SPAN = re.compile(r'`([^`\n]+)`')
 BOLD = re.compile(r'\*\*([^*\n]+)\*\*')
 LINK = re.compile(r'\]\(([^)\s]+)\)')
-VERSION_LINE = re.compile(r'^> dsh-go (\S+)$', re.MULTILINE)
+VERSION_LINE = re.compile(r'^> (?:dsh-go|Wenwen\.ai) (\S+)$', re.MULTILINE)
 BANNED = {'zh': ('会话', '实验'), 'en': ()}
 
 
@@ -235,7 +235,7 @@ def check(repo: Path, guide: Path) -> list[str]:
             continue
         stated = VERSION_LINE.findall(readme.read_text(encoding='utf-8'))
         if stated != [version]:
-            errors.append(f'{name}: want one line `> dsh-go {version}` (app/pubspec.yaml), found {stated}')
+            errors.append(f'{name}: want one line `> Wenwen.ai {version}` (app/pubspec.yaml), found {stated}')
     errors += check_skill((guide / 'SKILL.md').read_text(encoding='utf-8'))
     if 'SKILL.md' in harmony:
         errors += [f'{HARMONY}/{error}' for error in check_skill(harmony['SKILL.md'].read_text(encoding='utf-8'))]

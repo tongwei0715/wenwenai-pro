@@ -25,7 +25,7 @@
 		<string>zh-Hans</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>DSH Go</string>
+	<string>问问Ai</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -111,6 +111,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>dshgo</string>
+				<string>wenwen</string>
 			</array>
 		</dict>
 	</array>
@@ -118,7 +119,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>DSH Go share</string>
+			<string>Wenwen.ai share</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -137,7 +138,7 @@
 				<string>public.json</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>DSH Go share</string>
+			<string>Wenwen.ai share</string>
 			<key>UTTypeIdentifier</key>
 			<string>io.github.ccch1mneyyy.dshgo.share</string>
 			<key>UTTypeTagSpecification</key>
@@ -145,6 +146,7 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>dshgo</string>
+					<string>wenwen</string>
 				</array>
 				<key>public.mime-type</key>
 				<array>

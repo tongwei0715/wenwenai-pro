@@ -463,8 +463,8 @@
       }
     }
   },
-  "botsUpdateRequired": "问问分身 需要更新",
-  "botsInstall": "安装 问问分身",
+  "botsUpdateRequired": "DS Bot 需要更新",
+  "botsInstall": "安装 DS Bot",
   "botsUpdateForPhone": "新版才能在手机上用",
   "botsInstallDescription": "一组长期在线的 Bot，各有记忆和分工",
   "botsInstallOnHost": "在{host}上装好后就能用",
@@ -622,12 +622,19 @@
   "botsCommunity": "社区",
   "botsForum": "论坛",
   "botsForumSubtitle": "提问、分享、找同好",
-  "botsProjectHome": "问问Ai Pro 项目主页",
+  "botsProjectHome": "问问Ai 项目主页",
   "botsOpenSource": "官方网站 https://wenwenai.cn",
   "botsPluginCatalogFailed": "插件目录没打开",
   "botsTapRetry": "点一下重试",
   "botsFeaturedPlugins": "精选插件",
-  "botsPluginSource": "插件信息来自 dshfind",
+  "botsPluginSource": "插件信息来自 {source}",
+  "@botsPluginSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "botsPromptIdeas": "玩法",
   "botsUpdates": "更新动态",
   "botsLink": "链接",
@@ -737,9 +744,9 @@
   "botsPetChange": "换宠物",
   "botsPetHideHour": "藏起来 1 小时",
   "botsPetSettings": "宠物设置",
-  "botsPetDeepy": "问问仔",
-  "botsPetWhaleGirl": "问问灵",
-  "botsPetPinkFish": "小粉鱼",
+  "botsPetDeepy": "问问仔 · Muse",
+  "botsPetWhaleGirl": "Muse · 灵动版",
+  "botsPetPinkFish": "Muse · 甜心版",
   "botsPetNone": "不显示",
   "botsPets": "宠物",
   "botsPetSource": "问问Ai 原创伴侣",
@@ -759,7 +766,7 @@
   "botsPetCodexWebp": "WebP 图转成了 PNG",
   "botsPetCodexCustomTracks": "自定义的动作行没接到任何状态上",
   "botsPetCodexFps": "帧率换算成毫秒时取了整",
-  "botsPetCodexOneShot": "只播一次的动作，播完回到哪里由 问问Ai Pro 决定",
+  "botsPetCodexOneShot": "只播一次的动作，播完回到哪里由 问问Ai 决定",
   "botsPetCodexMissingAuthor": "包里没写作者",
   "botsPetCodexMissingLicense": "包里没写授权",
   "botsPetCodexMissingSource": "包里没写来源",
@@ -1055,7 +1062,7 @@
       }
     }
   },
-  "botsMobileUnsupportedTitle": "问问分身 暂不支持手机端",
+  "botsMobileUnsupportedTitle": "DS Bot 暂不支持手机端",
   "botsMobileApiRequired": "可先在网页版中使用",
   "botsMobileApiMissing": "手机端暂不支持，可先在网页版中使用",
   "botsCreationConnectionChanged": "连接已变化，请重新打开创建页面后再操作。"

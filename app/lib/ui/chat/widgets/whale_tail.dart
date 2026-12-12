@@ -305,17 +305,12 @@ class _WhalePainter extends CustomPainter {
         continue;
       }
       final a = phase.floor() % sheet.frames;
-      final t = phase - phase.floor();
-      draws.add((sheet.image, atlas.frameRect(a), weight * (1 - t)));
-      if (t > 0) {
-        final b = (a + 1) % sheet.frames;
-        draws.add((sheet.image, atlas.frameRect(b), weight * t));
-      }
+      draws.add((sheet.image, atlas.frameRect(a), weight));
     }
     final dst = Offset.zero & size;
     final single = draws.length == 1;
     if (!single) canvas.saveLayer(dst, Paint());
-    for (final (i, (image, src, weight)) in draws.indexed) {
+    for (final (image, src, weight) in draws) {
       if (weight <= 0) continue;
       canvas.drawImageRect(
         image,
@@ -323,8 +318,8 @@ class _WhalePainter extends CustomPainter {
         dst,
         Paint()
           ..filterQuality = FilterQuality.medium
-          ..blendMode = i == 0 ? BlendMode.srcOver : BlendMode.plus
-          ..color = Color.fromRGBO(255, 255, 255, weight),
+          ..blendMode = BlendMode.srcOver
+          ..color = Color.fromRGBO(255, 255, 255, weight.clamp(0.0, 1.0)),
       );
     }
     if (!single) canvas.restore();

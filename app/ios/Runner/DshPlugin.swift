@@ -44,6 +44,7 @@ final class DshPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate {
       IOSCompanionWidget(messenger: messenger),
       LauncherIconChannel(messenger: messenger),
       PerformanceChannel(messenger: messenger),
+      FeelChannel(messenger: messenger),
       DiagnosticsChannel(messenger: messenger),
       UsageChannel(messenger: messenger),
       LaunchChannel(messenger: messenger),
@@ -413,7 +414,7 @@ private struct LocalEngineFiles {
   /// carry engine-visible absolute paths and epoch milliseconds, as Dart expects.
   func outputs(depth: Int) -> [[String: Any]] {
     guard let root = canonical(guestRoot.path) else { return [] }
-    let expected = root + "/root/workspace/DSH-Go"
+    let expected = root + "/root/workspace/WenWenAi"
     guard canonical(expected) == expected else { return [] }
     let manager = FileManager.default
     let maxDepth = min(max(depth, 1), 8)
@@ -561,7 +562,7 @@ private final class FilesChannel: NSObject, QLPreviewControllerDataSource {
         let wanted = name?.isEmpty == false ? name! : URL(fileURLWithPath: path).lastPathComponent
         let target = Self.free(in: documents, name: (wanted as NSString).lastPathComponent)
         try manager.copyItem(at: URL(fileURLWithPath: path), to: target)
-        onMain { result("DSH Go/\(target.lastPathComponent)") }
+        onMain { result("Wenwen.ai/\(target.lastPathComponent)") }
       } catch {
         onMain { result(FlutterError(code: "failed", message: error.localizedDescription, details: nil)) }
       }

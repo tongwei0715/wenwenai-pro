@@ -2,7 +2,7 @@
   "tavernTitle": "Tavern",
   "tavernImport": "Import",
   "tavernEmptyTitle": "No characters yet",
-  "tavernEmptyMessage": "Bring a chat over from DeepSeek, or import a character card",
+  "tavernEmptyMessage": "Import chat history or add a character card",
   "tavernContinue": "Continue",
   "tavernCharacters": "Characters",
   "tavernImported": "Imported “{name}”",
@@ -68,14 +68,14 @@
   "tavernDeleteFrom": "Delete this and everything after",
   "tavernPrevious": "Previous reply",
   "tavernNext": "Next reply",
-  "tavernErrorNoKey": "Add a DeepSeek API key in Settings first",
-  "tavernKeyMissing": "No DeepSeek API key yet",
-  "tavernKeyMissingAction": "Add key",
+  "tavernErrorNoKey": "Set up a model in Tavern settings first: a DeepSeek API key, or a channel of your own",
+  "tavernKeyMissing": "No model yet: add a DeepSeek key, or a channel",
+  "tavernKeyMissingAction": "Set up",
   "tavernErrorBadKey": "The API key was refused; check it in Settings",
   "tavernErrorBusy": "The model is busy; try again in a moment",
   "tavernErrorNetwork": "Can't connect; check the network and retry",
   "tavernErrorTooLong": "The chat is longer than the model's context",
-  "tavernCutShort": "The reply hit the reply limit. Continue it, or raise the limit in the preset this chat uses.",
+  "tavernCutShort": "Hit the reply limit. Tap Continue, or raise the limit in this chat’s preset.",
   "tavernFiltered": "The content filter stopped part of this reply.",
   "tavernErrorBalance": "Your DeepSeek balance is too low. Top up, then try again",
   "tavernErrorParameters": "The model didn't accept this request's parameters",
@@ -115,7 +115,7 @@
       }
     }
   },
-  "tavernDeleteFromMessage": "From this one to the latest, with their alternative replies and branches. They can't be brought back.",
+  "tavernDeleteFromMessage": "Deletes this message through the latest, including alternatives and branches. Can’t be undone.",
   "tavernSwitchedBranch": "Switched to another branch",
   "tavernUndo": "Undo",
   "tavernSettingsDisplay": "Display",
@@ -165,9 +165,16 @@
     }
   },
   "tavernPresetNotText": "This file isn't text",
-  "tavernPresetsEmptyMessage": "Presets exported from SillyTavern as JSON, and dsh-preset-enhance share packages, can be imported.",
+  "tavernPresetsEmptyMessage": "Import SillyTavern preset JSONs or dsh-preset-enhance share packs.",
   "tavernPresetEnvelope": "Share package",
   "tavernPresetCount": "{count}",
+  "@tavernPresetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tavernRegex": "Regex",
   "tavernRegexImport": "Import regex",
   "tavernRegexOn": "On",
@@ -197,6 +204,13 @@
   "tavernRegexEmptyMessage": "Regex JSON exported from SillyTavern, one script or a list, can be imported.",
   "tavernRegexUnnamed": "Untitled",
   "tavernRegexCount": "{count}",
+  "@tavernRegexCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tavernLorebooks": "Lorebooks",
   "tavernLorebookImport": "Import lorebook",
   "tavernLorebookGlobal": "Global",
@@ -228,13 +242,6 @@
   "tavernLorebooksEmptyMessage": "Lorebook JSON exported from SillyTavern can be imported.",
   "tavernLorebookCount": "{count}",
   "@tavernLorebookCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@tavernRegexCount": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -280,24 +287,17 @@
     }
   },
   "tavernPresetPickerEmpty": "Import presets in Library › Presets to give this chat another.",
-  "@tavernPresetCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tavernSectionShelf": "Shelf",
   "tavernSectionChats": "Chats",
   "tavernSectionLibrary": "Library",
   "tavernSectionMe": "Me",
   "tavernNoChats": "No chats yet",
-  "tavernNoChatsMessage": "Open a character on the shelf to start your first chat.",
+  "tavernNoChatsMessage": "Pick a character from the shelf to start your first story.",
   "tavernSettingsGeneration": "Generation",
   "tavernMaxContext": "Context limit",
   "tavernMaxReply": "Reply limit",
   "tavernTemperature": "Temperature",
-  "tavernGenerationNote": "A longer context remembers more and costs more each turn; numbers are tokens. This changes the default preset; a chat that brought its own preset keeps it.",
+  "tavernGenerationNote": "Longer context remembers more but costs more per turn (in tokens). Edits the default preset; chats with their own keep theirs.",
   "tavernLayout": "Layout",
   "tavernLayoutBubble": "Bubbles",
   "tavernLayoutNovel": "Novel",
@@ -341,7 +341,7 @@
   "tavernFieldSystemPrompt": "System prompt",
   "tavernFieldPostHistory": "Post-history instructions",
   "tavernFieldNotesNote": "For people reading the card; not sent to the model.",
-  "tavernEditKeeps": "{count, plural, =1{This card has 1 more item you can't edit here (lorebook, extensions…). Saving keeps it as it is, and existing chats don't change.} other{This card has {count} more items you can't edit here (lorebook, extensions…). Saving keeps them as they are, and existing chats don't change.}}",
+  "tavernEditKeeps": "{count, plural, =1{1 extra item (lorebook, extensions…) can’t be edited here—kept intact on save; existing chats stay unchanged.} other{{count} extra items (lorebook, extensions…) can’t be edited here—kept intact on save; existing chats stay unchanged.}}",
   "@tavernEditKeeps": {
     "placeholders": {
       "count": {
@@ -354,7 +354,7 @@
   "tavernPersona": "Persona",
   "tavernPersonaNew": "New persona",
   "tavernPersonasEmpty": "No personas yet",
-  "tavernPersonasEmptyMessage": "A persona is who you play in chats: a name and a few lines, so characters know who you are.",
+  "tavernPersonasEmptyMessage": "A persona is who you play—add a name and short bio so characters know you.",
   "tavernPersonasNote": "Long-press to make one the default or delete it.",
   "tavernPersonaUnsetDefault": "Stop using as default",
   "tavernPersonaSetDefault": "Use as default",
@@ -394,7 +394,7 @@
   "tavernLibraryNone": "None",
   "tavernFieldName": "Name",
   "tavernOpenFailed": "The tavern couldn't open",
-  "tavernOpenFailedMessage": "The data for characters and chats couldn't be opened. Try again; if it still fails, restart the app.",
+  "tavernOpenFailedMessage": "Couldn’t open tavern data. Retry, or restart the app if it persists.",
   "tavernExportPng": "Export card (PNG)",
   "tavernExportPngSubtitle": "SillyTavern and other taverns can import it",
   "tavernExportJson": "Export as JSON",
@@ -561,11 +561,11 @@
       }
     }
   },
-  "tavernLinkIsPage": "That's a web page, not a card file. Character pages on Chub and RisuRealm work as they are; elsewhere, find the download link to the .png or .json and try that.",
+  "tavernLinkIsPage": "That’s a web page, not a card file. Chub and RisuRealm pages work directly; elsewhere, paste the .png or .json download link.",
   "tavernLinkSiteMissing": "The site has no such character; it may be deleted or private",
   "tavernQuickReplies": "Quick replies",
   "tavernQuickRepliesEmpty": "No quick replies yet",
-  "tavernQuickRepliesNote": "They sit above the input in every chat: tap to send, long-press to put it in the box first.",
+  "tavernQuickRepliesNote": "Shown above the input: tap to send, long-press to edit before sending.",
   "tavernQuickReplyAdd": "Add one",
   "tavernQuickReplyHint": "e.g. *looks around for anyone else*",
   "tavernQuickReplyCount": "{count, plural, =1{1 line} other{{count} lines}}",
@@ -674,7 +674,7 @@
       }
     }
   },
-  "tavernStorybookMadeWith": "Written in the Wenwen.ai Pro tavern",
+  "tavernStorybookMadeWith": "Written in the Wenwen.ai tavern",
   "tavernStorybookContents": "Contents",
   "tavernStorybookChapter": "Chapter {n}",
   "@tavernStorybookChapter": {
@@ -693,7 +693,7 @@
   "tavernLive2dImported": "Imported. Switch the chat to the visual novel layout to see her.",
   "tavernLive2dReplace": "Replace it",
   "tavernLive2dRemove": "Remove the model",
-  "tavernLive2dNoRuntime": "There’s no Live2D runtime on this phone yet: set one up in the companion room first, or import a whole pack.",
+  "tavernLive2dNoRuntime": "No Live2D runtime yet—set up a character in Companion or import a full pack first.",
   "tavernTextSize": "Text size",
   "tavernTextSmall": "S",
   "tavernTextMedium": "M",
@@ -736,7 +736,7 @@
   "tavernAudioAllow": "Let the card play",
   "tavernAudioAdd": "Add background music",
   "tavernAudioAddTitle": "Link to the music",
-  "tavernAudioAddNote": "The web address of an audio file (mp3, ogg…). It joins this chat's music list, with the card's own.",
+  "tavernAudioAddNote": "Paste a direct audio URL (mp3, ogg…) to add it to this chat’s BGM list.",
   "tavernAudioAddConfirm": "Add",
   "tavernAudioAddInvalid": "Starts with http:// or https://",
   "tavernStageState": "State",
@@ -782,7 +782,7 @@
   "tavernLorebookMissing": "A deleted lorebook",
   "tavernLorebookMissingSubtitle": "Still bound and skipped when replying; turn off to unbind",
   "tavernPresetOrder": "Reorder",
-  "tavernPresetOrderNote": "Drag by the handle on the right. Prompts go to the model in this order; the ones switched off keep their place.",
+  "tavernPresetOrderNote": "Drag handles on the right to reorder. Prompts send top to bottom; disabled items stay in place.",
   "tavernPresetPromptOff": "Off",
   "tavernPrefill": "Prefill",
   "tavernPrefillOn": "Start the reply with this",
@@ -792,7 +792,7 @@
   "tavernPrefillTarget": "Goes in",
   "tavernPrefillContent": "Reply",
   "tavernPrefillReasoning": "Thinking",
-  "tavernPrefillNote": "In Thinking it applies only with thinking on; otherwise it goes in the reply. Continuing a reply doesn't use it.",
+  "tavernPrefillNote": "“Thinking” applies only with thinking on (otherwise goes to reply). Skipped when continuing.",
   "tavernPresetPromptEmpty": "Empty",
   "tavernThinkingSeconds": "{seconds}s",
   "@tavernThinkingSeconds": {
@@ -813,7 +813,7 @@
   "tavernDeleteFromUndoable": "From this one to the latest, with their alternatives and branches. You can undo for a few seconds after.",
   "tavernUndoFailed": "Couldn't undo",
   "tavernShowUsage": "Show usage and cost under each reply",
-  "tavernShowUsageSubtitle": "Input and output tokens as the model reports them; for DeepSeek models, a cost at their list prices, peak and off-peak hours apart",
+  "tavernShowUsageSubtitle": "Shows input/output tokens, plus peak/off-peak cost estimates for DeepSeek",
   "tavernUsageLine": "In {input} · out {output}",
   "@tavernUsageLine": {
     "placeholders": {
@@ -861,7 +861,7 @@
     }
   },
   "tavernCostAlert": "Per-turn cost reminder",
-  "tavernCostAlertSubtitle": "When a turn costs more than this at DeepSeek's list prices, say so over the composer; other models aren't estimated",
+  "tavernCostAlertSubtitle": "Warns above the input when a DeepSeek turn’s estimated cost exceeds this (other models aren’t estimated)",
   "tavernCostAlertOff": "Off",
   "tavernCostAlertNotice": "This turn cost {cost}, over your reminder line of {line}",
   "@tavernCostAlertNotice": {
@@ -876,7 +876,7 @@
   },
   "tavernSearchChat": "Search this chat",
   "tavernSearchChatHint": "A line, a word",
-  "tavernSearchChatIdle": "Searches every branch of this chat, hidden messages too, but not the thinking. Tap a hit to read it whole.",
+  "tavernSearchChatIdle": "Searches all branches and hidden messages (excluding thinking). Tap any hit to read.",
   "tavernSearchChatNone": "Nothing found for “{query}”",
   "@tavernSearchChatNone": {
     "placeholders": {
@@ -897,7 +897,7 @@
   "tavernDeleteOneTitle": "Delete just this message?",
   "tavernDeleteOneMessage": "The messages after it stay, joined to the one before it. This can't be undone.",
   "tavernLorebookAdd": "Add an entry",
-  "tavernLorebookStart": "This card has no lorebook of its own. Add an entry: when a chat mentions one of its keys, its text goes into the prompt.",
+  "tavernLorebookStart": "No lorebook yet. Add an entry to inject lore whenever its keywords come up.",
   "tavernLorebookEntryNew": "New entry",
   "tavernLorebookEntryEdit": "Edit entry",
   "tavernLorebookFieldName": "Entry name",
@@ -957,7 +957,7 @@
   "tavernRestore": "Restore from a backup",
   "tavernRestoreSubtitle": "Replace this tavern with a backup",
   "tavernRestoreTitle": "Replace this tavern with this backup?",
-  "tavernRestoreMessage": "The cards, chats, presets and settings here are all replaced by the backup's. To keep what is here, back it up first. A wrong or damaged backup changes nothing.",
+  "tavernRestoreMessage": "Replaces all current cards, chats, presets, and settings (back up first if needed). A bad backup leaves current data untouched.",
   "tavernRestoreAction": "Restore",
   "tavernRestoring": "Restoring…",
   "tavernRestored": "Restored: {count} files",
@@ -980,7 +980,7 @@
   "tavernLoreTestTitle": "Try the lorebook",
   "tavernLoreTestInput": "Say something",
   "tavernLoreTestHint": "A line you'd expect to bring an entry in",
-  "tavernLoreTestNote": "Only this line, plus the always-on entries; earlier messages, sticky and cooldown don't count. No model is called.",
+  "tavernLoreTestNote": "Tests this line plus always-on entries only (ignores history, sticky, and cooldown). No model call.",
   "tavernLoreTestHits": "Goes into the prompt ({count})",
   "@tavernLoreTestHits": {
     "placeholders": {
@@ -1029,7 +1029,7 @@
     }
   },
   "tavernBranches": "Branches",
-  "tavernBranchesNote": "Each row is a stretch with no fork. An indented row is another way out of the end of the row above. Tap a row to switch to it or name it; one the story is not on can also be deleted.",
+  "tavernBranchesNote": "Each row is a branch; indented rows fork from the end of the row above. Tap to switch or rename; inactive branches can be deleted.",
   "tavernBranchesEmpty": "No messages in this chat yet.",
   "tavernBranchCount": "{count} messages",
   "@tavernBranchCount": {
@@ -1119,7 +1119,7 @@
       }
     }
   },
-  "tavernGenerationPresetNote": "New chats use {name}: change context, reply length and temperature in that preset. A chat with a preset of its own keeps to it.",
+  "tavernGenerationPresetNote": "New chats use “{name}”—edit context, reply length, and temperature there. Chats with their own preset keep theirs.",
   "@tavernGenerationPresetNote": {
     "placeholders": {
       "name": {
@@ -1133,7 +1133,7 @@
   "tavernStorageChats": "Chats, presets and personas",
   "tavernStorageLive2d": "Live2D figures",
   "tavernStorageOther": "Backgrounds, lorebooks, regex and settings",
-  "tavernStorageNote": "All of it lives on this device only; before you change phones or uninstall, back up the whole tavern.",
+  "tavernStorageNote": "Stored on this device only—back up the tavern before switching phones or uninstalling.",
   "tavernDefaultPresetEmpty": "Import presets in Library › Presets to pick another.",
   "tavernQuickRepliesAdded": "{count, plural, =1{Added 1 quick reply} other{Added {count} quick replies}}",
   "@tavernQuickRepliesAdded": {
@@ -1194,11 +1194,11 @@
     }
   },
   "tavernIslands": "Web pages in messages",
-  "tavernIslandsSubtitle": "HTML and styles a card writes in its messages (status bars, panels) show in a web page of their own; off, as text",
+  "tavernIslandsSubtitle": "Renders a card’s HTML/CSS (status bars, panels) in an isolated web view; off shows plain text",
   "tavernSettingsSafety": "Safety",
   "tavernIslandNoScripts": "No card scripts in those pages",
   "tavernSPresetExternal": "Presets load their own SPreset",
-  "tavernSPresetExternalSubtitle": "By default the built-in SPreset runs and nothing is loaded from the preset author’s site; turn on to let the preset load its own",
+  "tavernSPresetExternalSubtitle": "Uses built-in SPreset without external scripts by default; turn on to load the preset’s own",
   "tavernIslandNoScriptsSubtitle": "The card's own JavaScript doesn't run; status bars that need it stay still",
   "tavernIslandOffline": "Keep those pages offline",
   "tavernIslandOfflineSubtitle": "Only pictures and fonts inside the card; nothing is loaded from the internet",
@@ -1212,7 +1212,7 @@
     }
   },
   "tavernSessionUsageNone": "The model hasn't reported any usage yet",
-  "tavernSessionUsageCost": "About {usd} at DeepSeek's list prices, peak and off-peak hours apart; China's public holidays are off-peak all day, so those days come out a little high here",
+  "tavernSessionUsageCost": "≈ {usd} at DeepSeek peak/off-peak rates (estimates run slightly high on all-day off-peak holidays)",
   "@tavernSessionUsageCost": {
     "placeholders": {
       "usd": {
@@ -1236,7 +1236,7 @@
       }
     }
   },
-  "tavernComposerNoKey": "Add a key to begin",
+  "tavernComposerNoKey": "Set up a model to begin",
   "tavernWriteOwn": "Write your own character",
   "tavernWriteOwnSubtitle": "Start from a blank card",
   "tavernNewCharacterName": "New character",
@@ -1269,7 +1269,7 @@
   "tavernRegexTestReplace": "Replace with",
   "tavernRegexTestInput": "Some text",
   "tavernRegexTestHint": "Paste a reply to try it on",
-  "tavernRegexTestNote": "Only this rule, on this device, with no model call; it runs here whatever it applies to and whether or not it is on.",
+  "tavernRegexTestNote": "Tests this rule locally regardless of scope or toggle. No model call.",
   "tavernRegexTestMacros": "Macros like {{char}} are not filled in here; they are taken as written.",
   "tavernRegexTestNone": "No match; the text stays as it is",
   "tavernRegexTestResult": "After ({count} replaced)",
@@ -1346,7 +1346,7 @@
   "tavernStateSearch": "Search the values",
   "tavernStateNoMatch": "Nothing matches",
   "tavernRuns": "Background log",
-  "tavernRunsNote": "Every change to the state by you, the model or the card's rules, and every run of the director, card events and the story; newest first, up to 100. Tap one for the raw record.",
+  "tavernRunsNote": "Logs state edits, director runs, card events, and story steps (newest first, up to 100). Tap for raw details.",
   "tavernRunsEmpty": "Nothing yet",
   "tavernRunsEmptyMessage": "Changes to the state and director runs show up here.",
   "tavernRunUser": "You",
@@ -1378,7 +1378,7 @@
       }
     }
   },
-  "tavernInspectCacheMiss": "This part and about {tokens} tokens after it miss the cache; the parts before match the last turn. Usually a lorebook entry near the top changed this turn.",
+  "tavernInspectCacheMiss": "Cache miss from here (~{tokens} tokens; earlier parts matched). Usually a top lorebook entry changed.",
   "@tavernInspectCacheMiss": {
     "placeholders": {
       "tokens": {
@@ -1396,11 +1396,11 @@
       }
     }
   },
-  "tavernStThemeNote": "With 「ST」 as the colours, quotes and *actions* take its colours; one too faint to read here is adjusted until it reads.",
+  "tavernStThemeNote": "With “ST” colors, quotes and *actions* use its palette (auto-adjusted if too faint).",
   "tavernStThemeImport": "Import an ST theme",
   "tavernStThemeImportNote": "Takes the quote and italics colours, and its custom CSS, from a theme file exported from SillyTavern.",
   "tavernStThemeCss": "Use its custom CSS",
-  "tavernStThemeCssSubtitle": "With 「ST」 as the colours, it goes into the whole-story canvas and overrides the default look, as in ST. Turn it off if the page comes apart; the colours stay.",
+  "tavernStThemeCssSubtitle": "Applies to the whole-page canvas under “ST” colors. Turn off if layout breaks—colors stay.",
   "tavernStThemeRemove": "Remove",
   "tavernStThemeImported": "Now using the colours of the ST theme “{name}”",
   "@tavernStThemeImported": {
@@ -1427,7 +1427,7 @@
   "tavernPromptRelative": "In order",
   "tavernPromptInChat": "In chat",
   "tavernPromptDepth": "Depth",
-  "tavernPromptDepthNote": "Goes into the chat history, {depth} messages up from the end (0 is the very end), as ST's In-Chat does.",
+  "tavernPromptDepthNote": "Inserts {depth} messages from the end (0 = very end), like ST’s In-Chat.",
   "@tavernPromptDepthNote": {
     "placeholders": {
       "depth": {
@@ -1472,7 +1472,7 @@
   "tavernLibraryBookNote": "Changes are written back to this book; wherever it is bound uses them from the next turn.",
   "tavernBranchDelete": "Delete this branch",
   "tavernBranchDeleteTitle": "Delete this branch?",
-  "tavernBranchDeleteMessage": "Its {count} messages, and every branch that grew from it, will go; you can take it back for a few seconds. The way the story is on now is not touched.",
+  "tavernBranchDeleteMessage": "Deletes {count} messages on this branch and its forks (undoable briefly). Your active line stays untouched.",
   "@tavernBranchDeleteMessage": {
     "placeholders": {
       "count": {
@@ -1567,11 +1567,11 @@
   },
   "tavernCardScriptsHintAction": "Turn on",
   "tavernRender": "How it shows",
-  "tavernRenderSubtitle": "Only this character's own chats. Status bars and styling need pages or the canvas; scripts run only on the canvas",
+  "tavernRenderSubtitle": "Applies to this character’s 1-on-1 chats. Styling needs web view or canvas; scripts run on canvas only",
   "tavernRenderText": "Text",
   "tavernRenderIslands": "Pages",
   "tavernRenderCanvas": "Canvas",
-  "tavernCanvasSubtitle": "The whole chat in one web page laid out as SillyTavern does, so a card's ST styles reach across messages. Card scripts run here; turn on \"No card scripts in those pages\" to stop them. Not for visual novel.",
+  "tavernCanvasSubtitle": "Renders the whole chat as one ST-style web page so styles span messages and card scripts run (toggle script blocking above to disable). Unused in visual novel mode.",
   "tavernCanvasReloaded": "The page reloaded",
   "tavernLowPower": "Power-saving pages",
   "tavernLowPowerSubtitle": "No blur or looping animations in cards' web pages, so the phone runs smoother",
@@ -1652,7 +1652,7 @@
   "tavernGroupTalkativeness": "Talkativeness",
   "tavernGroupTalkativenessNote": "In natural turns, the higher, the likelier to speak.",
   "tavernGroupHelperModel": "Helper model",
-  "tavernGroupHelperModelNote": "Speaks with the helper model (automatic: flash without thinking on DeepSeek, the main model elsewhere): for side characters.",
+  "tavernGroupHelperModelNote": "Great for side characters: auto uses DeepSeek Flash (no thinking), or the main model elsewhere.",
   "tavernGroupMoveUp": "Move up",
   "tavernGroupMoveDown": "Move down",
   "tavernGroupRemove": "Remove from the group",
@@ -1660,6 +1660,13 @@
   "tavernGroupNoOthers": "Everyone on the shelf is in it",
   "tavernGroupUnavailable": "Card missing",
   "tavernGroupSaveFailed": "Couldn't save: {reason}",
+  "@tavernGroupSaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "tavernGroupErrorNotGroup": "This is no longer a group chat",
   "tavernGroupErrorCharacterNotFound": "That character's card is gone",
   "tavernGroupErrorMemberExists": "That character is already in the group",
@@ -1759,7 +1766,7 @@
   "tavernToolPolicyModeAsk": "Ask me first",
   "tavernToolPolicyModeAuto": "Automatically",
   "tavernToolPolicyDiagnostics": "Part of this setting couldn't be read; the tool it belongs to is off for now",
-  "tavernToolPolicyNote": "Replies only use these with DeepSeek and thinking off; a change applies from the next turn, and a character card can turn them off",
+  "tavernToolPolicyNote": "Active only on DeepSeek with thinking off. Takes effect next turn; cards can override.",
   "tavernToolPolicyFailed": "Didn't change: {detail}",
   "@tavernToolPolicyFailed": {
     "placeholders": {
@@ -1853,7 +1860,7 @@
       }
     }
   },
-  "tavernToolFailBudget": "This turn has used up its tool requests and stops here; dice already rolled still count",
+  "tavernToolFailBudget": "Hit this turn’s tool limit and stopped; dice already rolled still count.",
   "tavernToolFailBatch": "The model asked for too many tools at once; that batch was not run",
   "tavernToolFailProtocol": "The model's tool call was malformed and was not run",
   "tavernToolFailSnapshot": "This model's reply can't continue with tools, so it stops here",
@@ -1890,19 +1897,12 @@
       }
     }
   },
-  "@tavernGroupSaveFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "tavernChannel": "Channel",
   "tavernChannelDeepSeek": "DeepSeek",
   "tavernChannelDeepSeekNote": "Uses the app's DeepSeek key",
   "tavernChannelAdd": "Add a channel",
   "tavernChannelEdit": "Edit channel",
-  "tavernChannelsNote": "Any OpenAI-compatible service works: a relay, OpenRouter, a model running on your own computer. Keys stay in this phone's secure storage. Cost estimates know DeepSeek's prices only; other channels show token counts.",
+  "tavernChannelsNote": "Add any OpenAI-compatible endpoint (relays, OpenRouter, local models). Keys stay in secure storage on this phone. Cost estimates cover DeepSeek only; others show tokens.",
   "tavernChannelName": "Name",
   "tavernChannelNameHint": "Leave empty to use the address",
   "tavernChannelBaseUrlInvalid": "Starts with http:// or https://",
@@ -1924,7 +1924,7 @@
   "tavernChannelPickModel": "Pick a model",
   "tavernChannelSearchModels": "Search models",
   "tavernChannelDeepSeekApi": "Send as DeepSeek's API",
-  "tavernChannelDeepSeekApiNote": "Uses DeepSeek's continuation and the Thinking switch. Turn on only for DeepSeek itself or a relay that forwards it as is.",
+  "tavernChannelDeepSeekApiNote": "Enables DeepSeek continuation and Thinking—turn on only for DeepSeek or transparent relays.",
   "tavernChannelDelete": "Delete channel",
   "tavernChannelDeleteTitle": "Delete “{name}”?",
   "@tavernChannelDeleteTitle": {
@@ -1936,6 +1936,16 @@
   },
   "tavernChannelDeleteMessage": "Its key is deleted too. If it's in use, DeepSeek takes over.",
   "tavernChannelCopyFromApp": "Copy from the app's channels",
+  "tavernSetupDeepSeek": "Add a DeepSeek API key",
+  "tavernSetupChannelNote": "A third-party, relay or local model",
+  "tavernChannelFromApp": "The tavern now uses “{name}” from the app",
+  "@tavernChannelFromApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tavernModelName": "Model name",
   "tavernNumberCustom": "Custom",
   "tavernNumberType": "Enter a number",
@@ -2067,7 +2077,7 @@
       }
     }
   },
-  "tavernDraftBehind": "{name} changed after this draft began (maybe just now, by applying). Continue from it and look the changes over again.",
+  "tavernDraftBehind": "“{name}” changed since this draft started. Continue on the latest version and review your edits.",
   "@tavernDraftBehind": {
     "placeholders": {
       "name": {
@@ -2106,7 +2116,7 @@
   },
   "tavernDraftHistory": "Versions",
   "tavernDraftHistoryEmpty": "No versions recorded yet",
-  "tavernDraftHistoryNote": "Going back saves it as a new version; later ones stay. Pictures and chats aren't touched.",
+  "tavernDraftHistoryNote": "Restoring saves as a new version; newer versions, images, and chats stay intact.",
   "tavernDraftVersion": "Version {n}",
   "@tavernDraftVersion": {
     "placeholders": {

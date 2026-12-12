@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n.dart';
 import '../../pets/pet_prefs.dart';
 import '../../state/appearance_state.dart';
 import '../common/brief_notice.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'wenwen_brand_hooks.dart';
 
 class _SkinOption {
   const _SkinOption({
@@ -32,16 +34,16 @@ class _SkinOption {
   final String? linkedPetId;
 }
 
-const _officialSkins = <_SkinOption>[
+List<_SkinOption> _buildOfficialSkins(L10n l10n) => <_SkinOption>[
   _SkinOption(
     id: null,
-    title: 'Gemini 极简',
-    subtitle: '纯净留白 · 星芒默认',
-    bgTop: Color(0xFFFFFFFF),
-    bgBottom: Color(0xFFF0F4F9),
-    accent: Color(0xFF4285F4),
+    title: l10n.wenwenSkinDefaultTitle,
+    subtitle: l10n.wenwenSkinDefaultSub,
+    bgTop: const Color(0xFFFFFFFF),
+    bgBottom: const Color(0xFFF0F4F9),
+    accent: WenWenBrand.electricBlue,
   ),
-  _SkinOption(
+  const _SkinOption(
     id: 'wenwen-crimson-markw',
     title: '赤金战甲',
     subtitle: 'Mark-W 机甲联动',
@@ -50,7 +52,7 @@ const _officialSkins = <_SkinOption>[
     accent: Color(0xFFFBBF24),
     linkedPetId: 'wenwen-markw',
   ),
-  _SkinOption(
+  const _SkinOption(
     id: 'wenwen-obsidian-gold',
     title: '黑金指挥舱',
     subtitle: 'OLED 纯黑 · 流金',
@@ -58,7 +60,7 @@ const _officialSkins = <_SkinOption>[
     bgBottom: Color(0xFF09090B),
     accent: Color(0xFFEAB308),
   ),
-  _SkinOption(
+  const _SkinOption(
     id: 'wenwen-oriental-paper',
     title: '温润宣纸',
     subtitle: '人文衬线 · 护眼阅读',
@@ -74,6 +76,8 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final skins = _buildOfficialSkins(l10n);
     final currentPackId = ref.watch(appearanceProvider.select((s) => s.themePackId));
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -88,10 +92,10 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
             child: Row(
               children: [
-                Text('问问官方签名皮肤', style: SettingsHeaderStyle.of(context)),
+                Text(l10n.wenwenSkinSectionTitle, style: SettingsHeaderStyle.of(context)),
                 const Spacer(),
                 Text(
-                  '支持联动机甲形态',
+                  l10n.wenwenSkinSectionSub,
                   style: theme.textTheme.labelSmall?.copyWith(color: dsh.textTertiary),
                 ),
               ],
@@ -102,10 +106,10 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
-              itemCount: _officialSkins.length,
+              itemCount: skins.length,
               separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
-                final item = _officialSkins[index];
+                final item = skins[index];
                 final selected = currentPackId == item.id;
                 return _SkinCard(
                   option: item,
@@ -114,18 +118,26 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
                   onTap: () {
                     HapticFeedback.selectionClick();
                     final appearance = ref.read(appearanceProvider.notifier);
-                    if (item.id == null) {
-                      unawaited(appearance.selectPreset('mist'));
-                    } else {
-                      unawaited(appearance.selectThemePack(item.id));
-                    }
-                    if (item.linkedPetId case final petId?) {
-                      final curPet = ref.read(petPrefsProvider).packId;
-                      if (curPet == 'wenwen-mecha' || curPet == 'wenwen-markw') {
-                        unawaited(ref.read(petPrefsProvider.notifier).setPack(petId));
+                    unawaited(() async {
+                      await ThemeRevealHost.run(context, () async {
+                        if (item.id == null) {
+                          await appearance.selectPreset('mist');
+                        } else {
+                          await appearance.selectThemePack(item.id);
+                        }
+                      });
+                      if (item.linkedPetId case final petId?) {
+                        final curPet = ref.read(petPrefsProvider).packId;
+                        if (curPet == 'wenwen-mecha' || curPet == 'wenwen-markw') {
+                          await ref.read(petPrefsProvider.notifier).setPack(petId);
+                        }
                       }
-                    }
-                    showBriefNotice(context, '已换装「${item.title}」官方主题');
+                      if (!context.mounted) return;
+                      showBriefNotice(
+                        context,
+                        AppLocale.isEnglish ? 'Applied "${item.title}" theme' : '已换装「${item.title}」官方主题',
+                      );
+                    }());
                   },
                 );
               },

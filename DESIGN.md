@@ -58,16 +58,16 @@ colors:
   danger-container-dark: "#542C29"
   on-danger-container-dark: "#F8D9D7"
   scrim: "#0B111F"
-  # ── 默认强调（雾蓝 / mist，DeepSeek 蓝压彩）──
-  primary: "#0B57D0"
-  primary-pressed: "#0842A0"
-  primary-container: "#D3E3FD"
-  on-primary-container: "#041E49"
-  primary-dark: "#A8C7FA"
-  primary-dark-pressed: "#8AB4F8"
-  on-primary-dark: "#062E6F"
-  primary-container-dark: "#0842A0"
-  on-primary-container-dark: "#D3E3FD"
+  # ── 默认强调（问问电光蓝，从 BrandMark #2F5BFF 校准）──
+  primary: "#2554E8"
+  primary-pressed: "#1D44C2"
+  primary-container: "#DCE5FF"
+  on-primary-container: "#061B5C"
+  primary-dark: "#A6C2FF"
+  primary-dark-pressed: "#8AB0FF"
+  on-primary-dark: "#062166"
+  primary-container-dark: "#1A3B9E"
+  on-primary-container-dark: "#DCE5FF"
   # ── 品牌双气泡 Logo ──
   brand-bg-start: "#3B66FF"
   brand-bg-end: "#1E40AF"
@@ -192,8 +192,8 @@ components:
 **关键特征：**
 - 70% 中性面（渐变 + 玻璃）、25% 文字与细线、≤5% 强调色；强调色只出现在主按钮、发送键、选中态、链接、进度。
 - 中性色按 OKLCH 只换色相/彩度、**明度一点不动**——所以文字对比度、玻璃层次在每套配色里都一样。
-- 雾蓝（mist）保留 DeepSeek 品牌蓝 `#4D6BFE` 的色相（267°），彩度压到 0.125、明度 0.53，白字对比 5.39。
-- 双气泡 BrandMark（一问一答）+ 四芒星 ✦ 渐变是品牌的视觉锚点。
+- 默认强调色（`mist` / 问问蓝）取自 `BrandMark` 电光蓝 `#2F5BFF`，经对比度校准为浅色 `#2554E8`（白字对比 5.98）/ 深色 `#A6C2FF`（深墨字对比 8.31）；思考胶囊沿用电光蓝 `#2F5BFF`。
+- 双气泡 BrandMark（一问一答）+ 四芒星 ✦ 渐变是品牌的视觉锚点；等待回复时双气泡配合思考光球呈现呼吸脉冲。
 
 ## Colors
 
@@ -250,7 +250,7 @@ components:
 
 ### 强调色（AppAccent）
 
-默认 **mist（雾蓝）**：`seed #0B57D0`、`pressed #0842A0`、`container #D3E3FD`、`onContainer #041E49`、`seedDark #A8C7FA`、`onSeedDark #062E6F`、`containerDark #0842A0`、`onContainerDark #D3E3FD`。深色主色是提亮版，配同色相深墨字（对比 ≥ 7）。
+默认 **mist（问问蓝 / 问问电光）**：`seed #2554E8`、`pressed #1D44C2`、`container #DCE5FF`、`onContainer #061B5C`、`seedDark #A6C2FF`、`onSeedDark #062166`、`containerDark #1A3B9E`、`onContainerDark #DCE5FF`。深色主色是提亮版，配同色相深墨字（对比 ≥ 7）。
 
 六套预设（`AppAccent.presets`）只换色相与彩度，明度沿用：**mist**（266°）、**daiqing 黛青**（238°，`seed #236185`）、**dusk 暮紫**（295°，`seed #726291`）、**turquoise 松石**（186°，`seed #34766F`）、**amber 琥珀**（70°，`seed #8D6636`）、**graphite 石墨**（近灰，`seed #2C2E32` / `seedDark #E5E8ED`）。
 
@@ -346,12 +346,25 @@ components:
 
 | id | 名称 | bgTop → bgBottom | accent | 备注 |
 |---|---|---|---|---|
-| null | Gemini 极简 | `#FFFFFF` → `#F0F4F9` | `#4285F4` | 默认旗舰玻璃主题，星芒默认 |
-| wenwen-crimson-markw | 赤金战甲 | `#991B1B` → `#1C1012` | `#FBBF24` | Mark-W 机甲联动（linkedPetId） |
-| wenwen-obsidian-gold | 黑金指挥舱 | `#18181B` → `#09090B` | `#EAB308` | OLED 纯黑 · 流金 |
-| wenwen-oriental-paper | 温润宣纸 | `#F7F1E5` → `#EDE2CE` | `#B83B2A` | 人文衬线 · 护眼阅读 |
+| null | 问问电光 | `#FFFFFF` → `#F0F4F9` | `#2F5BFF` | 默认旗舰玻璃主题，专业幕僚语态 |
+| wenwen-crimson-markw | 赤金战甲 | `#991B1B` → `#1C1012` | `#FBBF24` | Mark-W 机甲联动（linkedPetId） · 机甲 HUD 语态 |
+| wenwen-obsidian-gold | 黑金指挥舱 | `#18181B` → `#09090B` | `#EAB308` | OLED 纯黑 · 流金 · 机甲 HUD 语态 |
+| wenwen-oriental-paper | 温润宣纸 | `#F7F1E5` → `#EDE2CE` | `#B83B2A` | 人文衬线 · 护眼阅读 · 温润幕僚语态 |
 
 皮肤卡 138px 宽、94px 高，`radiusLg` 圆角，选中态 1.8px accent 描边；浅色皮肤标题用暖墨 `#231B15`、深色用白。
+
+### 人格语态分层与品牌 Hook 隔离
+
+> 源码：`app/lib/ui/wenwen/wenwen_brand_hooks.dart`。
+
+- **人格分层（`WenWenBrand.isMechaPersona`）**：默认「问问电光」与「温润宣纸」采用笃定、克制的专业幕僚语态（如百宝箱 CTA「交由问问Ai 办理」）；仅当切到「赤金战甲」或「黑金指挥舱」或机甲桌宠时，才开启顶栏机甲状态词与「装填至问问机甲开跑」热血语态。
+- **上游同步隔离**：`chat_header.dart`、`assistant_message.dart`、`sessions_drawer.dart`、`runtime_setup_page.dart` 等上游高频文件仅通过 `wenwen_brand_hooks.dart` 以 1～3 行调用挂载，专属双语文案独立存放在 `app/lib/l10n/parts/wenwen_{zh,en}.arb`。
+
+### 问问签章分享长图（`ShareTemplate.wenwen`）
+
+> 源码：`app/lib/ui/share/share_card.dart`。
+
+- 电光蓝渐变画布（`#2F5BFF → #17318F`）托起纯白内容卡，提问气泡采用与 BrandMark 左上气泡呼应的暖阳金淡底 `#FFF6DB`（配 `#1F1F1F` 深墨字），标题上方带暖阳金短横线签章 `#F5B118`，底栏以双气泡 `BrandLockup` 与纯文本等宽域名 `· wenwenai.cn` 落款。
 
 ## Components
 

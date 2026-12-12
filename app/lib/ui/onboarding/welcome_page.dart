@@ -17,8 +17,7 @@ class WelcomePage extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
-    final isZh = Localizations.localeOf(context).languageCode.startsWith('zh');
-    final subtitle = isZh ? '万物皆插件 · 住在你手机里的全能智能体' : 'Everything is a plugin · Your on-device AI agent';
+    final subtitle = l10n.wenwenWelcomeSubtitle;
 
     return OnboardingScaffold(
       children: [

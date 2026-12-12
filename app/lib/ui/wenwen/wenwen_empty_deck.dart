@@ -14,7 +14,7 @@ import '../theme/theme.dart';
 import 'wenwen_sparkle.dart';
 import 'wenwen_treasure_box.dart';
 
-/// Gemini 极简风首屏：通透大留白 + 四芒星蓝紫渐变问候 + 轻量圆角建议胶囊。
+/// 问问Ai Pro 极简首屏：通透大留白 + 双气泡品牌标 + 渐变问候 + 轻量圆角建议胶囊。
 class WenWenEmptyDeck extends StatelessWidget {
   const WenWenEmptyDeck({
     super.key,
@@ -55,14 +55,13 @@ class WenWenEmptyDeck extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
-    final dark = theme.brightness == Brightness.dark;
 
     final retry = connected ? null : onReconnect;
     final idleAction = connected || retry != null ? null : idle;
     final greeting = greetingFor(now ?? DateTime.now());
 
     final String secondLine = connected
-        ? '今天想让我帮你做点什么？'
+        ? l10n.wenwenEmptySubtitle
         : retry != null
         ? l10n.commonEngineUnreachable
         : idleAction != null
@@ -87,7 +86,7 @@ class WenWenEmptyDeck extends StatelessWidget {
           )
         : null;
 
-    final pillFill = dark ? const Color(0xFF1E1F20) : const Color(0xFFF0F4F9);
+    final pillFill = Color.alphaBlend(DshSurfaces.of(context).pill.fill, scheme.surfaceContainer);
 
     var order = 0;
     Widget enter(Widget child) => FadeSlideIn(index: order++, child: child);
@@ -132,7 +131,7 @@ class WenWenEmptyDeck extends StatelessWidget {
                           height: 1.32,
                           fontWeight: FontWeight.w500,
                           letterSpacing: -0.35,
-                          color: dark ? const Color(0xFF8E918F) : const Color(0xFF444746),
+                          color: scheme.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -166,7 +165,7 @@ class WenWenEmptyDeck extends StatelessWidget {
                             ),
                           _GeminiSuggestionChip(
                             icon: AppIcons.featured,
-                            label: '场景百宝箱',
+                            label: l10n.wenwenTreasureBox,
                             fill: pillFill,
                             enabled: true,
                             accented: true,

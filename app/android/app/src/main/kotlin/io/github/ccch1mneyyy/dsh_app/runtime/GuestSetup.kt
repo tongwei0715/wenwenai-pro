@@ -17,12 +17,14 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.nio.file.Files
 import java.nio.file.LinkOption
+import java.nio.file.Path
 
 /** Small files inside the rootfs that must reflect the device before each start. */
 object GuestSetup {
     private val FALLBACK_DNS = listOf("223.5.5.5", "119.29.29.29", "8.8.8.8")
 
     private const val AGENTS_MARKER = "<!-- dsh-app:managed"
+    private const val MAX_LINKS = 40
 
     // l10n:keep agent prompt
     private val AGENTS_MD = ("""
@@ -134,7 +136,7 @@ object GuestSetup {
         |""".trimMargin()
 
     // l10n:keep guest path
-    private const val STORAGE_GRANTED_EN = "The user has authorized access to phone storage: internal phone storage is mounted at `/sdcard` (`/root/手机存储` is a shortcut to it; photos are in `/sdcard/DCIM`, and downloads are in `/sdcard/Download`). Before modifying or deleting user files, explain the change and obtain confirmation; put files produced for the user in `/sdcard/Download/DSH-Go/`."
+    private const val STORAGE_GRANTED_EN = "The user has authorized access to phone storage: internal phone storage is mounted at `/sdcard` (`/root/手机存储` is a shortcut to it; photos are in `/sdcard/DCIM`, and downloads are in `/sdcard/Download`). Before modifying or deleting user files, explain the change and obtain confirmation; put files produced for the user in `/sdcard/Download/WenWenAi/`."
     private const val STORAGE_UNAVAILABLE_EN = "User files such as phone photos and downloads are not in this environment and cannot be seen here; if access is needed, ask the user to turn on \"Access phone files\" in the App's settings."
     private const val DIRECT_ENVIRONMENT_FROM_EN = "Ubuntu 24.04 environment (proot, no root required)"
     private const val DIRECT_ENVIRONMENT_TO_EN = "Ubuntu 24.04 runtime environment (the engine starts directly; bash/git/python/apt tools still run through proot)"
@@ -197,7 +199,7 @@ object GuestSetup {
                 if (phoneStorage) {
                     if (english) STORAGE_GRANTED_EN else {
                         // l10n:keep agent prompt
-                        "用户已授权访问手机存储：手机内部存储挂载在 `/sdcard`（`/root/手机存储` 是它的快捷方式；相册在 `/sdcard/DCIM`，下载在 `/sdcard/Download`）。改动或删除用户文件前先说明并确认；给用户的产出文件放到 `/sdcard/Download/DSH-Go/`。"
+                        "用户已授权访问手机存储：手机内部存储挂载在 `/sdcard`（`/root/手机存储` 是它的快捷方式；相册在 `/sdcard/DCIM`，下载在 `/sdcard/Download`）。改动或删除用户文件前先说明并确认；给用户的产出文件放到 `/sdcard/Download/WenWenAi/`。"
                     }
                 } else {
                     if (english) STORAGE_UNAVAILABLE_EN else {
@@ -215,10 +217,43 @@ object GuestSetup {
                 else "\$DSH_HOME/dsh-app/diagnostics.md",
             )
             file.parentFile?.mkdirs()
-            // Resolve tawc tokens for reading only; atomic replacement keeps backups unchanged.
-            if (existing != text) SafeMode.writeAtomic(file.canonicalFile, text)
+            // Read shared contents, but publish changes at their guest name.
+            if (existing != text) SafeMode.writeAtomic(agentsWriteTarget(rootfs, file), text)
         } catch (_: Exception) {
         }
+    }
+
+    private fun agentsWriteTarget(rootfs: File, file: File): File {
+        val pool = File(rootfs, "root/.l2s")
+        if (!Files.isDirectory(pool.toPath(), LinkOption.NOFOLLOW_LINKS)) return file.canonicalFile
+        val directory = pool.canonicalFile.toPath()
+        fun entry(path: Path): Path =
+            path.parent?.toFile()?.canonicalFile?.toPath()?.resolve(path.fileName) ?: path
+        fun target(path: Path, value: Path): Path = entry(path.resolveSibling(value))
+        fun completePool(first: Path): Boolean {
+            var current = first
+            repeat(MAX_LINKS) {
+                if (current.parent != directory) return false
+                if (Files.isRegularFile(current, LinkOption.NOFOLLOW_LINKS)) return true
+                if (!Files.isSymbolicLink(current)) return false
+                current = target(current, Files.readSymbolicLink(current))
+            }
+            return false
+        }
+        var current = entry(file.toPath().toAbsolutePath())
+        repeat(MAX_LINKS) {
+            if (current.startsWith(directory)) throw IOException("Cannot replace a shared PRoot object")
+            if (!Files.isSymbolicLink(current)) return file.canonicalFile
+            val value = Files.readSymbolicLink(current)
+            if (value.toString().startsWith(TawcrootLinks.PREFIX)) return file.canonicalFile
+            val next = target(current, value)
+            if (next.parent == directory) {
+                if (!completePool(next)) throw IOException("Incomplete PRoot instructions link")
+                return current.toFile()
+            }
+            current = next
+        }
+        throw IOException("Too many instructions links")
     }
 
     /** glibc in the guest reads /etc/resolv.conf; Android has none, so mirror the active network's DNS. */

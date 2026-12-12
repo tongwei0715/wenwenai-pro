@@ -4,9 +4,13 @@ DS Bot is a plugin on the host. Each Bot has its own role, chat and memory. Open
 
 ## Mobile support
 
-**WenWen Bot isn't on mobile yet** means this host's DS Bot has no usable mobile interface. Tap **Open in Wenwen.ai Pro Web** to use it there for now. After the plugin is updated and restarted on the host, tap **Retry** to check again. This message doesn't mean your Bots or group chats have been deleted.
+**DS Bot isn't on mobile yet** means this host's DS Bot has no usable mobile interface. Tap **Open in Wenwen.ai Web** to use it there for now. After the plugin is updated and restarted on the host, tap **Retry** to check again. This message doesn't mean your Bots or group chats have been deleted.
 
-If DS Bot isn't detected, the page offers installation or a command to run on the computer. Bots aren't available over DSH Remote; connect to that computer through SSH instead. For the web interface, open Wenwen.ai Pro Web on the computer.
+If DS Bot isn't detected, the page offers installation or a command to run on the computer. Bots aren't available over Wenwen.ai Remote; connect to that computer through SSH instead. For the web interface, open Wenwen.ai Web on the computer.
+
+## Quote a passage
+
+In a Bot or group chat, press and hold text in a message, adjust the selection, then tap **Quote**. The passage appears above the composer and goes with your next message. Tap × beside it to remove it. In a group, `@` mentions in the quote don't notify members again; put any new mentions in the message body.
 
 ## Working directory
 

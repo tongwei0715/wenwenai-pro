@@ -119,9 +119,11 @@ class _ShareCodeHostState extends ConsumerState<ShareCodeHost> {
     final router = ref.read(linkRouterProvider);
     _off
       ..add(router.registerLinkHandler(shareLinkHost, _link))
-      ..add(router.registerLinkHandler(shareLandingRoute, _link))
       ..add(router.registerFileHandler(shareFileExtension, _file))
       ..add(router.registerFileHandler('dshgo', _file));
+    for (final route in shareLandingRoutes) {
+      _off.add(router.registerLinkHandler(route, _link));
+    }
   }
 
   BuildContext? get _ui {

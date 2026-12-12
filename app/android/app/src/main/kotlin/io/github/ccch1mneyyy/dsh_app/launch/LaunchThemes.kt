@@ -5,11 +5,15 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import io.github.ccch1mneyyy.dsh_app.R
-import io.github.ccch1mneyyy.dsh_app.icons.LauncherIconPlugin
 import io.github.ccch1mneyyy.dsh_app.icons.LauncherIcons
 import org.json.JSONObject
+import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.concurrent.thread
 
 /**
  * Which theme the system's launch window is drawn from, so that it never shows an icon other than
@@ -19,10 +23,9 @@ import org.json.JSONObject
  * A theme is fixed per activity, and an activity-alias can't have its own, so the manifest's
  * LaunchTheme can't know which icon is on the launcher. It shows none: the page colour alone
  * (12+: a transparent splash icon; 8–11: a window background without the icon). Android 13
- * lets an app choose the splash theme of its next launches (SplashScreen.setSplashScreenTheme):
- * there the chosen icon's own theme (LaunchTheme.Night …) is kept in place, so from then on the
- * splash shows that icon. A system that ignores the choice falls back to the blank theme, never
- * to another icon.
+ * lets an app choose the splash theme of its next launches (SplashScreen.setSplashScreenTheme);
+ * it is kept icon-less too, so the launch never flashes the square launcher icon before the
+ * app's own launch animation (LaunchTheme.Night … stay defined but are no longer applied).
  *
  * With a custom launch screen the splash stays icon-less, on the colour nearest the picture's
  * background (the page, white or black), which the picture then fades in over.
@@ -43,11 +46,10 @@ internal object LaunchThemes {
     data class Custom(val backdrop: String, val edge: Int?)
 
     /**
-     * The theme for the next launches: the custom launch screen's plain colour, else [icon]'s.
-     * [dark]: the system is in dark mode now (the page colour follows it).
+     * The theme for the next launches: the custom launch screen's plain colour, else the blank page.
+     * Never an icon theme. [dark]: the system is in dark mode now (the page colour follows it).
      */
-    fun next(custom: Custom?, dark: Boolean, icon: () -> String): String =
-        if (custom != null) plain(custom, dark) else forIcon(icon())
+    fun next(custom: Custom?, dark: Boolean): String = custom?.let { plain(it, dark) } ?: BLANK
 
     /** An icon-less splash on the colour nearest the custom picture's background. */
     fun plain(custom: Custom, dark: Boolean): String = when (custom.backdrop) {
@@ -123,11 +125,16 @@ internal object LaunchThemeSync {
     fun dark(context: Context) =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
-    /** Brings the next launches' splash theme in line with the icon and launch screen now. Main thread. */
-    fun sync(activity: Activity) {
+    private val main by lazy { Handler(Looper.getMainLooper()) }
+    private val syncGen = AtomicInteger(0)
+
+    /** Brings the next launches' splash theme in line with the launch screen now. Main thread. */
+    @Suppress("UNUSED_PARAMETER")
+    fun sync(activity: Activity, preReadVariant: String? = null) {
         if (Build.VERSION.SDK_INT < 33) return
+        syncGen.incrementAndGet()
         try {
-            val want = LaunchThemes.next(custom(activity), dark(activity)) { LauncherIconPlugin.current(activity) }
+            val want = LaunchThemes.next(custom(activity), dark(activity))
             val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (prefs.getString(KEY_APPLIED, null) == want) return
             activity.splashScreen.setSplashScreenTheme(styleOf(want))
@@ -136,6 +143,39 @@ internal object LaunchThemeSync {
             // Not applied: the next launch is taken to be blank (it never assumes an icon).
             Log.w(TAG, "splash theme: ${e.javaClass.simpleName}")
             activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_APPLIED).commit()
+        }
+    }
+
+    /** Computes the desired splash theme off the main thread and only hops back when a change is needed. */
+    @Suppress("UNUSED_PARAMETER")
+    fun syncAsync(activity: Activity, preReadVariant: String? = null) {
+        if (Build.VERSION.SDK_INT < 33) return
+        val gen = syncGen.incrementAndGet()
+        val app = activity.applicationContext
+        val isDark = dark(activity)
+        val ref = WeakReference(activity)
+        thread(name = "dsh-launch-theme-sync", isDaemon = true) {
+            try {
+                val want = LaunchThemes.next(custom(app), isDark)
+                val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                if (gen != syncGen.get() || prefs.getString(KEY_APPLIED, null) == want) return@thread
+                val style = styleOf(want)
+                main.post {
+                    if (gen != syncGen.get()) return@post
+                    val host = ref.get() ?: return@post
+                    if (host.isFinishing || host.isDestroyed) return@post
+                    try {
+                        host.splashScreen.setSplashScreenTheme(style)
+                        prefs.edit().putString(KEY_APPLIED, want).apply()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "splash theme: ${e.javaClass.simpleName}")
+                        prefs.edit().remove(KEY_APPLIED).apply()
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "splash theme: ${e.javaClass.simpleName}")
+                app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_APPLIED).apply()
+            }
         }
     }
 

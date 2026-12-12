@@ -117,7 +117,7 @@ struct IOSPhoneOperation {
       var message = "在屏幕 \(Self.quotedDisplay(screen ?? "")) 的编号 \(parameters["id"] as? Int ?? 0) 输入以下全文，并替换原内容：\n\(displayedText)" + target
       message += "\n\n显示说明：连续空白显示为一个空格；反斜线转义表示原始特殊字符。实际输入保留原文。"
       if usesClipboard {
-        message += "\n\nCoreDevice 路线输入非 ASCII 文字时会临时使用剪贴板：原内容只在本 App 内存保存，不发送给模型。请在粘贴后回到 DSH Go 恢复原内容；若本 App 在恢复前终止，保存内容会丢失。恢复内容仅在此设备可用。"
+        message += "\n\nCoreDevice 路线输入非 ASCII 文字时会临时使用剪贴板：原内容只在本 App 内存保存，不发送给模型。请在粘贴后回到 问问Ai 恢复原内容；若本 App 在恢复前终止，保存内容会丢失。恢复内容仅在此设备可用。"
         message += "\nCoreDevice 的后台粘贴无法核实来源，可能粘贴其他内容；这次只返回固定状态，不回传粘贴后的读屏文字或图片，请你核对。"
       }
       if submits {
@@ -161,8 +161,8 @@ struct IOSPhoneOperation {
   /// in model arguments. Do not silently remove them from execution values.
   private static func isInvisibleConsentScalar(_ scalar: UnicodeScalar) -> Bool {
     if scalar.properties.generalCategory == .format { return true }
-    // Fixed Unicode 17 Cf table plus ADD08's extra ranges: older system
-    // Unicode tables must not turn an assigned format scalar into plain text.
+    // Fixed Unicode 17 Cf table plus explicit blank/annotation ranges so older
+    // system Unicode tables never turn an invisible format scalar into plain text.
     switch scalar.value {
     case 0x00ad, 0x0600...0x0605, 0x061c, 0x06dd: return true
     case 0x070f, 0x0890...0x0891, 0x08e2, 0x180e: return true

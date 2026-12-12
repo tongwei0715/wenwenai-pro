@@ -6,13 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../pets/pet_signals.dart' show petTakesWhaleProvider;
+import '../../state/slim_mode_state.dart' show SlimFeature;
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
-import '../shell/brand_mark.dart';
+import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../wenwen/wenwen_empty_deck.dart';
 import 'empty_actions.dart';
+import 'widgets/stream_row.dart' show StreamChevron;
+import 'widgets/whale_tail.dart';
 
 /// 一条建议:一枚带色底的线性小图标 + 标题 + 一行说明,点了把 [prompt] 填进输入条。
 class ChatSuggestion {
@@ -66,8 +69,9 @@ const defaultSuggestions = <ChatSuggestion>[
 ];
 
 /// Tips about using DSH Go, one at a time under the suggestions. Each names
-/// a gesture or entry the app really has (see the handlers it describes).
-List<String> defaultTips() => [
+/// a gesture or entry the app really has (see the handlers it describes):
+/// none about what 精简模式 put away ([hidden]).
+List<String> defaultTips({Set<SlimFeature> hidden = const {}}) => [
   appL10n.viewTipSteer,
   appL10n.viewTipMidRun,
   appL10n.viewTipSlash,
@@ -86,8 +90,7 @@ List<String> defaultTips() => [
   appL10n.viewTipSwitchHost,
   appL10n.viewTipPasteImage,
   appL10n.viewTipLauncher,
-  appL10n.viewTipPetBubble,
-  appL10n.viewTipPetPlay,
+  if (!hidden.contains(SlimFeature.pets)) ...[appL10n.viewTipPetBubble, appL10n.viewTipPetPlay],
   appL10n.viewTipActivityStrip,
   appL10n.viewTipImageZoom,
   appL10n.viewTipQueuedRecall,
@@ -96,7 +99,7 @@ List<String> defaultTips() => [
   appL10n.viewTipShareSelect,
   appL10n.viewTipChartDrag,
   appL10n.viewTipCopyPath,
-  appL10n.viewTipCompanion,
+  if (!hidden.contains(SlimFeature.companion)) appL10n.viewTipCompanion,
   appL10n.viewTipAnswerInline,
   appL10n.viewTipWallpaper,
 ];
@@ -400,15 +403,10 @@ class ChatEmptyState extends StatelessWidget {
                   (suggestions.isNotEmpty || tipList.isNotEmpty))
                 Padding(
                   padding: EdgeInsets.only(top: compact ? 14 : 24),
-                  child: ExpansionTile(
-                    tilePadding: editorial ? const EdgeInsets.symmetric(horizontal: _editorialInset) : null,
-                    shape: const Border(),
-                    collapsedShape: const Border(),
-                    leading: const Icon(AppIcons.tip, size: 18),
-                    title: Text(AppLocale.isEnglish ? 'Quick start' : '快速上手'),
-                    children: [
-                      _suggestionsBlock(order, tipList, editorial),
-                    ],
+                  child: _CollapsibleSuggestions(
+                    editorial: editorial,
+                    label: AppLocale.isEnglish ? 'Quick start' : '快速上手',
+                    child: _suggestionsBlock(order, tipList, editorial),
                   ),
                 )
               else if (suggestions.isNotEmpty || tipList.isNotEmpty)
@@ -442,7 +440,7 @@ class ChatEmptyState extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all((compact ? 8 : 10) * scale),
-        child: BrandMark(size: (compact ? 20 : 26) * scale),
+        child: WhaleTail(still: true, height: (compact ? 20 : 26) * scale, color: scheme.primary),
       ),
     );
     final glyph = emptySpec.heroGlyph;
@@ -450,7 +448,11 @@ class ChatEmptyState extends StatelessWidget {
     TextStyle glyphStyle(double size, Color color) =>
         theme.textTheme.displaySmall!.copyWith(fontSize: size * scale, height: 1.1, color: color);
     return switch (emptySpec.heroStyle) {
-      ThemeHeroStyle.whale => BrandMark(size: 68),
+      ThemeHeroStyle.whale => const WhaleTail(
+                        still: true,
+                        height: 68,
+        color: Color(0xFFFFFFFF),
+      ),
       ThemeHeroStyle.glyph when glyph != null => Text(glyph, style: glyphStyle(compact ? 32 : 40, scheme.primary)),
       ThemeHeroStyle.seal when glyph != null => Transform.rotate(
         angle: -4 * math.pi / 180,
@@ -530,4 +532,67 @@ class ChatIdleAction {
   final String message;
   final String label;
   final VoidCallback onTap;
+}
+
+class _CollapsibleSuggestions extends StatefulWidget {
+  const _CollapsibleSuggestions({required this.editorial, required this.label, required this.child});
+
+  final bool editorial;
+  final String label;
+  final Widget child;
+
+  @override
+  State<_CollapsibleSuggestions> createState() => _CollapsibleSuggestionsState();
+}
+
+class _CollapsibleSuggestionsState extends State<_CollapsibleSuggestions> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = DshColors.of(context).textTertiary;
+    void toggle() => setState(() => _open = !_open);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          button: true,
+          expanded: _open,
+          label: widget.label,
+          excludeSemantics: true,
+          onTap: toggle,
+          child: Pressable(
+            behavior: HitTestBehavior.translucent,
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: toggle,
+                splashFactory: rowSplash(context),
+                customBorder: Squircle.border(AppShape.md),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: widget.editorial ? 16 : 8, vertical: 10),
+                  child: Row(
+                    children: [
+                      Icon(AppIcons.tip, size: 17, color: muted),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(widget.label, style: theme.textTheme.titleSmall?.copyWith(color: muted)),
+                      ),
+                      StreamChevron(open: _open),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        ExpandReveal(
+          open: _open,
+          child: Padding(padding: const EdgeInsets.only(top: 6), child: widget.child),
+        ),
+      ],
+    );
+  }
 }

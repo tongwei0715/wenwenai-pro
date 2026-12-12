@@ -18,7 +18,7 @@ import '../../theme/theme.dart';
 import '../dsh_ui/dsh_ui.dart';
 import '../../plugins/native/message_plugin_menu.dart';
 import '../../share/share_entry.dart' show shareReply;
-import '../../shell/brand_mark.dart';
+import '../../wenwen/wenwen_brand_hooks.dart';
 import '../render/markdown_body.dart';
 import 'message_actions.dart';
 import 'message_selection.dart';
@@ -59,6 +59,8 @@ class AssistantMessage extends StatefulWidget {
     this.regenerating = false,
     this.onQuote,
     this.footnote,
+    this.onTap,
+    this.stamp,
   });
 
   final AssistantChatItem item;
@@ -83,6 +85,14 @@ class AssistantMessage extends StatefulWidget {
 
   /// 回合脚注(这一轮在这条回复处结束),挂在操作行右端。
   final Widget? footnote;
+
+  /// A tap on the text (not on a link, a block's button, an image); the list
+  /// opens [stamp].
+  final VoidCallback? onTap;
+
+  /// The line under the text that a tap opens (when it was answered, by which
+  /// model), above the actions.
+  final Widget? stamp;
 
   @override
   State<AssistantMessage> createState() => _AssistantMessageState();
@@ -203,16 +213,7 @@ class _AssistantMessageState extends State<AssistantMessage> {
             heightFactor: 1,
             child: Semantics(
               label: l10n.chatReplying,
-              child: showGeminiHeader
-                  ? const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        BrandMark(size: 20),
-                        SizedBox(width: 8),
-                        TypingIndicator(),
-                      ],
-                    )
-                  : const TypingIndicator(),
+              child: showGeminiHeader ? const WenWenWaitingIndicator() : const TypingIndicator(),
             ),
           ),
         );
@@ -224,25 +225,7 @@ class _AssistantMessageState extends State<AssistantMessage> {
     final reply = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (showGeminiHeader)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const BrandMark(size: 20),
-                const SizedBox(width: 7),
-                Text(
-                  '问问Ai',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-          ),
+        if (showGeminiHeader) const WenWenReplyHeader(),
         if (reasoning.isNotEmpty) ...[
           _thinkingPill(reasoning, streaming && text.isEmpty, streaming),
           if (text.isNotEmpty && !_textAfterThinking) const SizedBox(height: 8),
@@ -256,11 +239,13 @@ class _AssistantMessageState extends State<AssistantMessage> {
               text: text,
               onQuote: widget.onQuote,
               onMore: () => _menu(text),
+              onTap: widget.onTap,
               live: streaming,
               child: _textAfterThinking ? _FirstTextIn(child: _markdown(text, streaming)) : _markdown(text, streaming),
             ),
           ),
         if (item.interrupted) const _InterruptedMark(),
+        ?widget.stamp,
         // 一轮结束时和输入条上的胶囊同一节奏展开:胶囊收回多少,这里长出
         // 多少,回答不会先被顶上去再落回来。打开对话时已结束的轮直接展开。
         ExpandReveal(
@@ -349,6 +334,30 @@ class _AssistantMessageState extends State<AssistantMessage> {
               ),
             Padding(padding: const EdgeInsets.fromLTRB(15, 10, 12, 10), child: child),
           ],
+        ),
+      ),
+      ThemeAssistantStyle.glass => SizedBox(
+        width: double.infinity,
+        child: Builder(
+          builder: (context) {
+            final card = DshSurfaces.of(context).card;
+            final customFill = themeStyle.assistantBubble;
+            final fallbackFill = customFill == null
+                ? card.fallbackFill
+                : Color.alphaBlend(customFill, card.fallbackFill);
+            return GlassSurface(
+              tier: GlassTier.card,
+              borderRadius: BorderRadius.all(Radius.circular(themeStyle.cardRadius)),
+              style: card.copyWith(
+                fill: customFill ?? card.fill,
+                fallbackFill: fallbackFill,
+                hairline: themeStyle.assistantBorder ?? card.hairline,
+                hairlineWidth: themeStyle.borderWidth,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              child: child,
+            );
+          },
         ),
       ),
     };
@@ -538,13 +547,29 @@ class _StallDotState extends State<_StallDot> with SingleTickerProviderStateMixi
     _arm();
   }
 
+  void _syncBreath() {
+    if (!_shown) return;
+    if (AppMotion.reduced(context)) {
+      _breath.stop();
+      _breath.value = 1;
+    } else if (!_breath.isAnimating) {
+      unawaited(_breath.repeat(reverse: true));
+    }
+  }
+
   void _arm() {
     _wait?.cancel();
     _wait = Timer(_StallDot._after, () {
       if (!mounted) return;
       setState(() => _shown = true);
-      unawaited(_breath.repeat(reverse: true));
+      _syncBreath();
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncBreath();
   }
 
   @override

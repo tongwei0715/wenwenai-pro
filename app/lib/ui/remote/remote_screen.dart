@@ -56,7 +56,9 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
     // was read (it is read once at start). Signed out: nothing to do. After
     // the first frame: providers can't change while the tree builds.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(ref.read(relayAccountProvider.notifier).refresh());
+      if (!mounted) return;
+      unawaited(ref.read(hostsProvider.notifier).ready);
+      unawaited(ref.read(relayAccountProvider.notifier).refresh());
     });
   }
 
@@ -67,7 +69,7 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
         builder: (_) => WebViewPage(
           url: Uri.parse(AppInfo.remoteConsole),
           title: l10n.remoteConsole,
-          subtitle: 'dsh.r2049.cn',
+          subtitle: l10n.remoteWebConsoleProvider,
           allowOpenExternal: true,
           // Android suspends the page in the background and its connection drops.
           reloadAfterBackground: const Duration(seconds: 60),
@@ -134,6 +136,7 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final ssh = ref.watch(hostsProvider.select((s) => s.ssh));
+    final readFailed = ref.watch(hostsProvider.select((s) => s.readError != null));
     final active = ref.watch(activeHostProvider);
     final (signedIn, refreshing) = ref.watch(
       relayAccountProvider.select((a) => (a.value?.signedIn ?? false, a.value?.refreshing ?? false)),
@@ -159,6 +162,14 @@ class _RemoteScreenState extends ConsumerState<RemoteScreen> {
           title: l10n.remoteSshHosts,
           footer: Text(l10n.remoteSshRequirements),
           children: [
+            if (readFailed)
+              SettingsTile(
+                key: const ValueKey('retry-ssh-host-list'),
+                icon: AppIcons.refresh,
+                title: l10n.commonRetry,
+                subtitle: l10n.commonFailedTryAgain,
+                onTap: () => unawaited(ref.read(hostsProvider.notifier).ready),
+              ),
             for (final h in ssh)
               _SshRow(
                 config: h,
@@ -236,7 +247,7 @@ class _AccountCard extends ConsumerWidget {
       final available = ref.watch(relayBackendProvider).available;
       final server = account.server;
       return SettingsSection(
-        title: 'DSH Remote',
+        title: l10n.wenwenRemoteService,
         // The credit's link takes taps in the margin below it, so it carries it.
         margin: available ? RelayCredit.sectionMargin : kSettingsGroupMargin,
         footer: available
@@ -254,7 +265,7 @@ class _AccountCard extends ConsumerWidget {
       title: Text(user.displayName),
       subtitle: Text(
         [
-          'DSH Remote',
+          l10n.wenwenRemoteService,
           if (user.provider case final p?) _providerName(p),
           // A self-hosted server is worth naming; the official one goes without.
           if (account.server.isNotEmpty && account.server != 'dsh.r2049.cn') account.server,
@@ -531,7 +542,7 @@ class _RelayHostsSection extends ConsumerWidget {
     final active = ref.watch(activeHostProvider);
     final notifier = ref.read(relayAccountProvider.notifier);
     return SettingsSection(
-      title: 'DSH Remote',
+      title: l10n.wenwenRemoteService,
       footer: account.hostsFailed && account.hosts.isNotEmpty
           ? Text(l10n.remoteErrRefreshHosts, style: TextStyle(color: DshColors.of(context).danger))
           : account.hosts.length > 1

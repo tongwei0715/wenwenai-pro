@@ -399,8 +399,8 @@ class MediaPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         const val CHANNEL = "dsh/media"
 
         /** The gallery album: `Pictures/DSH Go`, the app's name as galleries show it (downloads go to
-         *  `Download/DSH-Go`, a path the agent types). */
-        private const val ALBUM = "问问Ai Pro"
+         *  `Download/WenWenAi`, a path the agent types). */
+        private const val ALBUM = "问问Ai"
         private const val STORAGE_REQUEST = 0x5d7
         private const val READ_REQUEST = 0x5d8
 

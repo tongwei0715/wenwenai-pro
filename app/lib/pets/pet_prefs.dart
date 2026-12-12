@@ -159,8 +159,11 @@ class PetPrefsController extends Notifier<PetPrefs> {
 
   @override
   PetPrefs build() {
+    ref.listen(performanceDefaultsProvider.select((p) => p.petEnabled), (_, next) {
+      if (!state.packExplicit) state = state.copyWith(packId: next ? defaultPetId : noPetId);
+    });
     _loaded = _load();
-    return const PetPrefs(packId: noPetId, packExplicit: false);
+    return const PetPrefs(packExplicit: false);
   }
 
   // Some preference stores return whole numbers as int, even for double settings.
@@ -192,7 +195,11 @@ class PetPrefsController extends Notifier<PetPrefs> {
         // A corrupt framing preference cannot change the renderer default.
       }
       state = PetPrefs(
-        packId: explicit ? pack! : noPetId,
+        packId: explicit
+            ? pack!
+            : ref.read(performanceDefaultsProvider).petEnabled
+            ? defaultPetId
+            : noPetId,
         packExplicit: explicit,
         size: PetSize.fromName(prefs.getString(keys.size)),
         customHeight: _customHeight(_readDouble(prefs, keys.customHeight)),

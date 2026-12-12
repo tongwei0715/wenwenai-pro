@@ -30,7 +30,7 @@ class _ProviderPreset {
 
 const _presets = <_ProviderPreset>[
   _ProviderPreset(
-    badge: '问问官方聚合 (预留)',
+    badge: '问问Ai 官方聚合',
     name: '问问Ai 聚合通道',
     baseUrl: 'https://api.wenwenai.cn/v1',
     featured: true,

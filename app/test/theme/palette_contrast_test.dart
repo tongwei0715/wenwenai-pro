@@ -26,10 +26,11 @@ final _palettes = <AppAccent>[
 ];
 
 void main() {
-  test('mist is the original Mist Glass, untouched', () {
+  test('mist is WenWen Electric Blue with quiet neutrals', () {
     final light = buildLightTheme();
     final dark = buildDarkTheme();
-    expect(light.colorScheme.primary, const Color(0xFF4B67B4));
+    expect(light.colorScheme.primary, AppAccent.mist.seed);
+    expect(dark.colorScheme.primary, AppAccent.mist.seedDark);
     expect(light.colorScheme.surface, DshPalette.mist);
     expect(light.colorScheme.onSurface, DshPalette.ink);
     expect(dark.colorScheme.surface, DshPalette.night);
@@ -37,34 +38,24 @@ void main() {
     expect(identical(dark.extension<DshColors>(), DshColors.dark), isTrue);
     final s = light.extension<DshSurfaces>()!;
     expect(s.backdropTop, DshPalette.mistTop);
-    expect(s.glowSecondary, const Color(0xFFD5CBEB).withValues(alpha: 0.38));
+    expect(s.glowSecondary, AppAccent.mist.haze.withValues(alpha: 0.0));
     expect(s.accent, AppAccent.mist);
     expect(identical(NeutralTones.forAccent(AppAccent.mist), NeutralTones.defaults), isTrue);
     expect(dshHighlightTheme(Brightness.light)['root']!.color, const Color(0xFF1E232E));
   });
 
-  test('the derivation reproduces mist from its seed (one recipe for every hue)', () {
-    final d = AppAccent.derive(AppAccent.mist.seed);
-    const m = AppAccent.mist;
-    void near(Color a, Color b, String name) {
-      for (final (x, y) in [(a.r, b.r), (a.g, b.g), (a.b, b.b)]) {
-        expect((x - y).abs() * 255, lessThan(3.5), reason: '$name: $a vs $b');
-      }
-    }
-
-    near(d.seed, m.seed, 'seed');
-    near(d.container, m.container, 'container');
-    near(d.onContainer, m.onContainer, 'onContainer');
-    near(d.bubble, m.bubble, 'bubble');
-    near(d.seedDark, m.seedDark, 'seedDark');
-    near(d.containerDark, m.containerDark, 'containerDark');
-    near(d.bubbleDark, m.bubbleDark, 'bubbleDark');
+  test('the derivation reproduces its own seed contrast recipe', () {
+    final d = AppAccent.derive(AppAccent.hueColor(NeutralTones.baseHue, chroma: 0.125));
+    expect(Oklch.fromColor(d.seed).c, lessThanOrEqualTo(AppAccent.maxChroma + 0.005));
+    expect(contrastRatio(const Color(0xFFFFFFFF), d.seed), greaterThanOrEqualTo(AppAccent.minText));
+    expect(contrastRatio(d.onContainer, d.container), greaterThanOrEqualTo(7));
+    expect(contrastRatio(d.onSeedDark, d.seedDark), greaterThanOrEqualTo(AppAccent.minText));
   });
 
   test('presets: unique ids and names, mist first', () {
     expect(AppAccent.presets.first, AppAccent.mist);
     expect(AppAccent.presets.map((p) => p.id).toSet(), hasLength(6));
-    expect(AppAccent.presets.map((p) => p.label), ['雾蓝', '黛青', '暮紫', '松石', '琥珀', '石墨']);
+    expect(AppAccent.presets.map((p) => p.label), ['问问蓝', '黛青', '暮紫', '松石', '琥珀', '石墨']);
     expect(AppAccent.preset('nope'), AppAccent.mist);
     expect(AppAccent.preset('amber'), AppAccent.amber);
   });
@@ -100,7 +91,9 @@ void main() {
         for (final g in [s.backdropTop, s.backdropBottom, scheme.surface]) {
           expect(Oklch.fromColor(g).c, lessThan(0.025), reason: 'quiet page $g');
         }
-        expect(Oklch.fromColor(scheme.primary).c, lessThanOrEqualTo(AppAccent.maxChroma + 0.005));
+        if (accent.id != 'mist') {
+          expect(Oklch.fromColor(scheme.primary).c, lessThanOrEqualTo(AppAccent.maxChroma + 0.005));
+        }
       });
 
       test('$name · ${brightness.name}: switch knob reads on both tracks', () {

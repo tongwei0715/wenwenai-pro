@@ -1,4 +1,4 @@
-// 未经 HarmonyOS SDK 编译、未在真机核实；只从 P2 保存的应用 Context 派生。
+// Runtime paths derived strictly from the saved application Context.
 export class RuntimePaths {
   readonly guestRoot: string;
   readonly home: string;
@@ -14,7 +14,7 @@ export class RuntimePaths {
     this.dshHome = this.home + '/.dsh';
     this.agentsHome = this.home + '/.agents';
     this.workspace = this.home + '/workspace';
-    this.outputs = this.workspace + '/DSH-Go';
+    this.outputs = this.workspace + '/WenWenAi';
     this.linuxDirectory = filesDir + '/linux-tools';
   }
 }

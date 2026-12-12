@@ -23,6 +23,9 @@ import 'share_gallery.dart';
 
 /// The card's look. Every template draws the same content.
 enum ShareTemplate {
+  /// WenWen signature edition: electric blue field, warm-gold prompt card & rule.
+  wenwen,
+
   /// The app's light page: misty gradient in the accent's tint, ink text.
   light,
 
@@ -41,6 +44,7 @@ enum ShareTemplate {
   card;
 
   String get label => switch (this) {
+    ShareTemplate.wenwen => appL10n.wenwenShareTemplate,
     ShareTemplate.light => appL10n.commonLight,
     ShareTemplate.dark => appL10n.commonDark,
     ShareTemplate.paper => appL10n.viewTemplatePaper,
@@ -50,7 +54,7 @@ enum ShareTemplate {
 
   /// The body sits on a panel over a coloured field, the brand line below
   /// the panel on the field.
-  bool get onField => this == glass || this == card;
+  bool get onField => this == wenwen || this == glass || this == card;
 
   Brightness get brightness => this == dark ? Brightness.dark : Brightness.light;
 }
@@ -158,6 +162,15 @@ class ShareCard extends StatelessWidget {
         return buildDarkTheme(accent: accent, glassBlur: false);
       case ShareTemplate.light || ShareTemplate.card:
         return buildLightTheme(accent: accent, glassBlur: false);
+      case ShareTemplate.wenwen:
+        final theme = buildLightTheme(accent: accent, glassBlur: false);
+        return _withSurfaces(
+          theme,
+          (s) => s.copyWith(
+            userBubble: const Color(0xFFFFF6DB),
+            onUserBubble: const Color(0xFF1F1F1F),
+          ),
+        );
       case ShareTemplate.glass:
         final theme = buildLightTheme(accent: accent, glassBlur: false);
         return _withSurfaces(theme, (s) => s.copyWith(userBubble: Colors.white.withValues(alpha: 0.74)));
@@ -251,6 +264,9 @@ class _Look {
   (Color, Color) get cardField =>
       (Oklch(0.63, _c * 1.3, _o.h - 4).toColor(), Oklch(0.47, _c * 1.25, _o.h + 3).toColor());
 
+  /// The field of the WenWen signature template: electric blue gradient.
+  (Color, Color) get wenwenField => const (Color(0xFF2F5BFF), Color(0xFF17318F));
+
   /// The glass field: the launcher icon's gradient, pale at the top left,
   /// deep at the bottom right where the brand line sits.
   (Color, Color) get glassField =>
@@ -336,8 +352,11 @@ class _FieldLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glass = card.template == ShareTemplate.glass;
+    final wenwen = card.template == ShareTemplate.wenwen;
     final scheme = Theme.of(context).colorScheme;
-    final (top, bottom) = glass ? look.glassField : look.cardField;
+    final (top, bottom) = wenwen
+        ? look.wenwenField
+        : (glass ? look.glassField : look.cardField);
     const radius = BorderRadius.all(Radius.circular(ShareCard.panelRadius));
     final shadow = [
       BoxShadow(
@@ -364,8 +383,8 @@ class _FieldLayout extends StatelessWidget {
       painter: _FieldPainter(
         top: top,
         bottom: bottom,
-        orb: glass ? look.glassOrb : null,
-        pool: glass ? look.glassPool : null,
+        orb: wenwen ? const Color(0xFF5A82FF) : (glass ? look.glassOrb : null),
+        pool: wenwen ? const Color(0xFF1E40AF) : (glass ? look.glassPool : null),
       ),
       child: Padding(
         padding: const EdgeInsets.all(ShareCard.fieldInset),
@@ -480,7 +499,9 @@ class _Body extends StatelessWidget {
       title: content.title,
       pills: card.showMeta ? content.metaPills : const [],
       process: card.showMeta ? content.process : const [],
-      rule: card.template == ShareTemplate.paper ? look.accent.seed : null,
+      rule: card.template == ShareTemplate.wenwen
+          ? const Color(0xFFF5B118)
+          : (card.template == ShareTemplate.paper ? look.accent.seed : null),
     );
     if (header.isNotEmpty) children.add(header);
     ShareBlock? previous;
@@ -961,10 +982,6 @@ class _Footer extends StatelessWidget {
     final ink = onField ? Colors.white : scheme.onSurface;
     final muted = onField ? Colors.white.withValues(alpha: 0.80) : colors.textTertiary;
     final code = ShareCard.qrFor(link);
-    final badgeBg = onField
-        ? Colors.white.withValues(alpha: 0.16)
-        : scheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? 0.18 : 0.08);
-    final badgeFg = onField ? Colors.white : scheme.primary;
     final brand = Column(
       key: const ValueKey('share-brand'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -982,21 +999,12 @@ class _Footer extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            DecoratedBox(
-              decoration: ShapeDecoration(
-                color: badgeBg,
-                shape: const StadiumBorder(),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                child: Text(
-                  'wenwenai.cn',
-                  style: AppType.monoLabel(color: badgeFg).copyWith(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
+            Text(
+              '· wenwenai.cn',
+              style: AppType.monoLabel(color: muted).copyWith(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                height: 1.2,
               ),
             ),
           ],

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n.dart';
 import '../common/app_sheet.dart';
 import '../common/capsule_chip.dart';
 import '../common/pressable.dart';
@@ -15,6 +16,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'wenwen_brand_hooks.dart';
 import 'wenwen_tab_state.dart';
 
 /// 问问百宝箱：可视化微应用场景卡定义（支持本地预置 + https://wenwenai.cn/pro/cards.json 静默热更）。
@@ -621,7 +623,11 @@ class _WorkflowConfigSheetState extends State<_WorkflowConfigSheet> {
                     FilledButton.icon(
                       onPressed: _launch,
                       icon: const Icon(AppIcons.running, size: 18),
-                      label: const Text('装填至问问机甲开跑'),
+                      label: Text(
+                        WenWenBrand.isMechaPersona(context)
+                            ? context.l10n.wenwenRunWorkflowMecha
+                            : context.l10n.wenwenRunWorkflow,
+                      ),
                     ),
                   ],
                 ),
@@ -654,9 +660,10 @@ class _WenWenTreasureBoxPageState extends ConsumerState<WenWenTreasureBoxPage> {
         ? cards
         : [for (final c in cards) if (c.category == _selectedCategory) c];
 
+    final l10n = context.l10n;
     return AppPage.list(
-      title: '问问百宝箱',
-      subtitle: const Text('点选场景微应用，填两项参数即刻驱动容器与控屏'),
+      title: l10n.wenwenTreasureTitle,
+      subtitle: Text(l10n.wenwenTreasureSubtitle),
       children: [
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -701,6 +708,7 @@ class WenWenTreasureBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
@@ -736,37 +744,15 @@ class WenWenTreasureBanner extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Text(
-                                '问问百宝箱 · 场景工作流工坊',
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              DecoratedBox(
-                                decoration: ShapeDecoration(
-                                  color: scheme.primary.withValues(alpha: dark ? 0.22 : 0.10),
-                                  shape: const StadiumBorder(),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                  child: Text(
-                                    '${builtInWenWenWorkflows.length} 款微应用',
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      fontSize: 10.5,
-                                      color: scheme.primary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                          Text(
+                            l10n.wenwenTreasureBannerTitle,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '告别手写复杂提示词，可视化点选参数一键驱动控屏与脚本',
+                            l10n.wenwenTreasureBannerSub,
                             style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                           ),
                         ],

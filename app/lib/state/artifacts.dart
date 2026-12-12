@@ -168,7 +168,7 @@ bool isArtifactPath(String path) {
 const phoneStorageGuestPath = '/sdcard';
 
 /// The folder the local engine's instructions send output files to.
-const phoneOutputDir = '$phoneStorageGuestPath/Download/WenWenAi-Pro';
+const phoneOutputDir = '$phoneStorageGuestPath/Download/WenWenAi';
 
 /// How an artifact was found.
 enum ArtifactOrigin {
@@ -181,7 +181,7 @@ enum ArtifactOrigin {
   /// Linked from the turn's final reply, and named by its tool calls.
   linked,
 
-  /// Appeared in `/sdcard/Download/WenWenAi-Pro` (or the old `DSH`) while the turn ran (local engine).
+  /// Appeared in `/sdcard/Download/WenWenAi` (or the old `DSH`) while the turn ran (local engine).
   phoneOutput,
 }
 
@@ -266,7 +266,7 @@ class TurnArtifacts {
 class PhoneOutput {
   const PhoneOutput({required this.path, required this.modified, this.bytes});
 
-  /// Guest path (`/sdcard/Download/WenWenAi-Pro/…`).
+  /// Guest path (`/sdcard/Download/WenWenAi/…`).
   final String path;
   final DateTime modified;
   final int? bytes;
@@ -469,15 +469,50 @@ class SessionArtifactsCache {
   String? _cwd;
   List<PhoneOutput>? _outputs;
 
+  // Incremental index over a [SessionLogView] across strictly appended events.
+  SessionLogView? _logView;
+  int _logEpoch = -1;
+  int? _lastSeq;
+  final Map<int, List<SessionLogEvent>> _eventsByTurn = {};
+  List<TurnTrace> _lastFinished = const [];
+  List<TurnArtifacts> _lastResult = const [];
+
+  static int? _artifactTurn(SessionLogEvent event) => switch (event) {
+    ToolCallEvent(:final turn) || ToolResultEvent(:final turn) || AssistantMessageEvent(:final turn) => turn,
+    _ when event.type == presentedEventType => switch (event.data['turn']) {
+      final int turn => turn,
+      final num turn when turn.isFinite && turn == turn.roundToDouble() => turn.toInt(),
+      _ => null,
+    },
+    _ => null,
+  };
+
   List<TurnArtifacts> derive({
     required Iterable<SessionLogEvent> events,
     required List<TurnTrace> turns,
     String? cwd,
     List<PhoneOutput> phoneOutputs = const [],
   }) {
-    if (_cwd != cwd || !identical(_outputs, phoneOutputs)) _turns.clear();
+    final configChanged = _cwd != cwd || !identical(_outputs, phoneOutputs);
+    if (configChanged) {
+      _turns.clear();
+      _lastFinished = const [];
+      _lastResult = const [];
+    }
     _cwd = cwd;
     _outputs = phoneOutputs;
+
+    if (events is SessionLogView) {
+      return _deriveIncremental(events, turns, cwd: cwd, phoneOutputs: phoneOutputs, configChanged: configChanged);
+    }
+
+    _logView = null;
+    _logEpoch = -1;
+    _lastSeq = null;
+    _eventsByTurn.clear();
+    _lastFinished = const [];
+    _lastResult = const [];
+
     final finished = <int, TurnTrace>{
       for (final trace in turns)
         if (!trace.running && trace.endSeq != null) trace.turn: trace,
@@ -488,34 +523,124 @@ class SessionArtifactsCache {
     }
     final byTurn = {for (final turn in finished.keys) turn: <SessionLogEvent>[]};
     for (final event in events) {
-      final turn = switch (event) {
-        ToolCallEvent(:final turn) || ToolResultEvent(:final turn) || AssistantMessageEvent(:final turn) => turn,
-        _ when event.type == presentedEventType => event.data['turn'],
-        _ => null,
-      };
-      byTurn[turn]?.add(event);
+      final turn = _artifactTurn(event);
+      if (turn != null) byTurn[turn]?.add(event);
     }
+    return _finishDerive(finished, byTurn, cwd: cwd, phoneOutputs: phoneOutputs, verifyEvents: true);
+  }
+
+  List<TurnArtifacts> _deriveIncremental(
+    SessionLogView events,
+    List<TurnTrace> turns, {
+    required String? cwd,
+    required List<PhoneOutput> phoneOutputs,
+    required bool configChanged,
+  }) {
+    final reset = !identical(_logView, events) || _logEpoch != events.epoch;
+    Set<int>? touchedTurns;
+    if (reset) {
+      _eventsByTurn.clear();
+      _lastSeq = null;
+      for (final event in events) {
+        _lastSeq = event.seq;
+        final turn = _artifactTurn(event);
+        if (turn != null) (_eventsByTurn[turn] ??= []).add(event);
+      }
+      _logView = events;
+      _logEpoch = events.epoch;
+    } else {
+      final tail = _lastSeq == null ? events : events.eventsAfter(_lastSeq!);
+      for (final event in tail) {
+        _lastSeq = event.seq;
+        final turn = _artifactTurn(event);
+        if (turn != null) {
+          (_eventsByTurn[turn] ??= []).add(event);
+          (touchedTurns ??= <int>{}).add(turn);
+        }
+      }
+      // Fast path: same log epoch, same config, same finished traces, and none
+      // of those finished turns received any new artifact-relevant event.
+      if (!configChanged) {
+        var same = true;
+        var fi = 0;
+        for (final trace in turns) {
+          if (trace.running || trace.endSeq == null) continue;
+          if (fi >= _lastFinished.length ||
+              !identical(_lastFinished[fi], trace) ||
+              (touchedTurns != null && touchedTurns.contains(trace.turn))) {
+            same = false;
+            break;
+          }
+          fi++;
+        }
+        if (same && fi == _lastFinished.length) return _lastResult;
+      }
+    }
+
+    final finished = <int, TurnTrace>{
+      for (final trace in turns)
+        if (!trace.running && trace.endSeq != null) trace.turn: trace,
+    };
+    if (finished.isEmpty) {
+      _turns.clear();
+      _lastFinished = const [];
+      return _lastResult = const [];
+    }
+    final result = _finishDerive(
+      finished,
+      _eventsByTurn,
+      cwd: cwd,
+      phoneOutputs: phoneOutputs,
+      verifyEvents: reset,
+      touchedTurns: touchedTurns,
+    );
+    _lastFinished = List<TurnTrace>.of(finished.values, growable: false);
+    return _lastResult = result;
+  }
+
+  List<TurnArtifacts> _finishDerive(
+    Map<int, TurnTrace> finished,
+    Map<int, List<SessionLogEvent>> byTurn, {
+    required String? cwd,
+    required List<PhoneOutput> phoneOutputs,
+    required bool verifyEvents,
+    Set<int>? touchedTurns,
+  }) {
     final next = <TurnTrace, ({List<SessionLogEvent> events, TurnArtifacts? artifacts})>{};
     final missing = <TurnTrace>[];
     for (final trace in finished.values) {
       final cached = _turns[trace];
-      if (cached != null && listEquals(cached.events, byTurn[trace.turn])) {
+      final turnEvents = byTurn[trace.turn] ?? const <SessionLogEvent>[];
+      final reusable =
+          cached != null &&
+          (verifyEvents
+              ? listEquals(cached.events, turnEvents)
+              : (touchedTurns == null || !touchedTurns.contains(trace.turn)));
+      if (reusable) {
         next[trace] = cached;
       } else {
         missing.add(trace);
       }
     }
-    final derived = {
-      for (final group in deriveArtifacts(
-        events: missing.expand((trace) => byTurn[trace.turn]!),
-        turns: missing,
-        cwd: cwd,
-        phoneOutputs: phoneOutputs,
-      ))
-        group.turn: group,
-    };
-    for (final trace in missing) {
-      next[trace] = (events: byTurn[trace.turn]!, artifacts: derived[trace.turn]);
+    if (missing.isNotEmpty) {
+      final derived = {
+        for (final group in deriveArtifacts(
+          events: missing.expand((trace) => byTurn[trace.turn] ?? const <SessionLogEvent>[]),
+          turns: missing,
+          cwd: cwd,
+          phoneOutputs: phoneOutputs,
+        ))
+          group.turn: group,
+      };
+      for (final trace in missing) {
+        final turnEvents = byTurn[trace.turn];
+        next[trace] = (
+          events: turnEvents == null || turnEvents.isEmpty
+              ? const <SessionLogEvent>[]
+              : List<SessionLogEvent>.of(turnEvents, growable: false),
+          artifacts: derived[trace.turn],
+        );
+      }
     }
     _turns = next;
     // Labels are dynamic getters, so cached files still follow appL10n.
@@ -582,13 +707,13 @@ class FilesChannel {
   Future<void> open(String hostPath, {required String name, required String mime, bool chooser = false}) =>
       channel.invokeMethod<void>('open', {'path': hostPath, 'name': name, 'mime': mime, 'chooser': chooser});
 
-  /// Copies an Android file into the public Downloads (`Download/WenWenAi-Pro`);
-  /// returns where it landed (`Download/WenWenAi-Pro/report.pdf`). On HarmonyOS the
+  /// Copies an Android file into the public Downloads (`Download/WenWenAi`);
+  /// returns where it landed (`Download/WenWenAi/report.pdf`). On HarmonyOS the
   /// system's save window asks where: see [savedInChosenPlace] and
   /// [saveWindowDismissed].
   Future<String> saveToDownloads(String hostPath, {required String name, required String mime}) async =>
       await channel.invokeMethod<String>('saveToDownloads', {'path': hostPath, 'name': name, 'mime': mime}) ??
-      'Download/WenWenAi-Pro/$name';
+      'Download/WenWenAi/$name';
 
   /// Page sizes (PDF points) of a PDF on this phone.
   Future<List<({int width, int height})>> pdfInfo(String hostPath) async {

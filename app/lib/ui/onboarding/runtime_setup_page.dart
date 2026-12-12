@@ -17,6 +17,7 @@ import '../engine/log_view.dart';
 import '../shell/adaptive/adaptive_layout.dart' show WindowClass;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../wenwen/wenwen_brand_hooks.dart';
 import 'onboarding_scaffold.dart';
 import 'runtime_choice.dart';
 import 'setup_progress.dart';
@@ -36,7 +37,7 @@ enum _SetupView { choose, waiting, installing, done, failed }
 /// ([RuntimeChoiceView]).
 ///
 /// With [waiting], it is first run's last stop: everything else is set and
-/// only the unpack is left (docs/design/onboarding-parallel-setup.md).
+/// only the unpack is left.
 class RuntimeSetupPage extends ConsumerStatefulWidget {
   const RuntimeSetupPage({
     super.key,
@@ -141,8 +142,8 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
   void _scheduleFinish() {
     if (_finishing) return;
     _finishing = true;
-    // Let the ring fill and the check land before moving on.
-    _finishTimer = Timer(const Duration(milliseconds: 900), () {
+    // Let the ring fill, 100 and then the check land, and the light go out before moving on.
+    _finishTimer = Timer(const Duration(milliseconds: 1400), () {
       if (mounted) widget.onDone();
     });
   }
@@ -225,7 +226,8 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
             size: short ? 128 : 184,
             strokeWidth: 4,
             color: view == _SetupView.failed ? colors.danger : null,
-            child: AnimatedSwitcher(
+            // The percentage reads the ring as drawn, so the two climb together.
+            builder: (context, shown, _) => AnimatedSwitcher(
               duration: AppMotion.of(context, AppMotion.emphasized),
               switchInCurve: AppMotion.enter,
               transitionBuilder: (child, animation) => FadeTransition(
@@ -233,7 +235,13 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                 child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(animation), child: child),
               ),
               child: switch (view) {
-                _SetupView.done => Icon(AppIcons.done, key: const ValueKey('done'), size: 48, color: scheme.primary),
+                // One figure from the unpack to done: it rolls on to 100 with the ring, then the check.
+                _SetupView.installing || _SetupView.done => SetupFigure(
+                  key: const ValueKey('figure'),
+                  value: shown,
+                  done: view == _SetupView.done,
+                  check: Icon(AppIcons.done, size: 48, color: scheme.primary),
+                ),
                 _SetupView.failed => Icon(
                   AppIcons.attention,
                   key: const ValueKey('failed'),
@@ -241,7 +249,6 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                   color: colors.danger,
                 ),
                 _SetupView.waiting || _SetupView.choose => const SizedBox.shrink(key: ValueKey('waiting')),
-                _SetupView.installing => SetupPercent(key: const ValueKey('pct'), value: fraction ?? 0),
               },
             ),
           ),
@@ -272,6 +279,11 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                   style: AppType.tabular(theme.textTheme.bodySmall!.copyWith(color: colors.textTertiary)),
                 ),
         ),
+        if (!short && (view == _SetupView.installing || view == _SetupView.waiting))
+          const Padding(
+            padding: EdgeInsets.only(top: 16),
+            child: WenWenSetupSpotlight(),
+          ),
         const Spacer(flex: 2),
         if (view == _SetupView.failed) ...[
           Row(

@@ -1,4 +1,4 @@
-// The official plugin market (docs/design/plugin-market.md): the sidecar read
+// The official plugin market (docs/design/plugin-seams.md): the sidecar read
 // leniently, the official entry winning over dshfind's, the three sections,
 // risk tags and the confirm before a risky install, the integrity check, the
 // minimum app version, 有更新 and withdrawn versions, and 提交插件. Fixtures
@@ -18,7 +18,6 @@ import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_app/update/version.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -315,14 +314,16 @@ void main() {
     final page = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
     final sheetList = find.descendant(of: find.byType(MarketPluginSheet), matching: find.byType(Scrollable)).first;
 
-    testWidgets('three sections; cards carry the section and the risk', (tester) async {
+    testWidgets('official market view: scope chips, all entries, badges and risk colours', (tester) async {
       await pumpScreen(tester);
-      for (final title in ['官方', '适配 DSH Go', '全部']) {
-        expect(find.widgetWithText(Semantics, title), findsWidgets, reason: title);
+      expect(find.text('问问Ai 市场'), findsOneWidget);
+      expect(find.text('社区目录'), findsOneWidget);
+      for (final label in ['全部', '官方', '适配 问问Ai']) {
+        expect(find.widgetWithText(ChoiceChip, label), findsOneWidget, reason: label);
       }
       expect(inCard('生图生视频', '官方'), findsOneWidget);
       expect(inCard('生图生视频', '中风险'), findsNothing, reason: 'low risk shows no tag');
-      expect(inCard('天气', '适配 DSH Go'), findsOneWidget);
+      expect(inCard('天气', '适配 问问Ai'), findsOneWidget);
       expect(inCard('天气', '中风险'), findsOneWidget);
       expect(inCard('原生助手', '高风险'), findsOneWidget);
       // The tags' colours: amber for medium, red for high.
@@ -336,28 +337,40 @@ void main() {
 
       expect(fill('中风险'), colors.warningContainer);
       expect(fill('高风险'), colors.dangerContainer);
-      // dshfind's list follows under 全部, the official entry in place of its own.
+      // Non-adapted official-listed packages also appear under DSH Go 市场 「全部」.
       await tester.scrollUntilVisible(find.widgetWithText(MarketCard, '危险命令审批'), 200, scrollable: page);
       expect(inCard('危险命令审批', '更新'), findsOneWidget);
+      // Scope chips narrow to 官方 / 适配 DSH Go.
+      await tester.drag(page, const Offset(0, 600));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, '官方'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(MarketCard, '生图生视频'), findsOneWidget);
+      expect(find.widgetWithText(MarketCard, '天气'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, '适配 问问Ai'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(MarketCard, '天气'), findsOneWidget);
+      expect(find.widgetWithText(MarketCard, '生图生视频'), findsNothing);
     });
 
-    testWidgets('searching hides an official section with nothing to show', (tester) async {
+    testWidgets('searching narrows the official market view', (tester) async {
       await pumpScreen(tester);
       await tester.enterText(find.byType(TextField), '天气');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
-      expect(find.text('官方'), findsNothing);
-      expect(find.text('适配 DSH Go'), findsWidgets);
+      expect(find.widgetWithText(MarketCard, '生图生视频'), findsNothing);
       expect(card('天气'), findsOneWidget);
     });
 
-    testWidgets('not published yet (404): the official sections say 暂无, 全部 works', (tester) async {
+    testWidgets('not published yet (404): official view shows empty state, community view works', (tester) async {
       await pumpScreen(tester, official: () async => emptyOfficialMarket);
-      expect(find.text('暂无'), findsNWidgets(2));
+      expect(find.text('官方目录暂时没有插件'), findsOneWidget);
+      await tester.tap(find.text('社区目录'));
+      await tester.pumpAndSettle();
       expect(card('novel-writer'), findsOneWidget);
     });
 
-    testWidgets('unreachable: the official sections say so with 重试, 全部 works', (tester) async {
+    testWidgets('unreachable: official view shows retry, community view still works', (tester) async {
       var attempts = 0;
       await pumpScreen(
         tester,
@@ -366,9 +379,13 @@ void main() {
           return officialFixtureMarket();
         },
       );
-      expect(find.text('官方目录没打开'), findsNWidgets(2));
+      expect(find.text('官方目录没打开'), findsOneWidget);
+      await tester.tap(find.text('社区目录'));
+      await tester.pumpAndSettle();
       expect(card('novel-writer'), findsOneWidget);
-      await tester.tap(find.widgetWithText(TextButton, '重试').first);
+      await tester.tap(find.text('问问Ai 市场'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(OutlinedButton, '重试'));
       await tester.pumpAndSettle();
       expect(card('生图生视频'), findsOneWidget);
     });
@@ -454,33 +471,18 @@ void main() {
     testWidgets('an app older than minApp shows the plugin but no install', (tester) async {
       await pumpScreen(tester);
       await openSheet(tester, '同声翻译');
-      final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, '需要 DSH Go 9.0.0 或更高版本'));
+      final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, '需要 问问Ai 9.0.0 或更高版本'));
       expect(button.onPressed, isNull);
-      expect(find.text('需要 DSH Go'), findsOneWidget);
+      expect(find.text('需要 问问Ai'), findsOneWidget);
       expect(find.text('安装到本机'), findsNothing);
     });
 
-    testWidgets('提交插件 opens the submission guide', (tester) async {
-      final launched = <Object?>[];
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('plugins.flutter.io/url_launcher'),
-        (call) async {
-          launched.add((call.arguments as Map)['url']);
-          return true;
-        },
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/url_launcher'),
-          null,
-        ),
-      );
+    testWidgets('提交插件 entry is hidden from the market page', (tester) async {
       await pumpScreen(tester);
-      await tester.scrollUntilVisible(find.text('提交插件'), 400, scrollable: page);
-      await tester.tap(find.text('提交插件'));
+      await tester.scrollUntilVisible(find.widgetWithText(MarketCard, '危险命令审批'), 200, scrollable: page);
+      await tester.drag(page, const Offset(0, -600));
       await tester.pumpAndSettle();
-      expect(launched, [Uri.parse(marketSubmitUrl).toString()]);
-      expect(Uri.decodeComponent(Uri.parse(launched.single! as String).fragment), '提交插件');
+      expect(find.text('提交插件'), findsNothing);
     });
 
     group('updates and withdrawn versions', () {

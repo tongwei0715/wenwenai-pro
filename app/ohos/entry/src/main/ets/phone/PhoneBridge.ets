@@ -71,7 +71,7 @@ export class PhoneBridge {
     this.host = host;
     const life = host.lifecycleSnapshot();
     if (sequence !== this.sequence || this.context() === null || life.available !== 1 || life.foreground !== 1) {
-      throw new RuntimeChannelError('ohos_phone_foreground', '请回到 DSH 前台启用手机工具。');
+      throw new RuntimeChannelError('ohos_phone_foreground', '请回到 问问Ai 前台启用手机工具。');
     }
     const current = host.phoneSnapshot();
     if (this.owner !== '' && current.available && current.bridgeGeneration === this.generation &&
@@ -145,7 +145,7 @@ export class PhoneBridge {
     }
     if (this.active !== null) throw new RuntimeChannelError('ohos_phone_busy', '上一次手机系统操作尚未退出。');
     const context = this.context();
-    if (context === null) throw new RuntimeChannelError('ohos_phone_foreground', '请回到 DSH 前台。');
+    if (context === null) throw new RuntimeChannelError('ohos_phone_foreground', '请回到 问问Ai 前台。');
     const host = this.host as NativeHostModule;
     this.active = key.requestId;
     const sequence = this.sequence;

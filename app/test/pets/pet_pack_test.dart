@@ -37,7 +37,7 @@ void main() {
   group('Deepy 小鲸鱼', () {
     test('canvas, 5× sheets, foot point, body', () {
       expect(deepy.id, 'deepy-whale');
-      expect(deepy.name, 'Deepy 小鲸鱼');
+      expect(deepy.name, '问问仔 · Muse');
       expect(deepy.scale, 5);
       expect(deepy.pixelArt, isTrue);
       expect(deepy.canvas, const Size(52, 52));
@@ -143,7 +143,7 @@ void main() {
 
   group('鲸娘', () {
     test('1× pixel art, front-facing swim, attention extras', () {
-      expect(girl.name, '鲸娘');
+      expect(girl.name, 'Muse · 灵动版');
       expect(girl.scale, 1);
       expect(girl.canvas, const Size(69, 66));
       expect(girl.anchorX, 35.5);

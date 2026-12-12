@@ -97,7 +97,7 @@ class LinksPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             Intent.ACTION_VIEW -> {
                 val data = intent.data ?: return false
                 when (data.scheme?.lowercase()) {
-                    SCHEME, "wenwenpro", "https", "http" -> deliver(mapOf("uri" to data.toString().replaceFirst(Regex("^wenwenpro://"), "dshgo://")))
+                    SCHEME, "wenwenpro", "wenwen", "https", "http" -> deliver(mapOf("uri" to data.toString().replaceFirst(Regex("^wenwen(pro)?://"), "dshgo://")))
                     "content", "file" -> copyThenDeliver(data)
                     else -> return false
                 }

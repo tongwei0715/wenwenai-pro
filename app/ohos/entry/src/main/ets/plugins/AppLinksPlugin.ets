@@ -1,4 +1,3 @@
-// 未编译、未在真机核实。公开接口和未实现边界见 app-links-channels.md。
 import i18n from '@ohos.i18n';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import Want from '@ohos.app.ability.Want';
@@ -123,13 +122,14 @@ export default class AppLinksPlugin implements FlutterPlugin, AbilityAware, Meth
     const colon = uri.indexOf(':');
     if (colon < 1) return false;
     const scheme = uri.slice(0, colon).toLowerCase();
-    if (!['dshgo', 'https', 'http', 'file', 'content'].includes(scheme)) return false;
+    if (!['dshgo', 'wenwen', 'https', 'http', 'file', 'content'].includes(scheme)) return false;
     const arrival = new LinkArrival();
     AppLinksPlugin.pending.push(arrival);
     const event: Map<string, Any> = new Map<string, Any>();
     switch (scheme) {
-      case 'dshgo': case 'https': case 'http':
-        event.set('uri', uri);
+      case 'dshgo': case 'wenwen': case 'https': case 'http':
+        // 与 Android 一致：wenwen:// 归一化成 dshgo://，Dart 侧只认 dshgo
+        event.set('uri', uri.startsWith('wenwen://') ? 'dshgo://' + uri.slice('wenwen://'.length) : uri);
         break;
       case 'file': {
         if (AppLinksPlugin.copying >= 4) {

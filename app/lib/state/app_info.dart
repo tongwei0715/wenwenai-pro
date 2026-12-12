@@ -6,7 +6,7 @@ import '../l10n/l10n.dart';
 /// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
 /// override it with `--dart-define=DSH_APP_VERSION=1.2.0+7`.
 abstract final class AppInfo {
-  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '1.4.5+1');
+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '1.8.2+1');
 
   /// "1.0.0 (1)" for display.
   static String get displayVersion {
@@ -29,8 +29,17 @@ abstract final class AppInfo {
   /// The line under the brand mark (welcome page, 关于 dsh-go).
   static String get slogan => appL10n.appSlogan;
 
+  /// Official download channels for WenWenAi Pro.
+  static const officialRepo = 'tongwei0715/wenwenai-pro';
+  static const officialRepoHost = 'github.com/$officialRepo';
+  static const officialRepoUrl = 'https://github.com/$officialRepo';
+  static const officialWebsiteHost = 'wenwenai.cn';
+  static const officialWebsiteUrl = 'https://wenwenai.cn';
+
   /// Brand & official links.
   static const author = 'wenwenai.cn';
+  static const authorWebsiteHost = 'wenwenai.cn';
+  static const authorWebsiteUrl = 'https://wenwenai.cn';
   static const authorBilibiliName = '问问Ai';
   static const authorBilibiliUrl = 'https://wenwenai.cn';
   static const authorXHandle = '@wenwenai';
