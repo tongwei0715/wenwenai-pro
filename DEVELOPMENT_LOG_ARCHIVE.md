@@ -2,6 +2,12 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 原失败类分组回归
+
+- **做法**：同一 Gradle 任务用 `--tests` 指定之前出现失败的 8 个类：`PictureShortcutsTest`、`LauncherManifestTest`、`ShareNamesTest`、`PetFramesTest`、`ProotTempFilesTest`、`ProcessLaunchGuardTest`、`PhoneSkillArchivePruneTest`、`L2sMigrationTest`。
+- **结果**：94 条通过，7 条按 macOS 不提供安全目录流或无 Linux `/proc` 前置跳过；分组任务 `BUILD SUCCESSFUL`。
+- **接续**：运行 Android JVM 全量任务，核实全仓所有剩余测试及新门禁。
+
 ## 2026-12-13 · Android JVM 全量回归通过
 
 - **验证**：`(cd app/android && ./gradlew :app:testArm64DebugUnitTest --continue)` 成功；XML 汇总 4,991 条，0 失败、0 错误、20 跳过。跳过项包含宿主不具备安全目录流及非 Linux 的 `/proc` 用例前置。`python3 tooling/check_docs_hygiene.py` 与 `git diff --check` 均通过。

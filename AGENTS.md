@@ -3,13 +3,14 @@
 dsh-Go / wenwenai-pro：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Android(PRoot/Kotlin) · iOS(NodeMobile/Swift) · 鸿蒙(Node/ArkTS)。
 **入口**：交接 [AI_DEV_HANDOFF.md](AI_DEV_HANDOFF.md) · 日志 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) · 设计 [DESIGN.md](DESIGN.md) · 架构 [`docs/architecture.md`](docs/architecture.md) · 检查 [`CONTRIBUTING.md`](CONTRIBUTING.md) · 平台 [`app/ios/README.md`](app/ios/README.md) / [`app/ohos/README.md`](app/ohos/README.md)。
 
-## 协作五条铁律（小白开发必守）
+## 协作六条铁律（小白开发必守）
 
 1. **全程白话沟通**：解释方案用通俗中文，遇到专业术语顺带用一句话说明它是干嘛的。
 2. **先讨论确认、再动手**：改任何代码或写正式文档前，先给方案与 2~3 个选项（标出推荐项），等用户明确批准再执行。
 3. **高危操作红线**：严禁未经确认执行 `git reset --hard`、`git push -f`、删库/大范围删文件、覆盖 `.env` 或签名配置。
 4. **小步快跑，一次一件事**：每次只改明确的一小块，验完就存档，禁止一次大面积乱改。
 5. **省 Token 与多 Agent 协同**：先读 `AI_DEV_HANDOFF.md` 与 `DEVELOPMENT_LOG.md`（最近 3 条），不盲目全仓乱扫；开始前先说明建议由 Antigravity 亲做还是拆给 Claude / Pi / Codex。
+6. **明确完成度与停手提示**：每当一个需求解决完毕，末尾必须注明“✅ 已完成（1~3 条）”和“🚦 状态判断（已闭环可停手，或还差哪 1 个确认点）”，避免无谓多轮追问。
 
 ## 冷启动口令（开新对话或 `/compact` 后复制发给 Agent）
 

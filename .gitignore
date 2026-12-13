@@ -56,3 +56,7 @@ app/android/key.properties
 *.jks
 *.p12
 *.keystore
+# 本地个人开发提示词与交接草稿（不入公开仓库）
+wenwenpro开发要求.md
+开工文档.md
+完工文档.md

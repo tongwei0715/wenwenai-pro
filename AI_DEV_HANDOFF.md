@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `1.8.2`（`RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `1.8.3`（应用版本 `1.8.3`，上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -186,7 +186,7 @@
 
 1. **禁止在仓库根目录执行 `flutter analyze`**：根目录扫描会误撞 `tooling/ohos/tests/fixtures/framework/text_selection.dart`（上游刻意制造语法错误的鸿蒙固件测试夹具）并报 79,000+ 假错；必须只在 `app/` 下执行 `flutter analyze --no-pub`。
 2. **macOS 默认 Python 为 `3.9.6`**：任何在本地执行的 `tooling/*.py` 脚本顶部必须保留 `from __future__ import annotations`，否则会因 `str | None` 联合类型语法报错（`tooling/build_number.py`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 均已补齐）。
-3. **macOS 缺失 Linux CJK 测试字体**：`app/test/flutter_test_config.dart` 与 `app/test/support/test_fonts.dart` 强依赖 Ubuntu 的 `/usr/share/fonts/noto-cjk/NotoSansCJK-Light.ttc`，故 macOS 本地默认跳过依赖字体的 `app/test/` Widget/Golden 回归；核心静态校验靠 `flutter analyze --no-pub`，界面实测靠签名 APK 上真机验证。
+3. **macOS 本地运行 Widget 测试需指定 CJK 字体目录**：`app/test/flutter_test_config.dart` 与 `app/test/support/test_fonts.dart` 默认查找 Ubuntu 的 `/usr/share/fonts/noto-cjk/NotoSansCJK-Light.ttc`；本机已在 `~/.local/share/fonts/noto-cjk/` 放置 NotoSansCJK 字体（不入库），macOS 跑 `flutter test` 时须加 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`，否则中文渲染成方块会触发大量假失败（跨平台黄金截图仍以 CI Linux 为准，界面实测靠签名 APK 上真机验证）。
 4. **`guide_sync.py` 粗体标签强校验**：`docs/guide/` 及其 `harmony/` 子目录中所有 `**加粗**` 词组必须与对应语言 `app_*.arb` 或 Android XML 字符串逐字匹配（例如将 ARB 改为 `社区精选源` / `问问仔` 时，必须同步修改 4 套 guide 文档中的对应粗体字）。
 5. **内置 Skill 仅允许纯文本 + 必须注册目录**：`app/lib/ui_config/ui_skill.dart` 通过 `rootBundle.loadString` 加载 `manifest.json` 列出的所有文件，禁止打入图片/Word 等二进制文件；`SKILL.md` Frontmatter 必须包含 `# dsh-go:managed`，且每个有文件的子目录都要列在 `app/pubspec.yaml`。
 6. **`build.gradle.kts` `VariantResources` 硬断言包名**：构建任务要求 `app/android/app/src/main/res/xml/shortcuts.xml` 中的 `android:targetPackage` 必须等于 `"cn.wenwenai.pro"`；若改动包名，须同步修改 `build.gradle.kts`、`shortcuts.xml`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 与 `AndroidManifest.xml`。
@@ -208,13 +208,12 @@
    - 旧仓库 `tongwei0715/wenwenai-plus` 已解绑自定义域名、停用定时同步工作流（`415430412`）并正式 **Archive**（归档只读）。
    - *小提示*：`v1.8.2` 首个云端 Release 构建时未注入 `DSH_UPDATE_FEED`，自下个版本发版起将自动携带 `https://wenwenai.cn/dsh-go/update.json`（GitHub Releases API 兜底检查在 `v1.8.2` 上依然正常指向 `tongwei0715/wenwenai-pro`）。
 5. **“伙伴 / 酒馆”入口彻底隐藏（`feat/hide-companion-tavern`）**：复用上游 `SlimMode`，新增 `SlimModeState.retiredFeatures` / `visibleFeatures` 使 `companion`、`tavern` 恒不显示，并覆盖引导页、侧边抽屉、模式面板、设置开关、小技巧与 `dshgo://open/{companion,tavern}` 深链；底层 `app/lib/companion/`、`packages/dsh_tavern/` 与 `CompanionVoicePage(shared: true)` 完整保留以保证上游同步零冲突。
-   - **未检查项与风险**：未跑全量 `app/test/` 与 Android 真机实测；`app/test/access/phone_mode_test.dart` 仍有一条历史遗留的旧 `"DSH Go"` 文案断言失败；`app/test/onboarding/parallel_setup_golden_test.dart` 仍引用 `slim-feature-tavern`，需在 CI Linux 环境同步更新并重刷黄金图；`app/test/web/web_mode_test.dart` 的 `en_web_handle_sheet_light.png` 在 macOS 与 Linux 存在跨平台像素差异。
+   - **收尾结论与当前未检查项**：`app/test/access/phone_mode_test.dart` 旧 `"DSH Go"` 断言已修正通过；`app/test/onboarding/parallel_setup_golden_test.dart` 已改点 `pets`（未在 macOS 刷 PNG 黄金图）；`app/test/web/web_mode_test.dart` 与全部黄金图统一确定以 CI Linux 为唯一基线、不做 macOS 分图；应用版本号已升至 `1.8.3`（保留上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`）。仍未跑全量 `app/test/` 与 Android 真机实测。
    - **同步上游时注意**：不要物理删除上述底层文件，也不要在合并时把 `retiredFeatures` 白名单改回，否则入口会复活。
-   - **待办清单（下一棒可直接派单）**：
-     1. `app/test/access/phone_mode_test.dart`：修正 1 条历史遗留的旧 `"DSH Go"` 文案断言（仅改断言文案，不动逻辑）。
-     2. `app/test/onboarding/parallel_setup_golden_test.dart`：去掉对 `slim-feature-tavern` 的引用，并在 CI Linux 环境重刷对应黄金基线图。
-     3. `app/test/web/web_mode_test.dart`：`en_web_handle_sheet_light.png` 在 macOS 与 Linux 存在跨平台像素差异，需决定以 CI Linux 为唯一基线还是按平台分图。
-     4. Android 真机：新装与旧版升级两条路径按验收清单肉眼核对（引导页、侧边抽屉、设置开关、“她一直在”自动关闭）。
+   - **待办清单（下一棒接力）**：
+     1. Android 真机实测本地 `1.8.3` Debug APK：核对版本号 `1.8.3`、运行环境启动、引导页/侧边抽屉/设置开关无伙伴与酒馆、旧版“她一直在”常驻自动关闭及应用内检查更新连通性。
+     2. 真机验收通过并经用户确认后，触发 `.github/workflows/build-apk.yml` 发布 `v1.8.3` 正式 `.p12` 签名包并同步官网 `wenwenai.cn`。
+     3. 未来若在 CI Linux 开启黄金图测试，再在 Linux 环境重刷 `parallel_setup_golden_test.dart` 对应的 `setup_slim_pick` PNG 基线图。
 
 ---
 
