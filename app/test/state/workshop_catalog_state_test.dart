@@ -387,7 +387,7 @@ void main() {
         makeJson(kind: 'theme', id: 'small-beta', size: 2048, publishedAt: '2026-12-05T00:00:00.000Z'),
       ],
       'largeEntries': [
-        makeJson(kind: 'companion', id: 'big-star', size: 32 * 1024 * 1024, publishedAt: '2026-12-09T00:00:00.000Z'),
+        makeJson(kind: 'pet', id: 'big-star', size: 32 * 1024 * 1024, publishedAt: '2026-12-09T00:00:00.000Z'),
       ],
       'withdrawn': <Object?>[],
     };
@@ -401,7 +401,7 @@ void main() {
       workshop: const {
         'pet/small-alpha': ItemEngagementStats(downloads: 500, likes: 10, recentScore: 20),
         'theme/small-beta': ItemEngagementStats(downloads: 100, likes: 80, recentScore: 50),
-        'companion/big-star': ItemEngagementStats(downloads: 300, likes: 120, recentScore: 200),
+        'pet/big-star': ItemEngagementStats(downloads: 300, likes: 120, recentScore: 200),
       },
     );
 

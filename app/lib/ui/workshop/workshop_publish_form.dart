@@ -19,6 +19,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/attachments.dart' show formatBytes;
+import '../../state/slim_mode_state.dart';
 import '../../state/workshop_account_state.dart';
 import '../../state/workshop_auth_state.dart';
 import '../../state/workshop_publication.dart';
@@ -112,6 +113,10 @@ String workshopSourceName(L10n l10n, WorkshopPublishSource source) {
   return name.isEmpty ? (source.fromFile ? l10n.workshopPublishFromFile : source.localId) : name;
 }
 
+final workshopCompanionShownProvider = Provider<bool>(
+  (ref) => ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion))),
+);
+
 /// Local packages and a ZIP picker. A blocked local package shows the reason.
 class WorkshopPublishSourceList extends ConsumerWidget {
   const WorkshopPublishSourceList({super.key, required this.onPick});
@@ -123,10 +128,17 @@ class WorkshopPublishSourceList extends ConsumerWidget {
     final l10n = context.l10n;
     final sources = ref.watch(workshopPublishSourcesProvider);
     final access = ref.watch(workshopAccessProvider);
+    final showCompanion = ref.watch(workshopCompanionShownProvider);
+    final visibleValues = showCompanion
+        ? sources.values
+        : [
+            for (final s in sources.values)
+              if (s.kind != 'companion') s,
+          ];
     void reload() => unawaited(ref.read(workshopPublishSourcesProvider.notifier).refresh());
 
-    final waiting = sources.loading && sources.values.isEmpty;
-    final empty = !sources.loading && sources.values.isEmpty;
+    final waiting = sources.loading && visibleValues.isEmpty;
+    final empty = !sources.loading && visibleValues.isEmpty;
     final issues = sources.issues;
     final notes = [
       if (issues.containsKey('all'))
@@ -135,8 +147,8 @@ class WorkshopPublishSourceList extends ConsumerWidget {
         WorkshopNote(l10n.workshopPublishPetsIssue, actionLabel: l10n.commonRetry, onAction: reload),
       if (issues.containsKey('theme'))
         WorkshopNote(l10n.workshopPublishThemesIssue, actionLabel: l10n.commonRetry, onAction: reload),
-      if (issues['companion'] case final issue?)
-        if (issue.code != 'workshop_companion_unavailable')
+      if (showCompanion && issues.containsKey('companion'))
+        if (issues['companion']!.code != 'workshop_companion_unavailable')
           WorkshopNote(l10n.workshopPublishCompanionIssue, actionLabel: l10n.commonRetry, onAction: reload)
         else if (!empty)
           WorkshopNote(l10n.workshopPublishNoCompanion),
@@ -147,7 +159,7 @@ class WorkshopPublishSourceList extends ConsumerWidget {
         ListPageCard(
           children: [
             _FileRow(onPick: onPick),
-            for (final source in sources.values)
+            for (final source in visibleValues)
               _SourceRow(
                 source: source,
                 block: workshopPublishBlock(access, source.kind),

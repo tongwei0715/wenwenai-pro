@@ -1,6 +1,6 @@
 # 问问Ai 使用说明（鸿蒙版） · User guide (HarmonyOS)
 
-> Wenwen.ai 1.8.3
+> Wenwen.ai 1.8.301
 
 ## 中文
 

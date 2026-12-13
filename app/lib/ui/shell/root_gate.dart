@@ -15,6 +15,7 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
+import '../../state/ask_ai.dart' show onboardingInProgressProvider;
 import '../../state/engine_control.dart';
 import '../../state/hosts_state.dart';
 import '../../state/notify_state.dart';
@@ -67,9 +68,6 @@ OnboardingStep? initialOnboardingStep({
   final freshWelcome =
       needsRuntime && !prefs.localDeclined && prefs.setupStep == null && runtimeStepAsks(status) && !prefs.welcomeSeen;
   if (freshWelcome) return OnboardingStep.welcome;
-  if (!prefs.officialChannelsSeen && status.phase != RuntimePhase.installing) {
-    return OnboardingStep.officialChannels;
-  }
   // Only a first install (nothing older to upgrade) that was not given up for
   // a remote host.
   if (prefs.setupStep case final resume?
@@ -148,6 +146,7 @@ class _RootGateState extends ConsumerState<RootGate> {
       _setupUsage?.call(UsageOutcome.ready);
       _setupUsage = null;
     }
+    ref.read(onboardingInProgressProvider.notifier).set(step != null);
     setState(() => _step = step);
   }
 
@@ -417,6 +416,10 @@ class _RootGateState extends ConsumerState<RootGate> {
       if (!_decided) {
         _decided = true;
         _step = pendingStep;
+        final active = _step != null;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) ref.read(onboardingInProgressProvider.notifier).set(active);
+        });
         _chooseRuntime = runtimeStepAsks(runtime.status);
         // The choice shows what installing costs: read it before it opens.
         if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
@@ -439,9 +442,9 @@ class _RootGateState extends ConsumerState<RootGate> {
           onRemote: _useRemote,
           onWelcomeDone: () {
             unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
+            unawaited(ref.read(onboardingPrefsProvider.notifier).markOfficialChannelsSeen());
             _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
-            final seen = ref.read(onboardingPrefsProvider).officialChannelsSeen;
-            _goTo(seen ? OnboardingStep.runtime : OnboardingStep.officialChannels);
+            _goTo(OnboardingStep.runtime);
           },
           onOfficialChannelsDone: _afterOfficialChannels,
           onRuntimeDone: _afterRuntime,

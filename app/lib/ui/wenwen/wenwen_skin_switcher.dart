@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../pets/pet_prefs.dart';
 import '../../state/appearance_state.dart';
 import '../common/brief_notice.dart';
 import '../common/pressable.dart';
@@ -21,7 +20,6 @@ class _SkinOption {
     required this.bgTop,
     required this.bgBottom,
     required this.accent,
-    this.linkedPetId,
   });
 
   /// null 表示恢复「问问电光」默认旗舰玻璃主题。
@@ -31,7 +29,6 @@ class _SkinOption {
   final Color bgTop;
   final Color bgBottom;
   final Color accent;
-  final String? linkedPetId;
 }
 
 List<_SkinOption> _buildOfficialSkins(L10n l10n) => <_SkinOption>[
@@ -46,11 +43,10 @@ List<_SkinOption> _buildOfficialSkins(L10n l10n) => <_SkinOption>[
   const _SkinOption(
     id: 'wenwen-crimson-markw',
     title: '赤金战甲',
-    subtitle: 'Mark-W 机甲联动',
+    subtitle: '赤金装甲 · 暗夜流光',
     bgTop: Color(0xFF991B1B),
     bgBottom: Color(0xFF1C1012),
     accent: Color(0xFFFBBF24),
-    linkedPetId: 'wenwen-markw',
   ),
   const _SkinOption(
     id: 'wenwen-obsidian-gold',
@@ -70,7 +66,7 @@ List<_SkinOption> _buildOfficialSkins(L10n l10n) => <_SkinOption>[
   ),
 ];
 
-/// 四套「问问Ai 签名级官方皮肤」一键换装卡片条（切换赤金战甲时自动同步切换 Mark-W 机甲形态）。
+/// 四套「问问Ai 签名级官方皮肤」一键换装卡片条。
 class WenWenOfficialSkinStrip extends ConsumerWidget {
   const WenWenOfficialSkinStrip({super.key});
 
@@ -126,12 +122,6 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
                           await appearance.selectThemePack(item.id);
                         }
                       });
-                      if (item.linkedPetId case final petId?) {
-                        final curPet = ref.read(petPrefsProvider).packId;
-                        if (curPet == 'wenwen-mecha' || curPet == 'wenwen-markw') {
-                          await ref.read(petPrefsProvider.notifier).setPack(petId);
-                        }
-                      }
                       if (!context.mounted) return;
                       showBriefNotice(
                         context,

@@ -70,7 +70,7 @@ void main() {
       expect(slim.shows(SlimFeature.companion), isFalse);
       expect(slim.shows(SlimFeature.tavern), isFalse);
       expect(slim.shows(SlimFeature.pets), isTrue);
-      expect(slim.shows(SlimFeature.whaleIsland), isTrue);
+      expect(slim.shows(SlimFeature.whaleIsland), isFalse);
       expect(slim.shows(SlimFeature.community), isTrue);
       expect(slim.modes, [AppMode.work]);
     });

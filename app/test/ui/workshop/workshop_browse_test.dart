@@ -252,7 +252,7 @@ void main() {
   testWidgets('2-column grid cards show title, author, category/install pills, and engagement counts', (tester) async {
     final cat = entry(category: 'animal');
     final fox = entry(id: 'fox', zh: '小狐狸', en: 'Fox', version: '2.0.0', category: 'animal');
-    final whale = entry(kind: 'companion', id: 'whale', zh: '鲸娘', en: 'Whale girl', category: 'dsh');
+    final paper = entry(kind: 'theme', id: 'paper', zh: '宣纸主题', en: 'Paper theme', category: 'minimal');
     final stats = MarketStatsSnapshot(
       generatedAt: DateTime.utc(2026, 12, 10),
       workshop: const {
@@ -265,10 +265,11 @@ void main() {
       catalog([
         WorkshopItemState(entry: cat),
         WorkshopItemState(entry: fox, installed: installed(fox, version: '1.0.0'), updateAvailable: true),
-        WorkshopItemState(entry: whale, installed: installed(whale)),
+        WorkshopItemState(entry: paper, installed: installed(paper)),
       ]),
       stats: stats,
     );
+    expect(find.widgetWithText(ChoiceChip, '伙伴'), findsNothing);
     expect(find.byType(WorkshopGridCard), findsNWidgets(3));
     expect(find.text('小猫'), findsOneWidget);
     expect(find.textContaining('阿青'), findsNWidgets(3));
@@ -286,12 +287,15 @@ void main() {
       catalog([
         WorkshopItemState(entry: entry()),
         WorkshopItemState(entry: entry(kind: 'companion', id: 'whale', zh: '鲸娘', en: 'Whale girl')),
+        WorkshopItemState(entry: entry(kind: 'theme', id: 'paper', zh: '宣纸主题', en: 'Paper theme')),
       ]),
     );
-    await tester.tap(find.widgetWithText(ChoiceChip, '伙伴'));
+    expect(find.widgetWithText(ChoiceChip, '伙伴'), findsNothing);
+    expect(find.text('鲸娘'), findsNothing);
+    await tester.tap(find.widgetWithText(ChoiceChip, '主题包'));
     await tester.pumpAndSettle();
     expect(find.text('小猫'), findsNothing);
-    expect(find.text('鲸娘'), findsOneWidget);
+    expect(find.text('宣纸主题'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), '不存在的名字');
     await tester.pumpAndSettle();
@@ -301,7 +305,8 @@ void main() {
     await tester.tap(find.text('重置筛选'));
     await tester.pumpAndSettle();
     expect(find.text('小猫'), findsOneWidget);
-    expect(find.text('鲸娘'), findsOneWidget);
+    expect(find.text('宣纸主题'), findsOneWidget);
+    expect(find.text('鲸娘'), findsNothing);
   });
 
   testWidgets('a failed refresh keeps the rows and offers one retry', (tester) async {
@@ -455,7 +460,7 @@ void main() {
     await pump(tester, catalog([WorkshopItemState(entry: cat, unavailable: 'workshop_min_app')]));
     await tester.tap(find.text('小猫'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('需要 DSH Go'), findsOneWidget);
+    expect(find.textContaining('需要 问问Ai'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, '获取').last).onPressed, isNull);
   });
 

@@ -46,6 +46,7 @@ class AccessWalk extends ConsumerStatefulWidget {
     this.leading,
     this.vendor,
     this.revisit = false,
+    this.allowAskAi = true,
   });
 
   /// In walk order; ones already settled are passed over.
@@ -67,6 +68,9 @@ class AccessWalk extends ConsumerStatefulWidget {
   /// A maker's switch already visited is shown again (opened from its row)
   /// rather than passed over.
   final bool revisit;
+
+  /// Whether disclosure sheets opened from this walk may offer 「不确定？问 AI」.
+  final bool allowAskAi;
 
   /// How long the check shows before the next item.
   static const doneHold = Duration(milliseconds: 700);
@@ -174,7 +178,7 @@ class _AccessWalkState extends ConsumerState<AccessWalk> {
   Future<void> _go(AccessItem item, {bool appInfo = false}) async {
     if (item == AccessItem.accessibility && !ref.read(phoneProvider).disclosureAccepted) {
       // Opened from settings without 手机操控 ever turned on: its disclosure first.
-      if (!await showPhoneDisclosure(context) || !mounted) return;
+      if (!await showPhoneDisclosure(context, allowAskAi: widget.allowAskAi) || !mounted) return;
       await ref.read(phoneProvider.notifier).acceptDisclosure();
     }
     final again = (_tries[item] ?? 0) > 0;

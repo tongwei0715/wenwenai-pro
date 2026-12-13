@@ -39,7 +39,7 @@ class SlimModeState {
   const SlimModeState({this.hidden = const {}, this.loaded = false});
 
   /// 问问 Pro 永久收起的模块，不向用户展示入口也不删上游底层代码。
-  static const retiredFeatures = <SlimFeature>{SlimFeature.companion, SlimFeature.tavern};
+  static const retiredFeatures = <SlimFeature>{SlimFeature.companion, SlimFeature.tavern, SlimFeature.whaleIsland};
 
   static List<SlimFeature> get visibleFeatures => [
     for (final feature in SlimFeature.values)

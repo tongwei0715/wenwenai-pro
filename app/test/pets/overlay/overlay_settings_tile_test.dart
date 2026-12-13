@@ -39,6 +39,7 @@ Future<void> _pump(
   double height = 520,
   String? companionProblem = 'companion_runtime_missing',
   _QuietFloatController? float,
+  bool allowCompanionChoice = true,
 }) async {
   tester.view.devicePixelRatio = 2;
   tester.view.physicalSize = Size(390, height) * 2;
@@ -48,6 +49,7 @@ Future<void> _pump(
       home: _page(),
       brightness: brightness,
       overrides: [
+        if (allowCompanionChoice) petOverlayCompanionAvailableProvider.overrideWithValue(true),
         companionFloatAvailabilityProvider.overrideWith((ref) => Stream.value(companionProblem)),
         companionFloatProvider.overrideWith(() => float ?? _QuietFloatController()),
       ],
@@ -109,6 +111,14 @@ void main() {
     await tester.tap(find.text('一直显示'));
     await settlePhone(tester);
     expect(native.alwaysShow, isTrue);
+  });
+
+  testWidgets('companion choice is hidden when companion is retired', (tester) async {
+    FakeOverlayNative(permission: 'granted', enabled: true).install();
+    await _pump(tester, companionProblem: null, allowCompanionChoice: false);
+    expect(find.text('有事时显示'), findsOneWidget);
+    expect(find.text('悬浮窗里显示'), findsNothing);
+    expect(find.text('小屋里的她'), findsNothing);
   });
 
   testWidgets('悬浮窗里显示: the pixel pet by default; she can be picked and taken back', (tester) async {
@@ -281,8 +291,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RestrictedSettingsGuidePage), findsOneWidget);
     expect(find.text('侧载的 App 要先放行这一项，悬浮窗开关才点得动'), findsOneWidget);
-    expect(find.textContaining('先在「悬浮窗」里点一次 DSH Go 开关'), findsOneWidget);
-    expect(find.text('回到「悬浮窗」设置，打开 DSH Go。'), findsOneWidget);
+    expect(find.textContaining('先在「悬浮窗」里点一次 问问Ai 开关'), findsOneWidget);
+    expect(find.text('回到「悬浮窗」设置，打开 问问Ai。'), findsOneWidget);
     expect(find.text('去开悬浮窗'), findsOneWidget);
   });
 
@@ -389,7 +399,7 @@ void main() {
     await pumpPhone(tester, const RestrictedSettingsGuidePage());
     expect(find.text('侧载的 App 要先放行这一项，无障碍开关才点得动'), findsOneWidget);
     expect(find.text('去开无障碍'), findsOneWidget);
-    expect(find.textContaining('先在「无障碍」里点一次 DSH 开关'), findsOneWidget);
+    expect(find.textContaining('先在「无障碍」里点一次 问问Ai 开关'), findsOneWidget);
   });
 
   for (final brightness in Brightness.values) {

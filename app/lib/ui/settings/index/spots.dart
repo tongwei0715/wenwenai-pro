@@ -8,6 +8,7 @@
 // row can import it.
 
 import '../../../l10n/l10n.dart';
+import '../../../state/slim_mode_state.dart' show SlimFeature, SlimModeState;
 
 /// A piece of UI text, resolved in a given language.
 typedef Label = String Function(L10n l10n);
@@ -1382,8 +1383,7 @@ final _rows = <SettingSpot>[
   Spots.petQuiet,
   Spots.petOutsideApp,
   Spots.petDisplayWhen,
-  Spots.petOverlayShows,
-  Spots.petOverlayFraming,
+  if (!SlimModeState.retiredFeatures.contains(SlimFeature.companion)) ...[Spots.petOverlayShows, Spots.petOverlayFraming],
   Spots.petMake,
   Spots.workshop,
   Spots.slimMode,

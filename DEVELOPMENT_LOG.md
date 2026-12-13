@@ -20,6 +20,26 @@
 
 ---
 
+## 2026-12-13 · 1.8.301 真机验收通过：7 项体验精简、宠物改名「问问」与三位尾号规范
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/pro-ui-cleanup`（基线 `821b00ab`，已在本分支 commit 存档，尚未合入 `main` / push）
+- **解决了什么问题**：按真机反馈完成 7 项界面与流程精简并获手机实测通过：① 永久隐藏「鲸屿 · 专属 3D 小屋」；② 开机向导完成前全局移除「不确定？问 AI」；③ 跳过「认准官方下载渠道」页；④ 仅保留 1 只内置桌宠并把所有可见 `Muse` 改名为「问问」（英文 `WenWen`）规避侵权风险、隐藏机甲/Mark-W 与皮肤联动；⑤ 清除宠物页「问问Ai 原创伴侣」落款与「App 外显示」里的伴侣悬浮/取景项；⑥ 隐藏创意工坊「伙伴」分类、全部列表中的伙伴条目与投稿页伙伴文案；⑦ 应用版本改为三段式递增 `1.8.301` 并将「先本地编译真机实测再合并推送 + 三位尾号递增」SOP 写入 `AGENTS.md`。
+- **新发现了什么问题**：① Android 模拟器上跑 `arm64` 包会触发 `proot error: ptrace(TRACEME): Permission denied` 且缺少 `/apex`，属模拟器架构/内核限制，真机运行正常；② 同名覆盖 `dist/wenwen-ai-pro-1.8.3-arm64.apk` 易在手机传输时发生旧包混装，已改为三位尾号独立文件名（`1.8.301` → `1.8.302`）；③ `app/test/pets/overlay/overlay_settings_tile_test.dart` 存在 3 处历史 `"DSH Go"`/`"DSH"` 断言（已顺带修正），其 2 条 `golden:` 用例为 Linux 字体基线（macOS 不重刷）；`app/test/settings/index/index_sync_test.dart` 的 `关于 DSH Go` 用例仍存在历史星标断言失败（非本次改动引起，未改）；④ 补充全仓高配只读排查（结果写入本地未入库文件 `高配排查.md`），检出 5 项 P0（`LinksPlugin.kt` 私有文件读取风险、百宝箱提交不回对话页、Android Deep Link/MIME 断链、CI 脚本注入与上游二进制缺固定校验、`star_month1.webp` 版权原图及 MIT/AGPL 声明缺失）、10 项 P1（含 `star_zh.arb` 残留 9 处 `Muse`、原生小组件/语音助手暴露伙伴小屋及 15+ 组过期品牌单测）与 5 项 P2。
+- **解决思路与修改文件**：
+  - 流程与版本规范：`AGENTS.md`、`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/README.md`、`docs/guide/harmony/README.md`（及 `guide_sync.py` 生成物）。
+  - 鲸屿隐藏与向导精简：`app/lib/state/slim_mode_state.dart`（新增 `SlimFeature.whaleIsland` 至 `retiredFeatures`）、`app/lib/state/ask_ai.dart`（新增 `onboardingInProgressProvider` 全局锁）、`app/lib/ui/shell/root_gate.dart`（跳过 `OfficialChannelsPage` 并同步向导状态）、`app/lib/ui/common/risk_notice.dart`、`app/lib/ui/phone/phone_disclosure_sheet.dart`、`app/lib/ui/access/access_pick_page.dart`、`app/lib/ui/access/access_walk.dart`、`app/lib/ui/onboarding/access_step.dart`。
+  - 宠物改名「问问」与宠物/工坊精简：`app/lib/ui/pets/pet_picker.dart`、`app/lib/ui/pets/pet_settings_page.dart`、`app/lib/ui/pets/overlay_settings_tile.dart`、`app/lib/ui/settings/index/spots.dart`、`app/lib/ui/wenwen/wenwen_skin_switcher.dart`、`app/lib/ui/workshop/workshop_browse.dart`、`app/lib/state/workshop_catalog_state.dart`、`app/lib/ui/workshop/workshop_publish_form.dart`、`app/assets/pets/{wenwen-muse,deepy-whale,whale-girl,pink-fish}/pack.json`、`app/android/app/src/main/res/values*/companion_widget_strings.xml`、`app/ohos/entry/src/main/resources/*/element/string.json`、12 份 ARB 分片（`app/lib/l10n/parts/{wenwen,bots,search,harmony,workshop,workshop_publish}_{zh,en}.arb` 与 `hub_en.arb`、`star_en.arb`）及 6 份指南（`docs/guide/**/06-pets.md`、`19-companion.md`），经 `l10n_merge.py`、`flutter gen-l10n`、`guide_sync.py` 重新生成。
+  - 测试与回归：`app/test/modes/slim_mode_test.dart`、`app/test/access/phone_mode_test.dart`、`app/test/onboarding/official_channels_test.dart`、`app/test/pets/pet_import_test.dart`、`app/test/pets/pet_pack_test.dart`、`app/test/pets/overlay/overlay_settings_tile_test.dart`、`app/test/settings/index/index_sync_test.dart`、`app/test/ui/workshop/workshop_browse_test.dart`、`app/test/ui/workshop/workshop_publish_test.dart`、`app/test/state/workshop_catalog_state_test.dart`；同步更新 `AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`。
+- **具体实现与验证结果**：
+  - `l10n_merge.py --check`（86 parts / 9762 keys）、`guide_sync.py --check`（40 files）、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py`（2 tests）、`git diff --check`、`(cd app && flutter analyze --no-pub)`（0 issues）全部通过。
+  - 定向 Flutter 测试（带 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`）：11 个完整测试文件（244 条）+ `overlay_settings_tile_test.dart` 非 golden 行为用例（24 条）+ `index_sync_test.dart`（`宠物`/`设置` 2 条）共 270 条全部通过。
+  - 本地编出 `dist/wenwen-ai-pro-1.8.301-arm64.apk`（`versionCode='12132114'`、`270,499,526` 字节、SHA-256 `33eca4d89510a4d823c90ec4a08c1e1d62a649723689e6c19be090962bb2fb2f`、`apksigner` v2 Debug 签名通过、包内 `rootfs` SHA-256 一致、`pack.json` 名称为 `'问问'`），**用户真机安装实测确认通过**。
+  - 未执行项：macOS 跳过 2 条 Linux 字体 golden 截图用例、整仓全量 `app/test/` 与 Android JVM 全量回归（合入 `main` 前补跑）；尚未合入 `main`、`git push` 及云端正式发版。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：下一棒先按本地 `高配排查.md` 第 1 波次优先修清 5 项 P0（安全/百宝箱/Deep Link 与 MIME/CI/版权合规），按需顺带处理 P1 关键项，再补跑 Android JVM 全量单测、本地编 `1.8.302` 复验后合入 `main` 并触发云端正式版发版；同时确认是否将 `高配排查.md` 加入 `.gitignore`。
+  - 严禁触碰的逻辑：保持 `.github/workflows/build-apk.yml` 的 `RUNTIME_BASE_TAG: v1.8.2` 不变；不要重命名内部宠物目录/ID `wenwen-muse`（界面已不可见，改 ID 会破坏老配置）；不要物理删除上游 `companion/`、`tavern/`、`whale_island/`、`official_channels_page.dart` 或手改 `app/lib/l10n/gen/` 生成物。
+  - 注意事项：后续任何本地测试发包都沿用三位尾号递增（下次为 `1.8.302`），严禁同名覆盖旧测试包。
+
 ## 2026-12-13 · 1.8.3 版本收口：修复旧测试、同步规范并与上游底包对齐
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/handoff-test-cleanup`（基线 `fa7b1464`）
@@ -108,8 +128,3 @@
 
 - **检查**：对比测试用的 `app/assets/pets/deepy-whale/*.png` 与 `app/tool/pet_src/deepy-whale/assets/*.apng`，并查看两者实际像素。登记源 APNG 是旧版像素鲸，当前打包 PNG 是问问仔 3D 动画，`pack.json` 仍有更宽的动画格；生成器重建会恢复像素鲸，因此本轮保留当前 1.8.2 包内画面，不替换用户可见资源。实际可见像素仍完整落在声明格与显示窗口内。
 - **限制/后续**：这与接力手册“原版宠物资源保留”描述存在不一致，需单独确认是否应为旧宠物 id 恢复原图；这轮只解决测试与当前画面几何契约，不改变宠物资源身份。
-
-## 2026-12-13 · 宠物帧断言按当前打包资源修正
-
-- **改动**：让手写 PNG 解码器读取 RGBA alpha；将历史像素鲸的固定坐标断言改为验证当前所有相关动画都完整显示；拖拽图只要求 Deepy 画面确实高于静止框；窗口增长验证以 pack 声明的动画格为准，保证窗口精确为静止框与动画格的并集；睡眠交叉淡入测试改为只验证出帧和入帧都被覆盖。同步修正 `PetFrames` 过时的造型说明。
-- **验证**：`PetFramesTest` 18 条全部通过。

@@ -3265,13 +3265,13 @@ class L10nEn extends L10n {
   String get botsPetSettings => 'Pet settings';
 
   @override
-  String get botsPetDeepy => 'Muse';
+  String get botsPetDeepy => 'WenWen';
 
   @override
-  String get botsPetWhaleGirl => 'Muse Lively';
+  String get botsPetWhaleGirl => 'WenWen Lively';
 
   @override
-  String get botsPetPinkFish => 'Muse Sweet';
+  String get botsPetPinkFish => 'WenWen Sweet';
 
   @override
   String get botsPetNone => 'None';
@@ -11520,7 +11520,7 @@ class L10nEn extends L10n {
   String get harmonyKwAccent => 'color,colour,accent,palette';
 
   @override
-  String get harmonyKwPets => 'pet,muse,mascot,companion';
+  String get harmonyKwPets => 'pet,wenwen,mascot,companion';
 
   @override
   String get harmonyKwVoice => 'speech recognition,dictation,microphone,mic,voice';
@@ -12459,7 +12459,7 @@ class L10nEn extends L10n {
   String get whaleIslandCamOverview => 'Overview';
 
   @override
-  String get whaleIslandCamWhale => 'Muse';
+  String get whaleIslandCamWhale => 'WenWen';
 
   @override
   String get whaleIslandCamPlaque => 'Plaque';
@@ -21633,7 +21633,7 @@ class L10nEn extends L10n {
   String get searchKwTheme => 'appearance,colors,colours,accent,icons';
 
   @override
-  String get searchKwPets => 'pet,muse,mascot,overlay,companion';
+  String get searchKwPets => 'pet,wenwen,mascot,overlay,companion';
 
   @override
   String get searchKwPerformance => 'battery,smooth,lag,lite,full,speed';
@@ -24267,21 +24267,21 @@ class L10nEn extends L10n {
 
   @override
   String get starPromptBody =>
-      'Wenwen.ai is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this Muse!';
+      'Wenwen.ai is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to WenWen!';
 
   @override
   String get starPromptPlea => 'Pretty please~ It really matters!!';
 
   @override
   String get starPromptBody2 =>
-      'Looks like you like it here! A Star takes a few seconds, helps more people find Wenwen.ai, and keeps this Muse going!';
+      'Looks like you like it here! A Star takes a few seconds, helps more people find Wenwen.ai, and keeps WenWen going!';
 
   @override
   String get starPromptPlea2 => 'Just one star from you~';
 
   @override
   String get starPromptBody3 =>
-      'Wenwen.ai is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this Muse a star?';
+      'Wenwen.ai is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give WenWen a star?';
 
   @override
   String get starPromptPlea3 => 'Waiting here with hopeful eyes~';
@@ -24295,7 +24295,7 @@ class L10nEn extends L10n {
 
   @override
   String get starPromptBody5 =>
-      'This is the last time I’ll ask. Star or not, I’ll keep you company all the same. But if you’d like, a Star would make this Muse very happy!';
+      'This is the last time I’ll ask. Star or not, I’ll keep you company all the same. But if you’d like, a Star would make WenWen very happy!';
 
   @override
   String get starPromptPlea5 => 'Last time, pretty please!';
@@ -32456,7 +32456,7 @@ class L10nEn extends L10n {
   String get wenwenSetupTip3 => 'Cross-app screen reading and automation when authorized';
 
   @override
-  String get wenwenPetMuse => 'Muse Fluffy';
+  String get wenwenPetMuse => 'WenWen';
 
   @override
   String get wenwenPetMecha => 'Cyber Titanium Mecha';
@@ -32468,10 +32468,10 @@ class L10nEn extends L10n {
   String get workshopTitle => 'Workshop';
 
   @override
-  String get workshopSubtitle => 'Themes, pets and companions made by others. Install the ones you like';
+  String get workshopSubtitle => 'Themes and pets made by others. Install the ones you like';
 
   @override
-  String get workshopEntrySubtitle => 'Find pets and companions made by others';
+  String get workshopEntrySubtitle => 'Find pets and themes made by others';
 
   @override
   String get workshopTabBrowse => 'Browse';
@@ -33287,14 +33287,13 @@ class L10nEn extends L10n {
   String get workshopPublishSourcesEmptyTitle => 'Nothing on this phone to submit';
 
   @override
-  String get workshopPublishSourcesEmptyMessage =>
-      'Submit a local theme, pixel pet, or companion, or pick a ZIP directly.';
+  String get workshopPublishSourcesEmptyMessage => 'Submit a local theme or pixel pet, or pick a ZIP directly.';
 
   @override
   String get workshopPublishFromFile => 'Choose a file';
 
   @override
-  String get workshopPublishFromFileHint => 'A theme, pet, or companion ZIP; no need to import it first';
+  String get workshopPublishFromFileHint => 'A theme or pet ZIP; no need to import it first';
 
   @override
   String get workshopPublishTitleEnHelper => 'Optional; the Chinese name is used if empty';

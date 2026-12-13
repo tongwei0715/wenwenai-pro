@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/workshop_catalog_state.dart';
 import '../../state/workshop_install_state.dart';
 import '../../workshop/workshop_models.dart';
@@ -130,7 +131,8 @@ class _WorkshopBrowseSliverState extends ConsumerState<WorkshopBrowseSliver> {
                         for (final (kind, label) in [
                           (WorkshopKindFilter.all, l10n.workshopKindAll),
                           (WorkshopKindFilter.pet, l10n.workshopKindPet),
-                          (WorkshopKindFilter.companion, l10n.workshopKindCompanion),
+                          if (ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion))))
+                            (WorkshopKindFilter.companion, l10n.workshopKindCompanion),
                           (WorkshopKindFilter.theme, l10n.workshopKindTheme),
                         ])
                           Padding(

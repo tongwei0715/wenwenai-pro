@@ -15,6 +15,7 @@ import 'package:dsh_app/state/workshop_publish_sources.dart';
 import 'package:dsh_app/state/workshop_publish_state.dart';
 import 'package:dsh_app/themes/theme_pack.dart';
 import 'package:dsh_app/ui/workshop/workshop_auto_cover.dart';
+import 'package:dsh_app/ui/workshop/workshop_publish_form.dart' show workshopCompanionShownProvider;
 import 'package:dsh_app/ui/workshop/workshop_publish_page.dart';
 import 'package:dsh_app/ui/workshop/workshop_publish_preview.dart';
 import 'package:dsh_app/ui/workshop/workshop_publish_text.dart';
@@ -53,6 +54,7 @@ class _World {
   Future<Uint8List?> Function()? pickCover;
   ValueChanged<Uint8List?>? finishAutoCover;
   bool generateCover = false;
+  bool showCompanion = true;
   late final client = PublishClient(events);
   late final drafts = PublishDrafts(events);
   List<WorkshopPublishSource> sources = [publishSource];
@@ -81,6 +83,7 @@ class _World {
 
   List<Override> get overrides => [
     workshopAccountProvider.overrideWith(() => AuthAccountController(account)),
+    workshopCompanionShownProvider.overrideWithValue(showCompanion),
     workshopClientProvider.overrideWith((ref) async => client),
     workshopPreferencesProvider.overrideWithValue(preferences),
     workshopPrepareDraftProvider.overrideWithValue(drafts.prepare),
@@ -487,7 +490,7 @@ void main() {
       await _open(tester, world);
 
       final chooseFile = find.text('从文件选择');
-      expect(find.text('主题、宠物或伙伴的 ZIP，不用先导入'), findsOneWidget);
+      expect(find.text('主题或宠物的 ZIP，不用先导入'), findsOneWidget);
       await _tapVisible(tester, chooseFile);
       expect(find.text('没能读写手机上的文件。'), findsOneWidget);
       await _tapVisible(tester, chooseFile);
@@ -521,6 +524,18 @@ void main() {
 
       expect(find.text('本机还没有伙伴，先到伙伴小屋请一位。'), findsOneWidget);
       _expectWords(tester);
+    });
+
+    testWidgets('hides companion source and notice when companion is retired', (tester) async {
+      final world = _World()
+        ..showCompanion = false
+        ..sources = [publishSource, _companion]
+        ..issues = {'companion': const WorkshopException('workshop_companion_unavailable')};
+      await _open(tester, world);
+
+      expect(find.text('Cat'), findsOneWidget);
+      expect(find.text('现在的伙伴'), findsNothing);
+      expect(find.text('本机还没有伙伴，先到伙伴小屋请一位。'), findsNothing);
     });
 
     testWidgets('a refused pick is said and nothing changes', (tester) async {

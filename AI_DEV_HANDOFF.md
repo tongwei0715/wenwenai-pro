@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `1.8.3`（应用版本 `1.8.3`，上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `1.8.301`（应用版本 `1.8.301`，三段式尾号递增如 `1.8.301` → `1.8.302`，上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -56,12 +56,12 @@
 - **3 套内置专业技能（`app/assets/skills/`）**：
   - `contract-review-pro/`、`official-document/`、`web-design-studio/`
   - 挂载位置：`app/pubspec.yaml`（assets 声明）、`app/lib/ui_config/ui_skill.dart`（`contractReviewSkillName` / `officialDocumentSkillName` / `webDesignStudioSkillName` 及 `extraSkillLoadersProvider`）、Android 原生预安装器 `ManagedSkillInstaller.kt` 与单测 `ManagedSkillInstallerTest.kt`。
-- **3 款问问原创桌宠（`app/assets/pets/`）**：
-  - `wenwen-muse/`（默认 `defaultPetId = 'wenwen-muse'`）、`wenwen-mecha/`、`wenwen-markw/`。
-  - 原版 `deepy-whale`、`whale-girl`、`pink-fish` 资源仍在 `builtInPets`（`app/lib/pets/pet_prefs.dart`）与 `pubspec.yaml` 中保留以兼容旧存档，UI 选宠器 `app/lib/ui/pets/pet_picker.dart` 只向用户展示 `_wenwenBuiltInPets`（问问原创三宠 + 用户导入 + 不显示）。
+- **内置桌宠配置与改名「问问」（`app/assets/pets/`）**：
+  - 界面仅展示 `wenwen-muse/` 一款内置宠物，中文显示名统一为 **「问问」**（英文 `WenWen`，已清除所有可见 `Muse` 字样以规避侵权风险；内部目录名与 `defaultPetId = 'wenwen-muse'` 保留用于兼容老存档）。
+  - `wenwen-mecha/`、`wenwen-markw/` 与原版 `deepy-whale`、`whale-girl`、`pink-fish` 资产仍保留在 `builtInPets`（`app/lib/pets/pet_prefs.dart`）与 `pubspec.yaml` 中防止上游合并冲突，通过 `pet_picker.dart` 的 `_wenwenBuiltInPets` / `_retiredBuiltInPets` 对用户隐藏，且皮肤切换已解除机甲联动。
 - **视觉与设计资产**：
   - [DESIGN.md](./DESIGN.md)：颜色、字体、玻璃材质、圆角、`BrandMark` 与电光蓝 Token 唯一真源。
-  - `brand_assets/`：图标源图与原生 Muse 序列帧原图；Android 桌面自适应图标落地于 `app/android/app/src/main/res/mipmap-*/` 与 `values/ic_launcher_background.xml`。
+  - `brand_assets/`：图标源图与原生问问桌宠序列帧原图；Android 桌面自适应图标落地于 `app/android/app/src/main/res/mipmap-*/` 与 `values/ic_launcher_background.xml`。
 
 ### Layer 2：上游文件极薄挂载点清单（升级上游时逐行核对）
 
@@ -79,7 +79,8 @@
 | 外观主题页 | `app/lib/ui/settings/appearance/appearance_page.dart` | 顶部插入 `const WenWenOfficialSkinStrip()` |
 | 侧边抽屉 | `app/lib/ui/shell/sessions_drawer.dart` | 顶部插入 `WenWenDrawerGems(...)` |
 | 分享长图 | `app/lib/ui/share/share_card.dart` | `ShareTemplate.wenwen` 问问签章版模板与纯文本域名落款 |
-| 桌宠选择器 | `app/lib/ui/pets/pet_picker.dart` | `_wenwenBuiltInPets` 过滤展示问问三宠 |
+| 桌宠选择器 | `app/lib/ui/pets/pet_picker.dart` | `_wenwenBuiltInPets` 仅展示「问问」（`wenwen-muse`），`_retiredBuiltInPets` 隐藏机甲与 Mark-W |
+| 精简与去噪挂载 | `slim_mode_state.dart`、`ask_ai.dart`、`root_gate.dart`、`pet_settings_page.dart`、`overlay_settings_tile.dart`、`workshop_browse.dart`、`workshop_catalog_state.dart`、`workshop_publish_form.dart` | 退役 `whaleIsland`、向导完成前锁定「问 AI」、跳过官方下载渠道页、隐藏宠物伴侣落款/悬浮伴侣项及工坊「伙伴」 |
 | 品牌基础件 | `app/lib/ui/shell/brand_mark.dart` | 原创双气泡问答 Logo（`BrandMark` / `BrandLockup`） |
 | 启动动画 | `app/lib/ui/launch/whale_painter.dart` | `// WENWEN_LAUNCH_LOGO_ANIMATION` 双气泡开屏动效 |
 | 主题与配色 | `app/lib/themes/accent.dart`、`palette.dart`、`theme_pack.dart` | 问问电光蓝（`#2554E8` / `#A6C2FF`）、白昼/曜黑基调、3 套 Pro `ThemePack` |
@@ -177,8 +178,8 @@
 2. 构建命令（按当前维护机 JDK 17 路径调整 `JAVA_HOME`）：
    ```bash
    env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home DSH_MAVEN_MIRRORS=0 \
-     bash tooling/build-apk.sh -f arm64 --build-name 1.8.2 --keep-daemon --no-companion --no-star -- \
-     --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=
+     bash tooling/build-apk.sh -f arm64 --build-name 1.8.301 --keep-daemon --no-companion --no-star -- \
+     --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
    ```
    （本地 Gradle 9.3.1 压缩包如从官方源已缓存于 `~/.gradle/wrapper/dists/gradle-9.3.1-all/`，关闭代理镜像环境变量 `DSH_MAVEN_MIRRORS=0` 可避开截断或超时。）
 
@@ -187,7 +188,7 @@
 1. **禁止在仓库根目录执行 `flutter analyze`**：根目录扫描会误撞 `tooling/ohos/tests/fixtures/framework/text_selection.dart`（上游刻意制造语法错误的鸿蒙固件测试夹具）并报 79,000+ 假错；必须只在 `app/` 下执行 `flutter analyze --no-pub`。
 2. **macOS 默认 Python 为 `3.9.6`**：任何在本地执行的 `tooling/*.py` 脚本顶部必须保留 `from __future__ import annotations`，否则会因 `str | None` 联合类型语法报错（`tooling/build_number.py`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 均已补齐）。
 3. **macOS 本地运行 Widget 测试需指定 CJK 字体目录**：`app/test/flutter_test_config.dart` 与 `app/test/support/test_fonts.dart` 默认查找 Ubuntu 的 `/usr/share/fonts/noto-cjk/NotoSansCJK-Light.ttc`；本机已在 `~/.local/share/fonts/noto-cjk/` 放置 NotoSansCJK 字体（不入库），macOS 跑 `flutter test` 时须加 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`，否则中文渲染成方块会触发大量假失败（跨平台黄金截图仍以 CI Linux 为准，界面实测靠签名 APK 上真机验证）。
-4. **`guide_sync.py` 粗体标签强校验**：`docs/guide/` 及其 `harmony/` 子目录中所有 `**加粗**` 词组必须与对应语言 `app_*.arb` 或 Android XML 字符串逐字匹配（例如将 ARB 改为 `社区精选源` / `问问仔` 时，必须同步修改 4 套 guide 文档中的对应粗体字）。
+4. **`guide_sync.py` 粗体标签强校验**：`docs/guide/` 及其 `harmony/` 子目录中所有 `**加粗**` 词组必须与对应语言 `app_*.arb` 或 Android XML 字符串逐字匹配（例如将 ARB 改为 `社区精选源` / `问问` 时，必须同步修改 4 套 guide 文档中的对应粗体字）。
 5. **内置 Skill 仅允许纯文本 + 必须注册目录**：`app/lib/ui_config/ui_skill.dart` 通过 `rootBundle.loadString` 加载 `manifest.json` 列出的所有文件，禁止打入图片/Word 等二进制文件；`SKILL.md` Frontmatter 必须包含 `# dsh-go:managed`，且每个有文件的子目录都要列在 `app/pubspec.yaml`。
 6. **`build.gradle.kts` `VariantResources` 硬断言包名**：构建任务要求 `app/android/app/src/main/res/xml/shortcuts.xml` 中的 `android:targetPackage` 必须等于 `"cn.wenwenai.pro"`；若改动包名，须同步修改 `build.gradle.kts`、`shortcuts.xml`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 与 `AndroidManifest.xml`。
 
@@ -207,12 +208,14 @@
    - 官网 `gh-pages` 已迁移至 `tongwei0715/wenwenai-pro` 并绑定自定义域名 **`wenwenai.cn`**（`assets/features/*`、`index.html`、`dsh-go/update.json` 已切至 `v1.8.2`）；
    - 旧仓库 `tongwei0715/wenwenai-plus` 已解绑自定义域名、停用定时同步工作流（`415430412`）并正式 **Archive**（归档只读）。
    - *小提示*：`v1.8.2` 首个云端 Release 构建时未注入 `DSH_UPDATE_FEED`，自下个版本发版起将自动携带 `https://wenwenai.cn/dsh-go/update.json`（GitHub Releases API 兜底检查在 `v1.8.2` 上依然正常指向 `tongwei0715/wenwenai-pro`）。
-5. **“伙伴 / 酒馆”入口彻底隐藏（`feat/hide-companion-tavern`）**：复用上游 `SlimMode`，新增 `SlimModeState.retiredFeatures` / `visibleFeatures` 使 `companion`、`tavern` 恒不显示，并覆盖引导页、侧边抽屉、模式面板、设置开关、小技巧与 `dshgo://open/{companion,tavern}` 深链；底层 `app/lib/companion/`、`packages/dsh_tavern/` 与 `CompanionVoicePage(shared: true)` 完整保留以保证上游同步零冲突。
-   - **收尾结论与当前未检查项**：`app/test/access/phone_mode_test.dart` 旧 `"DSH Go"` 断言已修正通过；`app/test/onboarding/parallel_setup_golden_test.dart` 已改点 `pets`（未在 macOS 刷 PNG 黄金图）；`app/test/web/web_mode_test.dart` 与全部黄金图统一确定以 CI Linux 为唯一基线、不做 macOS 分图；应用版本号已升至 `1.8.3`（保留上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`）。仍未跑全量 `app/test/` 与 Android 真机实测。
-   - **同步上游时注意**：不要物理删除上述底层文件，也不要在合并时把 `retiredFeatures` 白名单改回，否则入口会复活。
+5. **“伙伴 / 酒馆”入口彻底隐藏（已合入 `main`）**：复用上游 `SlimMode`，新增 `SlimModeState.retiredFeatures` / `visibleFeatures` 使 `companion`、`tavern` 恒不显示，并覆盖引导页、侧边抽屉、模式面板、设置开关、小技巧与 `dshgo://open/{companion,tavern}` 深链；底层 `app/lib/companion/`、`packages/dsh_tavern/` 与 `CompanionVoicePage(shared: true)` 完整保留以保证上游同步零冲突。
+6. **`1.8.301` 体验精简与宠物改名「问问」（`fix/pro-ui-cleanup`，真机验收通过并已在本分支 commit 存档，尚未合入 `main`）**：
+   - 完成 7 项真机体验调整：① 退役并隐藏「鲸屿 · 专属 3D 小屋」（`SlimFeature.whaleIsland`）；② 通过 `onboardingInProgressProvider` 在向导完成前全局移除「不确定？问 AI」；③ 欢迎页后跳过「认准官方下载渠道」；④ 仅保留 1 只内置桌宠并把所有可见 `Muse` 改为「问问」（`WenWen`）规避侵权，隐藏钛金电光机甲与 Mark-W 并解除皮肤联动；⑤ 移除宠物页「问问Ai 原创伴侣」与「App 外显示」里的伴侣悬浮/取景项；⑥ 隐藏创意工坊「伙伴」分类、条目过滤与投稿文案；⑦ 应用版本改为三位尾号递增 `1.8.301`，并将「先本地编译真机实测再合入推送 + 三位尾号递增（`1.8.301` → `1.8.302`）」SOP 写入 `AGENTS.md`。
+   - **验证与现况**：全部门禁、`flutter analyze`（0 issues）与 270 条定向测试通过；本地 `dist/wenwen-ai-pro-1.8.301-arm64.apk` 已获用户真机实测确认通过；已在隔离分支 `fix/pro-ui-cleanup` 完成本地 commit 存档（尚未合入 `main` / push），并已生成本地未入库排查包 `高配排查.md`（含 5 项 P0、10 项 P1、5 项 P2）。
+   - **同步上游时注意**：不要物理删除底层文件或恢复 `retiredFeatures` 白名单；不要重命名内部宠物目录/ID `wenwen-muse`（界面已不可见，保留以防破坏旧配置）。
    - **待办清单（下一棒接力）**：
-     1. Android 真机实测本地 `1.8.3` Debug APK：核对版本号 `1.8.3`、运行环境启动、引导页/侧边抽屉/设置开关无伙伴与酒馆、旧版“她一直在”常驻自动关闭及应用内检查更新连通性。
-     2. 真机验收通过并经用户确认后，触发 `.github/workflows/build-apk.yml` 发布 `v1.8.3` 正式 `.p12` 签名包并同步官网 `wenwenai.cn`。
+     1. 优先按本地 `高配排查.md` 第 1 波次修清 5 项 P0（`LinksPlugin.kt` 私有文件读取风险、百宝箱提交不回对话页、Android Deep Link/MIME 断链、CI 脚本注入与上游校验、版权与 MIT/AGPL 声明补全），并酌情清理 P1 核心项（如 `star_zh.arb` 残留 9 处 `Muse`、三端原生小组件/语音助手入口等）。
+     2. 补跑全量 Android JVM 单测并在本地编 `1.8.302` 复验通过后，再合入 `main`、`git push` 并触发 `.github/workflows/build-apk.yml`（`v1.8.302`）发布正式 `.p12` 签名版 APK 同步官网 `wenwenai.cn`。
      3. 未来若在 CI Linux 开启黄金图测试，再在 Linux 环境重刷 `parallel_setup_golden_test.dart` 对应的 `setup_slim_pick` PNG 基线图。
 
 ---

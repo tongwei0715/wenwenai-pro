@@ -2,6 +2,11 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 宠物帧断言按当前打包资源修正
+
+- **改动**：让手写 PNG 解码器读取 RGBA alpha；将历史像素鲸的固定坐标断言改为验证当前所有相关动画都完整显示；拖拽图只要求 Deepy 画面确实高于静止框；窗口增长验证以 pack 声明的动画格为准，保证窗口精确为静止框与动画格的并集；睡眠交叉淡入测试改为只验证出帧和入帧都被覆盖。同步修正 `PetFrames` 过时的造型说明。
+- **验证**：`PetFramesTest` 18 条全部通过。
+
 ## 2026-12-13 · 原失败类分组回归
 
 - **做法**：同一 Gradle 任务用 `--tests` 指定之前出现失败的 8 个类：`PictureShortcutsTest`、`LauncherManifestTest`、`ShareNamesTest`、`PetFramesTest`、`ProotTempFilesTest`、`ProcessLaunchGuardTest`、`PhoneSkillArchivePruneTest`、`L2sMigrationTest`。

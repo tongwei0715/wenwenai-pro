@@ -150,6 +150,22 @@ Future<ComposeRequest> askAiQuestionRequest(
   }
 }
 
-/// Whether 「问 AI」 entries show: not in 网页模式, where the home is the web
-/// page and the native composer isn't there to take the question.
-final askAiAvailableProvider = Provider<bool>((ref) => !ref.watch(uiModeProvider.select((s) => s.web)));
+/// Set by [RootGate] while any first-run onboarding step is on screen.
+class OnboardingInProgressController extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool active) {
+    if (state != active) state = active;
+  }
+}
+
+final onboardingInProgressProvider = NotifierProvider<OnboardingInProgressController, bool>(
+  OnboardingInProgressController.new,
+);
+
+/// Whether 「问 AI」 entries show: not during first-run onboarding (before setup
+/// finishes and chat is entered) and not in 网页模式.
+final askAiAvailableProvider = Provider<bool>(
+  (ref) => !ref.watch(onboardingInProgressProvider) && !ref.watch(uiModeProvider.select((s) => s.web)),
+);

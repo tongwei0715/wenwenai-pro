@@ -136,7 +136,6 @@ abstract final class RiskNotices {
     title: appL10n.hubSettingsStorageTitle,
     body: appL10n.accessFilesRiskBody,
     action: appL10n.hubSettingsStorageAllow,
-    ask: AskAiTopic.phoneFiles,
   );
 
   /// The approval card's 本对话都允许: this conversation only, until restart.

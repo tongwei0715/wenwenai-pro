@@ -156,6 +156,19 @@ void main() {
       expect(native.callsOf('setPolicies'), isEmpty);
       expect(await _pending(), isNull);
     });
+
+    testWidgets('onboarding disclosure and file risk sheets hide 不确定？问 AI', (tester) async {
+      await pump(tester);
+      await _tapText(tester, '手机操控');
+      expect(find.text('开启手机操控前'), findsOneWidget);
+      expect(find.text('不确定？问 AI'), findsNothing);
+      await _tapText(tester, '先不开');
+
+      await _tapText(tester, '读写手机里的文件');
+      expect(find.text('让 AI 访问手机文件？'), findsOneWidget);
+      expect(find.text('不确定？问 AI'), findsNothing);
+      await _tapText(tester, '允许读写');
+    });
   });
 
   group('written now, or kept until it can be', () {

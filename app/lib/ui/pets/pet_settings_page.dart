@@ -156,7 +156,7 @@ class PetSettingsPage extends ConsumerWidget {
   /// how to bring your own.
   static String _source(L10n l10n, String id, PetPack? pack) {
     final made = !isUserPet(id)
-        ? l10n.botsPetSource
+        ? ''
         : [?pack?.author, ?pack?.license].where((s) => s.trim().isNotEmpty).join(' · ');
     return [if (made.isNotEmpty) made, l10n.botsPetImportHint].join('\n');
   }

@@ -9,7 +9,7 @@ Pick a status pet to keep you company in chats: when a turn finishes, fails or w
 
 Tap **Pets** in the Appearance group of Settings, or hold the pet in a chat and choose **Pet settings**. Pick a pet first to reveal the rest:
 
-- Choose **Muse**, **Muse Lively**, **Muse Sweet** or **None**.
+- Choose **WenWen** or **None**.
 - **Size**: **Small**, **Standard** (default), **Large** or **Custom** (50–300% slider, saved on release).
 - **Quiet mode**: animations only, no bubbles.
 - **Make a pet with AI**: turns GIFs, stickers or a theme into an importable pixel pet pack.

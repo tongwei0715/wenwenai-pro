@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
+import 'slim_mode_state.dart';
 import '../workshop/workshop_client.dart';
 import '../workshop/workshop_models.dart';
 import '../workshop/workshop_repository.dart';
@@ -205,7 +206,13 @@ final workshopVisibleItemsProvider = Provider<List<WorkshopItemState>>((ref) {
   final catalog = ref.watch(workshopCatalogProvider);
   final stats = ref.watch(marketStatsProvider).value;
   final engagement = ref.watch(marketEngagementProvider);
-  return catalog.filteredItems(stats: stats, engagement: engagement);
+  final showCompanion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+  final items = catalog.filteredItems(stats: stats, engagement: engagement);
+  if (showCompanion) return items;
+  return List.unmodifiable([
+    for (final item in items)
+      if (item.entry.metadata.kind != 'companion') item,
+  ]);
 });
 
 /// Details and the filtered browser share the repository's one item projection.

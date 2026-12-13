@@ -39,7 +39,8 @@ Map<String, String> get petNames => {
   noPetId: appL10n.botsPetNone,
 };
 
-const _wenwenBuiltInPets = ['wenwen-muse', 'wenwen-mecha', 'wenwen-markw'];
+const _wenwenBuiltInPets = ['wenwen-muse'];
+const _retiredBuiltInPets = {'wenwen-mecha', 'wenwen-markw'};
 
 /// Picks a pack zip: a file the importer can read. Null when cancelled.
 final petPackPickerProvider = Provider<Future<File?> Function()>(
@@ -190,7 +191,10 @@ class _PetPickerState extends ConsumerState<PetPicker> {
     final brought = ref.watch(userPetsProvider).value ?? const <PetPack>[];
     final shownBuiltIns = [
       ..._wenwenBuiltInPets,
-      if (builtInPets.contains(selected) && !_wenwenBuiltInPets.contains(selected)) selected,
+      if (builtInPets.contains(selected) &&
+          !_wenwenBuiltInPets.contains(selected) &&
+          !_retiredBuiltInPets.contains(selected))
+        selected,
     ];
     final tiles = <Widget>[
       for (final id in shownBuiltIns) _Option(id: id, selected: id == selected, onTap: () => _pick(id)),

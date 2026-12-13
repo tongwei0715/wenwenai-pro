@@ -120,7 +120,7 @@ void main() {
           petPackProvider.overrideWith(
             (ref, id) async => isUserPet(id) ? ref.watch(petLibraryProvider).load(id) : diskPack(id),
           ),
-          petPrefsProvider.overrideWith(() => FixedPetPrefs(const PetPrefs(loaded: true))),
+          petPrefsProvider.overrideWith(() => FixedPetPrefs(const PetPrefs(packId: defaultPetId, loaded: true))),
           if (web) uiModeProvider.overrideWith(_WebMode.new),
         ],
       ),
@@ -155,6 +155,11 @@ void main() {
     final container = await open(tester, () => file, overlay: overlay);
     expect(find.text('导入'), findsOneWidget);
     expect(find.textContaining('导入你自己的像素宠物'), findsOneWidget);
+    expect(find.text('问问Ai 原创伴侣'), findsNothing);
+    expect(find.text('钛金电光机甲'), findsNothing);
+    expect(find.text('赤金战甲 Mark-W'), findsNothing);
+    expect(find.text('问问'), findsOneWidget);
+    expect(find.textContaining('Muse'), findsNothing);
 
     await tester.tap(find.text('导入'));
     await settle(tester, () => find.text('「小猫」来了').evaluate().isNotEmpty);

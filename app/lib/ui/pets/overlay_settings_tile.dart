@@ -14,10 +14,16 @@ import '../../companion/companion_state.dart';
 import '../../l10n/l10n.dart';
 import '../../pets/overlay_channel.dart';
 import '../../pets/pet_prefs.dart';
+import '../../state/slim_mode_state.dart';
 import '../common/expand_reveal.dart';
 import '../common/risk_notice.dart';
 import '../phone/restricted_settings_guide.dart';
 import '../settings/settings_widgets.dart';
+
+/// Whether 「悬浮窗里显示」 offers the companion choice alongside the pixel pet.
+final petOverlayCompanionAvailableProvider = Provider<bool>(
+  (ref) => ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion))),
+);
 
 /// 「App 外显示」. Nothing without the native side (tests, desktop).
 class PetOverlaySettingsSection extends ConsumerStatefulWidget {
@@ -61,6 +67,7 @@ class _PetOverlaySettingsSectionState extends ConsumerState<PetOverlaySettingsSe
     // Sideloaded on Android 13+: the system switch may be greyed out until
     // 「允许受限制的设置」. Offered once a trip there came back empty.
     final restricted = s.refused && s.sdk >= 33 && s.permission != PetOverlayPermission.blocked;
+    final showCompanion = ref.watch(petOverlayCompanionAvailableProvider);
     return SettingsSection(
       children: [
         SettingsSwitchTile(
@@ -78,8 +85,8 @@ class _PetOverlaySettingsSectionState extends ConsumerState<PetOverlaySettingsSe
             onChanged: (v) => unawaited(overlay.setAlwaysShow(v)),
           ),
         ),
-        if (on) const _OverlayRendererTile(),
-        if (on) const _OverlayFramingTile(),
+        if (on && showCompanion) const _OverlayRendererTile(),
+        if (on && showCompanion) const _OverlayFramingTile(),
         if (restricted)
           SettingsTile(
             title: l10n.botsPetSwitchDisabled,

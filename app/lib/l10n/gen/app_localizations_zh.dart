@@ -3081,13 +3081,13 @@ class L10nZh extends L10n {
   String get botsPetSettings => '宠物设置';
 
   @override
-  String get botsPetDeepy => '问问仔 · Muse';
+  String get botsPetDeepy => '问问';
 
   @override
-  String get botsPetWhaleGirl => 'Muse · 灵动版';
+  String get botsPetWhaleGirl => '问问 · 灵动版';
 
   @override
-  String get botsPetPinkFish => 'Muse · 甜心版';
+  String get botsPetPinkFish => '问问 · 甜心版';
 
   @override
   String get botsPetNone => '不显示';
@@ -10916,7 +10916,7 @@ class L10nZh extends L10n {
   String get harmonyKwAccent => '颜色,主题色,强调色';
 
   @override
-  String get harmonyKwPets => '宠物,Muse,问问仔,桌宠,绒绒';
+  String get harmonyKwPets => '宠物,问问,桌宠,绒绒';
 
   @override
   String get harmonyKwVoice => '语音识别,麦克风,听写,说话,语音';
@@ -20557,7 +20557,7 @@ class L10nZh extends L10n {
   String get searchKwTheme => '外观,配色,颜色,主题色,强调色,图标';
 
   @override
-  String get searchKwPets => '宠物,Muse,问问仔,桌宠,悬浮,绒绒';
+  String get searchKwPets => '宠物,问问,桌宠,悬浮,绒绒';
 
   @override
   String get searchKwPerformance => '省电,流畅,卡顿,发热,轻量,完整';
@@ -30870,7 +30870,7 @@ class L10nZh extends L10n {
   String get wenwenSetupTip3 => '授权后支持跨应用读屏、比价与自动化操作';
 
   @override
-  String get wenwenPetMuse => 'Muse 绒绒';
+  String get wenwenPetMuse => '问问';
 
   @override
   String get wenwenPetMecha => '钛金电光机甲';
@@ -30882,10 +30882,10 @@ class L10nZh extends L10n {
   String get workshopTitle => '创意工坊';
 
   @override
-  String get workshopSubtitle => '大家做的主题、宠物和伙伴，挑喜欢的装上';
+  String get workshopSubtitle => '大家做的主题和宠物，挑喜欢的装上';
 
   @override
-  String get workshopEntrySubtitle => '找别人做的宠物和伙伴';
+  String get workshopEntrySubtitle => '找别人做的宠物和主题';
 
   @override
   String get workshopTabBrowse => '发现';
@@ -31673,13 +31673,13 @@ class L10nZh extends L10n {
   String get workshopPublishSourcesEmptyTitle => '本机没有可投稿的内容';
 
   @override
-  String get workshopPublishSourcesEmptyMessage => '可以投稿本机的主题、像素宠物或伙伴，也可以直接选择 ZIP。';
+  String get workshopPublishSourcesEmptyMessage => '可以投稿本机的主题或像素宠物，也可以直接选择 ZIP。';
 
   @override
   String get workshopPublishFromFile => '从文件选择';
 
   @override
-  String get workshopPublishFromFileHint => '主题、宠物或伙伴的 ZIP，不用先导入';
+  String get workshopPublishFromFileHint => '主题或宠物的 ZIP，不用先导入';
 
   @override
   String get workshopPublishTitleEnHelper => '选填，留空就用中文名称';

@@ -101,6 +101,7 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage> {
               items: items,
               vendor: readings.vendor,
               skipped: setup.skipped,
+              allowAskAi: false,
               onSkip: (item) => unawaited(ref.read(accessSetupProvider.notifier).skip(item)),
               onDone: () => unawaited(_walked()),
             );

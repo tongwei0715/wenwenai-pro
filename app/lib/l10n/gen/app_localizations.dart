@@ -5741,19 +5741,19 @@ abstract class L10n {
   /// No description provided for @botsPetDeepy.
   ///
   /// In zh, this message translates to:
-  /// **'问问仔 · Muse'**
+  /// **'问问'**
   String get botsPetDeepy;
 
   /// No description provided for @botsPetWhaleGirl.
   ///
   /// In zh, this message translates to:
-  /// **'Muse · 灵动版'**
+  /// **'问问 · 灵动版'**
   String get botsPetWhaleGirl;
 
   /// No description provided for @botsPetPinkFish.
   ///
   /// In zh, this message translates to:
-  /// **'Muse · 甜心版'**
+  /// **'问问 · 甜心版'**
   String get botsPetPinkFish;
 
   /// No description provided for @botsPetNone.
@@ -20259,7 +20259,7 @@ abstract class L10n {
   /// No description provided for @harmonyKwPets.
   ///
   /// In zh, this message translates to:
-  /// **'宠物,Muse,问问仔,桌宠,绒绒'**
+  /// **'宠物,问问,桌宠,绒绒'**
   String get harmonyKwPets;
 
   /// No description provided for @harmonyKwVoice.
@@ -37797,7 +37797,7 @@ abstract class L10n {
   /// No description provided for @searchKwPets.
   ///
   /// In zh, this message translates to:
-  /// **'宠物,Muse,问问仔,桌宠,悬浮,绒绒'**
+  /// **'宠物,问问,桌宠,悬浮,绒绒'**
   String get searchKwPets;
 
   /// No description provided for @searchKwPerformance.
@@ -56409,7 +56409,7 @@ abstract class L10n {
   /// No description provided for @wenwenPetMuse.
   ///
   /// In zh, this message translates to:
-  /// **'Muse 绒绒'**
+  /// **'问问'**
   String get wenwenPetMuse;
 
   /// No description provided for @wenwenPetMecha.
@@ -56433,13 +56433,13 @@ abstract class L10n {
   /// No description provided for @workshopSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'大家做的主题、宠物和伙伴，挑喜欢的装上'**
+  /// **'大家做的主题和宠物，挑喜欢的装上'**
   String get workshopSubtitle;
 
   /// No description provided for @workshopEntrySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'找别人做的宠物和伙伴'**
+  /// **'找别人做的宠物和主题'**
   String get workshopEntrySubtitle;
 
   /// No description provided for @workshopTabBrowse.
@@ -57951,7 +57951,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishSourcesEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'可以投稿本机的主题、像素宠物或伙伴，也可以直接选择 ZIP。'**
+  /// **'可以投稿本机的主题或像素宠物，也可以直接选择 ZIP。'**
   String get workshopPublishSourcesEmptyMessage;
 
   /// No description provided for @workshopPublishFromFile.
@@ -57963,7 +57963,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishFromFileHint.
   ///
   /// In zh, this message translates to:
-  /// **'主题、宠物或伙伴的 ZIP，不用先导入'**
+  /// **'主题或宠物的 ZIP，不用先导入'**
   String get workshopPublishFromFileHint;
 
   /// No description provided for @workshopPublishTitleEnHelper.

@@ -89,7 +89,7 @@ class _AccessPickPageState extends ConsumerState<AccessPickPage> {
 
   Future<bool> _phoneDisclosure() async {
     if (ref.read(phoneProvider).disclosureAccepted) return true;
-    if (!await showPhoneDisclosure(context)) return false;
+    if (!await showPhoneDisclosure(context, allowAskAi: false)) return false;
     await ref.read(phoneProvider.notifier).acceptDisclosure();
     return true;
   }

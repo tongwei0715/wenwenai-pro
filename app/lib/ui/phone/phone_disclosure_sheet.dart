@@ -17,11 +17,11 @@ enum PhoneDisclosureAnswer { agree, notNow, ask }
 /// gets it, and what DSH never does. Resolves true on 「同意并开启」;
 /// 「不确定？问 AI」 resolves false and opens the question in a new chat.
 /// [harmony]: the same sheet for 系统操作, which reads nothing off the screen.
-Future<bool> showPhoneDisclosure(BuildContext context, {bool harmony = false}) async {
+Future<bool> showPhoneDisclosure(BuildContext context, {bool harmony = false, bool allowAskAi = true}) async {
   final answer = await showAppSheet<PhoneDisclosureAnswer>(
     context,
     isScrollControlled: true,
-    builder: (sheet) => PhoneDisclosureSheet(harmony: harmony),
+    builder: (sheet) => PhoneDisclosureSheet(harmony: harmony, allowAskAi: allowAskAi),
   );
   if (answer == PhoneDisclosureAnswer.ask && context.mounted) {
     unawaited(askAi(context, AskAiTopic.phoneControl));
@@ -30,9 +30,10 @@ Future<bool> showPhoneDisclosure(BuildContext context, {bool harmony = false}) a
 }
 
 class PhoneDisclosureSheet extends ConsumerWidget {
-  const PhoneDisclosureSheet({super.key, this.harmony = false});
+  const PhoneDisclosureSheet({super.key, this.harmony = false, this.allowAskAi = true});
 
   final bool harmony;
+  final bool allowAskAi;
 
   static List<(IconData, int, String, String)> get items => [
     (AppIcons.readText, 0, appL10n.phoneDisclosureWhatTitle, appL10n.phoneDisclosureWhatBody),
@@ -56,7 +57,7 @@ class PhoneDisclosureSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     // The question it would ask is about reading the screen.
-    final canAsk = !harmony && ref.watch(askAiAvailableProvider);
+    final canAsk = allowAskAi && !harmony && ref.watch(askAiAvailableProvider);
     return SafeArea(
       top: false,
       child: Column(
