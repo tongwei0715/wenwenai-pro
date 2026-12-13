@@ -6,7 +6,7 @@
 //             bezel, punch-through lanyard slot, raised 2-step 3D voxel
 //             `deepy-whale` relief, and an inlaid 24K gold voxel star (or an
 //             empty star-shaped keyhole recess before verification).
-// Back  (-Z): Recessed brushed backplate stamped with 3×5 pixel-font `DSH`,
+// Back  (-Z): Recessed brushed backplate stamped with 3×5 pixel-font `WEN`,
 //             the verified GitHub handle (up to 5 chars), and the star year.
 
 import 'dart:math' as math;
@@ -267,10 +267,10 @@ class VoxelTagMesh {
     setV(17, 23, 3, lit ? _Mat.ledOn : _Mat.rimSteel);
     setV(18, 23, 3, lit ? _Mat.ledOn : _Mat.rimSteel);
 
-    // 5. Backplate (-Z face): emboss 3D voxel `DSH`, verified `handle`, and `year` at z = 0
+    // 5. Backplate (-Z face): emboss 3D voxel `WEN`, verified `handle`, and `year` at z = 0
     //    inside the recessed z = 1 back dish (flush with the z = 0 outer bezel!).
     final backInk = lit ? _Mat.stampInk : _Mat.rimSteel;
-    _stampBackText('DSH', topY: 7, setVoxel: (x, y) => setV(x, y, 0, backInk));
+    _stampBackText('WEN', topY: 7, setVoxel: (x, y) => setV(x, y, 0, backInk));
     _stampBackText(handle, topY: 13, setVoxel: (x, y) => setV(x, y, 0, backInk));
     _stampBackText(year, topY: 19, setVoxel: (x, y) => setV(x, y, 0, backInk));
 

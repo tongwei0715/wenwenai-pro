@@ -97,6 +97,9 @@ jobs:
         run: |
           python3 app/tool/l10n_merge.py --no-gen
           python3 app/tool/guide_sync.py
+          python3 tooling/check_brand_hygiene.py
+          python3 tooling/check_docs_hygiene.py
+          python3 -m unittest tooling/test_check_brand_hygiene.py
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/android/wenwen-pro-release.p12
           cat <<EOF > app/android/key.properties
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
@@ -105,21 +108,23 @@ jobs:
           storeFile=../wenwen-pro-release.p12
           EOF
           VER="${{ steps.ver.outputs.ver }}"
+          TAG="${{ steps.ver.outputs.tag }}"
           (cd app && flutter pub get && flutter gen-l10n)
           bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
-          mkdir -p dist
-          cp app/build/app/outputs/flutter-apk/app-arm64-release.apk "dist/wenwen-ai-pro-${VER}-arm64.apk"
+          printf '%s\n' \
+            "### 问问Ai Pro ${TAG}" \
+            "" \
+            "- 包名：\`cn.wenwenai.pro\` · 协议：\`wenwenpro://\`（兼容 \`wenwen://\` 与 \`dshgo://\`）" \
+            "- 内置运行时基线：\`${RUNTIME_BASE_TAG}\`（Ubuntu 24.04 + Node.js 24，arm64）" \
+            "- 零遥测上报，内置合同审核、公文写作、网页设计工坊 3 套专业技能与 4 套官方签名皮肤" \
+            > /tmp/pro-release-notes.md
+          rm -rf dist
+          python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist
+          cp "dist/dsh-go-${VER}-arm64.apk" "dist/wenwen-ai-pro-${VER}-arm64.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
 
-      - name: 7. 上传构建产物 Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: wenwen-ai-pro-${{ steps.ver.outputs.ver }}-arm64
-          path: dist/*
-          retention-days: 30
-
-      - name: 8. 发布仓库内部 Release
+      - name: 7. 发布 GitHub Release
         if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -127,6 +132,7 @@ jobs:
           TAG="${{ steps.ver.outputs.tag }}"
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" dist/* --clobber
+            gh release edit "${TAG}" -t "问问Ai Pro ${TAG}" -F /tmp/pro-release-notes.md --latest
           else
-            gh release create "${TAG}" dist/* -t "问问Ai Pro ${TAG}（二开实验版）" -n "问问Ai Pro (${TAG}) · 包名 cn.wenwenai.pro · 可与正式版问问Ai 共存安装"
+            gh release create "${TAG}" dist/* -t "问问Ai Pro ${TAG}" -F /tmp/pro-release-notes.md --latest
           fi

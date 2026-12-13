@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import pathlib
+import tempfile
+import unittest
+
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import check_brand_hygiene as hygiene
+
+
+def _write(root: pathlib.Path, rel: str, content: str) -> None:
+    target = root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+
+
+def _seed_minimal_clean_repo(root: pathlib.Path) -> None:
+    _write(
+        root,
+        "app/android/app/build.gradle.kts",
+        'applicationId = "cn.wenwenai.pro"\nelse -> "问问Ai Pro"\n',
+    )
+    _write(
+        root,
+        "app/android/app/src/main/AndroidManifest.xml",
+        '<application android:label="问问Ai Pro"><data android:scheme="wenwenpro" /></application>\n',
+    )
+    _write(
+        root,
+        "app/lib/state/app_info.dart",
+        "static const name = '问问Ai Pro';\nstatic const wordmark = '问问Ai Pro';\n",
+    )
+    _write(
+        root,
+        "app/lib/update/update_config.dart",
+        "const updateRepo = 'tongwei0715/wenwenai-pro';\n"
+        "const updateMirrorOrigin = '';\n"
+        "const updateDownloadOrigin = '';\n",
+    )
+    _write(root, "app/lib/ui/plugins/islands/island_gate.dart", "const x = '/dsh-go/v1/inventory';\n")
+    _write(root, "app/lib/ui/chat/dsh_ui/dsh_ui_plugin.dart", "const x = 'dsh-go/view';\n")
+    _write(root, "app/lib/ui/plugins/native/chat_plugins_sheet.dart", "const x = 'dsh-go:plugins';\n")
+    _write(
+        root,
+        "app/lib/ui_config/ui_skill.dart",
+        "const a = '# dsh-go:managed';\n"
+        "const b = 'contract-review-pro';\n"
+        "const c = 'official-document';\n"
+        "const d = 'web-design-studio';\n",
+    )
+    _write(
+        root,
+        "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ManagedSkillInstaller.kt",
+        'val s = setOf("contract-review-pro", "official-document", "web-design-studio")\n',
+    )
+
+
+class BrandHygieneTest(unittest.TestCase):
+    def test_real_repo_passes(self) -> None:
+        self.assertEqual(hygiene.check_repo(hygiene.ROOT), [])
+
+    def test_catches_injected_leaks_and_missing_pro_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            _seed_minimal_clean_repo(root)
+            _write(
+                root,
+                "app/android/app/build.gradle.kts",
+                'applicationId = "cn.wenwenai.app"\nelse -> "问问Ai"\n',
+            )
+            _write(root, "app/lib/l10n/parts/bad_zh.arb", '{"badKey": "欢迎使用 DSH Go"}\n')
+            _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
+
+            errors = hygiene.check_repo(root)
+            joined = "\n".join(errors)
+            self.assertIn("cn.wenwenai.pro", joined)
+            self.assertIn("bad_zh.arb [badKey]", joined)
+            self.assertIn("bad_widget.dart", joined)
+
+
+if __name__ == "__main__":
+    unittest.main()

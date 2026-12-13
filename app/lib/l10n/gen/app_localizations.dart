@@ -21885,7 +21885,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandCamWhale.
   ///
   /// In zh, this message translates to:
-  /// **'小鲸鱼'**
+  /// **'问问仔'**
   String get whaleIslandCamWhale;
 
   /// No description provided for @whaleIslandCamPlaque.
@@ -24105,13 +24105,13 @@ abstract class L10n {
   /// No description provided for @marketSourcePro.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Market Pro'**
+  /// **'社区精选源'**
   String get marketSourcePro;
 
   /// No description provided for @marketSourceDshfind.
   ///
   /// In zh, this message translates to:
-  /// **'dshfind'**
+  /// **'社区备用源'**
   String get marketSourceDshfind;
 
   /// No description provided for @marketSwitchSource.
@@ -24123,13 +24123,13 @@ abstract class L10n {
   /// No description provided for @marketSourceNotePro.
   ///
   /// In zh, this message translates to:
-  /// **'第三方社区目录由 Bruce Van 以 MIT 协议维护，非 问问Ai 官方服务，收录不代表安全审查。'**
+  /// **'第三方开源社区目录（MIT 协议），非 问问Ai 官方服务，收录不代表安全审查。'**
   String get marketSourceNotePro;
 
   /// No description provided for @marketSourceNoteDshfind.
   ///
   /// In zh, this message translates to:
-  /// **'第三方社区目录来自 dshfind，非 问问Ai 官方服务，收录不代表安全审查。'**
+  /// **'第三方开源社区备用目录，非 问问Ai 官方服务，收录不代表安全审查。'**
   String get marketSourceNoteDshfind;
 
   /// No description provided for @marketOfficialEmpty.
@@ -35817,7 +35817,7 @@ abstract class L10n {
   /// No description provided for @remoteRestoreServer.
   ///
   /// In zh, this message translates to:
-  /// **'改回默认服务器 dsh.r2049.cn'**
+  /// **'恢复默认中继服务器'**
   String get remoteRestoreServer;
 
   /// No description provided for @remoteConsole.
@@ -35865,7 +35865,7 @@ abstract class L10n {
   /// No description provided for @remoteWebConsoleProvider.
   ///
   /// In zh, this message translates to:
-  /// **'dsh.r2049.cn · 第三方页面'**
+  /// **'问问远控 · 在线控制台'**
   String get remoteWebConsoleProvider;
 
   /// No description provided for @remoteActiveHost.

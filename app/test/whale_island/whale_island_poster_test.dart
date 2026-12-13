@@ -53,10 +53,10 @@ void main() {
     }
 
     final numbered = WhaleIslandPosterData(dna: _sampleDna, starLit: true, serialNo: 42);
-    expect(whaleIslandPosterFileName(numbered), 'dsh_whale_island_no_00042.png');
+    expect(whaleIslandPosterFileName(numbered), 'wenwen_island_no_00042.png');
 
     final unlit = WhaleIslandPosterData(dna: _sampleDna, starLit: false);
-    expect(whaleIslandPosterFileName(unlit), 'dsh_whale_island_preview.png');
+    expect(whaleIslandPosterFileName(unlit), 'wenwen_island_preview.png');
   });
 
   testWidgets('WhaleIslandCollectorPoster renders a numbered card with its room, verse, stamp and footer in zh & en', (
@@ -221,7 +221,7 @@ void main() {
     expect(captureCalls, [3.0]);
     expect(savedFiles.length, 1);
     expect(savedFiles.single.$1, _samplePngBytes);
-    expect(savedFiles.single.$2, 'dsh_whale_island_no_00042.png');
+    expect(savedFiles.single.$2, 'wenwen_island_no_00042.png');
     expect(find.text('已保存到相册'), findsOneWidget);
 
     // Tap Share Card.
@@ -230,7 +230,7 @@ void main() {
     expect(captureCalls, [3.0, 3.0]);
     expect(sharedCalls.length, 1);
     expect(sharedCalls.single.$1, _samplePngBytes);
-    expect(sharedCalls.single.$2, 'dsh_whale_island_no_00042.png');
+    expect(sharedCalls.single.$2, 'wenwen_island_no_00042.png');
     expect(sharedCalls.single.$3, contains('第 42 号鲸屿'));
     expect(sharedCalls.single.$3, contains('wenwenai.cn'));
 
@@ -279,7 +279,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('whale-island-poster-save')));
     await tester.pumpAndSettle();
     expect(successMedia.saved.length, 1);
-    expect(successMedia.saved.single.name, 'dsh_whale_island_no_00007.png');
+    expect(successMedia.saved.single.name, 'wenwen_island_no_00007.png');
     expect(successMedia.saved.single.mime, 'image/png');
     expect(find.text('已保存到相册'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));

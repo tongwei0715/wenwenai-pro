@@ -416,7 +416,7 @@ void main() {
       expect(find.text('插件目录没打开'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, '切换数据源'));
       await tester.pumpAndSettle();
-      expect(find.text('7 个插件 · 来自 dshfind'), findsOneWidget);
+      expect(find.text('7 个插件 · 来自 社区备用源'), findsOneWidget);
       expect(find.widgetWithText(MarketCard, 'novel-writer'), findsOneWidget);
 
       // Filter community view independently.
@@ -469,7 +469,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('社区目录'));
       await tester.pumpAndSettle();
-      expect(find.text('7 个插件 · 来自 DSH Market Pro'), findsOneWidget);
+      expect(find.text('7 个插件 · 来自 社区精选源'), findsOneWidget);
       expect(find.descendant(of: find.widgetWithText(MarketCard, 'MCP 桥接'), matching: find.text('Git')), findsOneWidget);
 
       await tester.tap(find.widgetWithText(MarketCard, 'MCP 桥接'));
@@ -516,7 +516,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('官方媒体插件'), findsOneWidget);
       expect(find.text('社区 MCP 桥接'), findsOneWidget);
-      expect(find.text('插件信息来自 DSH Market Pro'), findsOneWidget);
+      expect(find.text('插件信息来自 社区精选源'), findsOneWidget);
     });
 
     testWidgets('PluginsScreen refresh only awaits active view and never blocks on slow inactive source', (

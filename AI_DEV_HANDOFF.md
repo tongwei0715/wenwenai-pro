@@ -1,194 +1,223 @@
-# 问问Ai Pro — 跨 AI 接力开发与架构交接手册 (`AI_DEV_HANDOFF.md`)
+# 问问Ai Pro — 单仓架构与跨 AI 接力开发手册 (`AI_DEV_HANDOFF.md`)
 
-> **写给接棒的 AI 开发者（Grok Bot / Muse AI / Gemini Web / 其他 Coding Agent）与人类维护者：**
-> 本文档用于在新对话或外部 AI 平台绑定本仓库后，**零上下文损耗**地恢复全部二次开发历史、未提交变更、未完成任务、核心源码定位、构建流水线与工程红线。请先通读本文件与根目录 [AGENTS.md](./AGENTS.md)，再开始分析或改代码。
-
----
-
-## 1. 项目身份与基线信息
-
-| 属性 | 说明 |
-| --- | --- |
-| **GitHub 仓库** | `https://github.com/tongwei0715/wenwenai-pro`（默认分支 `main`，私有库） |
-| **上游基线** | `https://github.com/ccch1mneyyy/dsh-Go`（`v1.4.1` baseline，local remote `upstream`） |
-| **产品名称 / 词标** | `问问Ai Pro`（定义于 `app/lib/state/app_info.dart`） |
-| **Android 包名 (`applicationId`)** | `cn.wenwenai.pro`（`app/android/app/build.gradle.kts:75`，可与 `cn.wenwenai.app` 共存） |
-| **Android Namespace** | `io.github.ccch1mneyyy.dsh_app`（`app/android/app/build.gradle.kts:61`） |
-| **Deep Link Scheme** | `wenwenpro://`，MIME `application/vnd.wenwenpro+json`（`app/android/app/src/main/AndroidManifest.xml:181-188`） |
-| **Provider Authorities** | `${applicationId}.shizuku`、`${applicationId}.files`、`${applicationId}.mlkitinitprovider` |
-| **品牌/预留域名** | `https://wenwenai.cn`、`https://api.wenwenai.cn/v1`、`https://wenwenai.cn/pro/cards.json` |
-| **Flutter 版本要求** | `FLUTTER_VERSION: 3.47.7`（CI），Dart SDK `^3.13.4`，Java `17` |
-
-### 架构本质一句话概括
-Flutter 原生 UI（`app/lib/`）+ 纯 Dart 客户端（`packages/dsh_client/`、`packages/dsh_remote/`）+ 跑在 Android PRoot Ubuntu 24.04 / Node.js 24 容器内的 DSH 引擎运行时（`runtime/`）。Android 版原生桥接与手机无障碍/Shizuku 操控在 `app/android/`，鸿蒙宿主在 `app/ohos/`。
+> **写给后续接棒的 AI 开发者（Claude Code / Codex / Antigravity / Cursor / Gemini / Grok）与人类维护者：**
+> 请先按顺序通读 [AGENTS.md](./AGENTS.md)（`CLAUDE.md` 软链指向此文件）与本文档，再结合 [DESIGN.md](./DESIGN.md) 与 [docs/architecture.md](./docs/architecture.md) 开展开发，即可在零历史包袱下接续工作。
+> **文档真源原则**：源码、测试与本地门禁脚本永远是最终事实来源；不要从旧提交消息里猜测文件结构。
 
 ---
 
-## 2. 二次开发提交历史与设计演进（`origin/main`）
+## 1. 单仓合仓结论与项目身份
 
-截至交接时，`origin/main` 共有 8 个提交（从旧到新）：
+2026-12-13 起，团队确认**合仓并长期只维护 `tongwei0715/wenwenai-pro` 这一个仓库**，产品身份与包名统一为 **「问问Ai Pro」**。
 
-1. `51d5e65` — `feat: initialize WenWenAi Pro (v1.4.1 rebranded standalone baseline)`：基于上游 `v1.4.1` 初始化独立库与共存包名隔离。
-2. `0bfd5ef` — `feat(ui): implement WenWenAi Pro 4-tab super-assistant shell, brand header, bento empty deck & quick strip`：初版 4 Tab 底部导航与 Bento 卡片首屏。
-3. `e2593bd` — `fix(ui): align GlassSurface border, PhoneBackgroundStatus.effectiveReady, UpdateBadge & ChatEmptyState.idle`：修复交互与状态对齐。
-4. `fed86af` — `ci: free 25GB runner disk space before NDK & arm64 APK packaging`：优化 `.github/workflows/build-apk.yml` Runner 磁盘空间。
-5. `4c21929` — `feat(wenwen): scrub residual upstream branding, add dual mecha mascots & creative suite 1-6`：
-   - 清理 79 个 ARB 分片与文档中的残留上游品牌词；
-   - 新增双形态机甲桌宠包 `app/assets/pets/wenwen-mecha/` 与 `app/assets/pets/wenwen-markw/`；
-   - 新增「问问百宝箱」微应用工坊 `app/lib/ui/wenwen/wenwen_treasure_box.dart`（内置 10 张卡片 + `https://wenwenai.cn/pro/cards.json` 热更）；
-   - 新增 4 套官方签名皮肤切换器 `wenwen_skin_switcher.dart` 与 `app/lib/themes/theme_pack.dart` 联动；
-   - 新增模型渠道极速引导卡 `wenwen_provider_guide_card.dart`；
-   - 重绘第 4 套桌面图标 `ic_launcher_ink`（赤金甲）。
-6. `23d5532` — `fix(wenwen): import readListLiveConnectionProvider & lock non-null WenWenMechaVariant type`：修复编译导入与空安全。
-7. `2807b52` — `feat(ui): redesign WenWenAi Pro in pure Gemini minimalist style`（**关键架构转折点**）：
-   - 将主界面从“4 Tab 底部栏 + 卡片堆叠”重构为 **纯 Gemini 极简大留白单画布对话壳**；
-   - `app/lib/ui/theme/palette.dart`（`DshPalette`）切换为纯净白昼（`#FFFFFF` / `#F8FAFD` / `#F0F4F9`）与曜黑（`#131314` / `#1E1F20`）；
-   - 移除首屏 4 Tab 底部栏与快捷条，将「场景百宝箱」「手机屏幕操控」「技能与全部功能」收口到侧边抽屉 `_WenWenDrawerGems`（`app/lib/ui/shell/sessions_drawer.dart:1180-1273`）、首屏胶囊与 `+` 面板（`app/lib/ui/chat/widgets/plus_panel.dart`）；
-   - 悬浮桌宠默认保持关闭（`app/lib/pets/pet_prefs.dart`）。
-8. `53e8f4c` — `fix(ui): use ChatSuggestion.label & icon in Gemini empty deck`：修复建议胶囊字段引用。
+- **历史双仓关系与现状**：
+  - 历史仓库 `tongwei0715/wenwenai-plus`（旧包名 `cn.wenwenai.app`，停留在 `v1.7.1`，依赖 3,707 行正则脚本 `scripts/rebrand_wenwenai.py` 每次重置重塑，已在同步上游 `v1.8.x` 时因 `whaleIslandTitle` 等新词条持续报错）**不再作为功能开发仓**；
+  - 原 `wenwenai-plus` 中的全部品牌与功能亮点（`UsageBuild.active = false` 零遥测、双气泡开屏动画 `whale_painter.dart`、网页工作台品牌注入 `dsh_web_sidebar.js` / `dsh_web_phone.js`、`brand_assets/` 图标与桌宠素材）**已全部整合进 `wenwenai-pro` `1.8.2`**。
+  - 若旧设备曾安装过 `cn.wenwenai.app` 或调试签名包，更换正式签名 `cn.wenwenai.pro` 前需先卸载旧包（包名与签名不同，不可直接覆盖升级）。
 
----
-
-## 3. 当前本地未提交改动（务必先了解再继续）
-
-在工作区本地（尚未 `commit` / `push` 到 `origin/main`），已有 **14 个已修改文件**（已完成一轮**找回问问Ai 原创双气泡 Logo** 与**清理安卓通知栏残留文案**，并通过 `flutter analyze --no-pub` 0 Error 校验）：
-
-1. **品牌视觉锚点全部切回原创 `BrandMark` / `BrandLockup`**（替换了 `2807b52` 临时使用的 `WenWenSparkle` 四芒星）：
-   - `app/lib/ui/shell/brand_mark.dart`：1:1 双气泡问答 Logo（左上暖阳金提问气泡 + 右下纯白解答气泡 + 电光蓝问号）。
-   - `app/lib/ui/wenwen/wenwen_empty_deck.dart`：首屏问候语上方改为 `BrandMark(size: 40)`。
-   - `app/lib/ui/wenwen/wenwen_sparkle.dart`：将问候语渐变色板 `wenwenSparkleColors` 调整为与 Logo 呼应的电光蓝系（`0xFF1E40AF`、`0xFF2F5BFF`、`0xFF0EA5E9`）。
-   - `app/lib/ui/chat/chat_header.dart`：顶栏品牌位使用 `BrandMark` / `BrandLockup`。
-   - `app/lib/ui/shell/sessions_drawer.dart`：左侧抽屉顶栏恢复 `BrandLockup(height: 19)`。
-   - `app/lib/ui/chat/widgets/assistant_message.dart`：AI 回复抬头改为 `BrandMark(size: 20)` + `'问问Ai'`。
-2. **Android 原生通知栏与开源许可文案去 DSH 化**：
-   - `app/android/app/src/main/res/values-zh/i18n_strings.xml` & `values/i18n_strings.xml`：`本地 DSH` → `问问智能引擎` / `Wenwen Engine`。
-   - `app/lib/l10n/parts/shell_zh.arb` & `shell_en.arb`（以及同步生成的 `app_zh.arb`、`app_en.arb`、`app/lib/l10n/gen/app_localizations*.dart`）：更新 `shellUsageTermsBody` 描述。
-
-### 当前静态分析实测状态
-最近一次运行 `cd app && flutter analyze --no-pub` **退出码 0（无 Error）**，存在 20 条 warning/info 待顺手清理，主要集中在二开文件：
-- `app/lib/ui/wenwen/wenwen_empty_deck.dart:62`：`chatClock` 为 `@visibleForTesting` 成员（`invalid_use_of_visible_for_testing_member`）。
-- `app/lib/ui/shell/brand_mark.dart:3,7`：未使用的 `package:flutter/rendering.dart` 与 `brand_glyph.g.dart`。
-- `app/lib/ui/wenwen/wenwen_provider_guide_card.dart:3,9,11,25`：未使用的导入与可选参数 `api`。
-- `app/lib/ui/wenwen/wenwen_companion_tab.dart:11`：多余导入 `segmented_pill.dart`。
+| 属性 | 当前统一事实 | 真源位置 |
+| --- | --- | --- |
+| **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（默认分支 `main`） | `git remote origin` |
+| **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
+| **当前基线版本** | `1.8.2`（`RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
+| **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
+| **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
+| **Deep Link Scheme** | `wenwenpro://`（`LinksPlugin.kt` 同时兼容 `wenwen://` 与 `dshgo://`） | `app/android/app/src/main/AndroidManifest.xml` · `LinksPlugin.kt` |
+| **分享码扩展名 / MIME** | `.wenwen` / `application/vnd.wenwenpro+json` | `ShareNames.kt` · `app/lib/share_code/share_codec.dart` · `AndroidManifest.xml` |
+| **应用内更新仓与开关** | `updateRepo = 'tongwei0715/wenwenai-pro'`，`updateDownloadOrigin = ''`，`updateMirrorOrigin = ''` | `app/lib/update/update_config.dart` |
+| **统计遥测** | `UsageBuild.active = false`（Release 默认彻底关闭） | `app/lib/usage/usage_net.dart` |
+| **工具链基准** | `Flutter 3.47.7` · `Dart ^3.13.4` · `Java 17` · `Gradle 9.3.1` | `.github/workflows/ci.yml` · `.github/workflows/build-apk.yml` |
+| **开源协议** | `AGPL-3.0` | [LICENSE](./LICENSE) · [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
 ---
 
-## 4. 尚未完成的开发任务与精准实现蓝图
+## 2. 三层隔离架构与核心源码地图
 
-上一轮会话因模型配额耗尽中断，正准备把用户指定的 **3 个外部 GitHub Skill / 设计仓库**深度集成进问问Ai Pro。接棒 AI 请按以下蓝图继续推进：
+为彻底告别 `wenwenai-plus` 单文件正则重塑在跨大版本时的脆弱性，`wenwenai-pro` 采用 **三层隔离架构**：
 
-### 任务 1：底层内置 + 前端百宝箱双层植入「合同审核」与「公文写作」Skill
+### Layer 1：独立增量资产层（与上游源码零文件冲突）
 
-#### 目标来源仓库
-1. **合同审核**：`https://github.com/CSlawyer1985/contract-review-pro`
-   - V4.0 自包含专业合同审核 Skill：7 步工作流（客户识别+立场声明 → review-state → 框架审阅 → 类型路由 → 5 类通用门禁+16 个专项门禁 → 终稿三件套+HTML 可视化报告 → 8 维度风险评分与修订 5 分类路由）。
-   - 核心文件：`SKILL.md`、`references/`、`data/`、`scripts/ooxml_lite.py`、`main.py`、`skill.json`、`assets/`。
-2. **公文写作**：`https://github.com/Liuxiangjian-ai/official-document-skill`
-   - 中文公文起草、润色、去 AI 味（anti-AI pass + humanizer pass）与质量评分 Rubric，含 `SKILL.md`、`examples/`、`tests.md`（纯文本 Markdown）。
+所有可独立新增的品牌逻辑、词条、技能与桌宠均放进专属目录/分片，未来 `git merge upstream/vX.Y.Z` 时这些文件几乎不会发生三方冲突：
 
-#### 本项目内置 Skill 挂载机制（关键源码：`app/lib/ui_config/ui_skill.dart`）
-1. **资源存放目录**：`app/assets/skills/<skill-name>/`
-   - 每个内置 Skill 必须包含 `manifest.json`（参考 `app/assets/skills/pet-theme/manifest.json`）：
-     ```json
-     {
-       "name": "<skill-name>",
-       "files": {
-         "扁平或相对资源键": "写入容器技能目录后的相对路径"
-       }
-     }
-     ```
-   - `SKILL.md` 的 YAML Frontmatter 中**必须包含托管标记行**：`# dsh-go:managed`（见 `ui_skill.dart:60,111-115`），App 每次启动本地引擎时会自动比对文本并原子写入容器 `$DSH_HOME/skills/<skill-name>/`；用户删掉该标记行后 App 将不再覆盖。
-   - **重要技术坑点（必读！）**：`loadUiSkillBundle()`（`ui_skill.dart:90-108`）通过 `rootBundle.loadString(key, cache: false)` 加载 `manifest.json` 中列出的每一个文件！**这意味着 `manifest.json` 只能映射纯 UTF-8 文本文件**（`.md` / `.py` / `.json` / `.txt` / `.yaml` / `.html` 等）。导入 `contract-review-pro` 时，**务必排查并剔除二进制文件**（如 `.png` / `.docx` / `.ttf` 等），否则运行时 `loadString` 会抛异常并被 `extraSkillLoadersProvider` 静默跳过！
-2. **注册到 Flutter 资源清单**：`app/pubspec.yaml` 的 `flutter.assets:`（目前第 196–201 行已注册 `dsh-go-ui`、`dsh-go-plugin`、`dsh-go-guide`、`dsh-go-support`、`companion-adapt`、`pet-theme`），补充：
-   - `- assets/skills/contract-review-pro/`（及必要的子目录声明，Flutter 不会自动递归子目录，**每个含文件的子目录都要在 `pubspec.yaml` 单独列一行或保持文件扁平映射**！）
-   - `- assets/skills/official-document/`
-3. **注册到自动安装列表**：`app/lib/ui_config/ui_skill.dart` 第 177–186 行的 `extraSkillLoadersProvider` 中追加两项 `() => loadUiSkillBundle(null, '<skill-name>')`。
-4. **前端「场景百宝箱」与首屏联动**：
-   - 修改 `app/lib/ui/wenwen/wenwen_treasure_box.dart` 中的 `builtInWenWenWorkflows`：
-     - 将原有通用 `contract-shield`（第 326 行）升级为直连 `contract-review-pro` 满血技能流（含甲方/乙方/中立立场、交易类型、重点条款、审查口径等参数，并在 `promptTemplate` 中明确指示智能体读取 `$DSH_HOME/skills/contract-review-pro/SKILL.md` 按 7 步流程执行）；
-     - 新增「公文写作与润色」置顶卡片（文种选择：通知/请示/报告/函/纪要/讲话稿，风格/去 AI 味强度，核心事实要点输入框），在 `promptTemplate` 中引导调用 `$DSH_HOME/skills/official-document/SKILL.md`。
-   - 可选：在 `app/lib/ui/wenwen/wenwen_empty_deck.dart` 首屏建议胶囊区增加高频入口或保留「场景百宝箱」入口并在百宝箱内将这两张置顶。
+- **专属 UI 与品牌总控（`app/lib/ui/wenwen/`，共 8 个现役文件）**：
+  - `wenwen_brand_hooks.dart` — 品牌中枢：`WenWenBrand`（电光蓝 `#2F5BFF` / 思考态提亮、`isMechaPersona` 主题+桌宠驱动人格分层、`headerStatus` 顶栏词映射）、`WenWenWaitingIndicator`（等待首字双气泡呼吸脉冲）、`WenWenReplyHeader`（AI 回复抬头）、`WenWenDrawerGems`（抽屉高频入口）、`WenWenSetupSpotlight`（首次解压等待轮播）。
+  - `wenwen_empty_deck.dart` — 极简空白对话首屏（`WenWenEmptyDeck`，含 `BrandMark`、渐变问候、动态读取 `DshSurfaces` 的建议胶囊与百宝箱入口）。
+  - `wenwen_sparkle.dart` — 问候语渐变动效与电光蓝渐变色板（`WenWenGradientText` 等）。
+  - `wenwen_treasure_box.dart` — 「问问百宝箱」可视化微应用表单页（`WenWenTreasureBoxPage`、`WenWenWorkflowField`、`WenWenWorkflowCard`，含 `contract-review-pro` / `official-document` / `web-design-studio` 等预置工作流与可选 `cards.json` 拉取）。
+  - `wenwen_skin_switcher.dart` — 4 套问问官方签名皮肤选择器（`WenWenOfficialSkinStrip`：默认「问问电光 · 问问电光玻璃」、`wenwen-crimson-markw`、`wenwen-obsidian-gold`、`wenwen-oriental-paper`）。
+  - `wenwen_mecha_avatar.dart` — 双形态机甲动态头像与 HUD 指示器。
+  - `wenwen_provider_guide_card.dart` — 「模型与渠道」顶部接入引导卡（`WenWenProviderGuideCard`）。
+  - `wenwen_tab_state.dart` — `composeInWenWenChat()` 跨页回填对话草稿助手（注：早期 4-Tab 架构的 5 个废弃遗留文件已删除）。
+- **独立双语词库分片**：
+  - `app/lib/l10n/parts/wenwen_zh.arb` 与 `app/lib/l10n/parts/wenwen_en.arb`。
+  - **规则**：新增 Pro 专属文案一律放进这两个分片，不要混入上游原有分片；仅当需要清洗上游新增/残留品牌词时，才在对应 `*_zh.arb` / `*_en.arb` 最小修改后重跑 `l10n_merge.py`。
+- **3 套内置专业技能（`app/assets/skills/`）**：
+  - `contract-review-pro/`、`official-document/`、`web-design-studio/`
+  - 挂载位置：`app/pubspec.yaml`（assets 声明）、`app/lib/ui_config/ui_skill.dart`（`contractReviewSkillName` / `officialDocumentSkillName` / `webDesignStudioSkillName` 及 `extraSkillLoadersProvider`）、Android 原生预安装器 `ManagedSkillInstaller.kt` 与单测 `ManagedSkillInstallerTest.kt`。
+- **3 款问问原创桌宠（`app/assets/pets/`）**：
+  - `wenwen-muse/`（默认 `defaultPetId = 'wenwen-muse'`）、`wenwen-mecha/`、`wenwen-markw/`。
+  - 原版 `deepy-whale`、`whale-girl`、`pink-fish` 资源仍在 `builtInPets`（`app/lib/pets/pet_prefs.dart`）与 `pubspec.yaml` 中保留以兼容旧存档，UI 选宠器 `app/lib/ui/pets/pet_picker.dart` 只向用户展示 `_wenwenBuiltInPets`（问问原创三宠 + 用户导入 + 不显示）。
+- **视觉与设计资产**：
+  - [DESIGN.md](./DESIGN.md)：颜色、字体、玻璃材质、圆角、`BrandMark` 与电光蓝 Token 唯一真源。
+  - `brand_assets/`：图标源图与原生 Muse 序列帧原图；Android 桌面自适应图标落地于 `app/android/app/src/main/res/mipmap-*/` 与 `values/ic_launcher_background.xml`。
 
-### 任务 2：学习并融合 `VoltAgent/awesome-design-md` 网页设计规范
-- 仓库：`https://github.com/VoltAgent/awesome-design-md`（收录 84 套 `design-md/<brand>/DESIGN.md` 设计系统规范）。
-- 建议落地方向（可二选一或并行）：
-  1. **能力输出**：挑选代表性高水准 `DESIGN.md`（如极简文档/SaaS/移动端风格），封装进「网页与 UI 设计工坊」百宝箱卡片或内置 Skill，让用户在手机端生成 HTML/网页/卡片时直接具备大厂设计规范与 Token；
-  2. **自身规范化**：在项目根目录编写一套属于问问Ai Pro 的 `DESIGN.md`（沉淀当前的 Gemini 极简白昼/曜黑 Token + `BrandMark` 电光蓝金 + 4 套签名皮肤规范），方便后续 AI 写前端零跑偏。
+### Layer 2：上游文件极薄挂载点清单（升级上游时逐行核对）
 
-### 任务 3：代码质量收尾与云端 APK 构建
-1. 清理 `flutter analyze` 的 20 条 warning/info。
-2. 若修改了 ARB 文案或用户指南，执行生成与校验脚本（见第 6 节）。
-3. 推送 `main` 后，可在 GitHub Actions 手动触发 `.github/workflows/build-apk.yml`（`workflow_dispatch`）或打 `v*` tag 构建签名的 `arm64` APK（注意检查 `NOTICE_DERIVATIVE.md`、`THIRD_PARTY_NOTICES.md` 与签名 Secret 无需改动）。
+上游UI文件尽量只保留 1～2 行导出/开关调用，具体落点如下：
 
----
+| 类别 | 文件路径 | 挂载符号 / 改造内容 |
+| --- | --- | --- |
+| 对话顶栏 | `app/lib/ui/chat/chat_header.dart` | `WenWenBrand.headerStatus(...)`、`AppInfo.wordmark` |
+| 首屏空状态 | `app/lib/ui/chat/empty_state.dart` | `if (packId == null || packId.startsWith('wenwen-')) return WenWenEmptyDeck(...)` |
+| AI 回复流 | `app/lib/ui/chat/widgets/assistant_message.dart` | `WenWenWaitingIndicator()` 与 `WenWenReplyHeader()` |
+| `+` 扩展面板 | `app/lib/ui/chat/widgets/plus_panel.dart` | 打开 `WenWenTreasureBoxPage()` 行入口 |
+| 思考胶囊 | `app/lib/ui/chat/widgets/thinking_pill.dart` | 使用 `WenWenBrand.thinkingColor(theme.brightness)` 替换原版硬编码蓝 |
+| 首次解压页 | `app/lib/ui/onboarding/runtime_setup_page.dart` | 安装/等待态展示 `WenWenSetupSpotlight()` |
+| 模型渠道页 | `app/lib/ui/providers/providers_page.dart` | 顶部插入 `const WenWenProviderGuideCard()` |
+| 外观主题页 | `app/lib/ui/settings/appearance/appearance_page.dart` | 顶部插入 `const WenWenOfficialSkinStrip()` |
+| 侧边抽屉 | `app/lib/ui/shell/sessions_drawer.dart` | 顶部插入 `WenWenDrawerGems(...)` |
+| 分享长图 | `app/lib/ui/share/share_card.dart` | `ShareTemplate.wenwen` 问问签章版模板与纯文本域名落款 |
+| 桌宠选择器 | `app/lib/ui/pets/pet_picker.dart` | `_wenwenBuiltInPets` 过滤展示问问三宠 |
+| 品牌基础件 | `app/lib/ui/shell/brand_mark.dart` | 原创双气泡问答 Logo（`BrandMark` / `BrandLockup`） |
+| 启动动画 | `app/lib/ui/launch/whale_painter.dart` | `// WENWEN_LAUNCH_LOGO_ANIMATION` 双气泡开屏动效 |
+| 主题与配色 | `app/lib/themes/accent.dart`、`palette.dart`、`theme_pack.dart` | 问问电光蓝（`#2554E8` / `#A6C2FF`）、白昼/曜黑基调、3 套 Pro `ThemePack` |
+| 网页工作台 | `app/assets/web/dsh_web_sidebar.js`、`dsh_web_phone.js` | `// WENWEN_WEB_BRAND_PATCH` |
+| 去痕微调页 | `app/lib/ui/whale_island/whale_island_poster.dart`、`app/lib/ui/settings/voxel_badge.dart`、`market_tab.dart`、`remote_screen.dart`、`network_details_sheet.dart`、`engine_screen.dart`、`conversation_overview.dart`、`settings_screen.dart`、`diagnostics_page.dart`、`about_page.dart`、`welcome_page.dart`、`share_panel.dart`、`share_export.dart` | 清理面向用户的 `DSH` / `DSH Remote` / `dshfind` / `dsh.r2049.cn` / 上游作者及旧海报字样，或抽改为问问词条 |
 
-## 5. 核心源码地图（二次开发高频目录）
+### Layer 3：自动化品牌与协议门禁
 
-```text
-app/lib/ui/wenwen/                  # 问问Ai Pro 专属二开 UI 模块
-├── wenwen_empty_deck.dart          # [现役] Gemini 极简风首屏（BrandMark + 渐变问候 + 胶囊）
-├── wenwen_sparkle.dart             # [现役] 渐变文字组件 WenWenGradientText 与电光蓝渐变色板
-├── wenwen_treasure_box.dart        # [现役] 问问百宝箱（10+ 微应用参数表单 & cards.json 热更）
-├── wenwen_skin_switcher.dart       # [现役] 4 套问问官方签名皮肤选择器（联动机甲形态）
-├── wenwen_mecha_avatar.dart        # [现役] 双形态机甲动态头像与流式 HUD 指示器
-├── wenwen_provider_guide_card.dart # [现役] 模型渠道一键预填引导卡（含 api.wenwenai.cn 预留）
-├── wenwen_tab_state.dart           # [现役] composeInWenWenChat() 跨页填入提示词工具函数
-├── wenwen_bottom_dock.dart         # [历史] 2807b52 改版前 4-Tab 架构遗留文件（当前主壳未挂载）
-├── wenwen_quick_strip.dart         # [历史] 改版前快捷条遗留
-├── wenwen_skills_tab.dart          # [历史] 改版前技能 Tab 遗留
-├── wenwen_companion_tab.dart       # [历史] 改版前伴侣 Tab 遗留
-└── wenwen_studio_tab.dart          # [历史] 改版前工作台 Tab 遗留
-
-app/lib/ui/shell/
-├── brand_mark.dart                 # 问问Ai 原创双气泡问号 Logo（BrandMark / BrandLockup）
-├── home_shell.dart                 # 主壳（单画布 + 左侧滑抽屉 + 右侧快捷面板）
-└── sessions_drawer.dart            # 侧边栏（含 _WenWenDrawerGems 百宝箱/控屏/功能入口）
-
-app/lib/ui/chat/
-├── chat_header.dart                # 悬浮玻璃顶栏 + 模型胶囊 + BrandMark
-├── chat_screen.dart                # 对话主屏幕与输入底座编排
-└── widgets/
-    ├── assistant_message.dart      # AI 回复气泡抬头（BrandMark + '问问Ai'）
-    └── plus_panel.dart             # '+' 拓展面板（含百宝箱/控屏快捷入口）
-
-app/lib/ui/theme/
-├── palette.dart                    # DshPalette（白昼 #FFFFFF/#F0F4F9 与曜黑 #131314/#1E1F20）
-├── surfaces.dart                   # GlassTier (chrome / sheet / card / pill)
-└── accent.dart                     # 强调色与中性色阶
-
-app/lib/ui_config/
-└── ui_skill.dart                   # 内置 Skill 自动解压写入 $DSH_HOME/skills/ 的核心引擎
-
-app/assets/skills/                  # 内置 Skill 资源目录（受 pubspec.yaml 管理）
-app/lib/l10n/parts/                 # 中英文文案分片（*.arb 与 *_en.arb）
-.github/workflows/build-apk.yml     # arm64 Release APK 云端签名打包流水线
-```
+- **[tooling/check_brand_hygiene.py](./tooling/check_brand_hygiene.py)** + **[tooling/test_check_brand_hygiene.py](./tooling/test_check_brand_hygiene.py)**：
+  - 强断言 Pro 身份隔离（`cn.wenwenai.pro`、`问问Ai Pro`、`wenwenpro://`、`updateRepo = 'tongwei0715/wenwenai-pro'`、`updateDownloadOrigin = ''`、`updateMirrorOrigin = ''`）；
+  - 强断言底层协议与 3 大 Pro 技能未被误删（`/dsh-go/v1/inventory`、`dsh-go/view`、`dsh-go:plugins`、`# dsh-go:managed`、`contract-review-pro` / `official-document` / `web-design-studio`）；
+  - 全量扫描 `app/lib/l10n/parts/*.arb`、`app/android/app/src/main/res/values*/*.xml`、`docs/guide/**/*.md`、`app/lib/ui/**/*.dart` 中的用户可见上游品牌词残留。
+- 已接入 [.github/workflows/ci.yml](./.github/workflows/ci.yml) 与 [.github/workflows/build-apk.yml](./.github/workflows/build-apk.yml)。
 
 ---
 
-## 6. 关键工程约束与验证命令（改完必跑）
+## 3. 不可逾越的工程与协议红线
 
-1. **禁止手改生成物**：
-   - 修改 `app/lib/l10n/parts/*.arb`（中英文需同步）后，执行：`python3 app/tool/l10n_merge.py`（检查模式用 `--check`），再在 `app/` 下跑 `flutter gen-l10n`；禁止直接手改 `app/lib/l10n/gen/*`。
-   - 修改 `docs/guide/` 后，执行：`python3 app/tool/guide_sync.py`（检查模式用 `--check`）。
-   - 修改 `sdk/plugin-kit/skill/` 后，执行：`node sdk/plugin-kit/scripts/sync-skill.mjs`。
-2. **代码与测试验证命令**：
+1. **底层引擎与协议 100% 保持原版兼容**：
+   - `packages/` 与 `runtime/` **原则上零修改**，容器能力与通信行为完全跟随上游 Release 运行时。
+   - **绝对不要替换内部协议标识符**：
+     - `/dsh-go/v1/*`（插件清单/状态路由）
+     - `dsh-go/view`（插件视图协议）
+     - `dsh-go:plugins`（聊天内插件胶囊 ID）
+     - `# dsh-go:managed`（内置技能托管标记，`ui_skill.dart` 强校验）
+     - Android `namespace = "io.github.ccch1mneyyy.dsh_app"`（避免全仓 Kotlin/JNI 包名大重构，Java/JNI 与上游运行时直接兼容）
+     - `PhoneNotificationMarker.PREFIX = "[DSH]"`（无障碍归属过滤前缀，见 `app/android/.../phone/PhoneNotificationMarker.kt`）
+     - `LinksPlugin.kt` 内将 `wenwenpro://` / `wenwen://` 重写为内部路由 `dshgo://` 的逻辑
+     - `AppInfo.remoteConsole` / 默认中继连接底层宿主配置（仅在 UI 显示层面隐藏上游域名，不要破坏真实中继连接）。
+2. **禁止手改任何生成产物**：
+   - 改 `app/lib/l10n/parts/*_{zh,en}.arb` → 必须跑 `python3 app/tool/l10n_merge.py`（检查模式 `--check`）和 `(cd app && flutter gen-l10n)`；禁止手改 `app/lib/l10n/app_{zh,en}.arb` 与 `app/lib/l10n/gen/`。
+   - 改 `docs/guide/**/*.md`（Android 与 `harmony/` 的中英共 4 套目录需同步）→ 必须跑 `python3 app/tool/guide_sync.py`。
+   - 改 `sdk/plugin-kit/skill/` → 必须跑 `node sdk/plugin-kit/scripts/sync-skill.mjs`。
+3. **凭据与 Git 安全红线**：
+   - 严禁把 `.p12` / `.jks`、`key.properties`、密钥、Token 写入仓库或提交进 Git。
+   - 严禁使用 `git add .` 或 `git add -A`，必须显式逐路径暂存；未经用户明确要求不执行 `commit`、`push`、`tag` 或触发发版。
+
+---
+
+## 4. 同步上游 `dsh-Go` 新版本标准作业流程（Upstream Sync SOP）
+
+当上游 `ccch1mneyyy/dsh-Go` 发布新 Release（假设目标标签 `vX.Y.Z`）时，按以下步骤增量合并：
+
+1. **拉取上游标签并开启工作分支**：
    ```bash
-   python3 app/tool/l10n_merge.py --check
-   python3 app/tool/guide_sync.py --check
-   (cd app && flutter pub get && flutter analyze && flutter test)
+   git fetch origin main
+   git fetch upstream --tags
+   git switch -c sync/upstream-vX.Y.Z origin/main
    ```
-3. **GitHub Actions 打包原理**：
-   - `.github/workflows/build-apk.yml` 会自动从上游 `ccch1mneyyy/dsh-Go` Release `v1.4.1` 提取 `assets/runtime/*` 与 PRoot/tawcroot 原生 `.so`，再使用仓库 Secrets（`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_PASSWORD`、`KEY_ALIAS`）签名输出 `wenwen-ai-pro-<ver>-arm64.apk`。
-   - **因此无需把 `runtime/out/` 等大体积二进制提交进 Git 仓库**，保持仓库源码轻量即可。
-4. **安全与隐私红线**：
-   - 严禁将任何 keystore（`.p12`）、密码、API Key、Token 写入仓库文件。
-   - 不提交 `git add .` / `git add -A`，只暂存明确文件路径。
+2. **比对上游增量变更并合并**：
+   ```bash
+   git diff --stat HEAD..vX.Y.Z
+   git merge vX.Y.Z
+   ```
+   - 重点排查上述 **§2 Layer 2** 中的 11 个 UI 挂载点 + `build.gradle.kts` / `AndroidManifest.xml` / `update_config.dart` / `usage_net.dart` 是否发生行号漂移或新引入的用户可见文案/界面；
+   - `packages/`、`runtime/` 直接完全采用上游新版本。
+3. **更新版本号与运行时底包基线（4 处必须同步）**：
+   - `app/pubspec.yaml` → `version: X.Y.Z+1`
+   - `app/lib/state/app_info.dart` → `defaultValue: 'X.Y.Z+1'`
+   - `docs/guide/README.md` 与 `docs/guide/harmony/README.md` 顶部版本号
+   - `.github/workflows/build-apk.yml` → `RUNTIME_BASE_TAG: vX.Y.Z`
+4. **运行生成链与门禁检查**：
+   ```bash
+   python3 app/tool/l10n_merge.py --no-gen
+   (cd app && flutter gen-l10n)
+   python3 app/tool/guide_sync.py
+   python3 tooling/check_brand_hygiene.py
+   python3 -m unittest tooling/test_check_brand_hygiene.py
+   python3 tooling/check_docs_hygiene.py
+   (cd app && flutter pub get && flutter analyze --no-pub)
+   ```
+   - 若 `check_brand_hygiene.py` 报出上游新功能带来的 `DSH` / `Deepy` / 上游域名泄漏：在对应 ARB/guide/UI 最小脱敏清洗后重新执行上述校验，切勿暴力全局替换破坏内部协议。
+5. **经维护者确认后提交、推送并触发云端构建签名 APK**。
 
 ---
 
-## 7. 给 Gemini Web / Grok Bot / Muse AI 绑定本仓库的特别提示
+## 5. 构建、签名、CI 与本地 macOS 踩坑实录
 
-- **仓库体量提醒（Gemini Web 必看）**：本仓库因包含完整桌面/资源/测试文档，总追踪文件数为 **10,427 个**（不含 `.git` 约 600 MB，其中 `app/` 约 392 MB、`runtime/` 约 169 MB）。
-  - **Gemini Web** 的「Import code」单次导入上限为 **5,000 个文件 / 100 MB**，直接导入整个仓库 URL 大概率会触发超限报错；建议使用 **方案 A（只传核心源码包）** 或 **方案 B（在仓库开一个仅保留 `app/lib/`、`app/assets/skills/`、`AI_DEV_HANDOFF.md`、`AGENTS.md` 等的轻量分支供 Gemini Web 导入）**。
-  - **Grok Bot（GitHub 连接器）** 与 **Muse AI（Meta Muse AI GitHub App / MCP）** 按需通过 GitHub API 或云端克隆读取文件，可直接绑定 `https://github.com/tongwei0715/wenwenai-pro` 并配合本文档作为索引入口。
+### 5.1 云端 CI 与正式签名发版（主要交付通道）
+
+- **[.github/workflows/ci.yml](./.github/workflows/ci.yml)**（Push/PR 自动运行，`CI OK`）：
+  - 执行 `l10n_merge.py --check`、`guide_sync.py --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py` 与 `(cd app && flutter analyze --no-pub)`。
+- **[.github/workflows/build-apk.yml](./.github/workflows/build-apk.yml)**（手动 `workflow_dispatch` 或推送 `v*` Tag 触发）：
+  - 自动从上游 `ccch1mneyyy/dsh-Go` Release `RUNTIME_BASE_TAG` 下载 `dsh-go-<VER>-arm64.apk`，提取 `assets/runtime/*` 与 PRoot / `libtawcroot.so` 原生库（跳过耗时 NDK 编译）；
+  - 跑完本地化、指南、文档与品牌门禁后，使用仓库 Secrets（`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_PASSWORD`、`KEY_ALIAS`）正式签名编译 `arm64` APK；
+  - 通过 `tooling/release_assets.py --delta-from 0` 生成 `dsh-go-<VER>-arm64.apk`、`wenwen-ai-pro-<VER>-arm64.apk`、`update.json` 与 `SHA256SUMS`，直接创建/更新 GitHub Release。
+  - **注意**：`build-apk.yml` 已刻意移除 `actions/upload-artifact@v4`，原因是 270MB APK 极易撞上 GitHub 免费账号 500MB Actions Artifact 存储上限导致发 Release 步骤被中断。
+
+### 5.2 本地 macOS 调试版 APK 构建说明
+
+本地宿主机无 Android NDK，也未存放正式签名私钥（仅在 GitHub Secrets），只能打出 `CN=Android Debug` 签名的本地验收包（安装前须卸载云端正式签名版）：
+
+1. 从上游 `ccch1mneyyy/dsh-Go` 对应 Release 下载同版本 `dsh-go-<VER>-arm64.apk`，解压 `assets/runtime/*`、`lib/arm64-v8a/libproot*.so`、`libtalloc.so`、`libandroid-shmem.so` 到 `runtime/out/arm64-v8a/`，以及 `libtawcroot.so` 到 `runtime/out-tawcroot/jniLibs/arm64-v8a/` 并写入 `runtime/out-tawcroot/manifest.json`（`{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}`），随后跑 `python3 -I tooling/check_runtime_bundle.py arm64` 校验。
+2. 构建命令（按当前维护机 JDK 17 路径调整 `JAVA_HOME`）：
+   ```bash
+   env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home DSH_MAVEN_MIRRORS=0 \
+     bash tooling/build-apk.sh -f arm64 --build-name 1.8.2 --keep-daemon --no-companion --no-star -- \
+     --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=
+   ```
+   （本地 Gradle 9.3.1 压缩包如从官方源已缓存于 `~/.gradle/wrapper/dists/gradle-9.3.1-all/`，关闭代理镜像环境变量 `DSH_MAVEN_MIRRORS=0` 可避开截断或超时。）
+
+### 5.3 已踩实并固化的 6 个技术坑点
+
+1. **禁止在仓库根目录执行 `flutter analyze`**：根目录扫描会误撞 `tooling/ohos/tests/fixtures/framework/text_selection.dart`（上游刻意制造语法错误的鸿蒙固件测试夹具）并报 79,000+ 假错；必须只在 `app/` 下执行 `flutter analyze --no-pub`。
+2. **macOS 默认 Python 为 `3.9.6`**：任何在本地执行的 `tooling/*.py` 脚本顶部必须保留 `from __future__ import annotations`，否则会因 `str | None` 联合类型语法报错（`tooling/build_number.py`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 均已补齐）。
+3. **macOS 缺失 Linux CJK 测试字体**：`app/test/flutter_test_config.dart` 与 `app/test/support/test_fonts.dart` 强依赖 Ubuntu 的 `/usr/share/fonts/noto-cjk/NotoSansCJK-Light.ttc`，故 macOS 本地默认跳过依赖字体的 `app/test/` Widget/Golden 回归；核心静态校验靠 `flutter analyze --no-pub`，界面实测靠签名 APK 上真机验证。
+4. **`guide_sync.py` 粗体标签强校验**：`docs/guide/` 及其 `harmony/` 子目录中所有 `**加粗**` 词组必须与对应语言 `app_*.arb` 或 Android XML 字符串逐字匹配（例如将 ARB 改为 `社区精选源` / `问问仔` 时，必须同步修改 4 套 guide 文档中的对应粗体字）。
+5. **内置 Skill 仅允许纯文本 + 必须注册目录**：`app/lib/ui_config/ui_skill.dart` 通过 `rootBundle.loadString` 加载 `manifest.json` 列出的所有文件，禁止打入图片/Word 等二进制文件；`SKILL.md` Frontmatter 必须包含 `# dsh-go:managed`，且每个有文件的子目录都要列在 `app/pubspec.yaml`。
+6. **`build.gradle.kts` `VariantResources` 硬断言包名**：构建任务要求 `app/android/app/src/main/res/xml/shortcuts.xml` 中的 `android:targetPackage` 必须等于 `"cn.wenwenai.pro"`；若改动包名，须同步修改 `build.gradle.kts`、`shortcuts.xml`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 与 `AndroidManifest.xml`。
+
+---
+
+## 6. 当前状态快照（2026-12-13）与退场 / 切流清单
+
+### 6.1 当前工作区快照（本地已完成，待维护者确认提交推送）
+
+1. **v1.8.x 品牌二开收口与去痕**：清理 `whale_island_poster.dart`、`voxel_badge.dart`、市场/远程/小屋 ARB 分片与 4 套用户指南中最后残余的上游名称/作者链接，对齐 3 处单元测试期望。
+2. **品牌与协议自动化门禁**：新增 `tooling/check_brand_hygiene.py` 与单测 `tooling/test_check_brand_hygiene.py`，阻断未来同步上游时出现品牌泄漏或误删核心协议/3 大 Pro 技能。
+3. **单仓 CI / Release 流水线修复**：修复 `build-apk.yml`（接入标准 `release_assets.py` 生成 `update.json` 与 `SHA256SUMS`，并移除触发 500MB Actions 存储上限报错的 `upload-artifact` 步骤）；将上游遗留失效的 733 行 `ci.yml` 精简替换为可直接跑绿的 `CI OK` 门禁。
+4. **单仓入口文档对齐**：更新 `AGENTS.md`、`README.md`、`README.en.md` 与本手册 `AI_DEV_HANDOFF.md`。
+
+### 6.2 旧仓退场与可选公开发布切流清单（需维护者在 GitHub 网页端确认操作）
+
+合仓后本地代码完全独立，仅以下平台侧开关需要维护者按自身发布意愿在 GitHub 手动确认一次：
+
+1. **关停 `tongwei0715/wenwenai-plus` 定时同步**：
+   - 在 GitHub `wenwenai-plus → Actions → Sync Upstream & Build WenWenAi (dsh-Go) Release` 点击 **Disable workflow**（停止每天两次的失败邮件告警）；确认无历史遗留需要后可将其设为 **Archive**。
+2. **决定 `wenwenai-pro` 的分发方式（二选一）**：
+   - **若仅个人/内部从 GitHub Release 下载**：保持 `wenwenai-pro` 为私有仓（Private）即可；维护者登录后可直接在 Actions 触发 `build-apk.yml` 并从 Release 下载正式签名 APK。
+   - **若对外通过 `wenwenai.cn` 官网与 App 内 OTA 公开分发**：
+     1. 将 `tongwei0715/wenwenai-pro` 仓库改为 **Public**（私有仓下 GitHub Pages 免费自定义域名受限，App 内匿名 OTA 无法直连私有 Release 资源，且 AGPL-3.0 公开二进制分发需公开对应源码）；
+     2. 在 `wenwenai-plus` 仓库 Pages 设置中移除自定义域名 `wenwenai.cn`，再把原 `wenwenai-plus` 的 `gh-pages` 分支官网页面（更新下载直链指向 `tongwei0715/wenwenai-pro/releases` 并放置最新版 `dsh-go/update.json`）推送到 `wenwenai-pro` 的 `gh-pages` 分支并绑定 `wenwenai.cn`；
+     3. 如启用自建镜像/OTA Feed，可在 `app/lib/update/update_config.dart` 或 `build-apk.yml` 编译参数注入 `--dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json`。
+
+---
+
+## 7. 新接手 AI Agent 快速上手指南
+
+- **标准读码顺序**：[AGENTS.md](./AGENTS.md) → [AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md) → [DESIGN.md](./DESIGN.md) → [docs/architecture.md](./docs/architecture.md) §3 垂线定位表 → 直接读取目标源码与对应测试。
+- **按能力挑选工具**：
+  - 本地 CLI / IDE 类 Agent（Claude Code / Codex / Antigravity / Cursor）：按本手册第 4、5 节直接修改并执行本地 `python3` 门禁与 `(cd app && flutter analyze --no-pub)`。
+  - 若使用带仓库文件数量限制的网页端工具（如部分 Web 导入工具限制单次 5,000 文件以内），注意本仓受完整测试夹具与指南影响文件数较多，建议仅打包导入 `app/lib/`、`app/android/app/src/`、`app/assets/skills/`、`tooling/`、`AGENTS.md`、`DESIGN.md`、`AI_DEV_HANDOFF.md`。

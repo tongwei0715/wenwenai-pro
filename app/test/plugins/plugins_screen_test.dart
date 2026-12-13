@@ -224,7 +224,7 @@ void main() {
     await tester.tap(find.text('社区目录'));
     await tester.pumpAndSettle();
     expect(tester.getRect(find.byType(PluginAvatar).first).left, closeTo(installed.left, 0.01));
-    expect(tester.getRect(find.textContaining('个插件 · 来自 DSH Market Pro')).left, closeTo(24, 0.01));
+    expect(tester.getRect(find.textContaining('个插件 · 来自 社区精选源')).left, closeTo(24, 0.01));
     final switchText = find.textContaining('个网页版插件');
     expect(tester.getRect(switchText).right, closeTo(tester.getSize(find.byType(MaterialApp)).width - 24, 0.01));
   });
@@ -322,7 +322,7 @@ void main() {
       expect(card('Approval Gate'), findsOneWidget);
       expect(card('Memory Lite'), findsOneWidget);
       expect(card('Pink Skin'), findsNothing);
-      expect(find.text('3 个插件 · 来自 DSH Market Pro'), findsOneWidget);
+      expect(find.text('3 个插件 · 来自 社区精选源'), findsOneWidget);
       expect(find.descendant(of: cardButton('Approval Gate'), matching: find.text('更新')), findsOneWidget);
       expect(find.descendant(of: cardButton('novel-writer'), matching: find.text('获取')), findsOneWidget);
 

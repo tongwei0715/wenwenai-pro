@@ -85,7 +85,7 @@ class WhaleIslandPosterData {
 /// Deterministic export filename for a card PNG.
 String whaleIslandPosterFileName(WhaleIslandPosterData data) {
   final suffix = data.isNumbered ? 'no_${data.serialNo!.toString().padLeft(5, '0')}' : 'preview';
-  return 'dsh_whale_island_$suffix.png';
+  return 'wenwen_island_$suffix.png';
 }
 
 /// One paper colourway. Each room theme has its own; a card starts on its
@@ -1051,7 +1051,7 @@ class _Stamp extends StatelessWidget {
             ),
             const SizedBox(height: 3),
             Text(
-              'DSH Go',
+              'WenWen',
               style: whaleIslandItalic(size: 9, color: palette.stampInk.withValues(alpha: 0.85), spacing: 0.4),
             ),
           ],

@@ -20,6 +20,7 @@ and keeps those under 60 % of the new APK: in dist/, SHA256SUMS and update.json'
 --base-url makes update.json point at your own host (self-hosted feed); without
 it the app derives GitHub download URLs from the tag and asset names.
 """
+from __future__ import annotations
 
 import argparse
 from collections import Counter

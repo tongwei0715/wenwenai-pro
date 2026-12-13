@@ -11793,7 +11793,7 @@ class L10nZh extends L10n {
   String get whaleIslandCamOverview => '全览';
 
   @override
-  String get whaleIslandCamWhale => '小鲸鱼';
+  String get whaleIslandCamWhale => '问问仔';
 
   @override
   String get whaleIslandCamPlaque => '铭牌';
@@ -12960,19 +12960,19 @@ class L10nZh extends L10n {
   String get marketNoFilteredPlugins => '没有符合筛选条件的插件';
 
   @override
-  String get marketSourcePro => 'DSH Market Pro';
+  String get marketSourcePro => '社区精选源';
 
   @override
-  String get marketSourceDshfind => 'dshfind';
+  String get marketSourceDshfind => '社区备用源';
 
   @override
   String get marketSwitchSource => '切换数据源';
 
   @override
-  String get marketSourceNotePro => '第三方社区目录由 Bruce Van 以 MIT 协议维护，非 问问Ai 官方服务，收录不代表安全审查。';
+  String get marketSourceNotePro => '第三方开源社区目录（MIT 协议），非 问问Ai 官方服务，收录不代表安全审查。';
 
   @override
-  String get marketSourceNoteDshfind => '第三方社区目录来自 dshfind，非 问问Ai 官方服务，收录不代表安全审查。';
+  String get marketSourceNoteDshfind => '第三方开源社区备用目录，非 问问Ai 官方服务，收录不代表安全审查。';
 
   @override
   String get marketOfficialEmpty => '官方目录暂时没有插件';
@@ -19479,7 +19479,7 @@ class L10nZh extends L10n {
   String get remotePassword => '密码';
 
   @override
-  String get remoteRestoreServer => '改回默认服务器 dsh.r2049.cn';
+  String get remoteRestoreServer => '恢复默认中继服务器';
 
   @override
   String get remoteConsole => '远程控制台';
@@ -19503,7 +19503,7 @@ class L10nZh extends L10n {
   String get remoteWebConsole => '网页版远程控制台';
 
   @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · 第三方页面';
+  String get remoteWebConsoleProvider => '问问远控 · 在线控制台';
 
   @override
   String remoteActiveHost(String name) {

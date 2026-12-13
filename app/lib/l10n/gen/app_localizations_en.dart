@@ -12459,7 +12459,7 @@ class L10nEn extends L10n {
   String get whaleIslandCamOverview => 'Overview';
 
   @override
-  String get whaleIslandCamWhale => 'Whale';
+  String get whaleIslandCamWhale => 'Muse';
 
   @override
   String get whaleIslandCamPlaque => 'Plaque';
@@ -13672,21 +13672,21 @@ class L10nEn extends L10n {
   String get marketNoFilteredPlugins => 'No matching plugins';
 
   @override
-  String get marketSourcePro => 'DSH Market Pro';
+  String get marketSourcePro => 'Community Market';
 
   @override
-  String get marketSourceDshfind => 'dshfind';
+  String get marketSourceDshfind => 'Community Mirror';
 
   @override
   String get marketSwitchSource => 'Switch source';
 
   @override
   String get marketSourceNotePro =>
-      'Third-party community directory maintained by Bruce Van (MIT). Not an official Wenwen.ai service; listing is not a security review.';
+      'Third-party open-source community directory (MIT). Not an official Wenwen.ai service; listing is not a security review.';
 
   @override
   String get marketSourceNoteDshfind =>
-      'Third-party community directory from dshfind. Not an official Wenwen.ai service; listing is not a security review.';
+      'Third-party community fallback directory. Not an official Wenwen.ai service; listing is not a security review.';
 
   @override
   String get marketOfficialEmpty => 'No plugins in the official market yet';
@@ -20469,7 +20469,7 @@ class L10nEn extends L10n {
   String get remotePassword => 'Password';
 
   @override
-  String get remoteRestoreServer => 'Restore default server dsh.r2049.cn';
+  String get remoteRestoreServer => 'Restore default relay server';
 
   @override
   String get remoteConsole => 'Remote console';
@@ -20493,7 +20493,7 @@ class L10nEn extends L10n {
   String get remoteWebConsole => 'Web remote console';
 
   @override
-  String get remoteWebConsoleProvider => 'dsh.r2049.cn · Third-party page';
+  String get remoteWebConsoleProvider => 'WenWen Remote · Web Console';
 
   @override
   String remoteActiveHost(String name) {

@@ -1,27 +1,44 @@
-# 问问Ai Pro — 深度二开独立仓库
+<p align="center">
+  <b>简体中文</b> · <a href="README.en.md">English</a>
+</p>
 
-基于上游 `v1.8.2` 正式版同步并保留全套「问问Ai Pro」品牌重塑、内置技能与共存隔离设计的独立私有源码库。
+# 问问Ai Pro（`tongwei0715/wenwenai-pro`）
 
-## 核心隔离与共存设计
+**问问Ai Pro** 已合仓为唯一长期维护的主仓库（原独立同步仓 `wenwenai-plus` 停止功能演进）。基于上游 `dsh-Go` `v1.8.2` 底座构建，采用**独立增量资产 + 极薄单行挂载点 + 自动化品牌与协议门禁**三层架构：在保持底层引擎与全端能力 100% 与上游对齐的同时，实现全界面「问问Ai」专属品牌化并可长期无痛同步上游更新。
 
-| 属性 | 主线自动同步版（问问Ai） | 本二开仓库（问问Ai Pro） |
-| --- | --- | --- |
-| **Android 包名 (`applicationId`)** | `cn.wenwenai.app` | **`cn.wenwenai.pro`**（可同机共存） |
-| **桌面显示名称** | `问问Ai` | **`问问Ai Pro`** |
-| **唤醒协议 (`scheme`)** | `wenwen://` / `dshgo://` | **`wenwenpro://`**（互不抢占） |
-| **Provider Authorities** | `cn.wenwenai.app.*` | **`cn.wenwenai.pro.*`**（Shizuku / FileProvider 零冲突） |
-| **签名证书** | 主线永久证书 | **独立永久 PKCS12 证书**（已写入本仓库 Actions Secrets） |
+## 产品身份与核心配置
 
-## 二开常用目录速查
+| 属性 | 当前统一配置 |
+| --- | --- |
+| **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（默认分支 `main`） |
+| **应用名称 / 词标** | `问问Ai Pro` |
+| **Android 包名 (`applicationId`)** | `cn.wenwenai.pro` |
+| **唤醒协议 (`scheme`)** | `wenwenpro://`（同时兼容 `wenwen://` 与 `dshgo://`） |
+| **分享文件扩展名** | `.wenwen` |
+| **当前基线版本** | `1.8.2`（`RUNTIME_BASE_TAG: v1.8.2`） |
+| **遥测上报** | 默认彻底关闭（`UsageBuild.active = false`） |
+| **开源许可** | [AGPL-3.0](./LICENSE) · 衍生说明见 [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
-- `app/lib/ui/` — Flutter 全部界面组件（聊天页、空状态问问双气泡 Logo、百宝箱、设置页、主题色与桌面图标选择器等）
-- `app/lib/state/` — Riverpod 全局状态管理、终端状态、会话与插件管理
-- `app/lib/l10n/parts/` — 中英文词条分片（修改后执行 `python3 app/tool/l10n_merge.py --no-gen` 即可合并校验）
-- `docs/guide/` — 内置用户指南 Markdown（修改后执行 `python3 app/tool/guide_sync.py` 即可同步）
-- `app/android/` — Android 原生层（无障碍操控、Shizuku 虚拟屏、悬浮窗桌宠、Proot 容器服务等 Kotlin 插件）
-- `brand_assets/` — 问问仔像素桌宠原图与品牌视觉资源
-- `.github/workflows/build-apk.yml` — 云端一键编译签名 APK 流水线（支持手动 `workflow_dispatch` 或推送 `v*` Tag 触发）
+## 三层二开架构一览
 
-## 跨 AI 接力开发文档
+1. **独立增量资产层**：[app/lib/ui/wenwen/](./app/lib/ui/wenwen/)、独立词库 [wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb) / [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb)、3 套内置技能（`contract-review-pro`、`official-document`、`web-design-studio`）、3 款原生桌宠（`wenwen-muse`、`wenwen-mecha`、`wenwen-markw`）、[DESIGN.md](./DESIGN.md) 与 [brand_assets/](./brand_assets/)。
+2. **极薄挂载点层**：在核心上游 UI 文件中仅保留 1～2 行导出调用（集中通过 [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart) 分派），协议层 `packages/` 与 `runtime/` 保持零改动。
+3. **自动化门禁与发版层**：[check_brand_hygiene.py](./tooling/check_brand_hygiene.py)、[ci.yml](./.github/workflows/ci.yml) 与 [build-apk.yml](./.github/workflows/build-apk.yml) 自动校验品牌隔离与协议红线并产出签名 `arm64` APK 与 `update.json`。
 
-- **[AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md)** — **Grok Bot / Muse AI / Gemini Web 接力开发必读手册**（含二开提交演进、当前改动状态、合同审核/公文写作/DESIGN.md 实现说明、核心源码地图与构建约束）。
+## 开发者与跨 AI 接力文档
+
+- **[AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md)** — **唯一完整交接手册**（合仓架构、11 处挂载点清单、协议红线、上游同步 SOP、CI/本地构建与踩坑实录、切流清单）。
+- **[DESIGN.md](./DESIGN.md)** — **视觉与设计系统真源**（问问电光蓝/暖阳金、`BrandMark`、4 套官方签名皮肤与人格语态分层）。
+- **[AGENTS.md](./AGENTS.md)** — **仓库硬红线与高频验证命令**（`CLAUDE.md` 软链指向此文件）。
+- **[docs/architecture.md](./docs/architecture.md)** — **底层底座架构总图与源码导航**。
+
+## 常用本地校验命令
+
+```bash
+python3 app/tool/l10n_merge.py --check
+python3 app/tool/guide_sync.py --check
+python3 tooling/check_brand_hygiene.py
+python3 -m unittest tooling/test_check_brand_hygiene.py
+python3 tooling/check_docs_hygiene.py
+(cd app && flutter analyze --no-pub)
+```
