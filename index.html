@@ -1110,7 +1110,7 @@
                     <h1 data-i18n="hero.title">遇事不决，<em>问问Ai</em>。<br />本身就是<em>随身 Linux 工作站</em>，也是最懂你的<em>手机操控智能体</em>。</h1>
                     <p class="hero-sub" data-i18n="hero.sub">不用电脑，手机自己就能干活。问问Ai 在手机内直接运行免 Root 的完整 Ubuntu 24.04 与 Node.js 24 引擎：读账单、跑 Python、做表格、实时语音通话、看懂屏幕替你点按；也能随时连上家里的电脑，更有住进输入框的像素伴侣「问问仔」全程陪伴。</p>
                     <div class="hero-buttons">
-                        <a href="https://ghfast.top/https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" class="btn btn-primary" id="hero-dl-full"><span aria-hidden="true">↓</span><span data-i18n="hero.btn_full">下载全能工作站版</span><span id="hero-dl-full-ver"> v1.8.2</span></a>
+                        <a href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" class="btn btn-primary" id="hero-dl-full"><span aria-hidden="true">↓</span><span data-i18n="hero.btn_full">下载全能工作站版</span><span id="hero-dl-full-ver"> v1.8.2</span></a>
                         <a href="#changelog" class="btn btn-outline"><span data-i18n="hero.btn_cl">本期更新日志</span><span aria-hidden="true">→</span></a>
                     </div>
                     <p class="hero-note" data-i18n="hero.note">支持 Android 8.0+ (ARM64) · 内置 Ubuntu 24.04 + Node.js 24 + Python · 支持 DeepSeek、OpenAI、Anthropic、Gemini 及任意兼容接口</p>
@@ -1401,8 +1401,11 @@
                                 <span data-i18n="dl.full_name">全能工作站版</span> <span class="tag" id="dl-full-tag">v1.8.2</span>
                             </div>
                             <div class="dl-links">
-                                <a class="download-btn" id="dl-full-fast" href="https://ghfast.top/https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" target="_blank" rel="noopener">
+                                <a class="download-btn" id="dl-full-fast" href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" target="_blank" rel="noopener">
                                     <span data-i18n="dl.fast_mirror">国内极速镜像下载</span><span class="meta" id="dl-full-size">258.0 MB · .apk</span>
+                                </a>
+                                <a class="download-btn" id="dl-full-fast2" href="https://gh-proxy.com/https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" target="_blank" rel="noopener">
+                                    <span data-i18n="dl.backup_mirror">国内备用镜像</span><span class="meta">CDN · .apk</span>
                                 </a>
                                 <a class="download-btn" id="dl-full-gh" href="https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/wenwen-ai-pro-1.8.2-arm64.apk" target="_blank" rel="noopener">
                                     <span data-i18n="dl.gh_source">GitHub 官方源</span><span class="meta">ARM64 · .apk</span>
@@ -1520,6 +1523,7 @@
                 'dl.version': 'Latest release',
                 'dl.full_name': 'Full Workstation',
                 'dl.fast_mirror': 'High-Speed Mirror',
+                'dl.backup_mirror': 'Backup Mirror',
                 'dl.gh_source': 'GitHub Release',
                 'dl.full_hint': 'Ubuntu 24.04 + Live Voice + Tavern + WenWen Bot (cn.wenwenai.pro)',
                 'footer.slogan': 'When in doubt, ask Wenwen.ai!'
@@ -1676,10 +1680,13 @@
                                 notes: data.notes
                             };
                             const verClean = (RELEASE_INFO.tag || 'v1.1.0').replace(/^v/, '');
-                            const fastUrl = `https://ghfast.top/https://github.com/tongwei0715/wenwenai-pro/releases/download/v${verClean}/wenwen-ai-pro-${verClean}-arm64.apk`;
+                            const fastUrl = `https://edgeone.gh-proxy.org/https://github.com/tongwei0715/wenwenai-pro/releases/download/v${verClean}/wenwen-ai-pro-${verClean}-arm64.apk`;
+                            const fastUrl2 = `https://gh-proxy.com/https://github.com/tongwei0715/wenwenai-pro/releases/download/v${verClean}/wenwen-ai-pro-${verClean}-arm64.apk`;
                             const ghUrl = `https://github.com/tongwei0715/wenwenai-pro/releases/download/v${verClean}/wenwen-ai-pro-${verClean}-arm64.apk`;
                             document.getElementById('hero-dl-full').href = fastUrl;
                             document.getElementById('dl-full-fast').href = fastUrl;
+                            const b2 = document.getElementById('dl-full-fast2');
+                            if (b2) b2.href = fastUrl2;
                             document.getElementById('dl-full-gh').href = ghUrl;
                             renderChangelog();
                             break;
