@@ -110,7 +110,7 @@ jobs:
           VER="${{ steps.ver.outputs.ver }}"
           TAG="${{ steps.ver.outputs.tag }}"
           (cd app && flutter pub get && flutter gen-l10n)
-          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=
+          bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
           printf '%s\n' \
             "### 问问Ai Pro ${TAG}" \
@@ -121,6 +121,17 @@ jobs:
             > /tmp/pro-release-notes.md
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist
+          REPO_SLUG="${{ github.repository }}" RELEASE_TAG="${TAG}" RELEASE_VER="${VER}" python3 - <<'PYEOF'
+          import json, os
+          from pathlib import Path
+          repo_slug = os.environ["REPO_SLUG"]
+          release_tag = os.environ["RELEASE_TAG"]
+          release_ver = os.environ["RELEASE_VER"]
+          p = Path("dist/update.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["assets"]["arm64"]["url"] = f"https://github.com/{repo_slug}/releases/download/{release_tag}/dsh-go-{release_ver}-arm64.apk"
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PYEOF
           cp "dist/dsh-go-${VER}-arm64.apk" "dist/wenwen-ai-pro-${VER}-arm64.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
 
@@ -136,3 +147,86 @@ jobs:
           else
             gh release create "${TAG}" dist/* -t "问问Ai Pro ${TAG}" -F /tmp/pro-release-notes.md --latest
           fi
+
+      - name: 8. 自动同步 gh-pages 官网与 OTA 清单
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_SLUG: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.ver.outputs.tag }}
+          RELEASE_VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          rm -rf /tmp/wenwen_site
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages
+          git worktree add -B gh-pages /tmp/wenwen_site refs/remotes/origin/gh-pages
+          git -C /tmp/wenwen_site config user.name "WenWenAi Bot"
+          git -C /tmp/wenwen_site config user.email "bot@wenwenai.cn"
+          mkdir -p /tmp/wenwen_site/dsh-go
+          cp dist/update.json /tmp/wenwen_site/dsh-go/update.json
+          cp dist/update.json /tmp/wenwen_site/update.json
+          printf 'wenwenai.cn\n' > /tmp/wenwen_site/CNAME
+          touch /tmp/wenwen_site/.nojekyll
+          python3 - <<'PYEOF'
+          import json, os, re
+          from pathlib import Path
+          repo_slug = os.environ["REPO_SLUG"]
+          release_tag = os.environ["RELEASE_TAG"]
+          release_ver = os.environ["RELEASE_VER"]
+          u_data = json.loads(Path("dist/update.json").read_text(encoding="utf-8"))
+          idx = Path("/tmp/wenwen_site/index.html")
+          if idx.is_file():
+              html = idx.read_text(encoding="utf-8")
+              html = html.replace("tongwei0715/wenwenai-plus", repo_slug)
+              html = html.replace("tongwei0715/dsh-Go", repo_slug)
+              html = html.replace("cn.wenwenai.app", "cn.wenwenai.pro")
+              html = html.replace("wenwen-ai-pro-", "wenwen-ai-").replace("wenwen-ai-", "wenwen-ai-pro-")
+              html = re.sub(
+                  r"releases/download/v[0-9.]+/wenwen-ai-pro-[0-9.]+-arm64\.apk",
+                  f"releases/download/{release_tag}/wenwen-ai-pro-{release_ver}-arm64.apk",
+                  html,
+              )
+              html = re.sub(
+                  r"releases/download/v[0-9.]+/dsh-go-[0-9.]+-arm64\.apk",
+                  f"releases/download/{release_tag}/dsh-go-{release_ver}-arm64.apk",
+                  html,
+              )
+              html = re.sub(
+                  r"wenwen-ai-pro-[0-9.]+-arm64\.apk",
+                  f"wenwen-ai-pro-{release_ver}-arm64.apk",
+                  html,
+              )
+              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', f'id="hero-tagline-ver">[{release_tag}]', html)
+              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', f'id="hero-dl-full-ver"> {release_tag}', html)
+              html = re.sub(r"下载全能工作站版 v[0-9.]+", f"下载全能工作站版 v{release_ver}", html)
+              html = re.sub(r"Download Full Workstation v[0-9.]+", f"Download Full Workstation v{release_ver}", html)
+              pub_date = (u_data.get("publishedAt") or "")[:10]
+              badge_txt = f"v{release_ver} ({pub_date})" if pub_date else f"v{release_ver}"
+              html = re.sub(r'id="version-badge">v[0-9.]+(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
+              html = re.sub(r'id="dl-full-tag">v[0-9.]+', f'id="dl-full-tag">v{release_ver}', html)
+              size_mb = f"{u_data['assets']['arm64']['size'] / (1024 * 1024):.1f} MB"
+              html = re.sub(r'id="dl-full-size">[0-9.]+ MB · \.apk', f'id="dl-full-size">{size_mb} · .apk', html)
+              rel_js = (
+                  "            // AUTO_RELEASE_INFO_START\n"
+                  "            let RELEASE_INFO = "
+                  + json.dumps(
+                      {
+                          "version": u_data["version"],
+                          "tag": u_data["tag"],
+                          "publishedAt": u_data["publishedAt"],
+                          "size": u_data["assets"]["arm64"]["size"],
+                          "notes": u_data["notes"],
+                      },
+                      ensure_ascii=False,
+                  )
+                  + ";\n            // AUTO_RELEASE_INFO_END"
+              )
+              html = re.sub(r" *// AUTO_RELEASE_INFO_START.*?// AUTO_RELEASE_INFO_END", lambda _: rel_js, html, flags=re.DOTALL)
+              idx.write_text(html, encoding="utf-8")
+          PYEOF
+          git -C /tmp/wenwen_site add index.html dsh-go/update.json update.json CNAME .nojekyll
+          if ! git -C /tmp/wenwen_site diff --cached --quiet; then
+            git -C /tmp/wenwen_site commit -m "chore(site): sync 问问Ai Pro ${RELEASE_TAG} release & OTA feed"
+            git -C /tmp/wenwen_site push origin gh-pages
+            gh api -X POST "repos/${REPO_SLUG}/pages/builds" >/dev/null 2>&1 || true
+          fi
+          git worktree remove --force /tmp/wenwen_site

@@ -17,7 +17,7 @@
 
 | 属性 | 当前统一事实 | 真源位置 |
 | --- | --- | --- |
-| **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（默认分支 `main`） | `git remote origin` |
+| **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
 | **当前基线版本** | `1.8.2`（`RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
@@ -25,7 +25,7 @@
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
 | **Deep Link Scheme** | `wenwenpro://`（`LinksPlugin.kt` 同时兼容 `wenwen://` 与 `dshgo://`） | `app/android/app/src/main/AndroidManifest.xml` · `LinksPlugin.kt` |
 | **分享码扩展名 / MIME** | `.wenwen` / `application/vnd.wenwenpro+json` | `ShareNames.kt` · `app/lib/share_code/share_codec.dart` · `AndroidManifest.xml` |
-| **应用内更新仓与开关** | `updateRepo = 'tongwei0715/wenwenai-pro'`，`updateDownloadOrigin = ''`，`updateMirrorOrigin = ''` | `app/lib/update/update_config.dart` |
+| **应用内更新与官网** | `updateRepo = 'tongwei0715/wenwenai-pro'`；Release 构建通过 `--dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json` 指向官网 OTA | `app/lib/update/update_config.dart` · `.github/workflows/build-apk.yml` |
 | **统计遥测** | `UsageBuild.active = false`（Release 默认彻底关闭） | `app/lib/usage/usage_net.dart` |
 | **工具链基准** | `Flutter 3.47.7` · `Dart ^3.13.4` · `Java 17` · `Gradle 9.3.1` | `.github/workflows/ci.yml` · `.github/workflows/build-apk.yml` |
 | **开源协议** | `AGPL-3.0` | [LICENSE](./LICENSE) · [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
@@ -164,7 +164,7 @@
 - **[.github/workflows/build-apk.yml](./.github/workflows/build-apk.yml)**（手动 `workflow_dispatch` 或推送 `v*` Tag 触发）：
   - 自动从上游 `ccch1mneyyy/dsh-Go` Release `RUNTIME_BASE_TAG` 下载 `dsh-go-<VER>-arm64.apk`，提取 `assets/runtime/*` 与 PRoot / `libtawcroot.so` 原生库（跳过耗时 NDK 编译）；
   - 跑完本地化、指南、文档与品牌门禁后，使用仓库 Secrets（`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_PASSWORD`、`KEY_ALIAS`）正式签名编译 `arm64` APK；
-  - 通过 `tooling/release_assets.py --delta-from 0` 生成 `dsh-go-<VER>-arm64.apk`、`wenwen-ai-pro-<VER>-arm64.apk`、`update.json` 与 `SHA256SUMS`，直接创建/更新 GitHub Release。
+  - 通过 `tooling/release_assets.py --delta-from 0` 生成 `dsh-go-<VER>-arm64.apk`、`wenwen-ai-pro-<VER>-arm64.apk`、`update.json` 与 `SHA256SUMS`，直接创建/更新 GitHub Release 并自动同步 `gh-pages` 分支官网与 `wenwenai.cn/dsh-go/update.json`。
   - **注意**：`build-apk.yml` 已刻意移除 `actions/upload-artifact@v4`，原因是 270MB APK 极易撞上 GitHub 免费账号 500MB Actions Artifact 存储上限导致发 Release 步骤被中断。
 
 ### 5.2 本地 macOS 调试版 APK 构建说明
@@ -193,25 +193,18 @@
 
 ## 6. 当前状态快照（2026-12-13）与退场 / 切流清单
 
-### 6.1 当前工作区快照（本地已完成，待维护者确认提交推送）
+### 6.1 当前工作区快照与平台切流状态（2026-12-13）
 
 1. **v1.8.x 品牌二开收口与去痕**：清理 `whale_island_poster.dart`、`voxel_badge.dart`、市场/远程/小屋 ARB 分片与 4 套用户指南中最后残余的上游名称/作者链接，对齐 3 处单元测试期望。
 2. **品牌与协议自动化门禁**：新增 `tooling/check_brand_hygiene.py` 与单测 `tooling/test_check_brand_hygiene.py`，阻断未来同步上游时出现品牌泄漏或误删核心协议/3 大 Pro 技能。
-3. **单仓 CI / Release 流水线修复**：修复 `build-apk.yml`（接入标准 `release_assets.py` 生成 `update.json` 与 `SHA256SUMS`，并移除触发 500MB Actions 存储上限报错的 `upload-artifact` 步骤）；将上游遗留失效的 733 行 `ci.yml` 精简替换为可直接跑绿的 `CI OK` 门禁。
-4. **单仓入口文档对齐**：更新 `AGENTS.md`、`README.md`、`README.en.md` 与本手册 `AI_DEV_HANDOFF.md`。
-
-### 6.2 旧仓退场与可选公开发布切流清单（需维护者在 GitHub 网页端确认操作）
-
-合仓后本地代码完全独立，仅以下平台侧开关需要维护者按自身发布意愿在 GitHub 手动确认一次：
-
-1. **关停 `tongwei0715/wenwenai-plus` 定时同步**：
-   - 在 GitHub `wenwenai-plus → Actions → Sync Upstream & Build WenWenAi (dsh-Go) Release` 点击 **Disable workflow**（停止每天两次的失败邮件告警）；确认无历史遗留需要后可将其设为 **Archive**。
-2. **决定 `wenwenai-pro` 的分发方式（二选一）**：
-   - **若仅个人/内部从 GitHub Release 下载**：保持 `wenwenai-pro` 为私有仓（Private）即可；维护者登录后可直接在 Actions 触发 `build-apk.yml` 并从 Release 下载正式签名 APK。
-   - **若对外通过 `wenwenai.cn` 官网与 App 内 OTA 公开分发**：
-     1. 将 `tongwei0715/wenwenai-pro` 仓库改为 **Public**（私有仓下 GitHub Pages 免费自定义域名受限，App 内匿名 OTA 无法直连私有 Release 资源，且 AGPL-3.0 公开二进制分发需公开对应源码）；
-     2. 在 `wenwenai-plus` 仓库 Pages 设置中移除自定义域名 `wenwenai.cn`，再把原 `wenwenai-plus` 的 `gh-pages` 分支官网页面（更新下载直链指向 `tongwei0715/wenwenai-pro/releases` 并放置最新版 `dsh-go/update.json`）推送到 `wenwenai-pro` 的 `gh-pages` 分支并绑定 `wenwenai.cn`；
-     3. 如启用自建镜像/OTA Feed，可在 `app/lib/update/update_config.dart` 或 `build-apk.yml` 编译参数注入 `--dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json`。
+3. **单仓 CI / Release / 官网全自动流水线**：
+   - 修复 `build-apk.yml`（接入标准 `release_assets.py` 生成 `update.json` 与 `SHA256SUMS`，移除触发 500MB Actions 存储上限报错的 `upload-artifact` 步骤，并接入 `gh-pages` 自动同步与 `https://wenwenai.cn/dsh-go/update.json` OTA Feed）；
+   - 将上游失效的 733 行 `ci.yml` 精简替换为可直接跑绿的 `CI OK` 门禁。
+4. **单仓合仓与切流完成清单（已全部落地）**：
+   - `tongwei0715/wenwenai-pro` 已切换为 **Public**，并已发布正式签名 **`v1.8.2`** GitHub Release（`wenwen-ai-pro-1.8.2-arm64.apk`、`dsh-go-1.8.2-arm64.apk`、`update.json`、`SHA256SUMS`）；
+   - 官网 `gh-pages` 已迁移至 `tongwei0715/wenwenai-pro` 并绑定自定义域名 **`wenwenai.cn`**（`assets/features/*`、`index.html`、`dsh-go/update.json` 已切至 `v1.8.2`）；
+   - 旧仓库 `tongwei0715/wenwenai-plus` 已解绑自定义域名、停用定时同步工作流（`415430412`）并正式 **Archive**（归档只读）。
+   - *小提示*：`v1.8.2` 首个云端 Release 构建时未注入 `DSH_UPDATE_FEED`，自下个版本发版起将自动携带 `https://wenwenai.cn/dsh-go/update.json`（GitHub Releases API 兜底检查在 `v1.8.2` 上依然正常指向 `tongwei0715/wenwenai-pro`）。
 
 ---
 
