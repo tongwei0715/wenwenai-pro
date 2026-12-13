@@ -73,24 +73,18 @@ dsh-Go / wenwenai-pro：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Androi
 
 - **开新对话 vs `/compact`**：完成一个小需求已存档、要换新话题 → 开新对话 + 发冷启动口令；同一任务聊太长（近 15 万 Token / 15 轮+）→ 发 `/compact`。
 - **`/plan` + `/grill-me` vs 直接做**：需求模糊、跨 3 个以上文件或拿不准影响 → 用 `/grill-me` / `/plan`；明确只改一处文案/小修/记日志 → 确认后直接做。
+- **Antigravity 内置模型与双池三号轮换（Google AI Pro × 3）**：
+  - **规划编排**：跨多文件、大改或需拆解任务时，先用 **Orchestrator（`Carbon` / `Neon` / `Claude`）** 做规划编排。
+  - **复杂规划与攻坚（约 20%）**：`Gemini 4 Neon` / `Gemini 4 Carbon` / `Claude Opus 5.5` → 架构设计、上游 `dsh-Go` 合并冲突、疑难排错、原生与协议层改动。
+  - **日常修改与常规开发（约 80%）**：`Gemini 4 Hydrogen` / `Claude Sonnet 5.5` → 常规功能开发、单文件微调、文案与配置修改、补单测、记日志。
+  - **双配额池与 `/usage`、`/model`**：Gemini 池与 Claude 池**互不占用配额**；随时用 `/usage` 查剩余额度、`/model` 切模型。一侧额度紧张就切去另一侧，两池都快见底再轮换下一个 Pro 账号。
+  - **省额度提醒**：尽量在**新开对话时就用 `/model` 选好模型**，同一长对话做到一半尽量不中途反复切模型（避免打断缓存多扣额度）。
 
 ## Agent 开工流
 
 1. **查图再读码**：看 `docs/architecture.md` §3 垂线表直达 UI/State/Client/Bridge/原生入口，只读目标源码与测试；**源码与测试为真源**，不翻旧稿。
 2. **定 Non-goals**：最小改动；不重构无关代码、不手改生成物、不加无触发条件防御。
 3. **联动验真**：跑垂线验证；改目录、通道、协议或生成链同步 `docs/architecture.md`，跑 `python3 tooling/check_docs_hygiene.py`。
-
-## 高频验证（CI 看 `.github/workflows/ci.yml` `CI OK`，不代真机）
-
-| 改动面 | 命令 |
-|---|---|
-| Flutter | `(cd app && flutter analyze && flutter test)` |
-| Dart 包 | `(cd packages/<dsh_client\|dsh_remote\|dsh_tavern> && dart analyze && dart test)` |
-| 桥/补丁 | `node --test runtime/tests/*.test.mjs` · `python3 -I runtime/tests/test_patch_dsh.py` |
-| 插件 SDK | `(cd sdk/plugin-kit && npm test)` |
-| 生成/门禁 | `python3 app/tool/l10n_merge.py --check && python3 app/tool/guide_sync.py --check && python3 app/tool/make_replay_viewer.py --check && node sdk/plugin-kit/scripts/sync-skill.mjs --check && python3 tooling/check_docs_hygiene.py && python3 tooling/check_brand_hygiene.py` |
-| iOS 通道 | `python3 -B tooling/ios/test-channel-contract.py` |
-| 鸿蒙 | `tooling/ohos/check-arkts.sh --sdk <SDK> --hms-stubs` · `bash tooling/ohos/run-gates.sh --config <in.json> --out <dir>` |
 
 ## 硬红线
 
