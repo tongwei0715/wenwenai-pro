@@ -19,7 +19,7 @@ class ShareNamesTest {
         assertEquals("报告.pdf", ShareNames.withExtension("报告.pdf", "png"))
         assertEquals("note.", ShareNames.withExtension("note.", null))
         assertEquals("note..txt", ShareNames.withExtension("note.", "txt"))
-        assertEquals("profile.dshgo", ShareNames.withExtension("profile", ShareNames.SHARE_CODE_EXTENSION))
+        assertEquals("profile.wenwen", ShareNames.withExtension("profile", ShareNames.SHARE_CODE_EXTENSION))
     }
 
     @Test fun fallbackNamesFollowTheType() {

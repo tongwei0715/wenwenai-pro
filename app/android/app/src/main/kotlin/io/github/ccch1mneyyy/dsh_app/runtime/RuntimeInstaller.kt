@@ -5,10 +5,10 @@ import io.github.ccch1mneyyy.dsh_app.R
 import android.content.Context
 import android.content.res.AssetManager
 import java.io.File
+import java.io.InputStream
 import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
-import java.security.DigestInputStream
 import java.security.MessageDigest
 import org.json.JSONObject
 
@@ -90,14 +90,21 @@ class RuntimeInstaller(
             val expected = archive.sha256
             if (expected != null) {
                 timed("verify") {
-                    // Parallel readers revisit compressed bytes; hash each selected asset once, in order.
-                    val digest = MessageDigest.getInstance("SHA-256")
-                    DigestInputStream(context.assets.open(assetPath, AssetManager.ACCESS_STREAMING), digest).use { input ->
-                        val buffer = ByteArray(1 shl 16)
-                        while (input.read(buffer) >= 0) {}
+                    // Read uncompressed assets via openFd/Os.pread (matching ParallelXZInputStream below)
+                    // so vendor AssetInputStream streaming quirks cannot alter >128 MB reads.
+                    val stream = if (assetLengths[index] > 0) {
+                        AssetSeekableInputStream(context.assets.openFd(assetPath))
+                    } else {
+                        context.assets.open(assetPath, AssetManager.ACCESS_STREAMING)
                     }
-                    val actual = digest.digest().joinToString("") { "%02x".format(it) }
+                    val (actual, hashedBytes) = stream.use(::sha256OfStream)
                     if (!expected.equals(actual, ignoreCase = true)) {
+                        onLog(
+                            "[dsh-app] install verify mismatch: ${archive.asset} " +
+                                "bytes=$hashedBytes/${totals[index]} " +
+                                "expected=${expected.take(12)}..${expected.takeLast(8)} " +
+                                "actual=${actual.take(12)}..${actual.takeLast(8)}"
+                        )
                         staging.deleteRecursivelySafely()
                         throw IllegalStateException(AppStrings.get(context, R.string.service_package_checksum_failed))
                     }
@@ -176,6 +183,31 @@ class RuntimeInstaller(
 internal fun requiredRuntimeInstallSpace(archives: List<RuntimeArchive>): Long {
     val bytes = archives.sumOf { it.uncompressedBytes }
     return (bytes.takeIf { it > 0 } ?: 600L * 1024 * 1024) * 115 / 100
+}
+
+private const val HEX_DIGITS = "0123456789abcdef"
+
+internal fun sha256OfStream(input: InputStream): Pair<String, Long> {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(1 shl 16)
+    var total = 0L
+    while (true) {
+        val read = input.read(buffer, 0, buffer.size)
+        if (read < 0) break
+        if (read > 0) {
+            digest.update(buffer, 0, read)
+            total += read
+        }
+    }
+    val raw = digest.digest()
+    val hex = buildString(raw.size * 2) {
+        for (byte in raw) {
+            val v = byte.toInt() and 0xff
+            append(HEX_DIGITS[v ushr 4])
+            append(HEX_DIGITS[v and 0x0f])
+        }
+    }
+    return hex to total
 }
 
 /**

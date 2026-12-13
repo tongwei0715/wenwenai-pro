@@ -3,7 +3,9 @@ package io.github.ccch1mneyyy.dsh_app.runtime
 import android.content.ContextWrapper
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.nio.file.Files
+import java.security.MessageDigest
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
@@ -100,5 +102,40 @@ class RuntimeInstallerRecoveryTest {
         expectArchiveReservation("new")
         assertEquals("previous", File(base, "rootfs.version").readText())
         assertFalse(File(base, "engine.upgrade").exists())
+    }
+
+    @Test fun sha256OfStreamHandlesPartialReadsAndHighBitBytes() {
+        val payload = ByteArray(73_000) { i ->
+            when (i % 6) {
+                0 -> 0x00.toByte()
+                1 -> 0x7f.toByte()
+                2 -> 0x80.toByte()
+                3 -> 0xcb.toByte()
+                4 -> 0xfd.toByte()
+                else -> (i * 31 and 0xff).toByte()
+            }
+        }
+        val expectedHex = MessageDigest.getInstance("SHA-256").digest(payload)
+            .joinToString("") { "%02x".format(it) }
+        val chunked = object : InputStream() {
+            private var pos = 0
+            private var emittedZero = false
+            override fun read(): Int = if (pos < payload.size) payload[pos++].toInt() and 0xff else -1
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (len == 0) return 0
+                if (pos >= payload.size) return -1
+                if (!emittedZero) {
+                    emittedZero = true
+                    return 0
+                }
+                val n = minOf(len, 1021, payload.size - pos)
+                System.arraycopy(payload, pos, b, off, n)
+                pos += n
+                return n
+            }
+        }
+        val (actualHex, hashedBytes) = chunked.use(::sha256OfStream)
+        assertEquals(payload.size.toLong(), hashedBytes)
+        assertEquals(expectedHex, actualHex)
     }
 }

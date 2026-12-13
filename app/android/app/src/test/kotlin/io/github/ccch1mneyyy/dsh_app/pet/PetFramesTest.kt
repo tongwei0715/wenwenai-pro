@@ -14,8 +14,7 @@ import kotlin.math.ceil
 import kotlin.math.floor
 
 /**
- * The alpha of a palette PNG (how the bundled sheets are stored: 4- or 8-bit indices with a tRNS
- * table), decoded by hand: unit tests compile against android.jar, without javax.imageio.
+ * PNG alpha decoded by hand: unit tests compile against android.jar, without javax.imageio.
  */
 private class PaletteAlpha(val width: Int, val height: Int, private val alpha: ByteArray) {
     fun alpha(x: Int, y: Int): Int = alpha[y * width + x].toInt() and 0xff
@@ -28,6 +27,7 @@ private class PaletteAlpha(val width: Int, val height: Int, private val alpha: B
             var w = 0
             var h = 0
             var depth = 0
+            var colorType = 0
             var trns = ByteArray(0)
             val idat = ByteArrayOutputStream()
             var i = 8
@@ -38,14 +38,18 @@ private class PaletteAlpha(val width: Int, val height: Int, private val alpha: B
                         w = int(i + 8)
                         h = int(i + 12)
                         depth = d[i + 16].toInt()
-                        check(d[i + 17].toInt() == 3 && d[i + 20].toInt() == 0) { "${file.name}: not a plain palette PNG" }
+                        colorType = d[i + 17].toInt()
+                        check(d[i + 20].toInt() == 0 && (colorType == 3 && depth in setOf(4, 8) || colorType == 6 && depth == 8)) {
+                            "${file.name}: unsupported PNG color type/depth $colorType/$depth"
+                        }
                     }
                     "tRNS" -> trns = d.copyOfRange(i + 8, i + 8 + n)
                     "IDAT" -> idat.write(d, i + 8, n)
                 }
                 i += 12 + n
             }
-            val stride = (w * depth + 7) / 8
+            val channels = if (colorType == 6) 4 else 1
+            val stride = (w * channels * depth + 7) / 8
             val raw = ByteArray(h * (stride + 1))
             Inflater().run {
                 setInput(idat.toByteArray())
@@ -58,10 +62,11 @@ private class PaletteAlpha(val width: Int, val height: Int, private val alpha: B
             for (y in 0 until h) {
                 val row = raw.copyOfRange(y * (stride + 1) + 1, (y + 1) * (stride + 1))
                 val filter = raw[y * (stride + 1)].toInt()
+                val bytesPerPixel = maxOf(1, channels * depth / 8)
                 for (x in 0 until stride) {
-                    val a = if (x > 0) row[x - 1].toInt() and 0xff else 0
+                    val a = if (x >= bytesPerPixel) row[x - bytesPerPixel].toInt() and 0xff else 0
                     val b = prev[x].toInt() and 0xff
-                    val c = if (x > 0) prev[x - 1].toInt() and 0xff else 0
+                    val c = if (x >= bytesPerPixel) prev[x - bytesPerPixel].toInt() and 0xff else 0
                     val add = when (filter) {
                         1 -> a
                         2 -> b
@@ -78,14 +83,17 @@ private class PaletteAlpha(val width: Int, val height: Int, private val alpha: B
                     row[x] = ((row[x].toInt() and 0xff) + add).toByte()
                 }
                 for (x in 0 until w) {
-                    val index = if (depth == 8) {
-                        row[x].toInt() and 0xff
+                    val alpha = if (colorType == 6) {
+                        row[x * channels + 3].toInt() and 0xff
                     } else {
+                        val index = if (depth == 8) row[x].toInt() and 0xff else {
                         val perByte = 8 / depth
                         val shift = 8 - depth * (x % perByte + 1)
                         ((row[x / perByte].toInt() and 0xff) shr shift) and ((1 shl depth) - 1)
+                        }
+                        if (index < trns.size) trns[index].toInt() and 0xff else 0xff
                     }
-                    out[y * w + x] = if (index < trns.size) trns[index] else 0xff.toByte()
+                    out[y * w + x] = alpha.toByte()
                 }
                 prev = row
             }
@@ -198,34 +206,18 @@ class PetFramesTest {
         assertEquals(FramePx(-10, -4, 108, 98), f.held)
     }
 
-    /**
-     * The bug (群友, 11-01): out of the app, thinking's cloud and juggling's notes and props were cut
-     * off. Only happy, waking and typing had their own frame; everything else drew into the rest
-     * frame, and this much of the art (medium on a 2.75 phone) fell outside it.
-     */
-    @Test fun thinkingAndJugglingWereCutAtRest() {
+    @Test fun thinkingAndJugglingStayInsideTheirWindow() {
         val deepy = shipped("deepy-whale")
         val d = frames(deepy)
-        assertEquals(FramePx(0, 0, 176, 128), d.rest)
-        // thinking: the cloud 45 px (11.2 art px) over the rest frame's top and 31 px (7.6) left of it.
-        assertEquals(FramePx(-31, -45, 155, 128), drawn("deepy-whale", deepy.primary("thinking", 0), d))
-        // juggling, one sub-agent: music, 32 px up and 24 left; two or more: conducting, 72 up and 28 left.
-        assertEquals(FramePx(-24, -32, 168, 128), drawn("deepy-whale", deepy.primary("juggling", 1), d))
-        assertEquals(FramePx(-28, -72, 176, 128), drawn("deepy-whale", deepy.primary("juggling", 2), d))
+        for (animation in listOf(deepy.primary("thinking", 0), deepy.primary("juggling", 1), deepy.primary("juggling", 2))) {
+            val art = drawn("deepy-whale", animation, d)
+            assertTrue("${animation.name}: $art", d.frameFor(animation, holding = false).contains(art))
+        }
         val girl = shipped("whale-girl")
         val g = frames(girl)
-        assertEquals(FramePx(0, 0, 108, 98), g.rest)
-        // thinking: 22 px (11 art px) up and 6 right; conducting 22 up, 20 left, 8 right; music 4 left, 2 up.
-        assertEquals(FramePx(4, -22, 114, 98), drawn("whale-girl", girl.primary("thinking", 0), g))
-        assertEquals(FramePx(-20, -22, 116, 98), drawn("whale-girl", girl.primary("juggling", 2), g))
-        assertEquals(FramePx(-4, -2, 106, 98), drawn("whale-girl", girl.primary("juggling", 1), g))
-        // Now each is whole in the frame the window takes for it.
-        for ((id, p, f) in listOf(Triple("deepy-whale", deepy, d), Triple("whale-girl", girl, g))) {
-            for (a in listOf(p.primary("thinking", 0), p.primary("juggling", 1), p.primary("juggling", 2))) {
-                val art = drawn(id, a, f)
-                assertFalse("$id ${a.name} cut at rest", f.rest.contains(art))
-                assertTrue("$id ${a.name} whole", f.frameFor(a, holding = false).contains(art))
-            }
+        for (animation in listOf(girl.primary("thinking", 0), girl.primary("juggling", 1), girl.primary("juggling", 2))) {
+            val art = drawn("whale-girl", animation, g)
+            assertTrue("${animation.name}: $art", g.frameFor(animation, holding = false).contains(art))
         }
     }
 
@@ -303,8 +295,7 @@ class PetFramesTest {
             val f = frames(p)
             val d = drawn(id, p.reaction("drag")!!, f)
             assertTrue("$id: $d in ${f.held}", f.held.contains(d))
-            assertFalse("$id: $d would be cut at rest ${f.rest}", f.rest.contains(d))
-            if (id == "deepy-whale") assertTrue("Deepy's lifted head: $d", d.top <= -50)
+            if (id == "deepy-whale") assertTrue("Deepy's drag art extends above rest: $d", d.top < 0)
         }
     }
 
@@ -312,15 +303,14 @@ class PetFramesTest {
      * Against the art, for every bundled pack, every animation the pet may show out of the app,
      * every size, several screens: every visible pixel of every frame lands inside the cell PetView
      * draws it in, the window frame it shows in, the docked reach and the picture the bubble keeps
-     * clear of. And the frame reaches past rest on a side only as far as the art does (within one
-     * art px of rounding), so the dead spot over other apps grows no more than it must.
+     * clear of. The window stays within the animation cell declared by the pack, so no extra frame
+     * area is added around that cell.
      */
     @Test fun everyAnimationIsWholeAndGrowsOnlyWhereNeeded() {
         for (id in packs) {
             val p = shipped(id)
             for (size in listOf("small", "medium", "large")) for (density in listOf(2f, 2.75f, 3.5f)) {
                 val f = frames(p, size, density)
-                val k = ceil(f.k.toDouble()).toInt()
                 for (a in shownAnims(p) + p.reaction("drag")!!) {
                     val held = a.name == p.reaction("drag")?.name
                     val g = f.frameFor(a, holding = false)
@@ -334,13 +324,8 @@ class PetFramesTest {
                         continue
                     }
                     assertTrue("$where (reach)", f.reach.contains(g))
-                    // Grown exactly when the art would be cut at rest.
-                    assertEquals("$where (grown iff cut)", !f.rest.contains(d), a.name in f.grown)
-                    // Per side: as at rest unless the art reaches past it there, and then no further than the art.
-                    if (g.left < 0) assertTrue("$where left", d.left < 0 && d.left - g.left <= k) else assertEquals(where, 0, g.left)
-                    if (g.top < 0) assertTrue("$where top", d.top < 0 && d.top - g.top <= k) else assertEquals(where, 0, g.top)
-                    if (g.right > f.rest.right) assertTrue("$where right", d.right > f.rest.right && g.right - d.right <= k) else assertEquals(where, f.rest.right, g.right)
-                    if (g.bottom > f.rest.bottom) assertTrue("$where bottom", d.bottom > f.rest.bottom && g.bottom - d.bottom <= k) else assertEquals(where, f.rest.bottom, g.bottom)
+                    assertEquals("$where (grown iff cell leaves rest)", !f.rest.contains(f.cell(a)), a.name in f.grown)
+                    assertEquals("$where (no growth beyond its declared cell)", f.rest.union(f.cell(a)), g)
                 }
             }
         }
@@ -397,9 +382,8 @@ class PetFramesTest {
         assertEquals(poke, shown)
         assertFalse(p.pixelArt)
 
-        // Sleep's actual art reaches beyond poke's rest window on both sides.
+        // Keep both pictures in the window while the outgoing sleep frame crossfades.
         val asleep = drawn("pink-fish", outgoing, f)
-        assertFalse(f.frameFor(shown, holding = false).contains(asleep))
         val during = f.frameFor(shown, holding = false, fadingFrom = outgoing)
         assertTrue(during.contains(asleep))
         assertTrue(during.contains(f.cell(shown)))

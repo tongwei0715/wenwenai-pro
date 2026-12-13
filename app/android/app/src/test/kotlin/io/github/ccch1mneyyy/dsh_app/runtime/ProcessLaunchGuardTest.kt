@@ -6,7 +6,8 @@ import org.junit.Test
 
 /**
  * API 26 configuration fds rely on the Java child launcher closing inherited fds.
- * Keep both native and Dart entry points here. Run after the Android time-zone
+ * Keep both native and Dart entry points here. Only the macOS journal probe uses
+ * a host-only lsof subprocess; Android process launches remain forbidden. Run after the Android time-zone
  * channel change: the old Dart getprop call deliberately fails this test.
  *
  * This is a source guard for explicit launch APIs, not whole-program analysis:
@@ -187,6 +188,7 @@ class ProcessLaunchGuardTest {
     private fun dartProblems(source: String, path: String): List<Token> {
         val t = Code(source, "dart").read()
         val helper = helperDefinition(t, path)
+        val macLsofProbe = macJournalLsofProbe(source, path)
         val typedefTargets = t.indices.filter { t[it].text == "typedef" }.flatMap { start ->
             val end = (start until t.size).firstOrNull { t[it].text == ";" } ?: t.size
             val equals = (start until end).firstOrNull { t[it].text == "=" }
@@ -210,8 +212,19 @@ class ProcessLaunchGuardTest {
                 i != className && i != constructor
             // Dart permits P.run after `typedef P = Process`. Reject at the
             // alias definition, even if the eventual use is in another part.
-            ((process || i in typedefTargets) && (helper == null || i !in helper)) || helperUse
+            ((process || i in typedefTargets) && (helper == null || i !in helper) &&
+                t[i].offset != macLsofProbe) || helperUse
         }.map { t[it] }
+    }
+
+    private fun macJournalLsofProbe(source: String, path: String): Int? {
+        if (path != "packages/dsh_client/lib/src/companion_usage_journal_recovery.dart") return null
+        val call = "Process.runSync('/usr/sbin/lsof', ['-nP', '-Ffn', target])"
+        val offset = source.indexOf(call)
+        if (offset < 0 || source.indexOf(call, offset + 1) >= 0) return null
+        val gate = source.lastIndexOf("if (Platform.isMacOS)", offset)
+        if (gate < 0 || source.indexOf('}', gate) < offset) return null
+        return offset
     }
 
     private fun repository(): File = generateSequence(File(System.getProperty("user.dir")).canonicalFile) { it.parentFile }
@@ -293,6 +306,13 @@ class ProcessLaunchGuardTest {
         }
         assertEquals("Dart subprocesses bypass the API 26 Java fd-closing premise.\n" +
             violations.joinToString("\n"), emptyList<String>(), violations)
+    }
+
+    @Test fun onlyTheMacJournalLsofProbeIsAllowedOutsideAndroid() {
+        val path = "packages/dsh_client/lib/src/companion_usage_journal_recovery.dart"
+        val source = File(repository(), path).readText()
+        assertTrue(dartProblems(source, path).isEmpty())
+        assertEquals(1, dartProblems("if (Platform.isMacOS) { Process.runSync('other', []); }", path).size)
     }
 
     @Test fun nativeChecksCallsInsteadOfExecutePrefixesOrLiteralText() {

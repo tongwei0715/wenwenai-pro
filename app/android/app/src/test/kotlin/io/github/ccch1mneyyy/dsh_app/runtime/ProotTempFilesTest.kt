@@ -5,8 +5,11 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.Path
+import java.nio.file.SecureDirectoryStream
 import java.nio.file.attribute.BasicFileAttributes
 import org.junit.Assert.*
+import org.junit.Assume.assumeFalse
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -18,8 +21,15 @@ class ProotTempFilesTest {
     private fun file(path: Path): Path = path.also { it.toFile().writeText("keep") }
     private fun exists(path: Path) = Files.exists(path, NOFOLLOW_LINKS)
     private fun store(): Path = directory(fixture.root.toPath().resolve("cache/proot-tmp"))
+    private fun supportsSafeTraversal(): Boolean {
+        val parent = fixture.root.toPath()
+        val keyed = Files.readAttributes(parent, BasicFileAttributes::class.java, NOFOLLOW_LINKS).fileKey() != null
+        return keyed && Files.newDirectoryStream(parent).use { it is SecureDirectoryStream<*> }
+    }
+    private fun requireSafeTraversal() = assumeTrue("Filesystem lacks secure directory traversal", supportsSafeTraversal())
 
     @Test fun removesOnlyStrictlyNamedDirectoriesWhosePidIsConfirmedGone() {
+        requireSafeTraversal()
         val root = store()
         val stale = directory(root.resolve("proot-42-AbC123/a/b"))
         file(stale.resolve("placeholder"))
@@ -38,6 +48,7 @@ class ProotTempFilesTest {
     }
 
     @Test fun liveReusedAndUnreadablePidsAreRetained() {
+        requireSafeTraversal()
         val root = store()
         val live = directory(root.resolve("proot-42-abcdef"))
         val unknown = directory(root.resolve("proot-43-abcdef"))
@@ -50,6 +61,8 @@ class ProotTempFilesTest {
     }
 
     @Test fun usesRealProcAbsenceRatherThanAnUnreadableStatFile() {
+        assumeTrue("This process probe requires Linux /proc", Files.isDirectory(Path.of("/proc")))
+        requireSafeTraversal()
         val root = store()
         val livePid = File("/proc/self").canonicalFile.name.toInt()
         val live = directory(root.resolve("proot-$livePid-abcdef"))
@@ -66,6 +79,7 @@ class ProotTempFilesTest {
     }
 
     @Test fun doesNotFollowCandidateOrNestedSymlinks() {
+        requireSafeTraversal()
         val root = store()
         val outside = directory(fixture.root.toPath().resolve("outside"))
         val sentinel = file(outside.resolve("sentinel"))
@@ -92,6 +106,7 @@ class ProotTempFilesTest {
     }
 
     @Test fun aCandidateReplacedByASymlinkDuringThePidCheckCannotEscape() {
+        requireSafeTraversal()
         val root = store()
         val stale = directory(root.resolve("proot-42-abcdef"))
         val outside = directory(fixture.root.toPath().resolve("outside"))
@@ -107,6 +122,7 @@ class ProotTempFilesTest {
     }
 
     @Test fun replacingTheStorePathDoesNotRedirectAnAlreadyOpenedDirectory() {
+        requireSafeTraversal()
         val root = store()
         directory(root.resolve("proot-42-abcdef"))
         val outside = directory(fixture.root.toPath().resolve("outside/proot-42-abcdef"))
@@ -123,10 +139,22 @@ class ProotTempFilesTest {
     }
 
     @Test fun aDisappearingCandidateAndMissingStoreAreHarmless() {
+        requireSafeTraversal()
         val root = store()
         val stale = directory(root.resolve("proot-42-abcdef"))
         val result = ProotTempFiles.prune(root.toFile()) { Files.delete(stale); true }
         assertEquals(ProotTempFiles.Result(0, false), result)
         assertEquals(ProotTempFiles.Result(0, false), ProotTempFiles.prune(root.resolve("missing").toFile()) { true })
+    }
+
+    @Test fun unsupportedDirectoryStreamsFailClosed() {
+        assumeFalse("Secure directory streams are supported", supportsSafeTraversal())
+        val root = store()
+        val stale = directory(root.resolve("proot-42-abcdef"))
+        assertEquals(ProotTempFiles.Result(0, true), ProotTempFiles.prune(root.toFile()) {
+            fail("A process probe must not run without secure traversal")
+            true
+        })
+        assertTrue(exists(stale))
     }
 }

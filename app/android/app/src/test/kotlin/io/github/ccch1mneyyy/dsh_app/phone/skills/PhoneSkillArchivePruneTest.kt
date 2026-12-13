@@ -115,7 +115,8 @@ class PhoneSkillArchivePruneTest {
         withLiveWritesDenied {
             val failure = ioFailure { store().renameScriptParameter(name, "query5", "query6") }
             assertTrue(failure is AccessDeniedException)
-            assertTrue((failure as AccessDeniedException).file?.startsWith(live.path) == true)
+            val deniedPath = File(checkNotNull((failure as AccessDeniedException).file)).canonicalFile.toPath()
+            assertTrue(deniedPath.startsWith(live.canonicalFile.toPath()))
             assertTrue(pending.isFile)
             assertArrayEquals(oldRecord, record.readBytes())
             assertArrayEquals(oldScript, File(live, "script.json").readBytes())
