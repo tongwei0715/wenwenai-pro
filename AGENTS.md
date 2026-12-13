@@ -1,7 +1,78 @@
 # AGENTS.md
 
-dsh-Go：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Android(PRoot/Kotlin) · iOS(NodeMobile/Swift) · 鸿蒙(Node/ArkTS)。
-**入口**：交接 [AI_DEV_HANDOFF.md](AI_DEV_HANDOFF.md) · 设计 [DESIGN.md](DESIGN.md) · 架构 [`docs/architecture.md`](docs/architecture.md) · 检查 [`CONTRIBUTING.md`](CONTRIBUTING.md) · 平台 [`app/ios/README.md`](app/ios/README.md) / [`app/ohos/README.md`](app/ohos/README.md)。
+dsh-Go / wenwenai-pro：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Android(PRoot/Kotlin) · iOS(NodeMobile/Swift) · 鸿蒙(Node/ArkTS)。
+**入口**：交接 [AI_DEV_HANDOFF.md](AI_DEV_HANDOFF.md) · 日志 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) · 设计 [DESIGN.md](DESIGN.md) · 架构 [`docs/architecture.md`](docs/architecture.md) · 检查 [`CONTRIBUTING.md`](CONTRIBUTING.md) · 平台 [`app/ios/README.md`](app/ios/README.md) / [`app/ohos/README.md`](app/ohos/README.md)。
+
+## 协作五条铁律（小白开发必守）
+
+1. **全程白话沟通**：解释方案用通俗中文，遇到专业术语顺带用一句话说明它是干嘛的。
+2. **先讨论确认、再动手**：改任何代码或写正式文档前，先给方案与 2~3 个选项（标出推荐项），等用户明确批准再执行。
+3. **高危操作红线**：严禁未经确认执行 `git reset --hard`、`git push -f`、删库/大范围删文件、覆盖 `.env` 或签名配置。
+4. **小步快跑，一次一件事**：每次只改明确的一小块，验完就存档，禁止一次大面积乱改。
+5. **省 Token 与多 Agent 协同**：先读 `AI_DEV_HANDOFF.md` 与 `DEVELOPMENT_LOG.md`（最近 3 条），不盲目全仓乱扫；开始前先说明建议由 Antigravity 亲做还是拆给 Claude / Pi / Codex。
+
+## 冷启动口令（开新对话或 `/compact` 后复制发给 Agent）
+
+> `先读取 AGENTS.md、AI_DEV_HANDOFF.md 和 DEVELOPMENT_LOG.md 最新 3 条，了解当前进度与规范后，用白话向我汇报现在处于哪一步，等我确认下一步再动手。`
+
+## 标准 6 步开发闭环（SOP）
+
+1. **需求对齐**：Antigravity 读交接手册与最新日志，用白话给方案并确认分工。
+2. **Git 备份建分支**：确保当前工作区干净或已确认，从 `main` 建隔离分支 `git switch -c feat/<主题>`（或 `fix/<主题>`）。
+3. **派单 / 小步编码**：按下方分工表执行，严格控制改动文件范围。
+4. **分级自动检查 + 小白验收**：跑通对应检查命令，并向用户提供“打开哪页 → 点哪里 → 看到什么算成功”的验收清单。
+5. **更新日志**：按 `DEVELOPMENT_LOG.md` 模板在顶部追加记录（保留最近 10 条，更早移入 `DEVELOPMENT_LOG_ARCHIVE.md`）。
+6. **Git 存档交接**：用户确认后显式逐路径 `git add` 并 `git commit`，写清下一棒接力指引。
+
+## 多 Agent 分工与防冲突约束
+
+- **Antigravity（主力大管家）**：架构设计、跨多文件复杂改动、三层隔离挂载、上游 `dsh-Go` 合并冲突处理、疑难排查、最终代码审查。
+- **Claude / Pi / Codex（辅助执行员）**：只做**单文件或小范围文案/配置修改、按模板整理日志、机械替换、补写简单单测/注释、跑固定检查脚本并汇总结果**。
+- **辅助模型绝对禁区**：禁止做架构设计；禁止触碰 `packages/`、`runtime/`、原生通道、安全边界（`SafetyGate`）与核心协议；禁止处理上游合并冲突；禁止执行 `git commit` / `push` / `reset`。
+- **防冲突铁律**：**串行接力为主**（同一时间只让一个 Agent 动代码，验收后再交下一棒）；仅当修改文件**完全不重叠**时才允许并行，严禁两个 Agent 同时改同一文件。
+
+### 标准派单卡片（Sub-Task Ticket，复制给 Claude / Pi / Codex）
+
+```markdown
+【派单任务】<一句话目标>
+1. 参考真源：先读 AGENTS.md 与 <需要参考的 1~2 个文件路径>
+2. 白名单（只允许修改这些文件）：
+   - <精确文件路径 1>
+3. 绝对红线（禁止触碰）：
+   - 不得修改白名单外的任何文件；不得改动 /dsh-go/v1/*、# dsh-go:managed、Android namespace
+   - 不得执行 git commit / push / reset --hard
+4. 完工必跑检查：
+   - <列出对应检查命令>
+   - git status --short && git diff --stat
+5. 回报要求：只汇报改了哪几个文件、每处改了什么、检查命令真实输出，以及是否需要人工验收。
+```
+
+## 分级验证与高频检查（CI 看 `.github/workflows/ci.yml` `CI OK`，不代真机）
+
+- **日常每小步**：按改动面只跑对应快速检查 + `git diff --stat` + `git diff --check`。
+- **合入 `main` / 发版前**：跑全量 Android JVM 单测（`(cd app/android && ./gradlew :app:testArm64DebugUnitTest --continue)`）、对应包/桥单测与云端 CI。
+
+| 改动面 | 命令 |
+|---|---|
+| Flutter | `(cd app && flutter analyze --no-pub && flutter test)` |
+| Dart 包 | `(cd packages/<dsh_client\|dsh_remote\|dsh_tavern> && dart analyze && dart test)` |
+| 桥/补丁 | `node --test runtime/tests/*.test.mjs` · `python3 -I runtime/tests/test_patch_dsh.py` |
+| 插件 SDK | `(cd sdk/plugin-kit && npm test)` |
+| 生成/门禁 | `python3 app/tool/l10n_merge.py --check && python3 app/tool/guide_sync.py --check && python3 app/tool/make_replay_viewer.py --check && node sdk/plugin-kit/scripts/sync-skill.mjs --check && python3 tooling/check_docs_hygiene.py && python3 tooling/check_brand_hygiene.py` |
+| iOS 通道 | `python3 -B tooling/ios/test-channel-contract.py` |
+| 鸿蒙 | `tooling/ohos/check-arkts.sh --sdk <SDK> --hms-stubs` · `bash tooling/ohos/run-gates.sh --config <in.json> --out <dir>` |
+
+## 版本只进不退（Git 安全速查）
+
+- **开分支干活**：`git switch -c feat/<主题>`
+- **还没 commit 想撤回某文件**：`git restore <文件路径>`
+- **已经 commit 想安全反悔**：`git revert HEAD`（保留历史，绝不用 `git reset --hard`）
+- **报错求助复制模板**：贴出「刚跑的命令/手机操作步骤 + 红色报错前后 30 行 + 刚才在改什么」，先问原因与方案再动手。
+
+## 速查决策表（小白参考）
+
+- **开新对话 vs `/compact`**：完成一个小需求已存档、要换新话题 → 开新对话 + 发冷启动口令；同一任务聊太长（近 15 万 Token / 15 轮+）→ 发 `/compact`。
+- **`/plan` + `/grill-me` vs 直接做**：需求模糊、跨 3 个以上文件或拿不准影响 → 用 `/grill-me` / `/plan`；明确只改一处文案/小修/记日志 → 确认后直接做。
 
 ## Agent 开工流
 
@@ -27,7 +98,7 @@ dsh-Go：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Android(PRoot/Kotlin)
 - **源码与生成物**：禁手改 `app/build/`、`.dart_tool/`、`app/lib/l10n/gen/`、`app/assets/skills/*`、`sdk/plugin-kit/types/`、`replay_viewer.g.dart`；改 `app/lib/l10n/parts/*_zh.arb` 与 `*_en.arb`、`docs/guide/`（含 `harmony/`）、`sdk/plugin-kit/skill/` 跑生成器；`runtime/patches/` 同步 `pins.json`（含 `targetSets`）；`README`/`CONTRIBUTING`/`SECURITY` 中英同步。
 - **协议与危险操作**：改客户端/桥/插件查对端兼容；删会话/权限/凭据以 Host 为准，失败给稳定错误码不吞错。
 - **三端与真机**：Android 操控/PRoot/直启/更新须真机，缺引擎写「未运行」；iOS 通道核 `tooling/ios/CHANNEL_COVERAGE.md`；鸿蒙同 UI 优先，专属判 `operatingSystemProvider == 'ohos'`（非 `androidSystemFeaturesProvider`），不改 Android 字节，严写 ArkTS，HMS/后台/语音/卡片须真机。
-- **凭据隐私**：禁录/显/入库密钥/token/cookie/`DSH_OHOS_SIGN`；诊断包外发人工复核。
+- **凭据隐私**：禁录/显/入库密钥/token/cookie/`DSH_OHOS_SIGN`、`.env`、`app/android/key.properties`、`*.jks`/`*.p12`；诊断包外发人工复核。
 - **Git 安全**：快进 `origin/main` 建隔离分支，不动他人改动；只暂存明确路径（禁 `git add .`/`-A`）；未要求不 commit/push/tag/发版或 force push `main`；合后清工作树/分支并快进主树。
 
 ## 工程品味与防腐烂

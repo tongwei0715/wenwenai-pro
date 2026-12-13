@@ -47,3 +47,12 @@ site/build/
 runtime/ohos/process/build/
 # NodeMobile, the runtime archive and addon sources: tooling/ios/prepare-engine.sh
 app/ios/Engine/
+# 本地环境变量与 Android 签名凭据（严禁提交到仓库）
+.env
+.env.*
+!.env.example
+key.properties
+app/android/key.properties
+*.jks
+*.p12
+*.keystore

@@ -3,6 +3,7 @@
 > **写给后续接棒的 AI 开发者（Claude Code / Codex / Antigravity / Cursor / Gemini / Grok）与人类维护者：**
 > 请先按顺序通读 [AGENTS.md](./AGENTS.md)（`CLAUDE.md` 软链指向此文件）与本文档，再结合 [DESIGN.md](./DESIGN.md) 与 [docs/architecture.md](./docs/architecture.md) 开展开发，即可在零历史包袱下接续工作。
 > **文档真源原则**：源码、测试与本地门禁脚本永远是最终事实来源；不要从旧提交消息里猜测文件结构。
+> **开发日志**：每次工作完成后将做法、改动与验证结果记入 [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)，后续 Agent 从最新条目接续。
 
 ---
 
@@ -151,6 +152,7 @@
    (cd app && flutter pub get && flutter analyze --no-pub)
    ```
    - 若 `check_brand_hygiene.py` 报出上游新功能带来的 `DSH` / `Deepy` / 上游域名泄漏：在对应 ARB/guide/UI 最小脱敏清洗后重新执行上述校验，切勿暴力全局替换破坏内部协议。
+   - 确认保留 Pro 本地入口裁减策略（例如后续通过 `SlimMode` 屏蔽“伙伴”与“酒馆”入口时，不得在同步上游时误恢复入口或误删底层兼容文件），并核对 `.gitignore` 凭据拦截未被上游覆盖。
 5. **经维护者确认后提交、推送并触发云端构建签名 APK**。
 
 ---
@@ -210,7 +212,7 @@
 
 ## 7. 新接手 AI Agent 快速上手指南
 
-- **标准读码顺序**：[AGENTS.md](./AGENTS.md) → [AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md) → [DESIGN.md](./DESIGN.md) → [docs/architecture.md](./docs/architecture.md) §3 垂线定位表 → 直接读取目标源码与对应测试。
+- **标准读码顺序**：[AGENTS.md](./AGENTS.md)（含 6 步 SOP、多 Agent 派单模板、分级验收与速查卡）→ [AI_DEV_HANDOFF.md](./AI_DEV_HANDOFF.md) → [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)（最新 3 条，总容量不超过 10 条，超限归档至 `DEVELOPMENT_LOG_ARCHIVE.md`）→ [DESIGN.md](./DESIGN.md) → [docs/architecture.md](./docs/architecture.md) §3 垂线定位表 → 直接读取目标源码与对应测试。
 - **按能力挑选工具**：
   - 本地 CLI / IDE 类 Agent（Claude Code / Codex / Antigravity / Cursor）：按本手册第 4、5 节直接修改并执行本地 `python3` 门禁与 `(cd app && flutter analyze --no-pub)`。
   - 若使用带仓库文件数量限制的网页端工具（如部分 Web 导入工具限制单次 5,000 文件以内），注意本仓受完整测试夹具与指南影响文件数较多，建议仅打包导入 `app/lib/`、`app/android/app/src/`、`app/assets/skills/`、`tooling/`、`AGENTS.md`、`DESIGN.md`、`AI_DEV_HANDOFF.md`。
