@@ -62,6 +62,8 @@ dsh-Go / wenwenai-pro：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Androi
 | iOS 通道 | `python3 -B tooling/ios/test-channel-contract.py` |
 | 鸿蒙 | `tooling/ohos/check-arkts.sh --sdk <SDK> --hms-stubs` · `bash tooling/ohos/run-gates.sh --config <in.json> --out <dir>` |
 
+> **macOS 本地跑 Flutter Widget 界面测试**：需带 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`（NotoSansCJK 字体已装在本机，不入库）；不带会因中文渲染成方块而出现大量假失败。
+
 ## 版本只进不退（Git 安全速查）
 
 - **开分支干活**：`git switch -c feat/<主题>`

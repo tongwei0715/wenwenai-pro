@@ -210,6 +210,11 @@
 5. **“伙伴 / 酒馆”入口彻底隐藏（`feat/hide-companion-tavern`）**：复用上游 `SlimMode`，新增 `SlimModeState.retiredFeatures` / `visibleFeatures` 使 `companion`、`tavern` 恒不显示，并覆盖引导页、侧边抽屉、模式面板、设置开关、小技巧与 `dshgo://open/{companion,tavern}` 深链；底层 `app/lib/companion/`、`packages/dsh_tavern/` 与 `CompanionVoicePage(shared: true)` 完整保留以保证上游同步零冲突。
    - **未检查项与风险**：未跑全量 `app/test/` 与 Android 真机实测；`app/test/access/phone_mode_test.dart` 仍有一条历史遗留的旧 `"DSH Go"` 文案断言失败；`app/test/onboarding/parallel_setup_golden_test.dart` 仍引用 `slim-feature-tavern`，需在 CI Linux 环境同步更新并重刷黄金图；`app/test/web/web_mode_test.dart` 的 `en_web_handle_sheet_light.png` 在 macOS 与 Linux 存在跨平台像素差异。
    - **同步上游时注意**：不要物理删除上述底层文件，也不要在合并时把 `retiredFeatures` 白名单改回，否则入口会复活。
+   - **待办清单（下一棒可直接派单）**：
+     1. `app/test/access/phone_mode_test.dart`：修正 1 条历史遗留的旧 `"DSH Go"` 文案断言（仅改断言文案，不动逻辑）。
+     2. `app/test/onboarding/parallel_setup_golden_test.dart`：去掉对 `slim-feature-tavern` 的引用，并在 CI Linux 环境重刷对应黄金基线图。
+     3. `app/test/web/web_mode_test.dart`：`en_web_handle_sheet_light.png` 在 macOS 与 Linux 存在跨平台像素差异，需决定以 CI Linux 为唯一基线还是按平台分图。
+     4. Android 真机：新装与旧版升级两条路径按验收清单肉眼核对（引导页、侧边抽屉、设置开关、“她一直在”自动关闭）。
 
 ---
 
