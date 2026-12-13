@@ -1,0 +1,9 @@
+# 开发日志归档
+
+存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
+
+## 2026-12-13 · Android JVM 全量回归通过
+
+- **验证**：`(cd app/android && ./gradlew :app:testArm64DebugUnitTest --continue)` 成功；XML 汇总 4,991 条，0 失败、0 错误、20 跳过。跳过项包含宿主不具备安全目录流及非 Linux 的 `/proc` 用例前置。`python3 tooling/check_docs_hygiene.py` 与 `git diff --check` 均通过。
+- **结果**：先前 17 条失败已消除；改动限于测试契约/测试夹具格式适配和 `PetFrames` 过时注释，没有更改运行时安装逻辑。本机 Gradle 仍会输出 AGP/Kotlin 插件弃用警告。
+- **Android 验收边界**：JVM 测试不等于 Android 真机覆盖；`ProotTempFiles` 在不支持 `SecureDirectoryStream` 的文件系统上会安全保留候选目录，记录清理不完整，后续启动重试。

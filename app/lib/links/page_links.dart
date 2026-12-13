@@ -18,7 +18,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
 import '../state/android_features.dart';
-import '../ui/companion/companion_page.dart';
 import '../ui/features/feature_catalog.dart';
 import '../ui/settings/index/settings_pages.dart';
 import 'link_router.dart';
@@ -38,6 +37,8 @@ const companionPageLink = 'companion';
 /// 酒馆 (role play): main.dart registers its page ([registerPageLink]).
 const tavernPageLink = 'tavern';
 
+const _retiredPageLinks = <String>{companionPageLink, tavernPageLink};
+
 /// Pages the entry point adds, by id: pages under ui/ that this file may not
 /// import itself (docs/architecture.md, 目录).
 final _registeredPages = <String, Widget Function()>{};
@@ -50,9 +51,8 @@ void registerPageLink(String id, Widget Function() page) => _registeredPages[id]
 Set<String> get pageLinkIds => {
   ...SettingsIndex.linkIds,
   ...catalogPageLinks,
-  companionPageLink,
   ..._registeredPages.keys,
-};
+}..removeAll(_retiredPageLinks);
 
 /// The page id [uri] names: exactly `dshgo://open/<id>` (a trailing slash is
 /// fine) with an id from [pageLinkIds]; null otherwise.
@@ -68,8 +68,8 @@ String? pageLinkId(Uri uri) {
 /// The page for [id] ([pageLinkIds]); [sessionId] is the conversation open in
 /// the chat, as 全部功能 passes it.
 Widget? pageForId(String id, String? sessionId) {
+  if (_retiredPageLinks.contains(id)) return null;
   if (settingsPageForLink(id, sessionId: sessionId) case final page?) return page;
-  if (id == companionPageLink) return const CompanionPage(sections: true);
   if (_registeredPages[id] case final page?) return page();
   if (!catalogPageLinks.contains(id)) return null;
   for (final section in featureSections) {

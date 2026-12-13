@@ -67,21 +67,30 @@ void main() {
       final slim = (await _loaded()).read(slimModeProvider);
       expect(slim.loaded, isTrue);
       expect(slim.on, isFalse);
-      expect(slim.modes, AppMode.values);
+      expect(slim.shows(SlimFeature.companion), isFalse);
+      expect(slim.shows(SlimFeature.tavern), isFalse);
+      expect(slim.shows(SlimFeature.pets), isTrue);
+      expect(slim.shows(SlimFeature.whaleIsland), isTrue);
+      expect(slim.shows(SlimFeature.community), isTrue);
+      expect(slim.modes, [AppMode.work]);
     });
 
     test('kept across launches, in the order it lists them; an unknown name is let go', () async {
       final container = await _loaded();
-      await container.read(slimModeProvider.notifier).set({SlimFeature.community, SlimFeature.tavern});
+      await container.read(slimModeProvider.notifier).set({SlimFeature.community, SlimFeature.pets});
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList(SlimModeController.key), ['tavern', 'community']);
+      expect(prefs.getStringList(SlimModeController.key), ['pets', 'community']);
 
       SharedPreferences.setMockInitialValues({
         SlimModeController.key: ['tavern', 'gone', 'pets'],
       });
       final next = (await _loaded()).read(slimModeProvider);
       expect(next.hidden, {SlimFeature.tavern, SlimFeature.pets});
-      expect(next.modes, [AppMode.work, AppMode.companion]);
+      expect(next.shows(SlimFeature.companion), isFalse);
+      expect(next.shows(SlimFeature.tavern), isFalse);
+      expect(next.shows(SlimFeature.pets), isFalse);
+      expect(next.shows(SlimFeature.community), isTrue);
+      expect(next.modes, [AppMode.work]);
     });
 
     test('one switch at a time leaves the rest as they are', () async {
@@ -155,18 +164,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('mode-row-work')), findsOneWidget);
       expect(find.byKey(const ValueKey('mode-row-tavern')), findsNothing);
-      expect(find.byKey(const ValueKey('mode-row-companion')), findsOneWidget);
-      final startup = find.byKey(const ValueKey('mode-startup'));
-      expect(find.descendant(of: startup, matching: find.text('酒馆')), findsNothing);
-      expect(find.descendant(of: startup, matching: find.text('伙伴')), findsOneWidget);
-
-      // 工作 only stands in for 酒馆; tapping it makes 工作 the choice, so
-      // bringing 酒馆 back doesn't bring back launching into it.
-      expect((await SharedPreferences.getInstance()).getString(AppModeController.key), 'tavern');
-      await tester.tap(find.descendant(of: startup, matching: find.text('工作')));
-      await tester.pumpAndSettle();
-      expect((await SharedPreferences.getInstance()).getString(AppModeController.key), 'work');
+      expect(find.byKey(const ValueKey('mode-row-companion')), findsNothing);
+      expect(find.byKey(const ValueKey('mode-startup')), findsNothing);
+      expect(find.text('酒馆'), findsNothing);
+      expect(find.text('伙伴小屋'), findsNothing);
     });
   });
 
@@ -175,17 +178,20 @@ void main() {
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(SlimModeSection)));
     expect(find.text('精简模式'), findsOneWidget);
-    for (final feature in SlimFeature.values) {
+    for (final feature in SlimModeState.retiredFeatures) {
+      expect(find.byKey(ValueKey('slim-${feature.name}')), findsNothing);
+    }
+    for (final feature in SlimModeState.visibleFeatures) {
       expect(find.byKey(ValueKey('slim-${feature.name}')), findsOneWidget);
     }
 
-    await tester.tap(find.byKey(const ValueKey('slim-tavern')));
+    await tester.tap(find.byKey(const ValueKey('slim-community')));
     await tester.pumpAndSettle();
-    expect(container.read(slimModeProvider).hidden, {SlimFeature.tavern});
+    expect(container.read(slimModeProvider).hidden, {SlimFeature.community});
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getStringList(SlimModeController.key), ['tavern']);
+    expect(prefs.getStringList(SlimModeController.key), ['community']);
 
-    await tester.tap(find.byKey(const ValueKey('slim-tavern')));
+    await tester.tap(find.byKey(const ValueKey('slim-community')));
     await tester.pumpAndSettle();
     expect(container.read(slimModeProvider).on, isFalse);
   });

@@ -207,6 +207,9 @@
    - 官网 `gh-pages` 已迁移至 `tongwei0715/wenwenai-pro` 并绑定自定义域名 **`wenwenai.cn`**（`assets/features/*`、`index.html`、`dsh-go/update.json` 已切至 `v1.8.2`）；
    - 旧仓库 `tongwei0715/wenwenai-plus` 已解绑自定义域名、停用定时同步工作流（`415430412`）并正式 **Archive**（归档只读）。
    - *小提示*：`v1.8.2` 首个云端 Release 构建时未注入 `DSH_UPDATE_FEED`，自下个版本发版起将自动携带 `https://wenwenai.cn/dsh-go/update.json`（GitHub Releases API 兜底检查在 `v1.8.2` 上依然正常指向 `tongwei0715/wenwenai-pro`）。
+5. **“伙伴 / 酒馆”入口彻底隐藏（`feat/hide-companion-tavern`）**：复用上游 `SlimMode`，新增 `SlimModeState.retiredFeatures` / `visibleFeatures` 使 `companion`、`tavern` 恒不显示，并覆盖引导页、侧边抽屉、模式面板、设置开关、小技巧与 `dshgo://open/{companion,tavern}` 深链；底层 `app/lib/companion/`、`packages/dsh_tavern/` 与 `CompanionVoicePage(shared: true)` 完整保留以保证上游同步零冲突。
+   - **未检查项与风险**：未跑全量 `app/test/` 与 Android 真机实测；`app/test/access/phone_mode_test.dart` 仍有一条历史遗留的旧 `"DSH Go"` 文案断言失败；`app/test/onboarding/parallel_setup_golden_test.dart` 仍引用 `slim-feature-tavern`，需在 CI Linux 环境同步更新并重刷黄金图；`app/test/web/web_mode_test.dart` 的 `en_web_handle_sheet_light.png` 在 macOS 与 Linux 存在跨平台像素差异。
+   - **同步上游时注意**：不要物理删除上述底层文件，也不要在合并时把 `retiredFeatures` 白名单改回，否则入口会复活。
 
 ---
 

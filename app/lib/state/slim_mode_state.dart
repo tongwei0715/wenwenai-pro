@@ -38,13 +38,21 @@ enum SlimFeature {
 class SlimModeState {
   const SlimModeState({this.hidden = const {}, this.loaded = false});
 
+  /// 问问 Pro 永久收起的模块，不向用户展示入口也不删上游底层代码。
+  static const retiredFeatures = <SlimFeature>{SlimFeature.companion, SlimFeature.tavern};
+
+  static List<SlimFeature> get visibleFeatures => [
+    for (final feature in SlimFeature.values)
+      if (!retiredFeatures.contains(feature)) feature,
+  ];
+
   /// Put away. Empty: 精简模式 is off and everything shows.
   final Set<SlimFeature> hidden;
   final bool loaded;
 
   bool get on => hidden.isNotEmpty;
 
-  bool shows(SlimFeature feature) => !hidden.contains(feature);
+  bool shows(SlimFeature feature) => !retiredFeatures.contains(feature) && !hidden.contains(feature);
 
   /// 工作 always; 伙伴 and 酒馆 while they show.
   bool showsMode(AppMode mode) => switch (mode) {

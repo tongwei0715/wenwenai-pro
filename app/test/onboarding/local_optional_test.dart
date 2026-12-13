@@ -10,7 +10,6 @@ import 'package:dsh_app/runtime/local_footprint.dart';
 import 'package:dsh_app/runtime/runtime_bridge.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/account_state.dart';
-import 'package:dsh_app/state/app_mode_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/onboarding_state.dart';
@@ -143,7 +142,7 @@ void main() {
     testWidgets('asks first; 本机 installs, with what it costs', (tester) async {
       var remote = 0;
       final (runtime, _) = await pump(tester, onRemote: () => remote++);
-      expect(find.text('DSH 在哪里运行？'), findsOneWidget);
+      expect(find.text('问问Ai 在哪里运行？'), findsOneWidget);
       expect(find.text('存储约 750 MB · 内存约 300 MB'), findsOneWidget);
       expect(find.text('推荐'), findsNothing);
       expect(tester.getSemantics(find.byKey(_local)), isSemantics(isSelected: true));
@@ -155,7 +154,7 @@ void main() {
       expect(runtime.calls, ['install']);
       expect(remote, 0);
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.text('DSH 在哪里运行？'), findsNothing);
+      expect(find.text('问问Ai 在哪里运行？'), findsNothing);
       expect(find.text('正在准备运行环境'), findsOneWidget);
     });
 
@@ -223,7 +222,7 @@ void main() {
     testWidgets('a build without the runtime only goes on with the remote host', (tester) async {
       var remote = 0;
       final (runtime, _) = await pump(tester, available: false, onRemote: () => remote++);
-      expect(find.text('这台设备暂时不能在本机运行 DSH'), findsOneWidget);
+      expect(find.text('这台设备暂时不能在本机运行 问问Ai'), findsOneWidget);
       expect(find.text('推荐'), findsNothing);
       expect(
         tester.getSemantics(find.byKey(_local)),
@@ -333,7 +332,7 @@ void main() {
 
     testWidgets('远程主机 → pick a host → 要精简一点吗 → home, nothing installed', (tester) async {
       final (runtime, container) = await pumpGate(tester);
-      expect(find.text('想怎么用 dsh-Go？'), findsOneWidget);
+      expect(find.text('问问Ai 在哪里运行？'), findsOneWidget);
       await chooseRemote(tester);
       expect(find.byType(RemoteScreen), findsOneWidget);
 
@@ -355,21 +354,14 @@ void main() {
       await tester.binding.handlePopRoute();
       await _frames(tester);
       expect(find.byType(RemoteScreen), findsNothing);
-      expect(find.text('想怎么用 dsh-Go？'), findsOneWidget);
+      expect(find.text('问问Ai 在哪里运行？'), findsOneWidget);
       expect(container.read(onboardingPrefsProvider).localDeclined, isFalse);
       expect(runtime.calls, isEmpty);
     });
 
-    testWidgets('和角色聊天 → home in 酒馆, nothing installed and no key asked for', (tester) async {
-      final (runtime, container) = await pumpGate(tester);
-      await tester.tap(find.byKey(const ValueKey('runtime-option-tavern')));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.widgetWithText(FilledButton, '继续'));
-      await _frames(tester);
-      expect(find.text('home'), findsOneWidget);
-      expect(container.read(onboardingPrefsProvider).localDeclined, isTrue);
-      expect(container.read(appModeProvider).startup, AppMode.tavern);
-      expect(runtime.calls, isEmpty);
+    testWidgets('tavern choice is hidden on onboarding runtime step', (tester) async {
+      await pumpGate(tester);
+      expect(find.byKey(const ValueKey('runtime-option-tavern')), findsNothing);
     });
 
     testWidgets('a phone without the runtime opens home and starts nothing', (tester) async {
@@ -613,7 +605,7 @@ void main() {
       await tester.tap(find.text('open'));
       await _frames(tester, 6);
       expect(find.text('未安装'), findsOneWidget);
-      await tester.tap(find.text('这台手机上的 DSH'));
+      await tester.tap(find.text('这台手机上的 问问Ai'));
       await _frames(tester, 8);
       expect(find.byType(HostSheet), findsNothing);
       expect(find.byType(LocalInstallPage), findsOneWidget);
@@ -670,7 +662,7 @@ void main() {
         ),
       );
       await _frames(tester, 6);
-      expect(find.text('这台设备暂时不能在本机运行 DSH'), findsOneWidget);
+      expect(find.text('这台设备暂时不能在本机运行 问问Ai'), findsOneWidget);
       expect(find.text('安装运行环境'), findsNothing);
       await tester.tap(find.text('改用远程主机'));
       await _frames(tester, 8);
@@ -682,7 +674,7 @@ void main() {
       unawaited(showHostSheet(context, onManage: () {}));
       await _frames(tester, 6);
       expect(find.byType(HostSheet), findsOneWidget);
-      expect(find.text('这台手机上的 DSH'), findsNothing);
+      expect(find.text('这台手机上的 问问Ai'), findsNothing);
       expect(find.text(sampleSsh.name), findsWidgets);
     });
 

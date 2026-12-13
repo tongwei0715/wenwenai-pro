@@ -21,6 +21,7 @@ import 'state/app_info.dart';
 import 'state/appearance_state.dart';
 import 'state/locale_state.dart';
 import 'state/notify_state.dart' show notifyChannelProvider;
+import 'state/slim_mode_state.dart' show SlimFeature, slimModeProvider;
 import 'state/star_prompt.dart' show starPromptGateProvider, starPromptProvider;
 import 'state/tile_style_state.dart';
 import 'state/visit_days_state.dart' show visitDaysProvider;
@@ -229,7 +230,13 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     // Each day the app is opened counts for 来过的日子, from the first launch on.
     if (widget.home == null) ref.listen(visitDaysProvider, (_, _) {});
     if (ref.watch(companionResidencyProvider.select((s) => s.enabled))) {
-      ref.watch(petOverlayBridgeProvider);
+      if (widget.home == null && !ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)))) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(ref.read(companionResidencyProvider.notifier).setEnabled(false));
+        });
+      } else {
+        ref.watch(petOverlayBridgeProvider);
+      }
     }
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
     unawaited(RefreshRateService.instance.setMode(ref.watch(performancePrefsProvider.select((p) => p.refreshRate))));

@@ -52,9 +52,13 @@ void main() {
         'dshgo://open/files',
         'dshgo://open/session-detail',
         'dshgo://open/plugin-panel:pkg%23main',
+        'dshgo://open/companion',
+        'dshgo://open/tavern',
       ]) {
         expect(pageLinkId(Uri.parse(link)), isNull, reason: link);
       }
+      expect(pageForId(companionPageLink, null), isNull);
+      expect(pageForId(tavernPageLink, null), isNull);
     });
   });
 
