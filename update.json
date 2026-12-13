@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "1.8.2+12131101",
+  "tag": "v1.8.2",
+  "title": "问问Ai Pro 1.8.2",
+  "publishedAt": "2026-12-13T03:30:02Z",
+  "notes": "### 问问Ai Pro v1.8.2\n\n- 包名：`cn.wenwenai.pro` · 协议：`wenwenpro://`（兼容 `wenwen://` 与 `dshgo://`）\n- 内置运行时基线：`v1.8.2`（Ubuntu 24.04 + Node.js 24，arm64）\n- 零遥测上报，内置合同审核、公文写作、网页设计工坊 3 套专业技能与 4 套官方签名皮肤",
+  "assets": {
+    "arm64": {
+      "name": "dsh-go-1.8.2-arm64.apk",
+      "size": 270562582,
+      "sha256": "0a6783db08f75de34c122fae1673b656fe4a6eee773df2916fa8ea5d6db160ec",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk"
+    }
+  },
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v1.8.2"
+}
