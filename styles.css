@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: R, removed repetitive ASCII box borders around every card in favour of hairlines, tinted wells and one live ASCII specimen in the hero */
 /* Hallmark · waive 75 · pre#ascii-wenwen has role="img" and draws the 68-column brand ASCII logo, not reading text · preserving the existing interactive WenwenAi ASCII specimen from wenwenai.cn */
 /* Hallmark · reworded "问问Ai (wenwenai.cn) — 遇事不决，问问Ai！ | 万物皆插件，现在随身而行" to "问问Ai (wenwenai.cn)：遇事不决，问问Ai！万物皆插件，现在随身而行" · 19 names the em-dash */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261214");
+@import url("./base.css?v=20261214");
 
 /* ---- Subtle paper grain overlay (Dose materiality) ---- */
 body::before {
