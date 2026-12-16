@@ -5,6 +5,7 @@ import 'package:dsh_app/companion/social/social_identity.dart';
 import 'package:dsh_app/links/app_links.dart';
 import 'package:dsh_app/links/social_invite_links.dart';
 import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/state/slim_mode_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +27,11 @@ void main() {
     final links = AppLinks();
     final store = MemorySecretStore();
     final container = ProviderContainer(
-      overrides: [appLinksProvider.overrideWithValue(links), socialIdentityStoreProvider.overrideWithValue(store)],
+      overrides: [
+        appLinksProvider.overrideWithValue(links),
+        socialIdentityStoreProvider.overrideWithValue(store),
+        slimModeProvider.overrideWith(() => SlimModeController(defaultRetired: const {})),
+      ],
     );
     addTearDown(container.dispose);
     addTearDown(links.dispose);

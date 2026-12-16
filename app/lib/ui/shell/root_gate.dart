@@ -15,7 +15,7 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
-import '../../state/ask_ai.dart' show onboardingInProgressProvider;
+import '../../state/ask_ai.dart' show askAiAvailableProvider, onboardingInProgressProvider;
 import '../../state/engine_control.dart';
 import '../../state/hosts_state.dart';
 import '../../state/notify_state.dart';
@@ -416,9 +416,8 @@ class _RootGateState extends ConsumerState<RootGate> {
       if (!_decided) {
         _decided = true;
         _step = pendingStep;
-        final active = _step != null;
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) ref.read(onboardingInProgressProvider.notifier).set(active);
+          if (mounted) ref.read(onboardingInProgressProvider.notifier).set(_step != null);
         });
         _chooseRuntime = runtimeStepAsks(runtime.status);
         // The choice shows what installing costs: read it before it opens.
@@ -428,7 +427,9 @@ class _RootGateState extends ConsumerState<RootGate> {
         }
       }
       if (_step case final step?) {
-        child = OnboardingFlow(
+        child = ProviderScope(
+          overrides: [askAiAvailableProvider.overrideWithValue(false)],
+          child: OnboardingFlow(
           step: step,
           chooseRuntime: _chooseRuntime,
           beside: _beside,
@@ -449,6 +450,7 @@ class _RootGateState extends ConsumerState<RootGate> {
           onOfficialChannelsDone: _afterOfficialChannels,
           onRuntimeDone: _afterRuntime,
           onKeyDone: _afterKey,
+        ),
         );
       } else {
         WidgetsBinding.instance.addPostFrameCallback((_) {

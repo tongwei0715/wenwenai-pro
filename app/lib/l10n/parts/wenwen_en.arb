@@ -8,13 +8,27 @@
   "wenwenTreasureBannerTitle": "WenWen Studio · Guided Workflows",
   "wenwenTreasureBannerSub": "12 guided workflows · Launch pro skills and screen actions in one tap",
   "wenwenRunWorkflow": "Run with WenWenAi",
-  "wenwenRunWorkflowMecha": "Launch in WenWen Mecha",
+  "wenwenRunWorkflowMecha": "Execute with WenWen",
   "wenwenDrawerPhoneControl": "Phone Screen Control",
   "wenwenDrawerAllFeatures": "Skills & All Features",
   "wenwenSkinSectionTitle": "WenWen Signature Skins",
-  "wenwenSkinSectionSub": "One-tap restyle · Syncs with Mecha",
+  "wenwenSkinSectionSub": "One-tap restyle · Signature themes",
   "wenwenSkinDefaultTitle": "WenWen Electric",
   "wenwenSkinDefaultSub": "Crisp Daylight & Obsidian · Electric Blue",
+  "wenwenSkinCrimsonTitle": "Crimson Armor",
+  "wenwenSkinCrimsonSub": "Crimson Gold · Nocturne Glow",
+  "wenwenSkinObsidianTitle": "Obsidian Command",
+  "wenwenSkinObsidianSub": "Pure OLED Black · Liquid Gold",
+  "wenwenSkinPaperTitle": "Oriental Paper",
+  "wenwenSkinPaperSub": "Editorial Serif · Eye-Comfort",
+  "wenwenSkinApplied": "Applied \"{name}\" theme",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "wenwenThemeDefaultTitle": "WenWen Electric Glass (Default)",
   "wenwenThemeDefaultSub": "Minimalist canvas, 4-tier frosted glass & electric starlight",
   "wenwenShareTemplate": "WenWen",
@@ -26,5 +40,92 @@
   "wenwenSetupTip3": "Cross-app screen reading and automation when authorized",
   "wenwenPetMuse": "WenWen",
   "wenwenPetMecha": "Cyber Titanium Mecha",
-  "wenwenPetMarkW": "Crimson Mark-W"
+  "wenwenPetMarkW": "Crimson Mark-W",
+  "wenwenProviderGuideTitle": "WenWenAi Quick Connect",
+  "wenwenProviderGuideSub": "Pick a preset endpoint to prefill the base URL — just add your API key",
+  "wenwenProviderPresetOfficialBadge": "WenWenAi Hub",
+  "wenwenProviderPresetOfficialName": "WenWenAi API Hub",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter",
+  "wenwenProviderPresetVolcBadge": "Volcano Ark",
+  "wenwenProviderPresetVolcName": "Volcano Ark",
+  "wenwenProviderCopiedReady": "Copied {name} URL. Paste it once the engine is ready.",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "Read-only host: copied {name} URL to clipboard",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "Visit wenwenai.cn for full model setup guides",
+  "wenwenTreasureAllCategory": "All",
+  "wenwenTreasureSmartCategory": "Favorites & Evolved",
+  "wenwenTreasureSearchHint": "Search workflows, skills or tasks…",
+  "wenwenTreasureSearchEmpty": "No matching workflows found",
+  "wenwenTreasureDefaultNote": "Loaded \"{title}\" prompt — review and send",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "Prompt drafted — customize details before sending",
+  "wenwenFieldUnspecified": "(Not specified)",
+  "wenwenPlusTreasureSub": "Guided mini-apps for price checks, invoices, briefings & pro skills",
+  "wenwenPlusPhoneSub": "Configure screen automation and accessibility permissions",
+  "wenwenEvolutionTitle": "WenWen Evolution Hub",
+  "wenwenEvolutionSubtitle": "Self-improving core: preference memory, custom workflows & skills",
+  "wenwenPlusEvolutionSub": "Learn preferences, crystallize workflows & craft custom skills",
+  "wenwenEvolutionStatRules": "Playbook Rules",
+  "wenwenEvolutionStatCards": "Evolved Apps",
+  "wenwenEvolutionStatSkills": "User Skills",
+  "wenwenEvolutionStatRuns": "Total Runs",
+  "wenwenEvolutionActionsTitle": "Self-Evolution Actions",
+  "wenwenEvolutionActionPlaybookTitle": "Distill Preferences & Playbook",
+  "wenwenEvolutionActionPlaybookSub": "Extract style rules & lessons into local playbook.md for future chats",
+  "wenwenEvolutionActionCardTitle": "Crystallize Chat to Workflow",
+  "wenwenEvolutionActionCardSub": "Ask WenWen to turn a proven chat flow into a reusable form card",
+  "wenwenEvolutionActionCapsuleTitle": "Evolve Quick Action Capsules",
+  "wenwenEvolutionActionCapsuleSub": "Add high-frequency shortcuts above the composer via ui.json",
+  "wenwenEvolutionActionAuditTitle": "Self-Critique & Health Check",
+  "wenwenEvolutionActionAuditSub": "Inspect local evolved assets and prune stale rules",
+  "wenwenEvolutionManualCreate": "Create Custom Workflow",
+  "wenwenEvolutionManualHint": "Build a personal form card anytime — works locally or remotely",
+  "wenwenEvolutionFormTitle": "Workflow Title",
+  "wenwenEvolutionFormCategory": "Category",
+  "wenwenEvolutionFormSubtitle": "Short Description",
+  "wenwenEvolutionFormPrompt": "Prompt Template (use {{input}} for quick input)",
+  "wenwenEvolutionFormDefaultCategory": "My Evolved",
+  "wenwenEvolutionFormInputLabel": "Context or Details",
+  "wenwenEvolutionFormInputHint": "Enter details or leave blank to attach in chat…",
+  "wenwenEvolutionFormSave": "Save to Studio",
+  "wenwenEvolutionSavedNotice": "Added \"{title}\" to WenWen Studio",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "Learned Playbook",
+  "wenwenEvolutionPlaybookEmpty": "No playbook rules yet. Tap \"Distill Preferences\" to start learning your style.",
+  "wenwenEvolutionCustomCardsHeader": "Evolved & Custom Workflows",
+  "wenwenEvolutionCustomCardsEmpty": "No evolved workflows yet. Create one or ask WenWen to save a chat flow.",
+  "wenwenEvolutionUserSkillsHeader": "User-Crafted Skills",
+  "wenwenEvolutionPin": "Pin to Home & Favorites",
+  "wenwenEvolutionUnpin": "Unpin",
+  "wenwenEvolutionPinnedBadge": "Pinned",
+  "wenwenEvolutionEvolvedBadge": "Evolved",
+  "wenwenEvolutionDelete": "Delete Workflow",
+  "wenwenEvolutionSourceEngine": "Evolved by AI",
+  "wenwenEvolutionSourceLocal": "User Created"
 }

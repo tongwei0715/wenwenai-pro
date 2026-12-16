@@ -89,7 +89,7 @@ void main() {
       await _pump(tester, _FakeLauncher(current: AppIcon.night));
       final xs = [for (final icon in AppIcon.values) tester.getCenter(find.text(icon.label)).dx];
       expect(xs, orderedEquals([...xs]..sort()));
-      expect(AppIcon.values.map((i) => i.label), ['雾蓝', '夜幕', '霜白', '墨']);
+      expect(AppIcon.values.map((i) => i.label), ['雾蓝', '夜幕', '霜白', '赤金甲']);
       expect(_chosen(tester), AppIcon.night);
       handle.dispose();
     });
@@ -110,7 +110,7 @@ void main() {
       final handle = tester.ensureSemantics();
       final launcher = _FakeLauncher()..fail = true;
       await _pump(tester, launcher);
-      await tester.tap(find.text('墨'));
+      await tester.tap(find.text('赤金甲'));
       await tester.pumpAndSettle();
       expect(launcher.sets, [AppIcon.ink]);
       expect(_chosen(tester), AppIcon.mist);
@@ -122,7 +122,7 @@ void main() {
       final handle = tester.ensureSemantics();
       final launcher = _FakeLauncher()..fail = true;
       await _pump(tester, launcher, os: 'ohos');
-      await tester.tap(find.text('墨'));
+      await tester.tap(find.text('赤金甲'));
       await tester.pumpAndSettle();
       expect(_chosen(tester), AppIcon.mist);
       expect(find.text('没能更换。使用自定义主题或应用分身时不能换桌面图标'), findsOneWidget);
@@ -147,7 +147,7 @@ void main() {
       await tester.pump();
       // Shown at once, before the launcher answers.
       expect(_chosen(tester), AppIcon.night);
-      await tester.tap(find.text('墨'));
+      await tester.tap(find.text('赤金甲'));
       await tester.pump();
       expect(_chosen(tester), AppIcon.ink);
       expect(launcher.sets, [AppIcon.night]);
@@ -305,11 +305,13 @@ void main() {
       // Inside the body (108 grid (53.5, 70)), at 4 px per unit.
       final at = (280 * 432 + 214) * 4;
       final pixel = [for (var i = 0; i < 4; i++) rgba!.getUint8(at + i)];
-      final mono = AppIconArt.of(AppIcon.ink).mono!;
+      // Shipped 赤金甲 foreground paints a warm gold gradient instead of flat mono.
       expect(pixel[3], 255);
-      expect(pixel[0], closeTo((mono.r * 255).round(), 2));
-      expect(pixel[1], closeTo((mono.g * 255).round(), 2));
-      expect(pixel[2], closeTo((mono.b * 255).round(), 2));
+      expect(pixel[0], inInclusiveRange(217, 255));
+      expect(pixel[1], inInclusiveRange(119, 230));
+      expect(pixel[2], inInclusiveRange(6, 138));
+      expect(pixel[0], greaterThan(pixel[1]));
+      expect(pixel[1], greaterThan(pixel[2]));
     });
   });
 

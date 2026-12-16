@@ -8,13 +8,27 @@
   "wenwenTreasureBannerTitle": "问问百宝箱 · 场景工作流工坊",
   "wenwenTreasureBannerSub": "内含 12 款微应用 · 免写复杂提示词，一键驱动专业技能与控屏",
   "wenwenRunWorkflow": "交由问问Ai 办理",
-  "wenwenRunWorkflowMecha": "装填至问问机甲开跑",
+  "wenwenRunWorkflowMecha": "立即交由问问执行",
   "wenwenDrawerPhoneControl": "手机屏幕操控",
   "wenwenDrawerAllFeatures": "技能与全部功能",
   "wenwenSkinSectionTitle": "问问官方签名皮肤",
-  "wenwenSkinSectionSub": "一键换装 · 联动机甲形态",
+  "wenwenSkinSectionSub": "一键换装 · 专属视效",
   "wenwenSkinDefaultTitle": "问问电光",
   "wenwenSkinDefaultSub": "纯净白昼曜黑 · 电光蓝金",
+  "wenwenSkinCrimsonTitle": "赤金战甲",
+  "wenwenSkinCrimsonSub": "赤金流光 · 旗舰深境",
+  "wenwenSkinObsidianTitle": "黑金指挥舱",
+  "wenwenSkinObsidianSub": "OLED 纯黑 · 流金",
+  "wenwenSkinPaperTitle": "温润宣纸",
+  "wenwenSkinPaperSub": "人文衬线 · 护眼阅读",
+  "wenwenSkinApplied": "已换装「{name}」官方主题",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "wenwenThemeDefaultTitle": "问问电光玻璃（默认）",
   "wenwenThemeDefaultSub": "极简留白画布、四级磨砂玻璃与电光星芒",
   "wenwenShareTemplate": "问问",
@@ -26,5 +40,92 @@
   "wenwenSetupTip3": "授权后支持跨应用读屏、比价与自动化操作",
   "wenwenPetMuse": "问问",
   "wenwenPetMecha": "钛金电光机甲",
-  "wenwenPetMarkW": "赤金战甲 Mark-W"
+  "wenwenPetMarkW": "赤金战甲 Mark-W",
+  "wenwenProviderGuideTitle": "问问Ai 极速接入台",
+  "wenwenProviderGuideSub": "点选预设通道免手输接口地址，填入 API Key 即可拉取模型列表",
+  "wenwenProviderPresetOfficialBadge": "问问Ai 官方聚合",
+  "wenwenProviderPresetOfficialName": "问问Ai 聚合通道",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow 硅基流动",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter 全球路由",
+  "wenwenProviderPresetVolcBadge": "火山方舟 Ark",
+  "wenwenProviderPresetVolcName": "火山方舟",
+  "wenwenProviderCopiedReady": "已复制 {name} 接口地址，引擎就绪后即可粘贴添加",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "当前主机为只读模式，已复制 {name} 接口地址",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "访问问问官网查看完整模型配置教程 (wenwenai.cn)",
+  "wenwenTreasureAllCategory": "全部",
+  "wenwenTreasureSmartCategory": "常用与进化",
+  "wenwenTreasureSearchHint": "搜索微应用、技能或场景…",
+  "wenwenTreasureSearchEmpty": "没有找到匹配的场景微应用",
+  "wenwenTreasureDefaultNote": "已装填「{title}」指令，确认无误即可发送",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "已填入效率指令，可补充细节后发送",
+  "wenwenFieldUnspecified": "（未额外指定）",
+  "wenwenPlusTreasureSub": "跨端比价、报销出表、定时早报等可视化微应用",
+  "wenwenPlusPhoneSub": "配置无障碍跑腿与跨应用自动化权限",
+  "wenwenEvolutionTitle": "问问进化中枢",
+  "wenwenEvolutionSubtitle": "越用越懂你的自进化底座：偏好记忆、工作流沉淀与自造技能",
+  "wenwenPlusEvolutionSub": "偏好记忆学习、对话沉淀微应用与自造技能",
+  "wenwenEvolutionStatRules": "偏好规则",
+  "wenwenEvolutionStatCards": "进化应用",
+  "wenwenEvolutionStatSkills": "自造技能",
+  "wenwenEvolutionStatRuns": "累计执行",
+  "wenwenEvolutionActionsTitle": "自我进化引擎",
+  "wenwenEvolutionActionPlaybookTitle": "提炼偏好与避坑记忆",
+  "wenwenEvolutionActionPlaybookSub": "从纠偏与对话习惯提炼长期规则，写入本机记忆手册并在新对话自动生效",
+  "wenwenEvolutionActionCardTitle": "把对话沉淀为微应用",
+  "wenwenEvolutionActionCardSub": "让问问将跑通的复杂套路打包成带参数表单的百宝箱卡片",
+  "wenwenEvolutionActionCapsuleTitle": "定制输入框快捷胶囊",
+  "wenwenEvolutionActionCapsuleSub": "自动优化 ui.json 快捷按钮，把常用进化操作放进输入栏上方",
+  "wenwenEvolutionActionAuditTitle": "深度复盘优化与自检",
+  "wenwenEvolutionActionAuditSub": "唤醒四维审视与本机进化生态巡检，修补弱点并精简冗余规则",
+  "wenwenEvolutionManualCreate": "新建自建微应用",
+  "wenwenEvolutionManualHint": "无需本机容器也可手动创建专属表单微应用",
+  "wenwenEvolutionFormTitle": "微应用名称",
+  "wenwenEvolutionFormCategory": "所属分类",
+  "wenwenEvolutionFormSubtitle": "一句话简介",
+  "wenwenEvolutionFormPrompt": "指令模板（可用 {{input}} 插入用户临时补充）",
+  "wenwenEvolutionFormDefaultCategory": "我的进化",
+  "wenwenEvolutionFormInputLabel": "补充要求或素材",
+  "wenwenEvolutionFormInputHint": "输入具体对象或留空进对话补充…",
+  "wenwenEvolutionFormSave": "保存进百宝箱",
+  "wenwenEvolutionSavedNotice": "已将「{title}」加入问问百宝箱",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "已习得偏好手册",
+  "wenwenEvolutionPlaybookEmpty": "尚未生成个人偏好规则。点击上方「提炼偏好与避坑记忆」，让问问记录你的习惯。",
+  "wenwenEvolutionCustomCardsHeader": "我的自进化微应用",
+  "wenwenEvolutionCustomCardsEmpty": "暂无自建微应用。可点击右上角新建，或让问问把日常任务一键沉淀为卡片。",
+  "wenwenEvolutionUserSkillsHeader": "本机自造专属技能",
+  "wenwenEvolutionPin": "置顶到首屏与常用",
+  "wenwenEvolutionUnpin": "取消置顶",
+  "wenwenEvolutionPinnedBadge": "已置顶",
+  "wenwenEvolutionEvolvedBadge": "自进化",
+  "wenwenEvolutionDelete": "删除微应用",
+  "wenwenEvolutionSourceEngine": "引擎自动沉淀",
+  "wenwenEvolutionSourceLocal": "手动创建"
 }

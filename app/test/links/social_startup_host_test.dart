@@ -10,6 +10,7 @@ import 'package:dsh_app/companion/social/social_store.dart';
 import 'package:dsh_app/links/app_links.dart';
 import 'package:dsh_app/remote/secret_store.dart';
 import 'package:dsh_app/state/sessions_state.dart';
+import 'package:dsh_app/state/slim_mode_state.dart';
 import 'package:dsh_app/state/ui_mode_state.dart';
 import 'package:dsh_app/ui/web/mode_home.dart';
 import 'package:flutter/material.dart';
@@ -110,6 +111,7 @@ void main() {
           ModeHome(native: shell('native home'), web: (_) => shell('web home')),
           overrides: [
             currentSessionProvider.overrideWith(() => FixedSession(null)),
+            slimModeProvider.overrideWith(() => SlimModeController(defaultRetired: const {})),
             socialIdentityStoreProvider.overrideWithValue(secrets),
             companionSocialProvider.overrideWith(() => controller),
             socialStoreProvider.overrideWith((_) async => db),

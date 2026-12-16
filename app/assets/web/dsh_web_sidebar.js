@@ -261,22 +261,28 @@
       var node;
       while ((node = walker.nextNode())) {
         var p = node.parentElement;
-        if (p && /^(PRE|CODE|TEXTAREA|SCRIPT|STYLE)$/i.test(p.tagName)) continue;
+        if (p && /^(PRE|CODE|TEXTAREA|INPUT|SELECT|OPTION|SCRIPT|STYLE)$/i.test(p.tagName)) continue;
+        if (p && p.closest && p.closest('[contenteditable="true"], [data-message-id], [data-role="message"], .prose, article')) continue;
         var v = node.nodeValue;
         if (!v) continue;
         var t = v.trim();
+        var inBrandShell = !!(p && p.closest && p.closest('[class*="_brand"], [class*="_welcome"], [class*="_hero"], [data-slot="sidebar"] [class*="_logo"], header'));
         if (t === '探索未至之境' || t === 'Into the Unknown') node.nodeValue = '遇事不决，问问Ai！';
-        else if (t === 'deepseek' || t === 'DeepSeek Harness' || t === 'DSH Web' || t === 'DSH Go' || t === 'dsh-go' || t === 'dsh-Go') {
+        else if (t === 'DeepSeek Harness' || t === 'DSH Web' || t === 'DSH Go' || t === 'dsh-Go') {
+          node.nodeValue = '问问Ai';
+        } else if (inBrandShell && (t === 'deepseek' || t === 'dsh-go' || t === 'DSH')) {
           node.nodeValue = '问问Ai';
         } else if (t === 'HARNESS') {
           node.nodeValue = 'WENWENAI.CN';
-        } else if (t === 'DSH' && p && p.closest && p.closest('[data-slot="sidebar"], header')) {
-          node.nodeValue = '问问Ai';
         }
       }
     }
 
     rebrandWebDom();
+    if (typeof setTimeout === 'function') {
+      setTimeout(rebrandWebDom, 300);
+      setTimeout(rebrandWebDom, 1200);
+    }
     if (typeof MutationObserver === 'function' && document.documentElement) {
       var rafPending = false;
       new MutationObserver(function () {
@@ -287,7 +293,6 @@
         else setTimeout(run, 16);
       }).observe(document.documentElement, { childList: true, subtree: true });
     }
-    if (typeof setInterval === 'function') setInterval(rebrandWebDom, 500);
   }
 
   window.__dshAppSidebar = true;

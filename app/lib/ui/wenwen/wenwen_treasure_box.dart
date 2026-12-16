@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/wenwen_evolution_state.dart';
 import '../common/app_sheet.dart';
 import '../common/capsule_chip.dart';
 import '../common/pressable.dart';
@@ -17,74 +18,12 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'wenwen_brand_hooks.dart';
+import 'wenwen_evolution_page.dart';
 import 'wenwen_tab_state.dart';
 
-/// 问问百宝箱：可视化微应用场景卡定义（支持本地预置 + https://wenwenai.cn/pro/cards.json 静默热更）。
-class WenWenWorkflowField {
-  const WenWenWorkflowField({
-    required this.id,
-    required this.label,
-    this.hint = '',
-    this.options = const [],
-    this.defaultValue = '',
-    this.multiline = false,
-  });
+export '../../state/wenwen_evolution_state.dart' show WenWenWorkflowCard, WenWenWorkflowField;
 
-  final String id;
-  final String label;
-  final String hint;
-
-  /// 非空时渲染为点选胶囊组；为空时渲染为文本输入框。
-  final List<String> options;
-  final String defaultValue;
-  final bool multiline;
-
-  static WenWenWorkflowField? tryParse(Object? raw) {
-    if (raw is! Map) return null;
-    final id = raw['id']?.toString().trim() ?? '';
-    final label = raw['label']?.toString().trim() ?? '';
-    if (id.isEmpty || label.isEmpty) return null;
-    final opts = raw['options'] is List
-        ? [for (final o in raw['options'] as List) o.toString().trim()]
-            .where((s) => s.isNotEmpty)
-            .toList()
-        : const <String>[];
-    return WenWenWorkflowField(
-      id: id,
-      label: label,
-      hint: raw['hint']?.toString() ?? '',
-      options: opts,
-      defaultValue: raw['defaultValue']?.toString() ?? (opts.isNotEmpty ? opts.first : ''),
-      multiline: raw['multiline'] == true,
-    );
-  }
-}
-
-class WenWenWorkflowCard {
-  const WenWenWorkflowCard({
-    required this.id,
-    required this.category,
-    required this.title,
-    required this.subtitle,
-    required this.iconName,
-    required this.tint,
-    required this.fields,
-    required this.promptTemplate,
-    this.badge,
-  });
-
-  final String id;
-  final String category;
-  final String title;
-  final String subtitle;
-  final String iconName;
-  final int tint;
-  final String? badge;
-  final List<WenWenWorkflowField> fields;
-
-  /// 使用 `{{fieldId}}` 占位符拼装结构化高质量指令。
-  final String promptTemplate;
-
+extension WenWenWorkflowCardIcon on WenWenWorkflowCard {
   IconData get icon => switch (iconName) {
         'phone' => AppIcons.phoneControl,
         'table' => AppIcons.spreadsheet,
@@ -101,38 +40,6 @@ class WenWenWorkflowCard {
         'chart' => AppIcons.chart,
         _ => AppIcons.featured,
       };
-
-  String buildPrompt(Map<String, String> values) {
-    var out = promptTemplate;
-    for (final field in fields) {
-      final v = (values[field.id] ?? field.defaultValue).trim();
-      out = out.replaceAll('{{${field.id}}}', v.isEmpty ? '（未额外指定）' : v);
-    }
-    return out.trim();
-  }
-
-  static WenWenWorkflowCard? tryParse(Object? raw) {
-    if (raw is! Map) return null;
-    final id = raw['id']?.toString().trim() ?? '';
-    final title = raw['title']?.toString().trim() ?? '';
-    final tpl = raw['promptTemplate']?.toString().trim() ?? '';
-    if (id.isEmpty || title.isEmpty || tpl.isEmpty) return null;
-    final parsedFields = <WenWenWorkflowField>[
-      if (raw['fields'] is List)
-        for (final f in raw['fields'] as List) ?WenWenWorkflowField.tryParse(f),
-    ];
-    return WenWenWorkflowCard(
-      id: id,
-      category: raw['category']?.toString().trim() ?? '精选推荐',
-      title: title,
-      subtitle: raw['subtitle']?.toString().trim() ?? '',
-      iconName: raw['icon']?.toString().trim() ?? 'featured',
-      tint: (raw['tint'] is num) ? (raw['tint'] as num).toInt() : 0,
-      badge: raw['badge']?.toString().trim(),
-      fields: parsedFields,
-      promptTemplate: tpl,
-    );
-  }
 }
 
 /// 内置 12 款高频旗舰场景微应用卡片（前 3 款为专业技能/设计系统旗舰卡）。
@@ -464,8 +371,10 @@ const builtInWenWenWorkflows = <WenWenWorkflowCard>[
   ),
 ];
 
-/// 优先加载官网 `https://wenwenai.cn/pro/cards.json` 云端热更卡片，失败或未部署时零延迟回退本地精选库。
-final wenwenWorkflowsProvider = FutureProvider<List<WenWenWorkflowCard>>((ref) async {
+List<WenWenWorkflowCard>? _cachedRemoteWorkflows;
+
+/// 优先加载官网 `https://wenwenai.cn/pro/cards.json` 云端热更卡片；仅成功后缓存，离线或失败时自动保留重试能力。
+final wenwenWorkflowsProvider = FutureProvider.autoDispose<List<WenWenWorkflowCard>>((ref) async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
   try {
     final req = await client
@@ -474,20 +383,29 @@ final wenwenWorkflowsProvider = FutureProvider<List<WenWenWorkflowCard>>((ref) a
     req.headers.set(HttpHeaders.acceptHeader, 'application/json');
     final resp = await req.close().timeout(const Duration(seconds: 4));
     if (resp.statusCode == 200) {
-      final body = await resp.transform(utf8.decoder).join().timeout(const Duration(seconds: 4));
+      final bytes = <int>[];
+      const maxCardBytes = 512 * 1024;
+      await for (final chunk in resp.timeout(const Duration(seconds: 4))) {
+        bytes.addAll(chunk);
+        if (bytes.length > maxCardBytes) return _cachedRemoteWorkflows ?? builtInWenWenWorkflows;
+      }
+      final body = utf8.decode(bytes);
       final decoded = jsonDecode(body);
       final rawList = decoded is Map ? decoded['cards'] : decoded;
       if (rawList is List) {
         final remote = [for (final item in rawList) ?WenWenWorkflowCard.tryParse(item)];
-        if (remote.isNotEmpty) return remote;
+        if (remote.isNotEmpty) {
+          _cachedRemoteWorkflows = List.unmodifiable(remote);
+          return _cachedRemoteWorkflows!;
+        }
       }
     }
   } catch (_) {
-    // 官网未放置 cards.json 或离线时静默使用内置精选库
+    // 官网未放置 cards.json 或离线时静默使用缓存或内置精选库
   } finally {
     client.close(force: true);
   }
-  return builtInWenWenWorkflows;
+  return _cachedRemoteWorkflows ?? builtInWenWenWorkflows;
 });
 
 /// 打开单个微应用卡片的可视化参数配置抽屉。
@@ -500,24 +418,20 @@ Future<void> showWenWenWorkflowSheet(
   return showAppSheet<void>(
     context,
     isScrollControlled: true,
-    builder: (sheetCtx) => _WorkflowConfigSheet(card: card, parentRef: ref),
+    builder: (sheetCtx) => _WorkflowConfigSheet(card: card),
   );
 }
 
-class _WorkflowConfigSheet extends StatefulWidget {
-  const _WorkflowConfigSheet({
-    required this.card,
-    required this.parentRef,
-  });
+class _WorkflowConfigSheet extends ConsumerStatefulWidget {
+  const _WorkflowConfigSheet({required this.card});
 
   final WenWenWorkflowCard card;
-  final WidgetRef parentRef;
 
   @override
-  State<_WorkflowConfigSheet> createState() => _WorkflowConfigSheetState();
+  ConsumerState<_WorkflowConfigSheet> createState() => _WorkflowConfigSheetState();
 }
 
-class _WorkflowConfigSheetState extends State<_WorkflowConfigSheet> {
+class _WorkflowConfigSheetState extends ConsumerState<_WorkflowConfigSheet> {
   late final Map<String, String> _choices = {
     for (final f in widget.card.fields)
       if (f.options.isNotEmpty) f.id: f.defaultValue,
@@ -536,25 +450,29 @@ class _WorkflowConfigSheetState extends State<_WorkflowConfigSheet> {
   }
 
   void _launch() {
+    final l10n = context.l10n;
     final values = <String, String>{
       ..._choices,
       for (final entry in _controllers.entries) entry.key: entry.value.text,
     };
-    final prompt = widget.card.buildPrompt(values);
-    Navigator.of(context).pop();
-    composeInWenWenChat(
-      widget.parentRef,
-      prompt,
-      note: '已装填「${widget.card.title}」指令，确认无误即可发送',
-    );
+    final prompt = widget.card.buildPrompt(values, unspecifiedText: l10n.wenwenFieldUnspecified);
+    final note = l10n.wenwenTreasureDefaultNote(widget.card.title);
+    unawaited(ref.read(wenwenEvolutionProvider.notifier).recordWorkflowLaunch(widget.card.id));
+    // 同步退回到对话首页（不仅关掉底部抽屉），避免停留在百宝箱页。
+    Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
+    composeInWenWenChat(ref, prompt, note: note);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final evo = ref.watch(wenwenEvolutionProvider);
+    final pinned = evo.isPinned(widget.card.id);
+    final canDelete = evo.isCustomCard(widget.card.id);
 
     return SafeArea(
       top: false,
@@ -571,9 +489,40 @@ class _WorkflowConfigSheetState extends State<_WorkflowConfigSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      widget.card.subtitle,
-                      style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.card.subtitle,
+                            style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        CapsuleChoiceChip(
+                          label: pinned ? l10n.wenwenEvolutionUnpin : l10n.wenwenEvolutionPin,
+                          selected: pinned,
+                          onSelected: () {
+                            HapticFeedback.selectionClick();
+                            unawaited(ref.read(wenwenEvolutionProvider.notifier).togglePin(widget.card.id));
+                          },
+                        ),
+                        if (canDelete) ...[
+                          const SizedBox(width: 4),
+                          IconButton(
+                            tooltip: l10n.wenwenEvolutionDelete,
+                            visualDensity: VisualDensity.compact,
+                            icon: Icon(AppIcons.delete, size: 18, color: dsh.danger),
+                            onPressed: () {
+                              HapticFeedback.selectionClick();
+                              unawaited(
+                                ref.read(wenwenEvolutionProvider.notifier).removeCustomCard(widget.card.id),
+                              );
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 16),
                     for (final field in widget.card.fields) ...[
@@ -649,22 +598,112 @@ class WenWenTreasureBoxPage extends ConsumerStatefulWidget {
 }
 
 class _WenWenTreasureBoxPageState extends ConsumerState<WenWenTreasureBoxPage> {
-  String _selectedCategory = '全部';
+  String? _selectedCategory;
+  final _searchCtrl = TextEditingController();
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(ref.read(wenwenEvolutionProvider.notifier).refreshEngineArtifacts());
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final asyncCards = ref.watch(wenwenWorkflowsProvider);
-    final cards = asyncCards.value ?? builtInWenWenWorkflows;
-    final categories = <String>{'全部', for (final c in cards) c.category}.toList();
-    final filtered = _selectedCategory == '全部'
-        ? cards
-        : [for (final c in cards) if (c.category == _selectedCategory) c];
-
     final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final dsh = DshColors.of(context);
+
+    final asyncCards = ref.watch(wenwenWorkflowsProvider);
+    final baseCards = asyncCards.value ?? builtInWenWenWorkflows;
+    final evo = ref.watch(wenwenEvolutionProvider);
+    final mergedCards = evo.mergedCards(baseCards);
+
+    final allCat = l10n.wenwenTreasureAllCategory;
+    final smartCat = l10n.wenwenTreasureSmartCategory;
+    final hasSmart = mergedCards.any(
+      (c) => evo.isPinned(c.id) || evo.isCustomCard(c.id) || evo.usageOf(c.id) > 0,
+    );
+    final categories = <String>{
+      allCat,
+      if (hasSmart) smartCat,
+      for (final c in mergedCards) c.category,
+    }.toList();
+    final activeCategory = _selectedCategory != null && categories.contains(_selectedCategory)
+        ? _selectedCategory!
+        : allCat;
+
+    final q = _query.trim().toLowerCase();
+    final filtered = [
+      for (final c in mergedCards)
+        if ((activeCategory == allCat ||
+                (activeCategory == smartCat
+                    ? (evo.isPinned(c.id) || evo.isCustomCard(c.id) || evo.usageOf(c.id) > 0)
+                    : c.category == activeCategory)) &&
+            (q.isEmpty ||
+                c.title.toLowerCase().contains(q) ||
+                c.subtitle.toLowerCase().contains(q) ||
+                c.category.toLowerCase().contains(q)))
+          c,
+    ];
+
     return AppPage.list(
       title: l10n.wenwenTreasureTitle,
       subtitle: Text(l10n.wenwenTreasureSubtitle),
+      actions: [
+        GlassIconButton(
+          icon: AppIcons.generating,
+          tooltip: l10n.wenwenEvolutionTitle,
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const WenWenEvolutionPage()),
+          ),
+        ),
+        GlassIconButton(
+          icon: AppIcons.add,
+          tooltip: l10n.wenwenEvolutionManualCreate,
+          onPressed: () => unawaited(showWenWenCreateWorkflowSheet(context)),
+        ),
+      ],
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: TextField(
+            controller: _searchCtrl,
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: l10n.wenwenTreasureSearchHint,
+              prefixIcon: const Icon(AppIcons.search, size: 18),
+              suffixIcon: _query.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: l10n.commonClear,
+                      icon: const Icon(AppIcons.clear, size: 16),
+                      onPressed: () {
+                        _searchCtrl.clear();
+                        setState(() => _query = '');
+                      },
+                    ),
+              filled: true,
+              fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              border: OutlineInputBorder(
+                borderRadius: AppShape.radiusMd,
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -674,29 +713,42 @@ class _WenWenTreasureBoxPageState extends ConsumerState<WenWenTreasureBoxPage> {
                 if (i > 0) const SizedBox(width: 8),
                 CapsuleChoiceChip(
                   label: cat,
-                  selected: _selectedCategory == cat,
+                  selected: activeCategory == cat,
                   onSelected: () {
                     HapticFeedback.selectionClick();
-                    setState(() => _selectedCategory = cat);
+                    setState(() => _selectedCategory = cat == allCat ? null : cat);
                   },
                 ),
               ],
             ],
           ),
         ),
-        TileGrid(
-          children: [
-            for (final card in filtered)
-              FeatureCard(
-                icon: card.icon,
-                tint: card.tint,
-                badge: card.badge ?? card.category,
-                title: card.title,
-                subtitle: card.subtitle,
-                onTap: () => unawaited(showWenWenWorkflowSheet(context, ref, card)),
+        if (filtered.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Center(
+              child: Text(
+                l10n.wenwenTreasureSearchEmpty,
+                style: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary),
               ),
-          ],
-        ),
+            ),
+          )
+        else
+          TileGrid(
+            children: [
+              for (final card in filtered)
+                FeatureCard(
+                  icon: card.icon,
+                  tint: card.tint,
+                  badge: evo.isPinned(card.id)
+                      ? l10n.wenwenEvolutionPinnedBadge
+                      : (card.badge ?? card.category),
+                  title: card.title,
+                  subtitle: card.subtitle,
+                  onTap: () => unawaited(showWenWenWorkflowSheet(context, ref, card)),
+                ),
+            ],
+          ),
       ],
     );
   }

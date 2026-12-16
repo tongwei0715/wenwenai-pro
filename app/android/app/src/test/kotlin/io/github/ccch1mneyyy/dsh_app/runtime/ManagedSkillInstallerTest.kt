@@ -62,6 +62,7 @@ class ManagedSkillInstallerTest {
             "contract-review-pro",
             "official-document",
             "web-design-studio",
+            "wenwen-self-evolve",
         )) {
             val assets = File(app, "assets/skills/$name")
             val manifest = Json.parse(File(assets, "manifest.json").readText()) as Map<*, *>

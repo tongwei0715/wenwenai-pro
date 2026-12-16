@@ -20,7 +20,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/harness.dart';
+import 'support/harness.dart' as harness_support;
+import 'support/harness.dart' hide testApp;
+
+/// These tests cover the upstream empty state, still used under non-WenWen theme packs.
+Widget testApp(Widget home, {Brightness brightness = Brightness.light, List<Override> overrides = const []}) =>
+    harness_support.testApp(home, brightness: brightness, overrides: overrides, legacyEmpty: true);
 
 const _workspace = Workspace(workspaceId: 'w1', path: '/root/workspace/dsh-app', title: 'dsh-app', sessionIds: []);
 
@@ -206,7 +211,7 @@ void main() {
           ),
         );
         final label = failed ? '重新连接' : '在「项目」中';
-        final subtitle = tester.getRect(find.text(failed ? '没能连上引擎' : '今天想做点什么？'));
+        final subtitle = tester.getRect(find.text(failed ? '没能连上引擎' : '遇事不决，随时吩咐 wenwen 替你干活'));
         final pill = _rect(tester, label);
         return (pill, pill.top - subtitle.bottom);
       }

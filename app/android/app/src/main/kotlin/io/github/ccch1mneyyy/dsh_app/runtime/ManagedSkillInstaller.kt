@@ -103,6 +103,7 @@ internal class ManagedSkillRequest private constructor(
             "contract-review-pro",
             "official-document",
             "web-design-studio",
+            "wenwen-self-evolve",
         )
         private val path = Regex("^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$")
 

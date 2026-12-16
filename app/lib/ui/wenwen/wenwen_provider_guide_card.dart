@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
 import '../../state/read_list_identity.dart';
 import '../common/brief_notice.dart';
@@ -28,26 +29,26 @@ class _ProviderPreset {
   final bool featured;
 }
 
-const _presets = <_ProviderPreset>[
+List<_ProviderPreset> _buildPresets(L10n l10n) => <_ProviderPreset>[
   _ProviderPreset(
-    badge: '问问Ai 官方聚合',
-    name: '问问Ai 聚合通道',
+    badge: l10n.wenwenProviderPresetOfficialBadge,
+    name: l10n.wenwenProviderPresetOfficialName,
     baseUrl: 'https://api.wenwenai.cn/v1',
     featured: true,
   ),
   _ProviderPreset(
-    badge: 'SiliconFlow 硅基流动',
+    badge: l10n.wenwenProviderPresetSiliconBadge,
     name: 'SiliconFlow',
     baseUrl: 'https://api.siliconflow.cn/v1',
   ),
   _ProviderPreset(
-    badge: 'OpenRouter 全球路由',
+    badge: l10n.wenwenProviderPresetOpenRouterBadge,
     name: 'OpenRouter',
     baseUrl: 'https://openrouter.ai/api/v1',
   ),
   _ProviderPreset(
-    badge: '火山方舟 Ark',
-    name: '火山方舟',
+    badge: l10n.wenwenProviderPresetVolcBadge,
+    name: l10n.wenwenProviderPresetVolcName,
     baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
   ),
 ];
@@ -77,11 +78,17 @@ class WenWenProviderGuideCard extends ConsumerWidget {
     }
 
     unawaited(Clipboard.setData(ClipboardData(text: preset.baseUrl)));
-    showBriefNotice(context, '已复制 ${preset.name} 接口地址，引擎就绪后即可粘贴添加');
+    final l10n = context.l10n;
+    final msg = conn != null && view.readOnly
+        ? l10n.wenwenProviderCopiedReadOnly(preset.name)
+        : l10n.wenwenProviderCopiedReady(preset.name);
+    showBriefNotice(context, msg);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final presets = _buildPresets(l10n);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dsh = DshColors.of(context);
@@ -124,14 +131,14 @@ class WenWenProviderGuideCard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '问问Ai 极速接入台',
+                            l10n.wenwenProviderGuideTitle,
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           const SizedBox(height: 1),
                           Text(
-                            '点选预设通道免手输接口地址，填入 API Key 即可拉取模型列表',
+                            l10n.wenwenProviderGuideSub,
                             style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                           ),
                         ],
@@ -144,7 +151,7 @@ class WenWenProviderGuideCard extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final preset in _presets)
+                    for (final preset in presets)
                       Pressable(
                         haptic: false,
                         child: GestureDetector(
@@ -205,7 +212,7 @@ class WenWenProviderGuideCard extends ConsumerWidget {
                       Icon(AppIcons.openExternal, size: 13, color: scheme.primary),
                       const SizedBox(width: 4),
                       Text(
-                        '访问问问官网查看完整模型配置教程 (wenwenai.cn)',
+                        l10n.wenwenProviderWebsiteHint,
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: scheme.primary,
                           fontWeight: FontWeight.w600,

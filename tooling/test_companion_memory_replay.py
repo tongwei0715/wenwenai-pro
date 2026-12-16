@@ -569,7 +569,7 @@ class ReporterTests(unittest.TestCase):
             write_bytes = Path.write_bytes
 
             def interrupted_copy(target, raw):
-                if target == output / 'engine.xml':
+                if target.resolve() == (output / 'engine.xml').resolve():
                     pending = json.loads((output / 'run-inputs.json').read_text())
                     self.assertFalse(pending['execution_complete'])
                     self.assertFalse((output / 'summary.json').exists())

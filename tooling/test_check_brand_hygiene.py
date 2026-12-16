@@ -49,12 +49,23 @@ def _seed_minimal_clean_repo(root: pathlib.Path) -> None:
         "const a = '# dsh-go:managed';\n"
         "const b = 'contract-review-pro';\n"
         "const c = 'official-document';\n"
-        "const d = 'web-design-studio';\n",
+        "const d = 'web-design-studio';\n"
+        "const e = 'wenwen-self-evolve';\n",
     )
     _write(
         root,
         "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ManagedSkillInstaller.kt",
-        'val s = setOf("contract-review-pro", "official-document", "web-design-studio")\n',
+        'val s = setOf("contract-review-pro", "official-document", "web-design-studio", "wenwen-self-evolve")\n',
+    )
+    _write(
+        root,
+        "app/ios/Runner/EngineSkills.swift",
+        'let s = ["contract-review-pro", "official-document", "web-design-studio", "wenwen-self-evolve"]\n',
+    )
+    _write(
+        root,
+        "app/ohos/entry/src/main/ets/runtime/ManagedSkillCore.ets",
+        "const s = ['contract-review-pro', 'official-document', 'web-design-studio', 'wenwen-self-evolve'];\n",
     )
 
 
@@ -72,12 +83,14 @@ class BrandHygieneTest(unittest.TestCase):
                 'applicationId = "cn.wenwenai.app"\nelse -> "问问Ai"\n',
             )
             _write(root, "app/lib/l10n/parts/bad_zh.arb", '{"badKey": "欢迎使用 DSH Go"}\n')
+            _write(root, "app/lib/l10n/parts/bad_muse_zh.arb", '{"badMuse": "这只Muse很可爱"}\n')
             _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
 
             errors = hygiene.check_repo(root)
             joined = "\n".join(errors)
             self.assertIn("cn.wenwenai.pro", joined)
             self.assertIn("bad_zh.arb [badKey]", joined)
+            self.assertIn("bad_muse_zh.arb [badMuse]", joined)
             self.assertIn("bad_widget.dart", joined)
 
 

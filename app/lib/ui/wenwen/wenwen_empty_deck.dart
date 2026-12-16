@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/wenwen_evolution_state.dart';
 import '../chat/empty_actions.dart';
 import '../chat/empty_state.dart';
 import '../common/expand_reveal.dart';
 import '../common/fade_in.dart';
 import '../common/pressable.dart';
 import '../common/status_dot.dart';
-import '../shell/brand_mark.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'wenwen_sparkle.dart';
@@ -105,8 +106,6 @@ class WenWenEmptyDeck extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const BrandMark(size: 40),
-                    const SizedBox(height: 16),
                     WenWenGradientText(
                       greeting,
                       style: theme.textTheme.headlineMedium?.copyWith(
@@ -142,47 +141,47 @@ class WenWenEmptyDeck extends StatelessWidget {
                 const SizedBox(height: 22),
                 enter(recoveryPill),
               ],
-              if (suggestions.isNotEmpty)
-                ExpandReveal(
-                  open: retry == null && idleAction == null,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 28),
-                    child: enter(
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          for (final s in suggestions.take(4))
-                            _GeminiSuggestionChip(
-                              icon: s.icon,
-                              label: s.label,
-                              fill: pillFill,
-                              enabled: connected,
-                              onTap: () {
-                                HapticFeedback.selectionClick();
-                                onSuggestion(s);
-                              },
-                            ),
+              ExpandReveal(
+                open: retry == null && idleAction == null,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 28),
+                  child: enter(
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        for (final s in suggestions.take(4))
                           _GeminiSuggestionChip(
-                            icon: AppIcons.featured,
-                            label: l10n.wenwenTreasureBox,
+                            icon: s.icon,
+                            label: s.label,
                             fill: pillFill,
-                            enabled: true,
-                            accented: true,
+                            enabled: connected,
                             onTap: () {
                               HapticFeedback.selectionClick();
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const WenWenTreasureBoxPage(),
-                                ),
-                              );
+                              onSuggestion(s);
                             },
                           ),
-                        ],
-                      ),
+                        _GeminiSuggestionChip(
+                          icon: AppIcons.featured,
+                          label: l10n.wenwenTreasureBox,
+                          fill: pillFill,
+                          enabled: true,
+                          accented: true,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const WenWenTreasureBoxPage(),
+                              ),
+                            );
+                          },
+                        ),
+                        _AdaptiveWorkflowChip(fill: pillFill),
+                      ],
                     ),
                   ),
                 ),
+              ),
               if (connected && (workspace != null || options != null)) ...[
                 const SizedBox(height: 18),
                 enter(
@@ -248,6 +247,34 @@ class WenWenEmptyDeck extends StatelessWidget {
   }
 }
 
+class _AdaptiveWorkflowChip extends StatelessWidget {
+  const _AdaptiveWorkflowChip({required this.fill});
+
+  final Color fill;
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.findAncestorWidgetOfExactType<UncontrolledProviderScope>() == null) {
+      return const SizedBox.shrink();
+    }
+    return Consumer(
+      builder: (context, ref, _) {
+        final evo = ref.watch(wenwenEvolutionProvider);
+        final top = evo.topAdaptiveCard(builtInWenWenWorkflows);
+        if (top == null) return const SizedBox.shrink();
+        return _GeminiSuggestionChip(
+          icon: top.icon,
+          label: top.title,
+          fill: fill,
+          enabled: true,
+          accented: evo.isPinned(top.id) || evo.isCustomCard(top.id),
+          onTap: () => showWenWenWorkflowSheet(context, ref, top),
+        );
+      },
+    );
+  }
+}
+
 class _GeminiSuggestionChip extends StatelessWidget {
   const _GeminiSuggestionChip({
     required this.icon,
@@ -290,12 +317,17 @@ class _GeminiSuggestionChip extends StatelessWidget {
                 children: [
                   Icon(icon, size: 16, color: iconColor),
                   const SizedBox(width: 7),
-                  Text(
-                    label,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w500,
-                      color: fg,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 180),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w500,
+                        color: fg,
+                      ),
                     ),
                   ),
                 ],

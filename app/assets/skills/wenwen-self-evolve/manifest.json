@@ -1,0 +1,7 @@
+{
+  "name": "wenwen-self-evolve",
+  "files": {
+    "SKILL.md": "SKILL.md",
+    "references__card-schema.md": "references/card-schema.md"
+  }
+}

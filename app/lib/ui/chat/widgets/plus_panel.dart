@@ -45,6 +45,7 @@ import '../../phone/system_actions_page.dart';
 import '../../settings/settings_widgets.dart' show SettingsIcon;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../wenwen/wenwen_evolution_page.dart';
 import '../../wenwen/wenwen_treasure_box.dart';
 import '../new_chat_options.dart' show effectiveNewChatPermission;
 
@@ -173,7 +174,7 @@ class _PlusRoot extends ConsumerWidget {
               ListPageRow(
                 leading: const SettingsIcon(AppIcons.featured, tint: 1),
                 title: context.l10n.wenwenTreasureTitle,
-                subtitle: '跨端比价、报销出表、定时早报等可视化微应用',
+                subtitle: context.l10n.wenwenPlusTreasureSub,
                 chevron: true,
                 onTap: () {
                   final nav = Navigator.of(context, rootNavigator: true);
@@ -184,12 +185,28 @@ class _PlusRoot extends ConsumerWidget {
               ListPageRow(
                 leading: const SettingsIcon(AppIcons.phoneControl, tint: 4),
                 title: context.l10n.wenwenDrawerPhoneControl,
-                subtitle: '配置无障碍跑腿与跨应用自动化权限',
+                subtitle: context.l10n.wenwenPlusPhoneSub,
+                chevron: true,
+                onTap: () {
+                  final isOhos = ref.read(operatingSystemProvider) == 'ohos';
+                  final nav = Navigator.of(context, rootNavigator: true);
+                  Navigator.pop(context);
+                  nav.push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => isOhos ? SystemActionsPage() : const PhoneControlScreen(),
+                    ),
+                  );
+                },
+              ),
+              ListPageRow(
+                leading: const SettingsIcon(AppIcons.generating, tint: 5),
+                title: context.l10n.wenwenEvolutionTitle,
+                subtitle: context.l10n.wenwenPlusEvolutionSub,
                 chevron: true,
                 onTap: () {
                   final nav = Navigator.of(context, rootNavigator: true);
                   Navigator.pop(context);
-                  nav.push(MaterialPageRoute<void>(builder: (_) => const PhoneControlScreen()));
+                  nav.push(MaterialPageRoute<void>(builder: (_) => const WenWenEvolutionPage()));
                 },
               ),
             ],

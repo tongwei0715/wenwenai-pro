@@ -76,7 +76,7 @@ case "$flavor" in
   all) flavors=(arm64 x64) ;;
   *) die "flavor is arm64, x64 or all: $flavor" ;;
 esac
-for arg in "${extra[@]}"; do
+for arg in ${extra[@]+"${extra[@]}"}; do
   case "$arg" in
     # The selected mode also controls the runtime preflight below.
     --build-number* | --build-name* | --flavor* | --target-platform* | \
@@ -121,7 +121,7 @@ if ((want_beta)) && [[ $mode == release && -n $beta_file && -s $beta_file ]]; th
   # Same rule as beta-keys.sh: Git Bash (MSYS) makes the mode up, so it is only checked elsewhere.
   case "$(uname -s)" in
     MINGW*|MSYS*) ;;
-    *) bits=$(stat -c %a "$beta_file")
+    *) bits=$(stat -f %Lp "$beta_file" 2>/dev/null || stat -c %a "$beta_file")
        [[ $bits == 600 || $bits == 400 ]] || die "$beta_file is mode $bits; chmod 600 it" ;;
   esac
   beta=1
@@ -145,7 +145,7 @@ for f in "${flavors[@]}"; do
   ((run)) && cmd+=("--dart-define=DSH_UPDATE_CHANNEL=run")
   ((beta)) && cmd+=("--dart-define-from-file=$beta_json")
   ((star_on)) && cmd+=("--dart-define-from-file=../tooling/star-prompt-on.json")
-  cmd+=("${extra[@]}")
+  if ((${#extra[@]})); then cmd+=("${extra[@]}"); fi
   commands+=("$(printf '%q ' "${cmd[@]}")")
 done
 

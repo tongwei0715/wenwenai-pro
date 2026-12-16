@@ -12,21 +12,22 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
 
-const _api = 'https://api.github.com/repos/ccch1mneyyy/dsh-go/releases/latest';
+const _api = 'https://api.github.com/repos/tongwei0715/wenwenai-pro/releases/latest';
 const _apk = 'dsh-go-0.9.0-arm64.apk';
-const _githubApk = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v0.9.0/$_apk';
-const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
-const _dlFeed = 'https://dl.chimneys.ai/update.json';
-const _dlApk = 'https://dl.chimneys.ai/download/0.9.0/$_apk';
+const _githubApk = 'https://github.com/tongwei0715/wenwenai-pro/releases/download/v0.9.0/$_apk';
+const _manifest = 'https://github.com/tongwei0715/wenwenai-pro/releases/latest/download/update.json';
+const _dlOrigin = 'https://dl.chimneys.ai';
+const _dlFeed = '$_dlOrigin/update.json';
+const _dlApk = '$_dlOrigin/download/0.9.0/$_apk';
 const _mirror = 'https://dl.example.com';
 const _mirrorFeed = '$_mirror/update.json';
 const _mirrorApk = '$_mirror/download/0.9.0/$_apk';
 
 void main() {
-  group('defaults', () {
-    final sources = buildUpdateSources();
+  group('defaults (explicit self-hosted mirror)', () {
+    final sources = buildUpdateSources(mirror: _dlOrigin);
 
-    test('dl.chimneys.ai and GitHub first; nothing on go.chimneys.ai', () {
+    test('configured mirror and GitHub first; nothing on go.chimneys.ai', () {
       expect(sources.channel, isNull);
       expect(sources.feed.toString(), _dlFeed);
       expect(sources.mirrors.map((m) => m.id), ['dshgo', 'github', 'ghfast', 'gh-proxy']);
@@ -46,12 +47,17 @@ void main() {
       expect([for (final e in endpoints) e.url.host], isNot(contains('go.chimneys.ai')));
     });
 
-    test('the shipped configuration (no token in tests) is the same', () {
+    test('the shipped Pro defaults go straight to GitHub + accelerators without a hardcoded mirror', () {
       final shipped = defaultUpdateSources();
       expect(shipped.channel, isNull);
-      expect(shipped.feed.toString(), _dlFeed);
-      expect(shipped.metadataEndpoints().map((e) => e.id), sources.metadataEndpoints().map((e) => e.id));
-      expect(shipped.mirrors.map((m) => m.id), sources.mirrors.map((m) => m.id));
+      expect(shipped.feed, isNull);
+      expect(shipped.mirrors.map((m) => m.id), ['github', 'ghfast', 'gh-proxy']);
+      expect(shipped.metadataEndpoints().map((e) => e.id), [
+        'manifest:github',
+        'api',
+        'manifest:ghfast',
+        'manifest:gh-proxy',
+      ]);
     });
 
     test('preference cannot move an accelerator ahead of official sources', () {
@@ -196,7 +202,7 @@ void main() {
 
   group('overrides', () {
     test('another feed; downloads still try our copy first', () {
-      final sources = buildUpdateSources(feed: 'https://update.example.com/dsh/update.json');
+      final sources = buildUpdateSources(mirror: _dlOrigin, feed: 'https://update.example.com/dsh/update.json');
       expect(sources.feed.toString(), 'https://update.example.com/dsh/update.json');
       expect(sources.metadataEndpoints().first.id, 'feed');
       expect(sources.mirrors.first.id, 'dshgo');
@@ -217,19 +223,19 @@ void main() {
     });
 
     test('accelerators replaced or dropped', () {
-      expect(buildUpdateSources(accelerators: 'https://a.example/').mirrors.map((m) => m.id), [
+      expect(buildUpdateSources(mirror: _dlOrigin, accelerators: 'https://a.example/').mirrors.map((m) => m.id), [
         'dshgo',
         'github',
         'custom0',
       ]);
-      expect(buildUpdateSources(accelerators: '').mirrors.map((m) => m.id), ['dshgo', 'github']);
+      expect(buildUpdateSources(mirror: _dlOrigin, accelerators: '').mirrors.map((m) => m.id), ['dshgo', 'github']);
     });
   });
 
   group('DSH Run preview track (DSH_UPDATE_CHANNEL=run)', () {
     const runFeed = 'https://dl.chimneys.ai/run/update.json';
     const runApk = 'https://dl.chimneys.ai/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
-    final sources = buildUpdateSources(updateChannel: 'run', channelToken: 'dshc_should_be_ignored');
+    final sources = buildUpdateSources(mirror: _dlOrigin, updateChannel: 'run', channelToken: 'dshc_should_be_ignored');
 
     test('asks only dl.chimneys.ai/run/update.json; never GitHub, mirrors, or beta channel', () {
       expect(sources.channel, isNull);

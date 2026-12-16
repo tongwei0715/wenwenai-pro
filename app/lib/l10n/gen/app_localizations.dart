@@ -21885,7 +21885,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandCamWhale.
   ///
   /// In zh, this message translates to:
-  /// **'问问仔'**
+  /// **'问问'**
   String get whaleIslandCamWhale;
 
   /// No description provided for @whaleIslandCamPlaque.
@@ -38127,7 +38127,7 @@ abstract class L10n {
   /// No description provided for @searchKwPetOverlayShows.
   ///
   /// In zh, this message translates to:
-  /// **'悬浮伙伴,小屋里的她,像素宠物,Live2D'**
+  /// **'悬浮宠物,像素宠物'**
   String get searchKwPetOverlayShows;
 
   /// No description provided for @searchKwPetOverlayFraming.
@@ -38139,7 +38139,7 @@ abstract class L10n {
   /// No description provided for @searchKwWorkshop.
   ///
   /// In zh, this message translates to:
-  /// **'工坊,下载宠物,下载伙伴,分享宠物,投稿'**
+  /// **'工坊,下载宠物,分享宠物,投稿'**
   String get searchKwWorkshop;
 
   /// No description provided for @searchKwBlur.
@@ -38487,7 +38487,7 @@ abstract class L10n {
   /// No description provided for @searchKwSlimMode.
   ///
   /// In zh, this message translates to:
-  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛'**
+  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,桌宠,宠物,社区,论坛'**
   String get searchKwSlimMode;
 
   /// No description provided for @selfUpdateTransport.
@@ -40755,7 +40755,7 @@ abstract class L10n {
   /// No description provided for @slimFooter.
   ///
   /// In zh, this message translates to:
-  /// **'开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。'**
+  /// **'开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。'**
   String get slimFooter;
 
   /// No description provided for @slimInterfaceValue.
@@ -41691,7 +41691,7 @@ abstract class L10n {
   /// No description provided for @speechReadFooter.
   ///
   /// In zh, this message translates to:
-  /// **'回复下方的朗读键、伙伴小屋和语音通话都用这个声音。'**
+  /// **'回复下方的朗读键和语音通话都用这个声音。'**
   String get speechReadFooter;
 
   /// No description provided for @speechVoiceTitle.
@@ -42333,13 +42333,13 @@ abstract class L10n {
   /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'{hours, plural, =0{Muse已经在 问问Ai 里陪你半个小时啦⁠~} =1{Muse已经在 问问Ai 里陪你一个小时啦⁠~} other{Muse已经在 问问Ai 里陪你 {hours} 个小时啦⁠~}}'**
+  /// **'{hours, plural, =0{问问已经在 问问Ai 里陪你半个小时啦⁠~} =1{问问已经在 问问Ai 里陪你一个小时啦⁠~} other{问问已经在 问问Ai 里陪你 {hours} 个小时啦⁠~}}'**
   String starPromptTitle(int hours);
 
   /// No description provided for @starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对Muse是很大的鼓励！'**
+  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对问问是很大的鼓励！'**
   String get starPromptBody;
 
   /// No description provided for @starPromptPlea.
@@ -42351,7 +42351,7 @@ abstract class L10n {
   /// The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 问问Ai，Muse也会更有干劲！'**
+  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 问问Ai，问问也会更有干劲！'**
   String get starPromptBody2;
 
   /// No description provided for @starPromptPlea2.
@@ -42363,19 +42363,19 @@ abstract class L10n {
   /// The third ask (5 hours).
   ///
   /// In zh, this message translates to:
-  /// **'问问Ai 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送Muse一颗星星吧！'**
+  /// **'问问Ai 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送问问一颗星星吧！'**
   String get starPromptBody3;
 
   /// No description provided for @starPromptPlea3.
   ///
   /// In zh, this message translates to:
-  /// **'Muse眼巴巴地等着呢~'**
+  /// **'问问眼巴巴地等着呢~'**
   String get starPromptPlea3;
 
   /// The fourth ask (10 hours).
   ///
   /// In zh, this message translates to:
-  /// **'这么久了，Muse一直都在。如果 问问Ai 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
+  /// **'这么久了，问问一直都在。如果 问问Ai 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
   String get starPromptBody4;
 
   /// No description provided for @starPromptPlea4.
@@ -42387,7 +42387,7 @@ abstract class L10n {
   /// The fifth and last ask (20 hours): it says so.
   ///
   /// In zh, this message translates to:
-  /// **'这是Muse最后一次问你啦。不管点不点，Muse都会一直陪着你。要是愿意的话，点个 Star 让Muse开心一下吧！'**
+  /// **'这是问问最后一次问你啦。不管点不点，问问都会一直陪着你。要是愿意的话，点个 Star 让问问开心一下吧！'**
   String get starPromptBody5;
 
   /// No description provided for @starPromptPlea5.
@@ -42429,13 +42429,13 @@ abstract class L10n {
   /// No description provided for @starMonthBody.
   ///
   /// In zh, this message translates to:
-  /// **'公测一个月，问问Ai 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？'**
+  /// **'问问Ai 持续打磨产品、不断迭代新功能，而且一直免费开源。Star 越多，就有越多人能发现它——能不能点一颗支持一下？'**
   String get starMonthBody;
 
   /// No description provided for @starMonthPlea.
   ///
   /// In zh, this message translates to:
-  /// **'已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！'**
+  /// **'欢迎在 GitHub 为 问问Ai Pro 点亮 Star，助力 AI 普惠的梦想！'**
   String get starMonthPlea;
 
   /// No description provided for @hubStartPage.
@@ -56313,7 +56313,7 @@ abstract class L10n {
   /// No description provided for @wenwenRunWorkflowMecha.
   ///
   /// In zh, this message translates to:
-  /// **'装填至问问机甲开跑'**
+  /// **'立即交由问问执行'**
   String get wenwenRunWorkflowMecha;
 
   /// No description provided for @wenwenDrawerPhoneControl.
@@ -56337,7 +56337,7 @@ abstract class L10n {
   /// No description provided for @wenwenSkinSectionSub.
   ///
   /// In zh, this message translates to:
-  /// **'一键换装 · 联动机甲形态'**
+  /// **'一键换装 · 专属视效'**
   String get wenwenSkinSectionSub;
 
   /// No description provided for @wenwenSkinDefaultTitle.
@@ -56351,6 +56351,48 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'纯净白昼曜黑 · 电光蓝金'**
   String get wenwenSkinDefaultSub;
+
+  /// No description provided for @wenwenSkinCrimsonTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'赤金战甲'**
+  String get wenwenSkinCrimsonTitle;
+
+  /// No description provided for @wenwenSkinCrimsonSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'赤金流光 · 旗舰深境'**
+  String get wenwenSkinCrimsonSub;
+
+  /// No description provided for @wenwenSkinObsidianTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'黑金指挥舱'**
+  String get wenwenSkinObsidianTitle;
+
+  /// No description provided for @wenwenSkinObsidianSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'OLED 纯黑 · 流金'**
+  String get wenwenSkinObsidianSub;
+
+  /// No description provided for @wenwenSkinPaperTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'温润宣纸'**
+  String get wenwenSkinPaperTitle;
+
+  /// No description provided for @wenwenSkinPaperSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'人文衬线 · 护眼阅读'**
+  String get wenwenSkinPaperSub;
+
+  /// No description provided for @wenwenSkinApplied.
+  ///
+  /// In zh, this message translates to:
+  /// **'已换装「{name}」官方主题'**
+  String wenwenSkinApplied(String name);
 
   /// No description provided for @wenwenThemeDefaultTitle.
   ///
@@ -56423,6 +56465,360 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'赤金战甲 Mark-W'**
   String get wenwenPetMarkW;
+
+  /// No description provided for @wenwenProviderGuideTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'问问Ai 极速接入台'**
+  String get wenwenProviderGuideTitle;
+
+  /// No description provided for @wenwenProviderGuideSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'点选预设通道免手输接口地址，填入 API Key 即可拉取模型列表'**
+  String get wenwenProviderGuideSub;
+
+  /// No description provided for @wenwenProviderPresetOfficialBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'问问Ai 官方聚合'**
+  String get wenwenProviderPresetOfficialBadge;
+
+  /// No description provided for @wenwenProviderPresetOfficialName.
+  ///
+  /// In zh, this message translates to:
+  /// **'问问Ai 聚合通道'**
+  String get wenwenProviderPresetOfficialName;
+
+  /// No description provided for @wenwenProviderPresetSiliconBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'SiliconFlow 硅基流动'**
+  String get wenwenProviderPresetSiliconBadge;
+
+  /// No description provided for @wenwenProviderPresetOpenRouterBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'OpenRouter 全球路由'**
+  String get wenwenProviderPresetOpenRouterBadge;
+
+  /// No description provided for @wenwenProviderPresetVolcBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'火山方舟 Ark'**
+  String get wenwenProviderPresetVolcBadge;
+
+  /// No description provided for @wenwenProviderPresetVolcName.
+  ///
+  /// In zh, this message translates to:
+  /// **'火山方舟'**
+  String get wenwenProviderPresetVolcName;
+
+  /// No description provided for @wenwenProviderCopiedReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'已复制 {name} 接口地址，引擎就绪后即可粘贴添加'**
+  String wenwenProviderCopiedReady(String name);
+
+  /// No description provided for @wenwenProviderCopiedReadOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前主机为只读模式，已复制 {name} 接口地址'**
+  String wenwenProviderCopiedReadOnly(String name);
+
+  /// No description provided for @wenwenProviderWebsiteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'访问问问官网查看完整模型配置教程 (wenwenai.cn)'**
+  String get wenwenProviderWebsiteHint;
+
+  /// No description provided for @wenwenTreasureAllCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get wenwenTreasureAllCategory;
+
+  /// No description provided for @wenwenTreasureSmartCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'常用与进化'**
+  String get wenwenTreasureSmartCategory;
+
+  /// No description provided for @wenwenTreasureSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索微应用、技能或场景…'**
+  String get wenwenTreasureSearchHint;
+
+  /// No description provided for @wenwenTreasureSearchEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到匹配的场景微应用'**
+  String get wenwenTreasureSearchEmpty;
+
+  /// No description provided for @wenwenTreasureDefaultNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'已装填「{title}」指令，确认无误即可发送'**
+  String wenwenTreasureDefaultNote(String title);
+
+  /// No description provided for @wenwenComposeDefaultNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'已填入效率指令，可补充细节后发送'**
+  String get wenwenComposeDefaultNote;
+
+  /// No description provided for @wenwenFieldUnspecified.
+  ///
+  /// In zh, this message translates to:
+  /// **'（未额外指定）'**
+  String get wenwenFieldUnspecified;
+
+  /// No description provided for @wenwenPlusTreasureSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'跨端比价、报销出表、定时早报等可视化微应用'**
+  String get wenwenPlusTreasureSub;
+
+  /// No description provided for @wenwenPlusPhoneSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'配置无障碍跑腿与跨应用自动化权限'**
+  String get wenwenPlusPhoneSub;
+
+  /// No description provided for @wenwenEvolutionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'问问进化中枢'**
+  String get wenwenEvolutionTitle;
+
+  /// No description provided for @wenwenEvolutionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'越用越懂你的自进化底座：偏好记忆、工作流沉淀与自造技能'**
+  String get wenwenEvolutionSubtitle;
+
+  /// No description provided for @wenwenPlusEvolutionSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'偏好记忆学习、对话沉淀微应用与自造技能'**
+  String get wenwenPlusEvolutionSub;
+
+  /// No description provided for @wenwenEvolutionStatRules.
+  ///
+  /// In zh, this message translates to:
+  /// **'偏好规则'**
+  String get wenwenEvolutionStatRules;
+
+  /// No description provided for @wenwenEvolutionStatCards.
+  ///
+  /// In zh, this message translates to:
+  /// **'进化应用'**
+  String get wenwenEvolutionStatCards;
+
+  /// No description provided for @wenwenEvolutionStatSkills.
+  ///
+  /// In zh, this message translates to:
+  /// **'自造技能'**
+  String get wenwenEvolutionStatSkills;
+
+  /// No description provided for @wenwenEvolutionStatRuns.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计执行'**
+  String get wenwenEvolutionStatRuns;
+
+  /// No description provided for @wenwenEvolutionActionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'自我进化引擎'**
+  String get wenwenEvolutionActionsTitle;
+
+  /// No description provided for @wenwenEvolutionActionPlaybookTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'提炼偏好与避坑记忆'**
+  String get wenwenEvolutionActionPlaybookTitle;
+
+  /// No description provided for @wenwenEvolutionActionPlaybookSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'从纠偏与对话习惯提炼长期规则，写入本机记忆手册并在新对话自动生效'**
+  String get wenwenEvolutionActionPlaybookSub;
+
+  /// No description provided for @wenwenEvolutionActionCardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'把对话沉淀为微应用'**
+  String get wenwenEvolutionActionCardTitle;
+
+  /// No description provided for @wenwenEvolutionActionCardSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'让问问将跑通的复杂套路打包成带参数表单的百宝箱卡片'**
+  String get wenwenEvolutionActionCardSub;
+
+  /// No description provided for @wenwenEvolutionActionCapsuleTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'定制输入框快捷胶囊'**
+  String get wenwenEvolutionActionCapsuleTitle;
+
+  /// No description provided for @wenwenEvolutionActionCapsuleSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动优化 ui.json 快捷按钮，把常用进化操作放进输入栏上方'**
+  String get wenwenEvolutionActionCapsuleSub;
+
+  /// No description provided for @wenwenEvolutionActionAuditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'深度复盘优化与自检'**
+  String get wenwenEvolutionActionAuditTitle;
+
+  /// No description provided for @wenwenEvolutionActionAuditSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'唤醒四维审视与本机进化生态巡检，修补弱点并精简冗余规则'**
+  String get wenwenEvolutionActionAuditSub;
+
+  /// No description provided for @wenwenEvolutionManualCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建自建微应用'**
+  String get wenwenEvolutionManualCreate;
+
+  /// No description provided for @wenwenEvolutionManualHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'无需本机容器也可手动创建专属表单微应用'**
+  String get wenwenEvolutionManualHint;
+
+  /// No description provided for @wenwenEvolutionFormTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'微应用名称'**
+  String get wenwenEvolutionFormTitle;
+
+  /// No description provided for @wenwenEvolutionFormCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'所属分类'**
+  String get wenwenEvolutionFormCategory;
+
+  /// No description provided for @wenwenEvolutionFormSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一句话简介'**
+  String get wenwenEvolutionFormSubtitle;
+
+  /// No description provided for @wenwenEvolutionFormPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'指令模板（可用 {{input}} 插入用户临时补充）'**
+  String get wenwenEvolutionFormPrompt;
+
+  /// No description provided for @wenwenEvolutionFormDefaultCategory.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的进化'**
+  String get wenwenEvolutionFormDefaultCategory;
+
+  /// No description provided for @wenwenEvolutionFormInputLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'补充要求或素材'**
+  String get wenwenEvolutionFormInputLabel;
+
+  /// No description provided for @wenwenEvolutionFormInputHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入具体对象或留空进对话补充…'**
+  String get wenwenEvolutionFormInputHint;
+
+  /// No description provided for @wenwenEvolutionFormSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存进百宝箱'**
+  String get wenwenEvolutionFormSave;
+
+  /// No description provided for @wenwenEvolutionSavedNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'已将「{title}」加入问问百宝箱'**
+  String wenwenEvolutionSavedNotice(String title);
+
+  /// No description provided for @wenwenEvolutionPlaybookHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'已习得偏好手册'**
+  String get wenwenEvolutionPlaybookHeader;
+
+  /// No description provided for @wenwenEvolutionPlaybookEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未生成个人偏好规则。点击上方「提炼偏好与避坑记忆」，让问问记录你的习惯。'**
+  String get wenwenEvolutionPlaybookEmpty;
+
+  /// No description provided for @wenwenEvolutionCustomCardsHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的自进化微应用'**
+  String get wenwenEvolutionCustomCardsHeader;
+
+  /// No description provided for @wenwenEvolutionCustomCardsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无自建微应用。可点击右上角新建，或让问问把日常任务一键沉淀为卡片。'**
+  String get wenwenEvolutionCustomCardsEmpty;
+
+  /// No description provided for @wenwenEvolutionUserSkillsHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机自造专属技能'**
+  String get wenwenEvolutionUserSkillsHeader;
+
+  /// No description provided for @wenwenEvolutionPin.
+  ///
+  /// In zh, this message translates to:
+  /// **'置顶到首屏与常用'**
+  String get wenwenEvolutionPin;
+
+  /// No description provided for @wenwenEvolutionUnpin.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消置顶'**
+  String get wenwenEvolutionUnpin;
+
+  /// No description provided for @wenwenEvolutionPinnedBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'已置顶'**
+  String get wenwenEvolutionPinnedBadge;
+
+  /// No description provided for @wenwenEvolutionEvolvedBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'自进化'**
+  String get wenwenEvolutionEvolvedBadge;
+
+  /// No description provided for @wenwenEvolutionDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除微应用'**
+  String get wenwenEvolutionDelete;
+
+  /// No description provided for @wenwenEvolutionSourceEngine.
+  ///
+  /// In zh, this message translates to:
+  /// **'引擎自动沉淀'**
+  String get wenwenEvolutionSourceEngine;
+
+  /// No description provided for @wenwenEvolutionSourceLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动创建'**
+  String get wenwenEvolutionSourceLocal;
 
   /// No description provided for @workshopTitle.
   ///

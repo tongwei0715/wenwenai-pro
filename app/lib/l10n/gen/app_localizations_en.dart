@@ -21633,7 +21633,7 @@ class L10nEn extends L10n {
   String get searchKwTheme => 'appearance,colors,colours,accent,icons';
 
   @override
-  String get searchKwPets => 'pet,wenwen,mascot,overlay,companion';
+  String get searchKwPets => 'pet,wenwen,mascot,overlay';
 
   @override
   String get searchKwPerformance => 'battery,smooth,lag,lite,full,speed';
@@ -21799,13 +21799,13 @@ class L10nEn extends L10n {
   String get searchKwPetDisplayWhen => 'pet display,when to show';
 
   @override
-  String get searchKwPetOverlayShows => 'floating companion,room companion,pixel pet,live2d';
+  String get searchKwPetOverlayShows => 'floating pet,pixel pet';
 
   @override
   String get searchKwPetOverlayFraming => 'framing,full body,half body';
 
   @override
-  String get searchKwWorkshop => 'workshop,download pets,download companions,share pets,submit';
+  String get searchKwWorkshop => 'workshop,download pets,share pets,submit';
 
   @override
   String get searchKwBlur => 'blur,glass,frosted';
@@ -21983,8 +21983,7 @@ class L10nEn extends L10n {
   String get searchNeedsSlimShown => 'Put away in Simple mode';
 
   @override
-  String get searchKwSlimMode =>
-      'simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum';
+  String get searchKwSlimMode => 'simple,simplify,hide,declutter,too many features,bloat,pet,community,forum';
 
   @override
   String get selfUpdateTransport => 'Installation route';
@@ -23377,7 +23376,7 @@ class L10nEn extends L10n {
 
   @override
   String get slimFooter =>
-      'Only what\'s on shows up; anything off leaves the drawer, Settings and the tips. Its data stays, and it comes back when you turn it on. Putting the companion room away also turns off Stay with me.';
+      'Only what\'s on shows up; anything off leaves the drawer, Settings and the tips. Its data stays, and it comes back when you turn it on.';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -23911,7 +23910,7 @@ class L10nEn extends L10n {
   String get speechReadSection => 'Read aloud';
 
   @override
-  String get speechReadFooter => 'Used by the read-aloud key under replies, the companion room and voice calls.';
+  String get speechReadFooter => 'Used by the read-aloud key under replies and voice calls.';
 
   @override
   String get speechVoiceTitle => 'Reading voice';
@@ -24317,11 +24316,10 @@ class L10nEn extends L10n {
 
   @override
   String get starMonthBody =>
-      'In its first month of public beta, Wenwen.ai shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?';
+      'Wenwen.ai keeps evolving with new features while staying free and open source. The more Stars, the more people find it — would you give it one?';
 
   @override
-  String get starMonthPlea =>
-      'Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!';
+  String get starMonthPlea => 'Star Wenwen.ai Pro on GitHub and help make AI for everyone!';
 
   @override
   String get hubStartPage => 'Start page';
@@ -32408,7 +32406,7 @@ class L10nEn extends L10n {
   String get wenwenRunWorkflow => 'Run with WenWenAi';
 
   @override
-  String get wenwenRunWorkflowMecha => 'Launch in WenWen Mecha';
+  String get wenwenRunWorkflowMecha => 'Execute with WenWen';
 
   @override
   String get wenwenDrawerPhoneControl => 'Phone Screen Control';
@@ -32420,13 +32418,36 @@ class L10nEn extends L10n {
   String get wenwenSkinSectionTitle => 'WenWen Signature Skins';
 
   @override
-  String get wenwenSkinSectionSub => 'One-tap restyle · Syncs with Mecha';
+  String get wenwenSkinSectionSub => 'One-tap restyle · Signature themes';
 
   @override
   String get wenwenSkinDefaultTitle => 'WenWen Electric';
 
   @override
   String get wenwenSkinDefaultSub => 'Crisp Daylight & Obsidian · Electric Blue';
+
+  @override
+  String get wenwenSkinCrimsonTitle => 'Crimson Armor';
+
+  @override
+  String get wenwenSkinCrimsonSub => 'Crimson Gold · Nocturne Glow';
+
+  @override
+  String get wenwenSkinObsidianTitle => 'Obsidian Command';
+
+  @override
+  String get wenwenSkinObsidianSub => 'Pure OLED Black · Liquid Gold';
+
+  @override
+  String get wenwenSkinPaperTitle => 'Oriental Paper';
+
+  @override
+  String get wenwenSkinPaperSub => 'Editorial Serif · Eye-Comfort';
+
+  @override
+  String wenwenSkinApplied(String name) {
+    return 'Applied \"$name\" theme';
+  }
 
   @override
   String get wenwenThemeDefaultTitle => 'WenWen Electric Glass (Default)';
@@ -32463,6 +32484,194 @@ class L10nEn extends L10n {
 
   @override
   String get wenwenPetMarkW => 'Crimson Mark-W';
+
+  @override
+  String get wenwenProviderGuideTitle => 'WenWenAi Quick Connect';
+
+  @override
+  String get wenwenProviderGuideSub => 'Pick a preset endpoint to prefill the base URL — just add your API key';
+
+  @override
+  String get wenwenProviderPresetOfficialBadge => 'WenWenAi Hub';
+
+  @override
+  String get wenwenProviderPresetOfficialName => 'WenWenAi API Hub';
+
+  @override
+  String get wenwenProviderPresetSiliconBadge => 'SiliconFlow';
+
+  @override
+  String get wenwenProviderPresetOpenRouterBadge => 'OpenRouter';
+
+  @override
+  String get wenwenProviderPresetVolcBadge => 'Volcano Ark';
+
+  @override
+  String get wenwenProviderPresetVolcName => 'Volcano Ark';
+
+  @override
+  String wenwenProviderCopiedReady(String name) {
+    return 'Copied $name URL. Paste it once the engine is ready.';
+  }
+
+  @override
+  String wenwenProviderCopiedReadOnly(String name) {
+    return 'Read-only host: copied $name URL to clipboard';
+  }
+
+  @override
+  String get wenwenProviderWebsiteHint => 'Visit wenwenai.cn for full model setup guides';
+
+  @override
+  String get wenwenTreasureAllCategory => 'All';
+
+  @override
+  String get wenwenTreasureSmartCategory => 'Favorites & Evolved';
+
+  @override
+  String get wenwenTreasureSearchHint => 'Search workflows, skills or tasks…';
+
+  @override
+  String get wenwenTreasureSearchEmpty => 'No matching workflows found';
+
+  @override
+  String wenwenTreasureDefaultNote(String title) {
+    return 'Loaded \"$title\" prompt — review and send';
+  }
+
+  @override
+  String get wenwenComposeDefaultNote => 'Prompt drafted — customize details before sending';
+
+  @override
+  String get wenwenFieldUnspecified => '(Not specified)';
+
+  @override
+  String get wenwenPlusTreasureSub => 'Guided mini-apps for price checks, invoices, briefings & pro skills';
+
+  @override
+  String get wenwenPlusPhoneSub => 'Configure screen automation and accessibility permissions';
+
+  @override
+  String get wenwenEvolutionTitle => 'WenWen Evolution Hub';
+
+  @override
+  String get wenwenEvolutionSubtitle => 'Self-improving core: preference memory, custom workflows & skills';
+
+  @override
+  String get wenwenPlusEvolutionSub => 'Learn preferences, crystallize workflows & craft custom skills';
+
+  @override
+  String get wenwenEvolutionStatRules => 'Playbook Rules';
+
+  @override
+  String get wenwenEvolutionStatCards => 'Evolved Apps';
+
+  @override
+  String get wenwenEvolutionStatSkills => 'User Skills';
+
+  @override
+  String get wenwenEvolutionStatRuns => 'Total Runs';
+
+  @override
+  String get wenwenEvolutionActionsTitle => 'Self-Evolution Actions';
+
+  @override
+  String get wenwenEvolutionActionPlaybookTitle => 'Distill Preferences & Playbook';
+
+  @override
+  String get wenwenEvolutionActionPlaybookSub =>
+      'Extract style rules & lessons into local playbook.md for future chats';
+
+  @override
+  String get wenwenEvolutionActionCardTitle => 'Crystallize Chat to Workflow';
+
+  @override
+  String get wenwenEvolutionActionCardSub => 'Ask WenWen to turn a proven chat flow into a reusable form card';
+
+  @override
+  String get wenwenEvolutionActionCapsuleTitle => 'Evolve Quick Action Capsules';
+
+  @override
+  String get wenwenEvolutionActionCapsuleSub => 'Add high-frequency shortcuts above the composer via ui.json';
+
+  @override
+  String get wenwenEvolutionActionAuditTitle => 'Self-Critique & Health Check';
+
+  @override
+  String get wenwenEvolutionActionAuditSub => 'Inspect local evolved assets and prune stale rules';
+
+  @override
+  String get wenwenEvolutionManualCreate => 'Create Custom Workflow';
+
+  @override
+  String get wenwenEvolutionManualHint => 'Build a personal form card anytime — works locally or remotely';
+
+  @override
+  String get wenwenEvolutionFormTitle => 'Workflow Title';
+
+  @override
+  String get wenwenEvolutionFormCategory => 'Category';
+
+  @override
+  String get wenwenEvolutionFormSubtitle => 'Short Description';
+
+  @override
+  String get wenwenEvolutionFormPrompt => 'Prompt Template (use {{input}} for quick input)';
+
+  @override
+  String get wenwenEvolutionFormDefaultCategory => 'My Evolved';
+
+  @override
+  String get wenwenEvolutionFormInputLabel => 'Context or Details';
+
+  @override
+  String get wenwenEvolutionFormInputHint => 'Enter details or leave blank to attach in chat…';
+
+  @override
+  String get wenwenEvolutionFormSave => 'Save to Studio';
+
+  @override
+  String wenwenEvolutionSavedNotice(String title) {
+    return 'Added \"$title\" to WenWen Studio';
+  }
+
+  @override
+  String get wenwenEvolutionPlaybookHeader => 'Learned Playbook';
+
+  @override
+  String get wenwenEvolutionPlaybookEmpty =>
+      'No playbook rules yet. Tap \"Distill Preferences\" to start learning your style.';
+
+  @override
+  String get wenwenEvolutionCustomCardsHeader => 'Evolved & Custom Workflows';
+
+  @override
+  String get wenwenEvolutionCustomCardsEmpty =>
+      'No evolved workflows yet. Create one or ask WenWen to save a chat flow.';
+
+  @override
+  String get wenwenEvolutionUserSkillsHeader => 'User-Crafted Skills';
+
+  @override
+  String get wenwenEvolutionPin => 'Pin to Home & Favorites';
+
+  @override
+  String get wenwenEvolutionUnpin => 'Unpin';
+
+  @override
+  String get wenwenEvolutionPinnedBadge => 'Pinned';
+
+  @override
+  String get wenwenEvolutionEvolvedBadge => 'Evolved';
+
+  @override
+  String get wenwenEvolutionDelete => 'Delete Workflow';
+
+  @override
+  String get wenwenEvolutionSourceEngine => 'Evolved by AI';
+
+  @override
+  String get wenwenEvolutionSourceLocal => 'User Created';
 
   @override
   String get workshopTitle => 'Workshop';

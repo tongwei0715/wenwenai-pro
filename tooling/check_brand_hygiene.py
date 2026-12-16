@@ -18,14 +18,14 @@ ARB_ALLOWED_ENV_KEYS = {"shellSkillInstallDirectory"}
 
 ARB_LEAK_RE = re.compile(
     r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|ccchimneyyy|liguobao|"
-    r"go\.dshtui\.com|chimneys\.ai|Deepy|小鲸鱼|鲸娘|小粉鱼|Pink fish"
+    r"go\.dshtui\.com|chimneys\.ai|Deepy|小鲸鱼|鲸娘|小粉鱼|Pink fish|(?<![A-Za-z])Muse(?![A-Za-z])"
 )
 XML_LEAK_RE = re.compile(
-    r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|Deepy|小鲸鱼|鲸娘|小粉鱼"
+    r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|Deepy|小鲸鱼|鲸娘|小粉鱼|(?<![A-Za-z])Muse(?![A-Za-z])"
 )
 GUIDE_LEAK_RE = re.compile(
     r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|liguobao|Deepy|"
-    r"小鲸鱼|鲸娘|小粉鱼|水墨黑|\bor Ink\."
+    r"小鲸鱼|鲸娘|小粉鱼|水墨黑|\bor Ink\.|(?<![A-Za-z])Muse(?![A-Za-z])"
 )
 UI_LEAK_RE = re.compile(
     r"\bDSH Go\b|\bDSH Remote\b|\bDSH Run\b|(?<![A-Za-z0-9_])DSH(?![A-Za-z0-9_])|"
@@ -109,13 +109,46 @@ def _check_identity_and_redlines(root: Path, errors: list[str]) -> None:
     _require_contains(
         root,
         "app/lib/ui_config/ui_skill.dart",
-        ("'# dsh-go:managed'", "'contract-review-pro'", "'official-document'", "'web-design-studio'"),
+        (
+            "'# dsh-go:managed'",
+            "'contract-review-pro'",
+            "'official-document'",
+            "'web-design-studio'",
+            "'wenwen-self-evolve'",
+        ),
         errors,
     )
     _require_contains(
         root,
         "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ManagedSkillInstaller.kt",
-        ('"contract-review-pro"', '"official-document"', '"web-design-studio"'),
+        (
+            '"contract-review-pro"',
+            '"official-document"',
+            '"web-design-studio"',
+            '"wenwen-self-evolve"',
+        ),
+        errors,
+    )
+    _require_contains(
+        root,
+        "app/ios/Runner/EngineSkills.swift",
+        (
+            '"contract-review-pro"',
+            '"official-document"',
+            '"web-design-studio"',
+            '"wenwen-self-evolve"',
+        ),
+        errors,
+    )
+    _require_contains(
+        root,
+        "app/ohos/entry/src/main/ets/runtime/ManagedSkillCore.ets",
+        (
+            "'contract-review-pro'",
+            "'official-document'",
+            "'web-design-studio'",
+            "'wenwen-self-evolve'",
+        ),
         errors,
     )
 

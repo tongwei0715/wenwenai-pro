@@ -68,7 +68,9 @@ test('wire grammar, names, limits and safe generations reject before IO',async()
   for(const value of invalid)assert.equal(core.ManagedSkillRequest.parse(value),null);
   assert.equal(core.ManagedSkillRequest.parse(null),null);
   assert.equal(core.ManagedSkillRequest.parse({}),null);
-  assert(core.ManagedSkillRequest.parse(wire(c.root)));
+  for (const name of ['dsh-go-ui', 'dsh-go-plugin', 'dsh-go-guide', 'dsh-go-support', 'contract-review-pro', 'wenwen-self-evolve']) {
+    assert(core.ManagedSkillRequest.parse(wire(c.root, 'one', payload(), 1, name)));
+  }
   assert.equal(managedSkillIo.calls.length,0);
 });
 

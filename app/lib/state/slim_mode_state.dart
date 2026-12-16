@@ -36,7 +36,11 @@ enum SlimFeature {
 }
 
 class SlimModeState {
-  const SlimModeState({this.hidden = const {}, this.loaded = false});
+  const SlimModeState({
+    this.hidden = const {},
+    this.loaded = false,
+    this.retired = retiredFeatures,
+  });
 
   /// 问问 Pro 永久收起的模块，不向用户展示入口也不删上游底层代码。
   static const retiredFeatures = <SlimFeature>{SlimFeature.companion, SlimFeature.tavern, SlimFeature.whaleIsland};
@@ -49,10 +53,11 @@ class SlimModeState {
   /// Put away. Empty: 精简模式 is off and everything shows.
   final Set<SlimFeature> hidden;
   final bool loaded;
+  final Set<SlimFeature> retired;
 
-  bool get on => hidden.isNotEmpty;
+  bool get on => hidden.any((f) => !retired.contains(f));
 
-  bool shows(SlimFeature feature) => !retiredFeatures.contains(feature) && !hidden.contains(feature);
+  bool shows(SlimFeature feature) => !retired.contains(feature) && !hidden.contains(feature);
 
   /// 工作 always; 伙伴 and 酒馆 while they show.
   bool showsMode(AppMode mode) => switch (mode) {
@@ -68,6 +73,9 @@ class SlimModeState {
 }
 
 class SlimModeController extends Notifier<SlimModeState> {
+  SlimModeController({this.defaultRetired = SlimModeState.retiredFeatures});
+
+  final Set<SlimFeature> defaultRetired;
   static const key = 'slim_mode.hidden';
 
   late Future<void> _loaded;
@@ -78,7 +86,7 @@ class SlimModeController extends Notifier<SlimModeState> {
   @override
   SlimModeState build() {
     _loaded = _load();
-    return const SlimModeState();
+    return SlimModeState(retired: defaultRetired);
   }
 
   Future<void> _load() async {
@@ -91,13 +99,13 @@ class SlimModeController extends Notifier<SlimModeState> {
       // No preferences backend (tests) or an unreadable store: everything shows.
     }
     // A choice made while reading back wins over the stored value.
-    if (ref.mounted && !state.loaded) state = SlimModeState(hidden: hidden, loaded: true);
+    if (ref.mounted && !state.loaded) state = SlimModeState(hidden: hidden, loaded: true, retired: state.retired);
   }
 
   /// Puts [hidden] away and brings back everything else.
   Future<void> set(Set<SlimFeature> hidden) async {
     final away = hidden.difference(state.hidden);
-    state = SlimModeState(hidden: Set.unmodifiable(hidden), loaded: true);
+    state = SlimModeState(hidden: Set.unmodifiable(hidden), loaded: true, retired: state.retired);
     if (away.contains(SlimFeature.companion)) _companionAway();
     try {
       final prefs = await SharedPreferences.getInstance();

@@ -38,6 +38,24 @@ void main() {
       expect(release.apks, hasLength(2));
     });
 
+    test('parses wenwen-ai-pro-* APK asset names alongside dsh-go-*', () {
+      final pro = parseGithubRelease({
+        'tag_name': 'v1.8.304',
+        'assets': [
+          {
+            'name': 'wenwen-ai-pro-1.8.304-arm64.apk',
+            'browser_download_url':
+                'https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.304/wenwen-ai-pro-1.8.304-arm64.apk',
+            'size': 235382606,
+            'digest': 'sha256:${'f' * 64}',
+          },
+        ],
+      });
+      final arm = pro.apkFor(ApkFlavor.arm64)!;
+      expect(arm.name, 'wenwen-ai-pro-1.8.304-arm64.apk');
+      expect(arm.sha256, 'f' * 64);
+    });
+
     test('a release without this flavor has no asset for it', () {
       final json = jsonDecode(fixture('github_release.json')) as Map<String, Object?>;
       json['assets'] = (json['assets']! as List).where((a) => !(a as Map)['name'].toString().contains('x64')).toList();
@@ -66,7 +84,7 @@ void main() {
       final arm = release.apkFor(ApkFlavor.arm64)!;
       expect(
         arm.url.toString(),
-        'https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk',
+        'https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk',
       );
       expect(arm.sha256, hasLength(64));
       expect(arm.size, 14);

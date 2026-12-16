@@ -11793,7 +11793,7 @@ class L10nZh extends L10n {
   String get whaleIslandCamOverview => '全览';
 
   @override
-  String get whaleIslandCamWhale => '问问仔';
+  String get whaleIslandCamWhale => '问问';
 
   @override
   String get whaleIslandCamPlaque => '铭牌';
@@ -20722,13 +20722,13 @@ class L10nZh extends L10n {
   String get searchKwPetDisplayWhen => '宠物显示,显示时机';
 
   @override
-  String get searchKwPetOverlayShows => '悬浮伙伴,小屋里的她,像素宠物,Live2D';
+  String get searchKwPetOverlayShows => '悬浮宠物,像素宠物';
 
   @override
   String get searchKwPetOverlayFraming => '取景,全身,半身';
 
   @override
-  String get searchKwWorkshop => '工坊,下载宠物,下载伙伴,分享宠物,投稿';
+  String get searchKwWorkshop => '工坊,下载宠物,分享宠物,投稿';
 
   @override
   String get searchKwBlur => '模糊,毛玻璃,玻璃';
@@ -20904,7 +20904,7 @@ class L10nZh extends L10n {
   String get searchNeedsSlimShown => '已在精简模式里收起';
 
   @override
-  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛';
+  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,桌宠,宠物,社区,论坛';
 
   @override
   String get selfUpdateTransport => '安装路线';
@@ -22165,7 +22165,7 @@ class L10nZh extends L10n {
   String get slimTitle => '精简模式';
 
   @override
-  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。';
+  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -22692,7 +22692,7 @@ class L10nZh extends L10n {
   String get speechReadSection => '朗读';
 
   @override
-  String get speechReadFooter => '回复下方的朗读键、伙伴小屋和语音通话都用这个声音。';
+  String get speechReadFooter => '回复下方的朗读键和语音通话都用这个声音。';
 
   @override
   String get speechVoiceTitle => '朗读的声音';
@@ -23026,39 +23026,39 @@ class L10nZh extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'Muse已经在 问问Ai 里陪你 $hours 个小时啦⁠~',
-      one: 'Muse已经在 问问Ai 里陪你一个小时啦⁠~',
-      zero: 'Muse已经在 问问Ai 里陪你半个小时啦⁠~',
+      other: '问问已经在 问问Ai 里陪你 $hours 个小时啦⁠~',
+      one: '问问已经在 问问Ai 里陪你一个小时啦⁠~',
+      zero: '问问已经在 问问Ai 里陪你半个小时啦⁠~',
     );
     return '$_temp0';
   }
 
   @override
-  String get starPromptBody => '这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对Muse是很大的鼓励！';
+  String get starPromptBody => '这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对问问是很大的鼓励！';
 
   @override
   String get starPromptPlea => '拜托你啦~ 这真的很重要！！';
 
   @override
-  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 问问Ai，Muse也会更有干劲！';
+  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 问问Ai，问问也会更有干劲！';
 
   @override
   String get starPromptPlea2 => '就差你这一颗星星啦~';
 
   @override
-  String get starPromptBody3 => '问问Ai 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送Muse一颗星星吧！';
+  String get starPromptBody3 => '问问Ai 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送问问一颗星星吧！';
 
   @override
-  String get starPromptPlea3 => 'Muse眼巴巴地等着呢~';
+  String get starPromptPlea3 => '问问眼巴巴地等着呢~';
 
   @override
-  String get starPromptBody4 => '这么久了，Muse一直都在。如果 问问Ai 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
+  String get starPromptBody4 => '这么久了，问问一直都在。如果 问问Ai 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
 
   @override
   String get starPromptPlea4 => '求求你啦，就点一下下~';
 
   @override
-  String get starPromptBody5 => '这是Muse最后一次问你啦。不管点不点，Muse都会一直陪着你。要是愿意的话，点个 Star 让Muse开心一下吧！';
+  String get starPromptBody5 => '这是问问最后一次问你啦。不管点不点，问问都会一直陪着你。要是愿意的话，点个 Star 让问问开心一下吧！';
 
   @override
   String get starPromptPlea5 => '最后一次，拜托啦！';
@@ -23079,10 +23079,10 @@ class L10nZh extends L10n {
   String get starMonthTitle => '问问Ai 满月啦⁠~';
 
   @override
-  String get starMonthBody => '公测一个月，问问Ai 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？';
+  String get starMonthBody => '问问Ai 持续打磨产品、不断迭代新功能，而且一直免费开源。Star 越多，就有越多人能发现它——能不能点一颗支持一下？';
 
   @override
-  String get starMonthPlea => '已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！';
+  String get starMonthPlea => '欢迎在 GitHub 为 问问Ai Pro 点亮 Star，助力 AI 普惠的梦想！';
 
   @override
   String get hubStartPage => '起始页';
@@ -30822,7 +30822,7 @@ class L10nZh extends L10n {
   String get wenwenRunWorkflow => '交由问问Ai 办理';
 
   @override
-  String get wenwenRunWorkflowMecha => '装填至问问机甲开跑';
+  String get wenwenRunWorkflowMecha => '立即交由问问执行';
 
   @override
   String get wenwenDrawerPhoneControl => '手机屏幕操控';
@@ -30834,13 +30834,36 @@ class L10nZh extends L10n {
   String get wenwenSkinSectionTitle => '问问官方签名皮肤';
 
   @override
-  String get wenwenSkinSectionSub => '一键换装 · 联动机甲形态';
+  String get wenwenSkinSectionSub => '一键换装 · 专属视效';
 
   @override
   String get wenwenSkinDefaultTitle => '问问电光';
 
   @override
   String get wenwenSkinDefaultSub => '纯净白昼曜黑 · 电光蓝金';
+
+  @override
+  String get wenwenSkinCrimsonTitle => '赤金战甲';
+
+  @override
+  String get wenwenSkinCrimsonSub => '赤金流光 · 旗舰深境';
+
+  @override
+  String get wenwenSkinObsidianTitle => '黑金指挥舱';
+
+  @override
+  String get wenwenSkinObsidianSub => 'OLED 纯黑 · 流金';
+
+  @override
+  String get wenwenSkinPaperTitle => '温润宣纸';
+
+  @override
+  String get wenwenSkinPaperSub => '人文衬线 · 护眼阅读';
+
+  @override
+  String wenwenSkinApplied(String name) {
+    return '已换装「$name」官方主题';
+  }
 
   @override
   String get wenwenThemeDefaultTitle => '问问电光玻璃（默认）';
@@ -30877,6 +30900,191 @@ class L10nZh extends L10n {
 
   @override
   String get wenwenPetMarkW => '赤金战甲 Mark-W';
+
+  @override
+  String get wenwenProviderGuideTitle => '问问Ai 极速接入台';
+
+  @override
+  String get wenwenProviderGuideSub => '点选预设通道免手输接口地址，填入 API Key 即可拉取模型列表';
+
+  @override
+  String get wenwenProviderPresetOfficialBadge => '问问Ai 官方聚合';
+
+  @override
+  String get wenwenProviderPresetOfficialName => '问问Ai 聚合通道';
+
+  @override
+  String get wenwenProviderPresetSiliconBadge => 'SiliconFlow 硅基流动';
+
+  @override
+  String get wenwenProviderPresetOpenRouterBadge => 'OpenRouter 全球路由';
+
+  @override
+  String get wenwenProviderPresetVolcBadge => '火山方舟 Ark';
+
+  @override
+  String get wenwenProviderPresetVolcName => '火山方舟';
+
+  @override
+  String wenwenProviderCopiedReady(String name) {
+    return '已复制 $name 接口地址，引擎就绪后即可粘贴添加';
+  }
+
+  @override
+  String wenwenProviderCopiedReadOnly(String name) {
+    return '当前主机为只读模式，已复制 $name 接口地址';
+  }
+
+  @override
+  String get wenwenProviderWebsiteHint => '访问问问官网查看完整模型配置教程 (wenwenai.cn)';
+
+  @override
+  String get wenwenTreasureAllCategory => '全部';
+
+  @override
+  String get wenwenTreasureSmartCategory => '常用与进化';
+
+  @override
+  String get wenwenTreasureSearchHint => '搜索微应用、技能或场景…';
+
+  @override
+  String get wenwenTreasureSearchEmpty => '没有找到匹配的场景微应用';
+
+  @override
+  String wenwenTreasureDefaultNote(String title) {
+    return '已装填「$title」指令，确认无误即可发送';
+  }
+
+  @override
+  String get wenwenComposeDefaultNote => '已填入效率指令，可补充细节后发送';
+
+  @override
+  String get wenwenFieldUnspecified => '（未额外指定）';
+
+  @override
+  String get wenwenPlusTreasureSub => '跨端比价、报销出表、定时早报等可视化微应用';
+
+  @override
+  String get wenwenPlusPhoneSub => '配置无障碍跑腿与跨应用自动化权限';
+
+  @override
+  String get wenwenEvolutionTitle => '问问进化中枢';
+
+  @override
+  String get wenwenEvolutionSubtitle => '越用越懂你的自进化底座：偏好记忆、工作流沉淀与自造技能';
+
+  @override
+  String get wenwenPlusEvolutionSub => '偏好记忆学习、对话沉淀微应用与自造技能';
+
+  @override
+  String get wenwenEvolutionStatRules => '偏好规则';
+
+  @override
+  String get wenwenEvolutionStatCards => '进化应用';
+
+  @override
+  String get wenwenEvolutionStatSkills => '自造技能';
+
+  @override
+  String get wenwenEvolutionStatRuns => '累计执行';
+
+  @override
+  String get wenwenEvolutionActionsTitle => '自我进化引擎';
+
+  @override
+  String get wenwenEvolutionActionPlaybookTitle => '提炼偏好与避坑记忆';
+
+  @override
+  String get wenwenEvolutionActionPlaybookSub => '从纠偏与对话习惯提炼长期规则，写入本机记忆手册并在新对话自动生效';
+
+  @override
+  String get wenwenEvolutionActionCardTitle => '把对话沉淀为微应用';
+
+  @override
+  String get wenwenEvolutionActionCardSub => '让问问将跑通的复杂套路打包成带参数表单的百宝箱卡片';
+
+  @override
+  String get wenwenEvolutionActionCapsuleTitle => '定制输入框快捷胶囊';
+
+  @override
+  String get wenwenEvolutionActionCapsuleSub => '自动优化 ui.json 快捷按钮，把常用进化操作放进输入栏上方';
+
+  @override
+  String get wenwenEvolutionActionAuditTitle => '深度复盘优化与自检';
+
+  @override
+  String get wenwenEvolutionActionAuditSub => '唤醒四维审视与本机进化生态巡检，修补弱点并精简冗余规则';
+
+  @override
+  String get wenwenEvolutionManualCreate => '新建自建微应用';
+
+  @override
+  String get wenwenEvolutionManualHint => '无需本机容器也可手动创建专属表单微应用';
+
+  @override
+  String get wenwenEvolutionFormTitle => '微应用名称';
+
+  @override
+  String get wenwenEvolutionFormCategory => '所属分类';
+
+  @override
+  String get wenwenEvolutionFormSubtitle => '一句话简介';
+
+  @override
+  String get wenwenEvolutionFormPrompt => '指令模板（可用 {{input}} 插入用户临时补充）';
+
+  @override
+  String get wenwenEvolutionFormDefaultCategory => '我的进化';
+
+  @override
+  String get wenwenEvolutionFormInputLabel => '补充要求或素材';
+
+  @override
+  String get wenwenEvolutionFormInputHint => '输入具体对象或留空进对话补充…';
+
+  @override
+  String get wenwenEvolutionFormSave => '保存进百宝箱';
+
+  @override
+  String wenwenEvolutionSavedNotice(String title) {
+    return '已将「$title」加入问问百宝箱';
+  }
+
+  @override
+  String get wenwenEvolutionPlaybookHeader => '已习得偏好手册';
+
+  @override
+  String get wenwenEvolutionPlaybookEmpty => '尚未生成个人偏好规则。点击上方「提炼偏好与避坑记忆」，让问问记录你的习惯。';
+
+  @override
+  String get wenwenEvolutionCustomCardsHeader => '我的自进化微应用';
+
+  @override
+  String get wenwenEvolutionCustomCardsEmpty => '暂无自建微应用。可点击右上角新建，或让问问把日常任务一键沉淀为卡片。';
+
+  @override
+  String get wenwenEvolutionUserSkillsHeader => '本机自造专属技能';
+
+  @override
+  String get wenwenEvolutionPin => '置顶到首屏与常用';
+
+  @override
+  String get wenwenEvolutionUnpin => '取消置顶';
+
+  @override
+  String get wenwenEvolutionPinnedBadge => '已置顶';
+
+  @override
+  String get wenwenEvolutionEvolvedBadge => '自进化';
+
+  @override
+  String get wenwenEvolutionDelete => '删除微应用';
+
+  @override
+  String get wenwenEvolutionSourceEngine => '引擎自动沉淀';
+
+  @override
+  String get wenwenEvolutionSourceLocal => '手动创建';
 
   @override
   String get workshopTitle => '创意工坊';

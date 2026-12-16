@@ -17,7 +17,7 @@ SCRIPT = ROOT / "tooling" / "build-apk.sh"
 
 
 def at(text: str) -> datetime.datetime:
-    return datetime.datetime.fromisoformat(text)
+    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
 class BuildNumberTest(unittest.TestCase):

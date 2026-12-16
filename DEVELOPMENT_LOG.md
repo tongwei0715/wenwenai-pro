@@ -20,6 +20,25 @@
 
 ---
 
+## 2026-12-17 · 1.8.302~1.8.304 安全合规加固、代码审查与「问问自我进化中心」收工存档
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/pro-p0-hardening`（基线 `4e0e2f13`，已在本分支拆分为 2 个 Commit 完成本地存档，暂未合入 `main` / `git push`）
+- **解决了什么问题**：① 完成 `1.8.302~1.8.303` P0/P1 安全合规与界面精简（`LinksPlugin.kt` 私有路径拦截与 `LinksSecurityTest.kt`、`AndroidManifest.xml` 深链与 MIME、`build-apk.yml` 脚本注入防护与上游底包 SHA-256 校验、移除侵权风险贴纸 `star_month1.webp` 并补齐 `THIRD_PARTY_NOTICES.md` / `contract-review-pro/LICENSE`、清理残余 `Muse` / 伙伴入口 / 新对话「伙伴」预设 / 首页重复大 Logo）；② 完成 `1.8.304` 全仓深度代码审查并批量修复多类隐患与失效门禁（补齐 Android/iOS/OHOS 四端内置技能白名单并纳入 `check_brand_hygiene.py` 自动化防漏检、修正 macOS Bash 3.2 `build-apk.sh` 与 Python 3.9 测试脚本兼容、`SlimModeState` 可测试性注入、收窄网页工作台 JS 替换范围避免误改表单输入、消除引导期首帧“问 AI”闪烁与多处硬编码中文、对齐 Pro 重塑后失效的 15 份非截图单测并加固 `.github/workflows/ci.yml`）；③ 在 Layer 1 零冲突隔离层落地「问问自我进化闭环」（内置元技能 `wenwen-self-evolve` + `WenWenEvolutionController` 状态记忆层 + `WenWenEvolutionPage` 进化中枢 + 首页首屏动态智能常驻胶囊 + 百宝箱离线防锁死与搜索/常用置顶/新建微应用，升级测试包至 `1.8.304` 并同步 `.gitignore` / `AI_DEV_HANDOFF.md` 规范自我迭代）。
+- **新发现了什么问题**：① macOS 本机无 Linux `OHOS_TEST_ZLIB_ADDON` C++ 原生库，无法单独执行 `tooling/ohos/tests/managed-skill.test.mjs`，已由 `check_brand_hygiene.py` 静态校验保护四端白名单；② 4 份带 `golden` 截图比对的 Flutter 测试文件（`diagnostics_export_ui_test`、`community_page_test`、`share_panel_test`、`app_icon_picker_test`）在 macOS 与 CI Linux 间存在字体栅格化像素差异（其中「赤金甲」图标前景色单测已按真实金甲渐变区间修正），本地验证通过 `--name` 过滤排除黄金图用例、保留非截图行为测试全跑。
+- **解决思路与修改文件**：
+  - 安全合规与精简（Commit 1）：`.gitignore`、`.github/workflows/build-apk.yml`、`AGENTS.md`、中英合规文档与 `THIRD_PARTY_NOTICES.md`、`app/android/app/src/main/AndroidManifest.xml`、`LinksPlugin.kt`、`LinksSecurityTest.kt`、`contract-review-pro/LICENSE`、移除 `app/assets/star/star_month1.webp`、三端残余 `Muse`/伙伴清理与新对话预设隐藏（`new_chat_modes.dart`、`wenwen_brand_hooks.dart` 等）。
+  - 跨端技能白名单、审查修复、自我进化闭环与文档交接（Commit 2）：`app/ios/Runner/EngineSkills.swift`、`app/ohos/entry/src/main/ets/runtime/ManagedSkillCore.ets`、`ManagedSkillInstaller.kt`、`ManagedSkillInstallerTest.kt`、`tooling/check_brand_hygiene.py`、`tooling/test_check_brand_hygiene.py`、`tooling/ohos/tests/managed-skill.test.mjs`、`tooling/build-apk.sh`、`tooling/test_*.py`、`app/assets/skills/wenwen-self-evolve/*`、`app/lib/state/wenwen_evolution_state.dart`、`app/lib/ui/wenwen/wenwen_evolution_page.dart`、`app/lib/ui/wenwen/{wenwen_treasure_box.dart,wenwen_empty_deck.dart,wenwen_tab_state.dart,wenwen_skin_switcher.dart,wenwen_provider_guide_card.dart}`、`app/lib/ui/chat/widgets/plus_panel.dart`、`app/lib/l10n/parts/wenwen_{zh,en}.arb`（及生成产物）、`slim_mode_state.dart`、`root_gate.dart`、`dsh_web_{sidebar,phone}.js`、`app_info.dart`、`docs/guide/{,harmony/}README.md`、`.github/workflows/ci.yml`、15 份测试对齐与新测、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`、`AI_DEV_HANDOFF.md`。
+- **具体实现与验证结果**：
+  - 12 项门禁/脚本/SDK 检查：`l10n_merge.py --check`（86 parts / 9828 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py`（2 条）、`PYTHONPATH=tooling unittest`（66 条）、`test_patch_dsh.py`（33 条通过，1 条跳过）、`ios/test-channel-contract.py`（5 条）、`sdk/plugin-kit npm test`（114 条通过，1 条跳过）、`git diff --check` 全部通过。
+  - `(cd app && flutter analyze --no-pub)`：0 issues（5.5s）。
+  - 25 组非 golden Flutter 回归测试（`flutter test --no-pub -j 4 --name '^(?!.*golden|.*diagnostics_export_|.*app_icon_picker \()'`）：**333/333 通过**；Android 定向 5 类 JVM 单测（`ManagedSkillInstallerTest` 29、`LinksSecurityTest` 2、`ShareNamesTest` 12、`LauncherManifestTest` 3、`PictureShortcutsTest` 3）：**49/49 通过**（0 失败 / 0 跳过）。
+  - `check_runtime_bundle.py arm64` 通过（5 files），成功编出本地测试包 `dist/wenwen-ai-pro-1.8.304-arm64.apk`（`versionName='1.8.304'`、`versionCode='12160431'`、`235,407,196` 字节、SHA-256 `712b0d3d11cfae1b6c033279fa44a318594f2024954ce19e0805ac2cf76aa49a`，保留 `1.8.303` 未覆盖）。
+  - 未运行项：Android 全量 `:app:testArm64DebugUnitTest`（合入 `main` 前补跑）、Linux OHOS `managed-skill.test.mjs`、`app/test/` 含 Linux golden 图用例及 Android/iOS/OHOS 真机实测。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：本次工作已拆分为 2 个 Commit 存在 `fix/pro-p0-hardening` 分支，待用户手机安装 `dist/wenwen-ai-pro-1.8.304-arm64.apk` 验收通过并明确确认后，补跑全量 Android JVM 单测，再合入 `main`、`git push` 并按需触发正式版构建。
+  - 严禁触碰的逻辑：不要修改 `$DSH_HOME/AGENTS.md` 中的用户内容（自进化技能只读写 `<!-- wenwen:self-evolve:start/end -->` 标记块）；不要删除 Layer 1 `user-*` 保护（无 `# dsh-go:managed` 标记的用户自造技能永不被更新覆盖）；保留 `packages/` 与 `runtime/` 协议标识原样。
+  - 注意事项：已同步更新 `.github/workflows/ci.yml`，合入 `main` 后云端 `CI OK` 将自动覆盖 Flutter Pro 回归与 iOS/补丁门禁。
+
 ## 2026-12-13 · 1.8.301 真机验收通过：7 项体验精简、宠物改名「问问」与三位尾号规范
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/pro-ui-cleanup`（基线 `821b00ab`，已在本分支 commit 存档，尚未合入 `main` / push）
@@ -123,8 +142,3 @@
 - **改动**：同步三个品牌/扩展名断言为问问 Ai Pro 当前契约；PNG 测试解析器支持随包 RGBA 图；`ProotTempFilesTest` 对缺少 `SecureDirectoryStream` 的宿主安全跳过竞态细节，并验证不支持时保留目录且不探测 PID，`/proc` 用例限制 Linux；进程启动源码门禁只放行 companion journal 内 macOS 分支的唯一 `/usr/sbin/lsof` 调用，其他 Dart 进程启动仍拒绝；归档路径断言使用 canonical path；L2s 用户文件夹具改成跨大小写不敏感文件系统也不与临时文件重名。
 - **验证**：8 个失败类定向运行 94 条，仍有 4 条 `PetFramesTest` 失败；其余失败类已通过，7 条按宿主缺少安全目录流或 Linux `/proc` 条件跳过。
 - **新发现**：RGBA 解码器工作后，4 条宠物测试由格式前置错误转为实际像素/框体断言错误，旧断言描述的是历史帧图。需根据当前 PNG 像素和 `pack.json` 框体核对哪些是已更新的资源契约，不能直接抹掉覆盖测试。
-
-## 2026-12-13 · 宠物帧失败根因
-
-- **检查**：对比测试用的 `app/assets/pets/deepy-whale/*.png` 与 `app/tool/pet_src/deepy-whale/assets/*.apng`，并查看两者实际像素。登记源 APNG 是旧版像素鲸，当前打包 PNG 是问问仔 3D 动画，`pack.json` 仍有更宽的动画格；生成器重建会恢复像素鲸，因此本轮保留当前 1.8.2 包内画面，不替换用户可见资源。实际可见像素仍完整落在声明格与显示窗口内。
-- **限制/后续**：这与接力手册“原版宠物资源保留”描述存在不一致，需单独确认是否应为旧宠物 id 恢复原图；这轮只解决测试与当前画面几何契约，不改变宠物资源身份。

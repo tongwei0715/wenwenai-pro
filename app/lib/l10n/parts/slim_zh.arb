@@ -1,6 +1,6 @@
 {
   "slimTitle": "精简模式",
-  "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。",
+  "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。",
   "slimInterfaceValue": "{mode} · 精简",
   "@slimInterfaceValue": {
     "placeholders": {

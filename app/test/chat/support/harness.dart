@@ -46,13 +46,26 @@ void usePhoneView(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-Widget testApp(Widget home, {Brightness brightness = Brightness.light, List<Override> overrides = const []}) {
+/// [legacyEmpty] selects the upstream empty state (suggestion cards, tips): the app shows
+/// it under any theme pack that is not a `wenwen-*` one; with no pack it shows
+/// the WenWen minimal deck.
+Widget testApp(
+  Widget home, {
+  Brightness brightness = Brightness.light,
+  List<Override> overrides = const [],
+  bool legacyEmpty = false,
+}) {
+  ThemeData theme(Brightness b) {
+    final t = testTheme(b);
+    return legacyEmpty ? t.copyWith(extensions: [...t.extensions.values, DshThemeStyle(pack: const ThemePack(id: 'legacy-test', name: 'legacy'))]) : t;
+  }
+
   return ProviderScope(
     overrides: [accountWalletBalanceProvider.overrideWithValue(null), ...overrides],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: testTheme(Brightness.light),
-      darkTheme: testTheme(Brightness.dark),
+      theme: theme(Brightness.light),
+      darkTheme: theme(Brightness.dark),
       themeMode: brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
       locale: const Locale('zh', 'CN'),
       supportedLocales: const [Locale('zh', 'CN'), Locale('en')],

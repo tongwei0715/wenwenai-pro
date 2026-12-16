@@ -60,6 +60,7 @@ const petThemeSkillName = 'pet-theme';
 const contractReviewSkillName = 'contract-review-pro';
 const officialDocumentSkillName = 'official-document';
 const webDesignStudioSkillName = 'web-design-studio';
+const wenwenSelfEvolveSkillName = 'wenwen-self-evolve';
 
 /// The managed line inside SKILL.md's front matter.
 const uiSkillManagedMarker = '# dsh-go:managed';
@@ -192,6 +193,7 @@ final extraSkillLoadersProvider = Provider<List<UiSkillBundleLoader>>((ref) {
     () => loadUiSkillBundle(null, contractReviewSkillName),
     () => loadUiSkillBundle(null, officialDocumentSkillName),
     () => loadUiSkillBundle(null, webDesignStudioSkillName),
+    () => loadUiSkillBundle(null, wenwenSelfEvolveSkillName),
   ];
 });
 

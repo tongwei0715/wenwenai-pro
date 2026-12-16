@@ -68,7 +68,7 @@ void main() {
     testWidgets('nothing picked to begin with; 跳过 goes on and writes nothing', (tester) async {
       var done = 0;
       await _pump(tester, AccessStepPage(onDone: () => done++), FakeAccessDriver(offPhone));
-      expect(find.text('想让 DSH Go 帮你做哪些事'), findsOneWidget);
+      expect(find.text('想让 问问Ai 帮你做哪些事'), findsOneWidget);
       for (final name in ['读写手机里的文件', '桌宠与悬浮窗', '手机操控', '后台持续运行', '语音输入']) {
         expect(find.text(name), findsOneWidget);
         expect(tester.getSemantics(find.text(name)), isSemantics(isChecked: false, hasCheckedState: true));
@@ -237,7 +237,7 @@ void main() {
 
       expect(find.text('打开无障碍'), findsOneWidget);
       expect(find.text('先允许受限制的设置'), findsOneWidget);
-      expect(find.text('在无障碍里点一下「DSH 手机操控」，出现「受限制的设置」时点确定'), findsOneWidget);
+      expect(find.text('在无障碍里点一下「问问Ai 手机操控」，出现「受限制的设置」时点确定'), findsOneWidget);
       expect(find.text('在应用信息里点右上角的三个点，选「允许受限制的设置」'), findsOneWidget);
       expect(find.text('看图示'), findsOneWidget);
       expect(_primaryLabel(tester), '去无障碍');

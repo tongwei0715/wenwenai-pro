@@ -40,29 +40,29 @@ List<_SkinOption> _buildOfficialSkins(L10n l10n) => <_SkinOption>[
     bgBottom: const Color(0xFFF0F4F9),
     accent: WenWenBrand.electricBlue,
   ),
-  const _SkinOption(
+  _SkinOption(
     id: 'wenwen-crimson-markw',
-    title: '赤金战甲',
-    subtitle: '赤金装甲 · 暗夜流光',
-    bgTop: Color(0xFF991B1B),
-    bgBottom: Color(0xFF1C1012),
-    accent: Color(0xFFFBBF24),
+    title: l10n.wenwenSkinCrimsonTitle,
+    subtitle: l10n.wenwenSkinCrimsonSub,
+    bgTop: const Color(0xFF991B1B),
+    bgBottom: const Color(0xFF1C1012),
+    accent: const Color(0xFFFBBF24),
   ),
-  const _SkinOption(
+  _SkinOption(
     id: 'wenwen-obsidian-gold',
-    title: '黑金指挥舱',
-    subtitle: 'OLED 纯黑 · 流金',
-    bgTop: Color(0xFF18181B),
-    bgBottom: Color(0xFF09090B),
-    accent: Color(0xFFEAB308),
+    title: l10n.wenwenSkinObsidianTitle,
+    subtitle: l10n.wenwenSkinObsidianSub,
+    bgTop: const Color(0xFF18181B),
+    bgBottom: const Color(0xFF09090B),
+    accent: const Color(0xFFEAB308),
   ),
-  const _SkinOption(
+  _SkinOption(
     id: 'wenwen-oriental-paper',
-    title: '温润宣纸',
-    subtitle: '人文衬线 · 护眼阅读',
-    bgTop: Color(0xFFF7F1E5),
-    bgBottom: Color(0xFFEDE2CE),
-    accent: Color(0xFFB83B2A),
+    title: l10n.wenwenSkinPaperTitle,
+    subtitle: l10n.wenwenSkinPaperSub,
+    bgTop: const Color(0xFFF7F1E5),
+    bgBottom: const Color(0xFFEDE2CE),
+    accent: const Color(0xFFB83B2A),
   ),
 ];
 
@@ -125,7 +125,7 @@ class WenWenOfficialSkinStrip extends ConsumerWidget {
                       if (!context.mounted) return;
                       showBriefNotice(
                         context,
-                        AppLocale.isEnglish ? 'Applied "${item.title}" theme' : '已换装「${item.title}」官方主题',
+                        l10n.wenwenSkinApplied(item.title),
                       );
                     }());
                   },

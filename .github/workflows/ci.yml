@@ -36,10 +36,18 @@ jobs:
         run: |
           python3 app/tool/l10n_merge.py --check
           python3 app/tool/guide_sync.py --check
+          python3 app/tool/make_replay_viewer.py --check
+          node sdk/plugin-kit/scripts/sync-skill.mjs --check
           python3 tooling/check_docs_hygiene.py
           python3 tooling/check_brand_hygiene.py
           python3 -m unittest tooling/test_check_brand_hygiene.py
+          python3 -B tooling/ios/test-channel-contract.py
+          python3 -I runtime/tests/test_patch_dsh.py
 
       - name: Flutter analyze
         run: |
           (cd app && flutter pub get && flutter analyze --no-pub)
+
+      - name: Flutter Pro & architecture regression tests
+        run: |
+          (cd app && flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart)

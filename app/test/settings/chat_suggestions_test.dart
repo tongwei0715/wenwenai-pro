@@ -38,6 +38,7 @@ Future<ProviderContainer> _pumpChat(WidgetTester tester) async {
   await tester.pumpWidget(
     testApp(
       const ChatScreen(),
+      legacyEmpty: true,
       overrides: [
         for (final override in harness.overrides)
           if (override.origin != settingsProvider) override,

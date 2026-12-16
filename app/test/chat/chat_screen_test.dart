@@ -35,10 +35,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/harness.dart';
 import 'support/sample_chat.dart';
 
-Future<void> pumpScreen(WidgetTester tester, ChatHarness harness, {int frames = 6}) async {
+Future<void> pumpScreen(WidgetTester tester, ChatHarness harness, {int frames = 6, bool legacyEmpty = false}) async {
   usePhoneView(tester);
   mockClipboard(tester);
-  await tester.pumpWidget(testApp(const ChatScreen(), overrides: harness.overrides));
+  await tester.pumpWidget(testApp(const ChatScreen(), overrides: harness.overrides, legacyEmpty: legacyEmpty));
   await pumpFrames(tester, frames);
 }
 
@@ -246,6 +246,7 @@ void main() {
     await tester.pumpWidget(
       testApp(
         const ChatScreen(),
+        legacyEmpty: true,
         overrides: [
           activeConnectionProvider.overrideWithValue(AsyncError<HostConnection?>(StateError('raw'), StackTrace.empty)),
           ...harness.overrides.skip(1),
@@ -273,12 +274,13 @@ void main() {
               onReconnect: failed ? () {} : null,
             ),
           ),
+          legacyEmpty: true,
         ),
       );
       await pumpFrames(tester);
       final chipText = find.text(failed ? '重新连接' : '在「项目」中');
       final chip = find.ancestor(of: chipText, matching: find.byType(InkWell)).first;
-      final subtitle = find.text(failed ? '没能连上引擎' : '今天想做点什么？');
+      final subtitle = find.text(failed ? '没能连上引擎' : '遇事不决，随时吩咐 wenwen 替你干活');
       expect(tester.getRect(chip).height, EmptyActions.height);
       expect(tester.getCenter(chip).dx, 195);
       return tester.getRect(chip).top - tester.getRect(subtitle).bottom;
@@ -500,9 +502,8 @@ void main() {
 
   group('new chat', () {
     testWidgets('greets and fills the composer from a suggestion', (tester) async {
-      await pumpScreen(tester, ChatHarness());
+      await pumpScreen(tester, ChatHarness(), legacyEmpty: true);
       expect(find.text('早上好'), findsOneWidget);
-      expect(find.text('新对话'), findsOneWidget);
 
       await tester.tap(find.text(defaultSuggestions.first.label));
       await tester.pump();
