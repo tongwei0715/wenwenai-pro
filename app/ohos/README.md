@@ -27,7 +27,7 @@ DSH_NODE_HEADERS=/path/to/node-v24.22.1/src \
 
 Linux 上就能从源码打到装上手机，只有 Dart 产物要借 macOS runner：
 
-1. 推到 `ohos/**`（或 `claude/harmonyos-ohos`），`.github/workflows/ohos-compile.yml` 编出 `ohos-aot-<sha>`（`arm64-v8a/`、`flutter_assets/`）。
+1. 推到 `ohos/**`（或 `claude/harmonyos-ohos`），配合鸿蒙云端/本地构建编出 `ohos-aot-<sha>`（`arm64-v8a/`、`flutter_assets/`）。
 2. 本机准备原生库（`runtime/ohos/native/build-hap-libs.py`，见 `runtime/ohos/node/BUILD.md`）和运行时（`runtime/ohos/package/compose-runtime.py`，输出 `dsh-runtime-rawfile.zip`）。
 3. `check-arkts.sh --full --hms-stubs --aot … --native … --runtime … --node-headers …` 打出未签名 HAP，并用 `audit-hap.py` 逐项核对。
 4. `tooling/ohos/device.sh install <hap>` 用仓库外的签名材料（默认 `~/keys/dsh-ohos`，AGC 调试证书和 profile）签名并装到连着的手机；`device.sh log` 取日志。第一次在新手机上装见 `docs/design/harmonyos/first-device.md`。

@@ -202,7 +202,8 @@ class _AssistantMessageState extends State<AssistantMessage> {
     final reasoning = item.reasoning.trim();
     final streaming = item.streaming;
 
-    final showGeminiHeader = DshThemeStyle.of(context).pack == null;
+    final packId = DshThemeStyle.of(context).pack?.id;
+    final showGeminiHeader = packId == null || packId.startsWith('wenwen-');
     if (text.isEmpty && reasoning.isEmpty) {
       if (streaming) {
         return _HandOff(

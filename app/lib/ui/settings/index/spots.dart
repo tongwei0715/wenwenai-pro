@@ -1439,6 +1439,5 @@ final _rows = <SettingSpot>[
   Spots.version,
   Spots.updateCheck,
   Spots.updateAuto,
-  Spots.star,
   Spots.licenses,
 ];

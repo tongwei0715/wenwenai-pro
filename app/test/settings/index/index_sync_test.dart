@@ -63,6 +63,7 @@ final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
     (l) => l.hubAboutBilibili,
     (l) => l.hubAboutX,
     (l) => l.hubAboutGithub,
+    (l) => l.wenwenOfficialWebsite,
   ],
   SettingsPageId.performance: [
     (l) => l.performanceAuto,

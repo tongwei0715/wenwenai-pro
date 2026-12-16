@@ -6,8 +6,8 @@
 
 This repository currently **does not accept any external pull requests** (code, docs, configuration or templates).
 
-- External PRs are closed automatically by the intake check, see `.github/workflows/pr-gate.yml`.
-- For feature ideas, improvements or bug reports, please [open an issue](https://github.com/ccch1mneyyy/dsh-Go/issues/new/choose) with the use case and expected behavior.
+- External PRs are closed without merging.
+- For feature ideas, improvements or bug reports, please [open an issue](https://github.com/tongwei0715/wenwenai-pro/issues/new/choose) with the use case and expected behavior.
 - Internal PRs by the maintainer (and maintainer agents) are unaffected.
 
 This is temporary; this page will be updated when external PRs reopen.

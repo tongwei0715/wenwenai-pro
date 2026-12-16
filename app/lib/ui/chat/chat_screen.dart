@@ -2152,7 +2152,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                       suggestions: ref.watch(settingsProvider.select((s) => s.chatSuggestions))
                                           ? defaultSuggestions
                                           : const [],
-                                      tips: defaultTips(hidden: ref.watch(slimModeProvider.select((s) => s.hidden))),
+                                      tips: defaultTips(
+                                        hidden: {
+                                          ...ref.watch(slimModeProvider.select((s) => s.hidden)),
+                                          ...SlimModeState.retiredFeatures,
+                                        },
+                                      ),
                                       connecting: connAsync.isLoading,
                                       starting: starting,
                                       tidying: tidying,

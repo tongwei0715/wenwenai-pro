@@ -193,7 +193,7 @@ def _is_untracked_or_rule_path(clean: str) -> bool:
 
 
 def _normalize_backtick_token(raw: str) -> str | None:
-    token = raw.strip(".,:;()[]\"'")
+    token = raw.strip(",:;()[]\"'") if raw.startswith((".github/", ".agents/")) else raw.strip(".,:;()[]\"'")
     if not token:
         return None
     if not any(token.startswith(prefix) for prefix in REPO_TOP_DIRS):

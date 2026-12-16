@@ -4,6 +4,7 @@
     "SKILL.md": "SKILL.md",
     "main.py": "main.py",
     "README.md": "README.md",
+    "LICENSE": "LICENSE",
     "skill.json": "skill.json",
     "scripts____init__.py": "scripts/__init__.py",
     "scripts__clause_extractor.py": "scripts/clause_extractor.py",

@@ -110,7 +110,7 @@ export class PhoneReminders {
       days.sort((a: number, b: number): number => a - b);
       const alarm: reminderAgentManager.ReminderRequestAlarm = {
         reminderType: reminderAgentManager.ReminderType.REMINDER_TYPE_ALARM,
-        hour, minute, daysOfWeek: days, title: 'DSH 闹钟', content,
+        hour, minute, daysOfWeek: days, title: '问问Ai 闹钟', content,
         slotType: notificationManager.SlotType.SERVICE_INFORMATION
       };
       return alarm;
@@ -118,7 +118,7 @@ export class PhoneReminders {
     const seconds = integer(args, 'seconds', 1, 86400);
     const timer: reminderAgentManager.ReminderRequestTimer = {
       reminderType: reminderAgentManager.ReminderType.REMINDER_TYPE_TIMER,
-      triggerTimeInSeconds: seconds, title: 'DSH 计时器', content,
+      triggerTimeInSeconds: seconds, title: '问问Ai 计时器', content,
       slotType: notificationManager.SlotType.SERVICE_INFORMATION
     };
     return timer;

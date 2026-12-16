@@ -73,10 +73,13 @@ class WorkshopCatalogState {
       query.trim().isNotEmpty;
 
   /// Categories available in the current kind scope, in canonical order.
-  List<String> get availableCategories {
-    final scoped = kind == WorkshopKindFilter.all
+  List<String> availableCategoriesFor({bool includeCompanion = true}) {
+    final base = includeCompanion
         ? items
-        : items.where((item) => item.entry.metadata.kind == kind.name);
+        : items.where((item) => item.entry.metadata.kind != 'companion');
+    final scoped = kind == WorkshopKindFilter.all
+        ? base
+        : base.where((item) => item.entry.metadata.kind == kind.name);
     final present = <String>{
       for (final item in scoped) ?item.entry.metadata.category,
       ?category,
@@ -93,12 +96,15 @@ class WorkshopCatalogState {
     return List.unmodifiable([...ordered, ...extras]);
   }
 
+  List<String> get availableCategories => availableCategoriesFor();
+
   /// Most frequent tags in the current kind/category scope.
-  List<String> popularTags({int limit = 12}) {
+  List<String> popularTags({int limit = 12, bool includeCompanion = true}) {
     final counts = <String, int>{};
     final display = <String, String>{};
     for (final item in items) {
       final m = item.entry.metadata;
+      if (!includeCompanion && m.kind == 'companion') continue;
       if (kind != WorkshopKindFilter.all && m.kind != kind.name) continue;
       if (category != null && m.category != category) continue;
       for (final raw in m.tags) {

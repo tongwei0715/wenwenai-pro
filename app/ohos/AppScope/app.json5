@@ -1,9 +1,9 @@
 {
   "app": {
-    "bundleName": "ccchimneyyy.dsh.go",
-    "vendor": "ccch1mneyyy",
+    "bundleName": "cn.wenwenai.pro",
+    "vendor": "wenwenai",
     "versionCode": 1000000,
-    "versionName": "1.0.0",
+    "versionName": "1.8.302",
     "icon": "$media:layered_image",
     "alternateIcons": [
       {

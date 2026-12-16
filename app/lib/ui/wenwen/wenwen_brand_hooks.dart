@@ -20,22 +20,20 @@ abstract final class WenWenBrand {
   static Color thinkingColor(Brightness brightness) =>
       brightness == Brightness.dark ? Color.lerp(electricBlue, Colors.white, 0.30)! : electricBlue;
 
-  /// 仅当激活机甲系皮肤或显式传入机甲桌宠时，才启用热血机甲语态；
-  /// 默认极简与温润宣纸主题保持笃定、利落的专业幕僚语态。
+  /// 保留原有主题 ID 判断以便与老主题视觉风格兼容，文案统一专业稳重，不绑定已退场的机甲宠物。
   static bool isMechaPersona(BuildContext context, {String? petPackId}) {
-    if (petPackId == 'wenwen-mecha' || petPackId == 'wenwen-markw') return true;
     final packId = Theme.of(context).extension<DshThemeStyle>()?.pack?.id;
     return packId == 'wenwen-crimson-markw' || packId == 'wenwen-obsidian-gold';
   }
 
-  /// 顶栏状态词人格化映射：非机甲人格原样保留清晰状态。
+  /// 顶栏状态词映射。
   static HeaderStatus headerStatus(BuildContext context, HeaderStatus raw) {
     if (!isMechaPersona(context)) return raw;
     final mapped = switch (raw.label) {
-      '生成中' => '机甲推演中',
+      '生成中' => '深度推演中',
       '正在启动…' || '正在启动' => '引擎唤醒中…',
       '正在连接…' || '正在连接' => '链路握手中…',
-      '正在同步…' || '正在同步' => '神经同步中…',
+      '正在同步…' || '正在同步' => '状态同步中…',
       _ => null,
     };
     if (mapped == null) return raw;
@@ -254,11 +252,15 @@ class _WenWenSetupSpotlightState extends State<WenWenSetupSpotlight> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_timer == null && !AppMotion.reduced(context)) {
-      _timer = Timer.periodic(const Duration(milliseconds: 4200), (_) {
-        if (mounted) setState(() => _index = (_index + 1) % 3);
-      });
+    final reduced = AppMotion.reduced(context);
+    if (reduced) {
+      _timer?.cancel();
+      _timer = null;
+      return;
     }
+    _timer ??= Timer.periodic(const Duration(milliseconds: 4200), (_) {
+      if (mounted) setState(() => _index = (_index + 1) % 3);
+    });
   }
 
   @override

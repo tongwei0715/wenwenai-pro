@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import '../l10n/l10n.dart';
 import '../pets/overlay_channel.dart';
 import '../pets/pet_prefs.dart';
+import '../state/slim_mode_state.dart';
 import 'companion_pack.dart';
 import 'companion_residency.dart';
 import 'companion_server.dart';
@@ -320,10 +321,12 @@ class CompanionFloatController extends Notifier<CompanionFloatState> {
         final prefs = ref.read(petPrefsProvider);
         final overlay = ref.read(petOverlayProvider);
         final resident = ref.read(companionResidencyProvider).enabled;
+        final companionAllowed = ref.read(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
         unawaited(
           session.select(
             CompanionFloatOptions(
               enabled:
+                  companionAllowed &&
                   !overlay.ios &&
                   prefs.loaded &&
                   (resident || prefs.enabled) &&
@@ -340,6 +343,7 @@ class CompanionFloatController extends Notifier<CompanionFloatState> {
     ref.listen(petPrefsProvider, (_, _) => update());
     ref.listen(companionResidencyProvider.select((value) => value.enabled), (_, _) => update());
     ref.listen(petOverlayProvider.select((value) => value.working), (_, _) => update());
+    ref.listen(slimModeProvider.select((s) => s.shows(SlimFeature.companion)), (_, _) => update());
     update();
     return const CompanionFloatState();
   }

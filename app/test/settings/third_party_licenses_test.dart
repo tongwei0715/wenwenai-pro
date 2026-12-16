@@ -47,6 +47,10 @@ const _expected = <String, String>{
   'Zod': 'Copyright (c) 2025 Colin McDonnell',
   'YAML (eemeli/yaml)': 'Copyright Eemeli Aro <eemeli@gmail.com>',
   'Streaming Zipformer zh-en (sherpa-onnx)': 'csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20',
+  'contract-review-pro': 'Copyright (c) 2026 陈石(CS)',
+  'Chart.js': 'Copyright (c) 2014-2023 Chart.js Contributors',
+  '@kurkle/color': 'Copyright (c) 2023 Jukka Kurkela',
+  'official-document': 'Copyright (c) 2026 Xiangjian Liu',
 };
 
 const _mit = 'Permission is hereby granted, free of charge';

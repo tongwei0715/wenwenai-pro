@@ -15,6 +15,7 @@ import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../runtime/local_footprint.dart';
+import '../../state/android_features.dart';
 import '../../state/bots_state.dart';
 import '../../state/connection_state.dart';
 import '../../state/engine_control.dart';
@@ -38,6 +39,7 @@ import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
 import '../engine/file_sharing_actions.dart';
+import '../phone/system_actions_page.dart';
 import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
 import '../modes/mode_switch.dart';
@@ -215,7 +217,12 @@ class SessionsDrawer extends ConsumerWidget {
           Future<void>.delayed(AppMotion.slow, onClose);
         },
         onPhoneControl: () {
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PhoneControlScreen()));
+          final isOhos = ProviderScope.containerOf(context, listen: false).read(operatingSystemProvider) == 'ohos';
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => isOhos ? SystemActionsPage() : const PhoneControlScreen(),
+            ),
+          );
           Future<void>.delayed(AppMotion.slow, onClose);
         },
         onAllFeatures: () => onOpen(DrawerDestination.features),

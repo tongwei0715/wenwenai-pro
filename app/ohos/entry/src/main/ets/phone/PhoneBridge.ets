@@ -174,7 +174,7 @@ export class PhoneBridge {
     const host = this.host as NativeHostModule;
     if (host.phoneOperation('consume', key) !== true) throw new RuntimeChannelError('ohos_phone_stale', '交还提示已失效。');
     return this.finish(host, key, { status: 'succeeded', effect: 'none', evidence: 'user_confirmed',
-      dispatched: true, code: 'user_confirmed', message: '用户已回到 DSH 并确认继续。' });
+      dispatched: true, code: 'user_confirmed', message: '用户已回到 问问Ai Pro 并确认继续。' });
   }
 
   private finish(host: NativeHostModule, key: HostPhoneKey, supplied: PhoneEffectResult): Map<string, Object | null> {

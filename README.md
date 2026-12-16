@@ -15,13 +15,13 @@
 | **Android 包名 (`applicationId`)** | `cn.wenwenai.pro` |
 | **唤醒协议 (`scheme`)** | `wenwenpro://`（同时兼容 `wenwen://` 与 `dshgo://`） |
 | **分享文件扩展名** | `.wenwen` |
-| **当前基线版本** | `1.8.2`（`RUNTIME_BASE_TAG: v1.8.2`） |
+| **当前基线版本** | `1.8.301`（`RUNTIME_BASE_TAG: v1.8.2`） |
 | **遥测上报** | 默认彻底关闭（`UsageBuild.active = false`） |
 | **开源许可** | [AGPL-3.0](./LICENSE) · 衍生说明见 [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
 ## 三层二开架构一览
 
-1. **独立增量资产层**：[app/lib/ui/wenwen/](./app/lib/ui/wenwen/)、独立词库 [wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb) / [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb)、3 套内置技能（`contract-review-pro`、`official-document`、`web-design-studio`）、3 款原生桌宠（`wenwen-muse`、`wenwen-mecha`、`wenwen-markw`）、[DESIGN.md](./DESIGN.md) 与 [brand_assets/](./brand_assets/)。
+1. **独立增量资产层**：[app/lib/ui/wenwen/](./app/lib/ui/wenwen/)、独立词库 [wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb) / [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb)、3 套内置技能（`contract-review-pro`、`official-document`、`web-design-studio`）、原生桌宠「问问」（`wenwen-muse`）、[DESIGN.md](./DESIGN.md) 与 [brand_assets/](./brand_assets/)。
 2. **极薄挂载点层**：在核心上游 UI 文件中仅保留 1～2 行导出调用（集中通过 [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart) 分派），协议层 `packages/` 与 `runtime/` 保持零改动。
 3. **自动化门禁与发版层**：[check_brand_hygiene.py](./tooling/check_brand_hygiene.py)、[ci.yml](./.github/workflows/ci.yml) 与 [build-apk.yml](./.github/workflows/build-apk.yml) 自动校验品牌隔离与协议红线并产出签名 `arm64` APK 与 `update.json`。
 

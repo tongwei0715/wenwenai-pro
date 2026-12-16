@@ -97,8 +97,18 @@ class LinksPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             Intent.ACTION_VIEW -> {
                 val data = intent.data ?: return false
                 when (data.scheme?.lowercase()) {
-                    SCHEME, "wenwenpro", "wenwen", "https", "http" -> deliver(mapOf("uri" to data.toString().replaceFirst(Regex("^wenwen(pro)?://"), "dshgo://")))
-                    "content", "file" -> copyThenDeliver(data)
+                    SCHEME, "wenwenpro", "wenwen", "https", "http" -> deliver(mapOf("uri" to normalizeIncomingLink(data.toString())))
+                    "content" -> {
+                        if (!readable(data)) {
+                            deliver(mapOf("error" to "unreadable", "name" to null))
+                            return true
+                        }
+                        copyThenDeliver(data)
+                    }
+                    "file" -> {
+                        // Reject file: URIs so external apps cannot trick us into reading our own private files.
+                        deliver(mapOf("error" to "unreadable", "name" to null))
+                    }
                     else -> return false
                 }
                 return true
@@ -106,6 +116,10 @@ class LinksPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             else -> return false
         }
     }
+
+    /** Another app's `content:` URI (blocks our own FileProvider/document authorities). */
+    private fun readable(uri: Uri): Boolean =
+        isExternalContentUri(uri.scheme, uri.authority, context.packageName)
 
     // Files
 
@@ -173,6 +187,17 @@ class LinksPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
         const val SCHEME = "dshgo"
         private const val EXTRA_TAKEN = "io.github.ccch1mneyyy.dsh_app.links.TAKEN"
         private const val MAX_FILE_BYTES = 4L * 1024 * 1024
+        private val REWRITE_SCHEME_RE = Regex("^wenwen(pro)?://", RegexOption.IGNORE_CASE)
+
+        /** Rewrites external wenwen:// / wenwenpro:// schemes (case-insensitive) to internal dshgo://. */
+        fun normalizeIncomingLink(raw: String): String = raw.replaceFirst(REWRITE_SCHEME_RE, "$SCHEME://")
+
+        /** Allows only another app's `content:` URI, blocking `file:` and our own providers. */
+        fun isExternalContentUri(scheme: String?, authority: String?, ownPackage: String): Boolean {
+            if (scheme?.lowercase() != "content") return false
+            val auth = authority?.takeIf { it.isNotBlank() } ?: return false
+            return auth.split(';').none { it == ownPackage || it.startsWith("$ownPackage.") }
+        }
 
         /** At most 120 UTF-16 units / 255 UTF-8 bytes, keeping a fitting suffix and whole code points. */
         fun safeName(name: String): String {

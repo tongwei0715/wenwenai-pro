@@ -342,7 +342,8 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.about),
               value: newVersion
                   ? UpdateBadge(l10n.hubAboutNewVersion)
-                  : ref.watch(easterEggProvider.select((s) => s.isStargazer))
+                  : ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.whaleIsland))) &&
+                          ref.watch(easterEggProvider.select((s) => s.isStargazer))
                   ? StargazerHubPill(version: update.current.name)
                   : Text(update.current.name, style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!)),
               onTap: () => _push(context, const AboutPage()),

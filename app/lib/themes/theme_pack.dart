@@ -2450,7 +2450,7 @@ class ThemePack {
     name: '赤金战甲 Mark-W',
     titleZh: '赤金战甲 Mark-W',
     titleEn: 'Crimson Armor Mark-W',
-    description: '问问Ai 原创赤焰红与流光钛金机甲涂装，全息冰蓝聚变光晕，自动唤醒 Mark-W 机甲形态。',
+    description: '问问Ai 原创赤焰红与流光钛金涂装，全息冰蓝聚变光晕，明暗对比锐利果断。',
     tags: ['机甲', '赤金', '旗舰'],
     author: 'wenwenai.cn',
     palette: ThemePaletteSpec(
@@ -2558,7 +2558,7 @@ class ThemePack {
     name: '温润宣纸',
     titleZh: '温润宣纸',
     titleEn: 'Warm Xuan Paper',
-    description: '温润米白宣纸肌理与朱砂印泥点缀，衬线排版舒展护眼，最宜深度长文调研与酒馆阅读。',
+    description: '温润米白宣纸肌理与朱砂印泥点缀，衬线排版舒展护眼，最宜深度长文调研与沉浸阅读。',
     tags: ['人文', '护眼', '阅读'],
     author: 'wenwenai.cn',
     palette: ThemePaletteSpec(

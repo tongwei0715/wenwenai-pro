@@ -23,6 +23,7 @@ env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
   RUNTIME_BASE_TAG: v1.8.2
+  RUNTIME_BASE_SHA256: '62042f12feafbc76cb59826fa0fa6926236a08861f68e6e463211c61bb3e28f9'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
 
@@ -43,15 +44,21 @@ jobs:
 
       - name: 2. 解析构建版本号
         id: ver
+        env:
+          INPUT_VERSION_NAME: ${{ github.event.inputs.version_name }}
         run: |
-          if [ -n "${{ github.event.inputs.version_name }}" ]; then
-            VER="${{ github.event.inputs.version_name }}"
+          if [ -n "${INPUT_VERSION_NAME}" ]; then
+            VER="${INPUT_VERSION_NAME}"
           elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VER="${GITHUB_REF#refs/tags/v}"
           else
             VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9.]+)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.7.0")')
           fi
           VER="${VER#v}"
+          if [[ ! "${VER}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid version_name: ${VER}" >&2
+            exit 1
+          fi
           TAG="v${VER}"
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
@@ -61,9 +68,10 @@ jobs:
         run: |
           RT_TAG="${RUNTIME_BASE_TAG}"
           RT_VER="${RT_TAG#v}"
-          mkdir -p /tmp/upstream_apk runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a
+          mkdir -p /tmp/upstream_apk runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a runtime/out-tawcroot/jniLibs/arm64-v8a
           curl -fSL --retry 3 -o /tmp/upstream_apk/upstream.apk \
             "https://github.com/ccch1mneyyy/dsh-Go/releases/download/${RT_TAG}/dsh-go-${RT_VER}-arm64.apk"
+          echo "${RUNTIME_BASE_SHA256}  /tmp/upstream_apk/upstream.apk" | sha256sum -c -
           unzip -o -q /tmp/upstream_apk/upstream.apk "assets/runtime/*" -d runtime/out/arm64-v8a/
           unzip -o -j -q /tmp/upstream_apk/upstream.apk \
             "lib/arm64-v8a/libproot.so" \
@@ -73,9 +81,8 @@ jobs:
             -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/
           unzip -o -j -q /tmp/upstream_apk/upstream.apk \
             "lib/arm64-v8a/libtawcroot.so" \
-            -d runtime/out/arm64-v8a/jniLibs/arm64-v8a/ || true
-          mkdir -p runtime/out-tawcroot/jniLibs/arm64-v8a
-          cp -f runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtawcroot.so runtime/out-tawcroot/jniLibs/arm64-v8a/ 2>/dev/null || true
+            -d runtime/out-tawcroot/jniLibs/arm64-v8a/
+          test -s runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so
           echo '{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}' > runtime/out-tawcroot/manifest.json
           rm -rf /tmp/upstream_apk
           python3 -I tooling/check_runtime_bundle.py arm64
@@ -95,6 +102,7 @@ jobs:
 
       - name: 6. 校验 l10n/guide 并签名编译正式版 arm64 APK
         run: |
+          trap 'rm -f app/android/wenwen-pro-release.p12 app/android/key.properties' EXIT
           python3 app/tool/l10n_merge.py --no-gen
           python3 app/tool/guide_sync.py
           python3 tooling/check_brand_hygiene.py
@@ -134,6 +142,10 @@ jobs:
           PYEOF
           cp "dist/dsh-go-${VER}-arm64.apk" "dist/wenwen-ai-pro-${VER}-arm64.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
+
+      - name: 清理本地临时签名凭据
+        if: always()
+        run: rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
 
       - name: 7. 发布 GitHub Release
         if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_release == 'true'

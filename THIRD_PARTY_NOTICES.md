@@ -1083,3 +1083,32 @@ the SDK or promise to clear or stop sending previously accumulated SDK statistic
 The dsh-go anonymous usage statistics switch does not control this SDK.
 The Apache 2.0 license for documentation sample code is not the license for
 this SDK binary. This notice does not replace Google's SDK terms.
+
+## 问问Ai Pro 内置专业技能与随包组件
+
+### contract-review-pro（MIT）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | contract-review-pro（https://github.com/CSlawyer1985/contract-review-pro ） |
+| 版权人 | Copyright (c) 2026 陈石(CS) |
+| 许可 | MIT |
+| 位置 | `app/assets/skills/contract-review-pro/`（含 `LICENSE`） |
+
+### Chart.js 与 @kurkle/color（MIT，随 `contract-review-pro` 分发）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | Chart.js v4.4.0、@kurkle/color v0.3.2 |
+| 版权人 | Copyright (c) 2014-2023 Chart.js Contributors；Copyright (c) 2023 Jukka Kurkela |
+| 许可 | MIT |
+| 位置 | `app/assets/skills/contract-review-pro/assets__chart.umd.min.js` |
+
+### official-document（MIT）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | official-document |
+| 版权人 | Copyright (c) 2026 Xiangjian Liu |
+| 许可 | MIT |
+| 位置 | `app/assets/skills/official-document/`（含 `LICENSE`） |

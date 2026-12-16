@@ -98,6 +98,10 @@ const _iconsAndData = <LicenseEntry>[
   LicenseEntryWithLineBreaks(<String>['Phosphor Icons'], _phosphorMit),
   LicenseEntryWithLineBreaks(<String>['Material Icons'], _materialIconsNotice + _apache2),
   LicenseEntryWithLineBreaks(<String>['discourse-emojis'], _discourseEmojisMit),
+  LicenseEntryWithLineBreaks(<String>['contract-review-pro'], _contractReviewProMit),
+  LicenseEntryWithLineBreaks(<String>['Chart.js'], _chartJsMit),
+  LicenseEntryWithLineBreaks(<String>['@kurkle/color'], _kurkleColorMit),
+  LicenseEntryWithLineBreaks(<String>['official-document'], _officialDocumentMit),
 ];
 
 const _harmonyRuntimeNotice = '''
@@ -1556,3 +1560,31 @@ The dsh-go anonymous usage statistics switch does not control this SDK.
 The Apache 2.0 license for documentation sample code is not the license for
 this SDK binary. This notice does not replace Google's SDK terms.
 ''';
+
+const _contractReviewProMit = '''
+MIT License
+
+Copyright (c) 2026 陈石(CS) (https://github.com/CSlawyer1985/contract-review-pro)
+
+$_mitTerms''';
+
+const _chartJsMit = '''
+MIT License
+
+Copyright (c) 2014-2023 Chart.js Contributors
+
+$_mitTerms''';
+
+const _kurkleColorMit = '''
+MIT License
+
+Copyright (c) 2023 Jukka Kurkela
+
+$_mitTerms''';
+
+const _officialDocumentMit = '''
+MIT License
+
+Copyright (c) 2026 Xiangjian Liu
+
+$_mitTerms''';

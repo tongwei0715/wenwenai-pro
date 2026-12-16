@@ -11,6 +11,7 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../../state/easter_egg_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/update_state.dart';
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
@@ -491,23 +492,25 @@ class EasterEggCabinetSheet extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final colors = DshColors.of(context);
     final egg = ref.watch(easterEggProvider);
-    final total = EasterEggBadgeId.values.length;
+    final showWhaleIsland = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.whaleIsland)));
+    final showCompanion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
 
     final stargazer = egg.stargazer;
     final specs = [
-      _BadgeSpec(
-        id: EasterEggBadgeId.stargazer,
-        icon: AppIcons.favoriteActive,
-        slot: 2,
-        gilded: true,
-        title: l10n.stargazerBadgeTitle,
-        desc: l10n.stargazerBadgeDesc(stargazer?.login ?? 'github'),
-        hint: l10n.stargazerBadgeHint,
-        onTapUnlit: () async {
-          Navigator.of(context).pop();
-          if (context.mounted) await showStargazerSheet(context);
-        },
-      ),
+      if (showWhaleIsland)
+        _BadgeSpec(
+          id: EasterEggBadgeId.stargazer,
+          icon: AppIcons.favoriteActive,
+          slot: 2,
+          gilded: true,
+          title: l10n.stargazerBadgeTitle,
+          desc: l10n.stargazerBadgeDesc(stargazer?.login ?? 'github'),
+          hint: l10n.stargazerBadgeHint,
+          onTapUnlit: () async {
+            Navigator.of(context).pop();
+            if (context.mounted) await showStargazerSheet(context);
+          },
+        ),
       _BadgeSpec(
         id: EasterEggBadgeId.chimneyKnocker,
         icon: AppIcons.generating,
@@ -524,14 +527,15 @@ class EasterEggCabinetSheet extends ConsumerWidget {
         desc: l10n.easterEggBadgeNightDesc,
         hint: l10n.easterEggBadgeNightHint,
       ),
-      _BadgeSpec(
-        id: EasterEggBadgeId.cabinConfidant,
-        icon: AppIcons.postLikeActive,
-        slot: 3,
-        title: l10n.easterEggBadgeCabinTitle,
-        desc: l10n.easterEggBadgeCabinDesc,
-        hint: l10n.easterEggBadgeCabinHint,
-      ),
+      if (showCompanion)
+        _BadgeSpec(
+          id: EasterEggBadgeId.cabinConfidant,
+          icon: AppIcons.postLikeActive,
+          slot: 3,
+          title: l10n.easterEggBadgeCabinTitle,
+          desc: l10n.easterEggBadgeCabinDesc,
+          hint: l10n.easterEggBadgeCabinHint,
+        ),
       _BadgeSpec(
         id: EasterEggBadgeId.horizonVoyager,
         icon: AppIcons.web,
@@ -549,6 +553,7 @@ class EasterEggCabinetSheet extends ConsumerWidget {
         hint: l10n.easterEggBadgeWorkshopHint,
       ),
     ];
+    final total = specs.length;
 
     return SafeArea(
       top: false,

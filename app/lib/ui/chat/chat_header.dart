@@ -146,7 +146,8 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     final dsh = DshColors.of(context);
     final themeStyle = DshThemeStyle.of(context);
     final isBrandHome = widget.onTitleTap == null && widget.back == null;
-    final isDefaultGemini = themeStyle.pack == null;
+    final packId = themeStyle.pack?.id;
+    final isDefaultGemini = packId == null || packId.startsWith('wenwen-');
     final headerButtonStyle = isDefaultGemini
         ? const GlassStyle(
             fill: Colors.transparent,

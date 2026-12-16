@@ -116,7 +116,7 @@ class StarPromptDialog extends StatelessWidget {
 
   /// The one-month sticker: 720 px, its 240 dp at 3× (it carries words, so
   /// it is drawn larger).
-  static const monthAsset = 'assets/star/star_month1.webp';
+  static const monthAsset = asset;
   static const monthPictureMax = 240.0;
 
   /// The one-month sticker's words are Chinese: other languages keep the

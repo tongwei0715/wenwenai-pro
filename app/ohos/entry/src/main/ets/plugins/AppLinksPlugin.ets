@@ -122,14 +122,14 @@ export default class AppLinksPlugin implements FlutterPlugin, AbilityAware, Meth
     const colon = uri.indexOf(':');
     if (colon < 1) return false;
     const scheme = uri.slice(0, colon).toLowerCase();
-    if (!['dshgo', 'wenwen', 'https', 'http', 'file', 'content'].includes(scheme)) return false;
+    if (!['dshgo', 'wenwen', 'wenwenpro', 'https', 'http', 'file', 'content'].includes(scheme)) return false;
     const arrival = new LinkArrival();
     AppLinksPlugin.pending.push(arrival);
     const event: Map<string, Any> = new Map<string, Any>();
     switch (scheme) {
-      case 'dshgo': case 'wenwen': case 'https': case 'http':
-        // 与 Android 一致：wenwen:// 归一化成 dshgo://，Dart 侧只认 dshgo
-        event.set('uri', uri.startsWith('wenwen://') ? 'dshgo://' + uri.slice('wenwen://'.length) : uri);
+      case 'dshgo': case 'wenwen': case 'wenwenpro': case 'https': case 'http':
+        // 与 Android 一致：wenwen:// / wenwenpro://（忽略大小写）归一化成 dshgo://，Dart 侧只认 dshgo
+        event.set('uri', uri.replace(/^wenwen(pro)?:\/\//i, 'dshgo://'));
         break;
       case 'file': {
         if (AppLinksPlugin.copying >= 4) {

@@ -33,6 +33,7 @@ import '../../companion/companion_state.dart' show companionSessionFilterProvide
 import '../../l10n/l10n.dart';
 import '../../links/app_links.dart';
 import '../../links/launcher_entries.dart';
+import '../../state/slim_mode_state.dart';
 import '../../links/share_intake.dart';
 import '../../state/android_features.dart';
 import '../../state/attachments.dart';
@@ -100,24 +101,27 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
       ref.read(appLinksProvider).add(link.appLink);
       return;
     }
+    final tavernShown = ref.read(slimModeProvider.select((s) => s.shows(SlimFeature.tavern)));
     // A lone character card goes to 酒馆.
-    if (share.files case [final file]
-        when share.skipped.isEmpty && await isTavernCardFile(File(file.path), file.name)) {
-      final ui = ref.read(linkRouterProvider).context ?? (mounted ? context : null);
-      if (ui != null && ui.mounted) await openTavernCardFile(ui, ref, File(file.path), file.name);
-      // HarmonyOS's inbox holds the batch until it is used: the card has been read.
-      if (share.consumption case final consumption?) unawaited(consumption.finish());
-      return;
-    }
-    // DeepSeek's chat export goes to 酒馆 too, to be continued there.
-    if (share.files case [final file]
-        when share.skipped.isEmpty &&
-            file.name.toLowerCase().endsWith('.zip') &&
-            await compute(isDeepSeekExport, file.path)) {
-      final ui = ref.read(linkRouterProvider).context ?? (mounted ? context : null);
-      if (ui != null && ui.mounted) await takeInDeepSeekExport(ui, ref, path: file.path);
-      if (share.consumption case final consumption?) unawaited(consumption.finish());
-      return;
+    if (tavernShown) {
+      if (share.files case [final file]
+          when share.skipped.isEmpty && await isTavernCardFile(File(file.path), file.name)) {
+        final ui = ref.read(linkRouterProvider).context ?? (mounted ? context : null);
+        if (ui != null && ui.mounted) await openTavernCardFile(ui, ref, File(file.path), file.name);
+        // HarmonyOS's inbox holds the batch until it is used: the card has been read.
+        if (share.consumption case final consumption?) unawaited(consumption.finish());
+        return;
+      }
+      // DeepSeek's chat export goes to 酒馆 too, to be continued there.
+      if (share.files case [final file]
+          when share.skipped.isEmpty &&
+              file.name.toLowerCase().endsWith('.zip') &&
+              await compute(isDeepSeekExport, file.path)) {
+        final ui = ref.read(linkRouterProvider).context ?? (mounted ? context : null);
+        if (ui != null && ui.mounted) await takeInDeepSeekExport(ui, ref, path: file.path);
+        if (share.consumption case final consumption?) unawaited(consumption.finish());
+        return;
+      }
     }
     // Android's native side keeps only a few unread shares, dropping the oldest
     // as the next arrives, with no way to say one is still wanted: read it now.
@@ -155,7 +159,8 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
     bool current() => mounted && generation >= _lastDraftEntry &&
         (selection == null ||
             (generation == _entryGeneration && ref.read(currentSessionProvider.notifier).selectionRevision == selection));
-    if (entry is OpenChatEntry) {
+    final companionShown = ref.read(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    if (companionShown && entry is OpenChatEntry) {
       // A cold start may still be reading her saved sessions.
       await ref.read(companionSessionsProvider.notifier).ready;
       if (!current()) return;
@@ -209,6 +214,7 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
           ref.read(phoneSkillDraftTargetProvider.notifier).open(sessionId, draftId);
         }
       case OpenCompanionTaskEntry(:final taskId, :final taskRev):
+        if (!companionShown) return;
         await _untilResumed();
         if (mounted) {
           await Navigator.of(context, rootNavigator: true).push(
@@ -218,8 +224,10 @@ class _SystemEntryHostState extends ConsumerState<SystemEntryHost> {
           );
         }
       case CompanionAssistantEntry():
+        if (!companionShown) return;
         if (mounted) await openCompanionAssistant(context, ref, entry);
       case OpenCompanionEntry(:final room):
+        if (!companionShown) return;
         // Never _showChat: closing the room would end her turn, and she is no chat.
         if (room && mounted) await showCompanionRoom(context, ref);
     }

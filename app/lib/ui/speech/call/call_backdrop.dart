@@ -19,6 +19,7 @@ import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../speech/speech_audio.dart';
 import '../../../speech/speech_settings.dart';
+import '../../../state/slim_mode_state.dart';
 import '../../../state/voice_settings.dart';
 import '../../common/app_sheet.dart';
 import '../../companion/companion_stage.dart';
@@ -223,7 +224,8 @@ class _BackdropChooserState extends ConsumerState<_BackdropChooser> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final settings = ref.watch(callSettingsProvider);
-    final her = companionReady(ref.watch(companionFloatAvailabilityProvider));
+    final showCompanion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    final her = showCompanion && companionReady(ref.watch(companionFloatAvailabilityProvider));
     final name = ref.watch(companionNameProvider);
     final hasImage = settings.image.isNotEmpty && File(settings.image).existsSync();
     return Padding(
@@ -262,21 +264,22 @@ class _BackdropChooserState extends ConsumerState<_BackdropChooser> {
                       : const _Placeholder(icon: AppIcons.addImage),
                 ),
               ),
-              Expanded(
-                child: _Card(
-                  key: const ValueKey('backdrop-companion'),
-                  label: (name ?? '').trim().isEmpty ? l10n.speechBackdropCompanion : name!.trim(),
-                  selected: settings.backdrop == CallBackdrop.companion,
-                  onTap: her ? () => unawaited(_set(settings.copyWith(backdrop: CallBackdrop.companion))) : null,
-                  preview: const _Placeholder(icon: AppIcons.companionVoice),
+              if (showCompanion)
+                Expanded(
+                  child: _Card(
+                    key: const ValueKey('backdrop-companion'),
+                    label: (name ?? '').trim().isEmpty ? l10n.speechBackdropCompanion : name!.trim(),
+                    selected: settings.backdrop == CallBackdrop.companion,
+                    onTap: her ? () => unawaited(_set(settings.copyWith(backdrop: CallBackdrop.companion))) : null,
+                    preview: const _Placeholder(icon: AppIcons.companionVoice),
+                  ),
                 ),
-              ),
             ],
           ),
           const SizedBox(height: 12),
           Text(
             _error ??
-                (her
+                (her || !showCompanion
                     ? (hasImage ? l10n.speechBackdropHintChange : l10n.speechBackdropHint)
                     : l10n.speechBackdropNoCompanion),
             style: theme.textTheme.bodySmall?.copyWith(

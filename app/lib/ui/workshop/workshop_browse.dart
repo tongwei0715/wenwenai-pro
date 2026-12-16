@@ -74,8 +74,9 @@ class _WorkshopBrowseSliverState extends ConsumerState<WorkshopBrowseSliver> {
     final controller = ref.read(workshopCatalogProvider.notifier);
     final items = ref.watch(workshopVisibleItemsProvider);
     final snapshot = state.snapshot;
-    final categories = state.availableCategories;
-    final tags = state.popularTags();
+    final showCompanion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    final categories = state.availableCategoriesFor(includeCompanion: showCompanion);
+    final tags = state.popularTags(includeCompanion: showCompanion);
     final filtering = state.hasActiveFilters;
 
     // Nothing to draw yet, and nothing cached: one quiet ring.

@@ -79,8 +79,11 @@ class _LinkHostState extends ConsumerState<LinkHost> {
   void initState() {
     super.initState();
     _router = ref.read(linkRouterProvider);
-    _offSocial = registerSocialInviteLinks(_router, ref.read(pendingSocialInviteProvider.notifier));
-    unawaited(resumeExistingSocial(ref));
+    final companionShown = ref.read(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    _offSocial = companionShown
+        ? registerSocialInviteLinks(_router, ref.read(pendingSocialInviteProvider.notifier))
+        : () {};
+    if (companionShown) unawaited(resumeExistingSocial(ref));
     // Her room back from 精简模式: the porch syncs again without a restart.
     ref.listenManual(slimModeProvider.select((s) => s.shows(SlimFeature.companion)), (was, shown) {
       if (was == false && shown) unawaited(resumeExistingSocial(ref));

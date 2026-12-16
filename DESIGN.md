@@ -342,13 +342,13 @@ components:
 
 ## Signature Skins（4 套签名皮肤）
 
-> 源码：`app/lib/ui/wenwen/wenwen_skin_switcher.dart`。切「赤金战甲」时自动联动 Mark-W 机甲形态。
+> 源码：`app/lib/ui/wenwen/wenwen_skin_switcher.dart`。
 
 | id | 名称 | bgTop → bgBottom | accent | 备注 |
 |---|---|---|---|---|
 | null | 问问电光 | `#FFFFFF` → `#F0F4F9` | `#2F5BFF` | 默认旗舰玻璃主题，专业幕僚语态 |
-| wenwen-crimson-markw | 赤金战甲 | `#991B1B` → `#1C1012` | `#FBBF24` | Mark-W 机甲联动（linkedPetId） · 机甲 HUD 语态 |
-| wenwen-obsidian-gold | 黑金指挥舱 | `#18181B` → `#09090B` | `#EAB308` | OLED 纯黑 · 流金 · 机甲 HUD 语态 |
+| wenwen-crimson-markw | 赤金战甲 | `#991B1B` → `#1C1012` | `#FBBF24` | 旗舰赤金玻璃主题 · 指挥语态 |
+| wenwen-obsidian-gold | 黑金指挥舱 | `#18181B` → `#09090B` | `#EAB308` | OLED 纯黑 · 流金 · 指挥语态 |
 | wenwen-oriental-paper | 温润宣纸 | `#F7F1E5` → `#EDE2CE` | `#B83B2A` | 人文衬线 · 护眼阅读 · 温润幕僚语态 |
 
 皮肤卡 138px 宽、94px 高，`radiusLg` 圆角，选中态 1.8px accent 描边；浅色皮肤标题用暖墨 `#231B15`、深色用白。
@@ -378,7 +378,7 @@ components:
 
 ### 主按钮（FilledButton）
 
-`radiusMd` 圆角，主色底 + 白字；图标用 `AppIcons.running`（闪电）。百宝箱表单底部「装填至问问机甲开跑」即此态。
+`radiusMd` 圆角，主色底 + 白字；图标用 `AppIcons.running`（闪电）。百宝箱表单底部「交由问问Ai 办理」即此态。
 
 ## Do's and Don'ts
 

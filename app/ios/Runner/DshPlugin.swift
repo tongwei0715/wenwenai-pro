@@ -181,7 +181,18 @@ private final class LinksChannel {
 
   func open(_ url: URL) {
     copies.async { [weak self] in
-      let link = url.isFileURL ? Self.copied(url) : ["uri": url.absoluteString]
+      let link: [String: Any]
+      if url.isFileURL {
+        link = Self.copied(url)
+      } else {
+        let raw = url.absoluteString
+        let normalized = raw.replacingOccurrences(
+          of: "^wenwen(pro)?://",
+          with: "dshgo://",
+          options: [.regularExpression, .caseInsensitive]
+        )
+        link = ["uri": normalized]
+      }
       onMain {
         guard let self else { return }
         if self.ready {

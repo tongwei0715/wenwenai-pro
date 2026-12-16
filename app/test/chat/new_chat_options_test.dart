@@ -28,6 +28,7 @@ class _Host {
     : presets = [
         {'id': 'standard', 'isDefault': !companionDefault},
         {'id': 'minimal'},
+        {'id': 'dsh-go-companion', 'name': '伙伴'},
         {'id': 'dsh-go-companion-full', 'name': 'Companion', 'isDefault': companionDefault},
       ];
 
@@ -106,6 +107,7 @@ void main() {
     await pumpFrames(tester, 6);
     expect(find.text('这次对话的预设'), findsOneWidget);
     expect(find.text('极简模式'), findsOneWidget);
+    expect(find.text('伙伴'), findsNothing);
     expect(find.text('Companion'), findsNothing);
   });
 
@@ -307,6 +309,7 @@ void main() {
     expect(
       newChatPresets([
         a,
+        const AgentPresetInfo(id: 'dsh-go-companion'),
         const AgentPresetInfo(id: 'dsh-go-companion-full'),
         const AgentPresetInfo(id: 'dsh-go-diagnostics'),
       ]).map((p) => p.id),

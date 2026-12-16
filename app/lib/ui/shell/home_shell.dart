@@ -19,6 +19,7 @@ import '../../state/android_features.dart';
 import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
+import '../../state/slim_mode_state.dart';
 import '../bots/bot_alerts.dart';
 import '../chat/chat_screen.dart';
 import '../chat/composer_toast.dart' show composerToastGap;
@@ -376,11 +377,13 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       // App links / shared files: routes them to their feature (draws nothing).
                       const LinkHost(),
                       // Pairing links for the companion's neighbors: asks before pairing (draws nothing).
-                      const SocialInviteHost(),
+                      if (ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion))))
+                        const SocialInviteHost(),
                       // Share codes (分享码): registers its links and files with the router.
                       const ShareCodeHost(),
                       // Character cards opened with the app: into 酒馆.
-                      const TavernIntakeHost(),
+                      if (ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.tavern))))
+                        const TavernIntakeHost(),
                       // Share sheet, launcher shortcuts, the tile: into the chat (draws nothing).
                       SystemEntryHost(onReveal: _revealChat),
                       // Forum links (sign-in return, topics): registers them with the router.

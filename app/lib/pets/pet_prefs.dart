@@ -178,7 +178,10 @@ class PetPrefsController extends Notifier<PetPrefs> {
       if (!ref.mounted) return;
       await performanceReady(ref);
       if (!ref.mounted) return;
-      final pack = prefs.getString(keys.pack);
+      final rawPack = prefs.getString(keys.pack);
+      // Migrate retired mecha/markw/legacy built-in pets to the single default 问问 pet.
+      const retiredBuiltIns = {'wenwen-mecha', 'wenwen-markw', 'deepy-whale', 'whale-girl', 'pink-fish'};
+      final pack = retiredBuiltIns.contains(rawPack) ? defaultPetId : rawPack;
       // A brought pet stays chosen; removing it here picks the default
       // (UserPetsController.remove).
       final explicit = pack == noPetId || builtInPets.contains(pack) || (pack != null && isUserPet(pack));
