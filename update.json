@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "1.8.2+12131101",
-  "tag": "v1.8.2",
-  "title": "问问Ai Pro 1.8.2",
-  "publishedAt": "2026-12-13T03:30:02Z",
-  "notes": "### 问问Ai Pro v1.8.2\n\n- 包名：`cn.wenwenai.pro` · 协议：`wenwenpro://`（兼容 `wenwen://` 与 `dshgo://`）\n- 内置运行时基线：`v1.8.2`（Ubuntu 24.04 + Node.js 24，arm64）\n- 零遥测上报，内置合同审核、公文写作、网页设计工坊 3 套专业技能与 4 套官方签名皮肤",
+  "version": "2.1.0+12172246",
+  "tag": "v2.1.0",
+  "title": "问问Ai Pro 2.1.0",
+  "publishedAt": "2026-12-17T14:58:33Z",
+  "notes": "### 中文\n\n- **引擎与底座全面升级 v2.1.0**：同步上游 v2.1.0（Ubuntu 24.04 + Node.js 24.22.3 + 内置引擎 0.3.0-rc.2），新增任务时间线暂停/恢复/附言、重启后会话恢复与对话详情轨迹折叠。\n- **多 Agent 蜂巢协作与电脑配对**：支持 Claude Code、Codex、Gemini、Antigravity 等多 Agent 蜂巢组队协作、统一模型渠道管理，以及桌面端扫码免账号直连。\n- **问问百宝箱与端侧自我进化**：内置合同审核、公文写作、网页设计工坊、自我进化与新增视觉设计（dsh-go-visual）5 套托管技能，支持自建微应用与高频智能胶囊。\n- **纯净隐私与平滑升级**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久正式证书签名，支持正式版应用内直接在线覆盖更新。\n\n### English\n\n- **v2.1.0 Core & Runtime Upgrade**: Synced to upstream v2.1.0 (Ubuntu 24.04 + Node.js 24.22.3 + engine 0.3.0-rc.2) with interactive task timeline controls, post-restart session recovery, and collapsible turn trajectories.\n- **Multi-Agent Hive & PC Pairing**: Coordinate Claude Code, Codex, Gemini, and Antigravity in Hive rooms, manage shared model channels, and pair desktop hosts via QR code without accounts or SSH.\n- **WenWen Treasure Box & Self-Evolution**: Ships 5 managed skills (Contract Review Pro, Official Document, Web Design Studio, Self-Evolve, and Visual Design) plus custom micro-workflows and adaptive quick chips.\n- **Zero-Telemetry & Seamless OTA**: Package `cn.wenwenai.pro` with telemetry disabled by default and permanent release signing for in-app updates.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-1.8.2-arm64.apk",
-      "size": 270562582,
-      "sha256": "0a6783db08f75de34c122fae1673b656fe4a6eee773df2916fa8ea5d6db160ec",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk"
+      "name": "dsh-go-2.1.0-arm64.apk",
+      "size": 283782465,
+      "sha256": "1e61d4e2a224fb1c5aea89d9f58a6411b19d8e720b0fb4e583a54d1271f7b925",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v1.8.2"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.0"
 }
