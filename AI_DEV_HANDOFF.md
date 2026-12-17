@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `1.8.304`（应用版本 `1.8.304`，三段式尾号递增如 `1.8.303` → `1.8.304`，上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.1.0`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -56,9 +56,9 @@
 - **独立双语词库分片**：
   - `app/lib/l10n/parts/wenwen_zh.arb` 与 `app/lib/l10n/parts/wenwen_en.arb`。
   - **规则**：新增 Pro 专属文案一律放进这两个分片，不要混入上游原有分片；仅当需要清洗上游新增/残留品牌词时，才在对应 `*_zh.arb` / `*_en.arb` 最小修改后重跑 `l10n_merge.py`。
-- **4 套内置专业技能（`app/assets/skills/`）**：
-  - `contract-review-pro/`、`official-document/`、`web-design-studio/`、`wenwen-self-evolve/`
-  - 挂载位置：`app/pubspec.yaml`（assets 声明）、`app/lib/ui_config/ui_skill.dart`（`contractReviewSkillName` / `officialDocumentSkillName` / `webDesignStudioSkillName` / `wenwenSelfEvolveSkillName` 及 `extraSkillLoadersProvider`）、Android 原生预安装器 `ManagedSkillInstaller.kt` 与单测 `ManagedSkillInstallerTest.kt`、iOS `EngineSkills.swift` 及鸿蒙 `ManagedSkillCore.ets`。
+- **5 套内置托管技能（`app/assets/skills/`）**：
+  - `contract-review-pro/`、`official-document/`、`web-design-studio/`、`wenwen-self-evolve/`（4 套 Pro 技能）+ `dsh-go-visual/`（上游 `v2.1.0` 新增视觉设计技能）
+  - 挂载位置：`app/pubspec.yaml`（assets 声明）、`app/lib/ui_config/ui_skill.dart`（四项 Pro 常量 + `visualSkillName` 及 `extraSkillLoadersProvider`）、Android 原生预安装器 `ManagedSkillInstaller.kt` 与单测 `ManagedSkillInstallerTest.kt`、iOS `EngineSkills.swift` 及鸿蒙 `ManagedSkillCore.ets`。
 - **内置桌宠配置与改名「问问」（`app/assets/pets/`）**：
   - 界面仅展示 `wenwen-muse/` 一款内置宠物，中文显示名统一为 **「问问」**（英文 `WenWen`，已清除所有可见 `Muse` 字样以规避侵权风险；内部目录名与 `defaultPetId = 'wenwen-muse'` 保留用于兼容老存档）。
   - `wenwen-mecha/`、`wenwen-markw/` 与原版 `deepy-whale`、`whale-girl`、`pink-fish` 资产仍保留在 `builtInPets`（`app/lib/pets/pet_prefs.dart`）与 `pubspec.yaml` 中防止上游合并冲突，通过 `pet_picker.dart` 的 `_wenwenBuiltInPets` / `_retiredBuiltInPets` 对用户隐藏，且皮肤切换已解除机甲联动。
@@ -226,6 +226,9 @@
    - 在 Layer 1 零冲突隔离层新增「问问自我进化闭环」（`wenwen-self-evolve` 托管技能 + `WenWenEvolutionController` + `WenWenEvolutionPage` + 百宝箱搜索/智能分类/自建卡片 + 首屏智能常驻胶囊）；
    - 已编出 `dist/wenwen-ai-pro-1.8.304-arm64.apk`（`versionCode='12160431'`、`235,407,196` 字节、SHA-256 `712b0d3d11cfae1b6c033279fa44a318594f2024954ce19e0805ac2cf76aa49a`），所有 12 项门禁、`flutter analyze`（0 issues）、25 组非 golden Flutter 回归（333/333）与 Android 定向 5 类 JVM 单测（49/49）全绿，并已完成 `.gitignore` 与本文档避坑条目的同步迭代。
    - **待办**：待用户手机安装 `dist/wenwen-ai-pro-1.8.304-arm64.apk` 验收通过并确认后，补跑全量 Android JVM 单测、合入 `main` 并 `git push` / 按需触发云端正式构建。
+8. **上游 `v2.1.0` 全量同步与 `v2.1.0` 正式版发布准备（`sync/upstream-v2.1.0` → `main`）**：
+   - 完成 `v1.8.2` → `v2.1.0` 三方合流，全量脱敏新增 ARB 词条、4 套使用指南与 5 个新建 UI 文件（`acp:dsh` 统一展示为 `l10n.agentBackendDsh`），四端托管技能白名单合流为 5 项（4 Pro + `dsh-go-visual`）；
+   - 将 `build-apk.yml` 的 `RUNTIME_BASE_TAG` 切至 `v2.1.0` 并对齐 W31 官网 `wenwenai.cn` 自动同步正则（同步清理顶部与下载卡残留的“酒馆”旧文案，改为百宝箱/多 Agent 协作/电脑扫码配对），版本号统一为标准 `2.1.0+1` 以兼容 `AppVersion` OTA 比较并推上 `main` 触发正式云端签名发布。
 
 ---
 

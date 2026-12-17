@@ -436,7 +436,9 @@ void main() {
       await frames(tester);
       expect(find.byType(RemoteScreen), findsOneWidget);
 
-      await tester.tap(find.text('电脑'));
+      final host = find.text('电脑').last;
+      await tester.scrollUntilVisible(host, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(host);
       await frames(tester);
       expect(find.text('home'), findsOneWidget);
       expect(rig.prefs.localDeclined, isTrue);
@@ -525,7 +527,9 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, '继续'));
       await frames(tester);
       expect(find.byType(RemoteScreen), findsOneWidget);
-      await tester.tap(find.text('电脑'));
+      final host = find.text('电脑').last;
+      await tester.scrollUntilVisible(host, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(host);
       await frames(tester);
       expect(find.byType(SlimStepPage), findsOneWidget);
       // Two questions on this way, and no unpack to show.

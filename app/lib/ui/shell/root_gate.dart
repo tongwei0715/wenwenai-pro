@@ -9,6 +9,9 @@ import '../../l10n/l10n.dart';
 import '../../launch/launch_state.dart';
 import '../../launch/startup_trace.dart';
 import '../../runtime/local_footprint.dart';
+import '../../desktop/platform.dart';
+import '../../desktop/ui/desktop_layout_state.dart';
+import '../../desktop/window.dart';
 import '../../diagnostics/diagnostics_publish.dart';
 import '../../diagnostics/automatic_diagnostics.dart';
 import '../../runtime/runtime_bridge.dart';
@@ -59,6 +62,9 @@ OnboardingStep? initialOnboardingStep({
   required OnboardingPrefs prefs,
   bool hasCustomProvider = false,
 }) {
+  // The phone's set-up unpacks a Linux guest and asks for a key; a computer has neither, and
+  // its own first run is the desktop app's (docs/design/desktop.md).
+  if (isDesktop) return null;
   final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
   final needsRuntime = switch (status.phase) {
     RuntimePhase.notInstalled || RuntimePhase.installing => true,
@@ -139,6 +145,24 @@ class _RootGateState extends ConsumerState<RootGate> {
   bool _besideEngine = false;
 
   ProviderContainer get _container => ProviderScope.containerOf(context, listen: false);
+
+  StreamSubscription<void>? _pairRequests;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!isDesktop) return;
+    // The tray's 配对手机 opens 设备; one asked for before this was built is answered now.
+    void showDevices() => ref.read(desktopSectionProvider.notifier).show(DesktopSection.devices);
+    _pairRequests = DesktopWindow.instance.onPairRequested.listen((_) => showDevices());
+    if (DesktopWindow.instance.consumePairRequest()) showDevices();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_pairRequests?.cancel());
+    super.dispose();
+  }
 
   void _goTo(OnboardingStep? step) {
     if (!mounted) return;
@@ -346,9 +370,11 @@ class _RootGateState extends ConsumerState<RootGate> {
   @override
   Widget build(BuildContext context) {
     ref.watch(automaticDiagnosticsProvider);
-    final settings = ref.watch(settingsProvider);
-    final runtime = ref.watch(localRuntimeProvider.select((s) => (status: s.status, loaded: s.loaded)));
-    final prefs = ref.watch(onboardingPrefsProvider);
+    // Watch only the one-way startup readiness flags so post-launch setting or
+    // runtime-field edits do not rebuild the app root.
+    final settingsLoaded = ref.watch(settingsProvider.select((s) => s.loaded));
+    final runtimeLoaded = ref.watch(localRuntimeProvider.select((s) => s.loaded));
+    final prefsLoaded = ref.watch(onboardingPrefsProvider.select((p) => p.loaded));
     // Pre-warm the stored UI mode (native / web) alongside settings & runtime
     // so ModeHome does not flash an extra blank AppBackdrop after _Splash.
     final uiModeLoaded = widget.home != null || ref.watch(uiModeProvider.select((m) => m.loaded));
@@ -393,23 +419,31 @@ class _RootGateState extends ConsumerState<RootGate> {
         _publishedDiagnostics = false;
       }
     });
-    if (runtime.status.phase == RuntimePhase.running) _publishDiagnostics();
+    if (!_publishedDiagnostics && ref.read(localRuntimeProvider).status.phase == RuntimePhase.running) {
+      _publishDiagnostics();
+    }
 
     final Widget child;
+    final loaded = settingsLoaded && runtimeLoaded && prefsLoaded;
+    final RuntimeStatus? runtimeStatus = !_decided && loaded ? ref.read(localRuntimeProvider).status : null;
+    final OnboardingPrefs? onboardingPrefs = !_decided && loaded ? ref.read(onboardingPrefsProvider) : null;
     final pendingStep = _decided
         ? _step
-        : (settings.loaded && runtime.loaded && prefs.loaded
-              ? initialOnboardingStep(
-                  status: runtime.status,
-                  hasApiKey: settings.hasApiKey,
-                  hasCustomProvider: settings.customProviderIds.isNotEmpty,
-                  prefs: prefs,
-                )
+        : (loaded
+              ? () {
+                  final settings = ref.read(settingsProvider);
+                  return initialOnboardingStep(
+                    status: runtimeStatus!,
+                    hasApiKey: settings.hasApiKey,
+                    hasCustomProvider: settings.customProviderIds.isNotEmpty,
+                    prefs: onboardingPrefs!,
+                  );
+                }()
               : null);
     final waitingUiMode = pendingStep == null && !uiModeLoaded;
-    if (!settings.loaded || !runtime.loaded || !prefs.loaded || waitingUiMode) {
+    if (!loaded || waitingUiMode) {
       StartupTrace.mark(
-        'waiting: settings ${settings.loaded}, engine ${runtime.loaded}, setup ${prefs.loaded}, uiMode $uiModeLoaded',
+        'waiting: settings $settingsLoaded, engine $runtimeLoaded, setup $prefsLoaded, uiMode $uiModeLoaded',
       );
       child = const _Splash();
     } else {
@@ -419,43 +453,46 @@ class _RootGateState extends ConsumerState<RootGate> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) ref.read(onboardingInProgressProvider.notifier).set(_step != null);
         });
-        _chooseRuntime = runtimeStepAsks(runtime.status);
+        _chooseRuntime = runtimeStepAsks(runtimeStatus!);
         // The choice shows what installing costs: read it before it opens.
         if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
         if (_step != OnboardingStep.officialChannels) {
-          _resumeBeside(prefs.setupStep, runtime.status);
+          _resumeBeside(onboardingPrefs!.setupStep, runtimeStatus);
         }
       }
+      // A computer's first run is the desktop frame's own, inside its window (desktop_frame.dart).
       if (_step case final step?) {
         child = ProviderScope(
           overrides: [askAiAvailableProvider.overrideWithValue(false)],
           child: OnboardingFlow(
-          step: step,
-          chooseRuntime: _chooseRuntime,
-          beside: _beside,
-          onLocal: _chooseRuntime ? _chooseLocal : null,
-          // 问问 Pro 仅保留本机与远程工作入口，隐藏酒馆模式。
-          onTavern: null,
-          onSlimDone: _afterSlim,
-          onAppearanceDone: _afterAppearance,
-          onAccessDone: _afterAccess,
-          onFinished: _afterFinishing,
-          onRemote: _useRemote,
-          onWelcomeDone: () {
-            unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
-            unawaited(ref.read(onboardingPrefsProvider.notifier).markOfficialChannelsSeen());
-            _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
-            _goTo(OnboardingStep.runtime);
-          },
-          onOfficialChannelsDone: _afterOfficialChannels,
-          onRuntimeDone: _afterRuntime,
-          onKeyDone: _afterKey,
-        ),
+            step: step,
+            chooseRuntime: _chooseRuntime,
+            beside: _beside,
+            onLocal: _chooseRuntime ? _chooseLocal : null,
+            // 问问 Pro 仅保留本机与远程工作入口，隐藏酒馆模式。
+            onTavern: null,
+            onSlimDone: _afterSlim,
+            onAppearanceDone: _afterAppearance,
+            onAccessDone: _afterAccess,
+            onFinished: _afterFinishing,
+            onRemote: _useRemote,
+            onWelcomeDone: () {
+              unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
+              unawaited(ref.read(onboardingPrefsProvider.notifier).markOfficialChannelsSeen());
+              _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
+              _goTo(OnboardingStep.runtime);
+            },
+            onOfficialChannelsDone: _afterOfficialChannels,
+            onRuntimeDone: _afterRuntime,
+            onKeyDone: _afterKey,
+          ),
         );
       } else {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) _maybeAutoStart();
-        });
+        if (!_autoStartDone) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _maybeAutoStart();
+          });
+        }
         // The native shell or the web page, by 界面 (ui_mode_state.dart); an
         // install from before usage statistics is told about them there, once.
         child = UsageUpgradeNotice(child: widget.home ?? const ModeHome());

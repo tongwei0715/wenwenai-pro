@@ -22,8 +22,8 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v1.8.2
-  RUNTIME_BASE_SHA256: '62042f12feafbc76cb59826fa0fa6926236a08861f68e6e463211c61bb3e28f9'
+  RUNTIME_BASE_TAG: v2.1.0
+  RUNTIME_BASE_SHA256: 'a816d46644b0e74d277bdbce231cefa1689823457e235e1db50b34e2c54bb188'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
 
@@ -120,13 +120,21 @@ jobs:
           (cd app && flutter pub get && flutter gen-l10n)
           bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
-          printf '%s\n' \
-            "### 问问Ai Pro ${TAG}" \
-            "" \
-            "- 包名：\`cn.wenwenai.pro\` · 协议：\`wenwenpro://\`（兼容 \`wenwen://\` 与 \`dshgo://\`）" \
-            "- 内置运行时基线：\`${RUNTIME_BASE_TAG}\`（Ubuntu 24.04 + Node.js 24，arm64）" \
-            "- 零遥测上报，内置合同审核、公文写作、网页设计工坊 3 套专业技能与 4 套官方签名皮肤" \
-            > /tmp/pro-release-notes.md
+          cat <<'EOF' > /tmp/pro-release-notes.md
+          ### 中文
+
+          - **引擎与底座全面升级 v2.1.0**：同步上游 v2.1.0（Ubuntu 24.04 + Node.js 24.22.3 + 内置引擎 0.3.0-rc.2），新增任务时间线暂停/恢复/附言、重启后会话恢复与对话详情轨迹折叠。
+          - **多 Agent 蜂巢协作与电脑配对**：支持 Claude Code、Codex、Gemini、Antigravity 等多 Agent 蜂巢组队协作、统一模型渠道管理，以及桌面端扫码免账号直连。
+          - **问问百宝箱与端侧自我进化**：内置合同审核、公文写作、网页设计工坊、自我进化与新增视觉设计（dsh-go-visual）5 套托管技能，支持自建微应用与高频智能胶囊。
+          - **纯净隐私与平滑升级**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久正式证书签名，支持正式版应用内直接在线覆盖更新。
+
+          ### English
+
+          - **v2.1.0 Core & Runtime Upgrade**: Synced to upstream v2.1.0 (Ubuntu 24.04 + Node.js 24.22.3 + engine 0.3.0-rc.2) with interactive task timeline controls, post-restart session recovery, and collapsible turn trajectories.
+          - **Multi-Agent Hive & PC Pairing**: Coordinate Claude Code, Codex, Gemini, and Antigravity in Hive rooms, manage shared model channels, and pair desktop hosts via QR code without accounts or SSH.
+          - **WenWen Treasure Box & Self-Evolution**: Ships 5 managed skills (Contract Review Pro, Official Document, Web Design Studio, Self-Evolve, and Visual Design) plus custom micro-workflows and adaptive quick chips.
+          - **Zero-Telemetry & Seamless OTA**: Package `cn.wenwenai.pro` with telemetry disabled by default and permanent release signing for in-app updates.
+          EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist
           REPO_SLUG="${{ github.repository }}" RELEASE_TAG="${TAG}" RELEASE_VER="${VER}" python3 - <<'PYEOF'
@@ -207,8 +215,12 @@ jobs:
                   f"wenwen-ai-pro-{release_ver}-arm64.apk",
                   html,
               )
-              html = re.sub(r'id="hero-tagline-ver">\[v[0-9.]+\]', f'id="hero-tagline-ver">[{release_tag}]', html)
-              html = re.sub(r'id="hero-dl-full-ver">\s*v[0-9.]+', f'id="hero-dl-full-ver"> {release_tag}', html)
+              html = re.sub(r'id="hero-tagline-ver">\[?v[0-9.]+\]?', f'id="hero-tagline-ver">{release_tag}', html)
+              html = re.sub(r'(<span data-i18n="hero\.eyebrow">)[^<]*(</span>)', r'\g<1>新增问问百宝箱、多 Agent 蜂巢协作与电脑扫码配对\g<2>', html)
+              html = re.sub(r"('hero\.eyebrow':\s*')[^']*(')", r"\g<1>Treasure Box workflows, multi-agent Hive &amp; PC QR pairing\g<2>", html)
+              html = re.sub(r'(<p class="dl-hint" data-i18n="dl\.full_hint">)[^<]*(</p>)', r'\g<1>内置 Ubuntu 24.04 + 问问百宝箱 + 多 Agent 协作 + 问问桌宠 (cn.wenwenai.pro)\g<2>', html)
+              html = re.sub(r"('dl\.full_hint':\s*')[^']*(')", r"\g<1>Ubuntu 24.04 + Treasure Box + Multi-Agent Hive + WenWen Pet (cn.wenwenai.pro)\g<2>", html)
+              html = re.sub(r'(<span[^>]*id="hero-dl-full-ver"[^>]*>)\s*v[0-9.]+', rf'\g<1> {release_tag}', html)
               html = re.sub(r"下载全能工作站版 v[0-9.]+", f"下载全能工作站版 v{release_ver}", html)
               html = re.sub(r"Download Full Workstation v[0-9.]+", f"Download Full Workstation v{release_ver}", html)
               pub_date = (u_data.get("publishedAt") or "")[:10]
@@ -216,7 +228,10 @@ jobs:
               html = re.sub(r'id="version-badge">v[0-9.]+(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
               html = re.sub(r'id="dl-full-tag">v[0-9.]+', f'id="dl-full-tag">v{release_ver}', html)
               size_mb = f"{u_data['assets']['arm64']['size'] / (1024 * 1024):.1f} MB"
-              html = re.sub(r'id="dl-full-size">[0-9.]+ MB · \.apk', f'id="dl-full-size">{size_mb} · .apk', html)
+              html = re.sub(r'id="dl-full-size">[0-9.]+ MB(?:\s*·)?\s*\.apk', f'id="dl-full-size">{size_mb} .apk', html)
+              html = re.sub(r'(<h2 id="cl-title-text">问问Ai <em>)v[0-9.]+(</em>)', rf'\g<1>{release_tag}\g<2>', html)
+              if pub_date:
+                  html = re.sub(r'(<p class="changelog-meta num" id="cl-eyebrow-text">)v[0-9.]+[，·]\s*最近更新\s*[0-9-]+', rf'\g<1>{release_tag} · 最近更新 {pub_date}', html)
               rel_js = (
                   "            // AUTO_RELEASE_INFO_START\n"
                   "            let RELEASE_INFO = "
@@ -226,6 +241,7 @@ jobs:
                           "tag": u_data["tag"],
                           "publishedAt": u_data["publishedAt"],
                           "size": u_data["assets"]["arm64"]["size"],
+                          "apkName": f"wenwen-ai-pro-{release_ver}-arm64.apk",
                           "notes": u_data["notes"],
                       },
                       ensure_ascii=False,

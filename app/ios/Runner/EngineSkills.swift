@@ -1,6 +1,6 @@
 import Foundation
 
-/// Installs the app's four own skills into the engine's home, only while the engine that
+/// Installs the app's own skills into the engine's home, only while the engine that
 /// asked is actually ready and the Flutter engine that asked is still attached. Files are
 /// replaced one by one with SKILL.md last, so a cancelled install can be repaired by the
 /// next one; there is no rollback. Same contract as Android and HarmonyOS.
@@ -61,6 +61,7 @@ final class EngineSkills {
     "dsh-go-support",
     "companion-adapt",
     "pet-theme",
+    "dsh-go-visual",
     "contract-review-pro",
     "official-document",
     "web-design-studio",

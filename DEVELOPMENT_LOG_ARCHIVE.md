@@ -2,6 +2,12 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 第一轮跨平台单测修复
+
+- **改动**：同步三个品牌/扩展名断言为问问 Ai Pro 当前契约；PNG 测试解析器支持随包 RGBA 图；`ProotTempFilesTest` 对缺少 `SecureDirectoryStream` 的宿主安全跳过竞态细节，并验证不支持时保留目录且不探测 PID，`/proc` 用例限制 Linux；进程启动源码门禁只放行 companion journal 内 macOS 分支的唯一 `/usr/sbin/lsof` 调用，其他 Dart 进程启动仍拒绝；归档路径断言使用 canonical path；L2s 用户文件夹具改成跨大小写不敏感文件系统也不与临时文件重名。
+- **验证**：8 个失败类定向运行 94 条，仍有 4 条 `PetFramesTest` 失败；其余失败类已通过，7 条按宿主缺少安全目录流或 Linux `/proc` 条件跳过。
+- **新发现**：RGBA 解码器工作后，4 条宠物测试由格式前置错误转为实际像素/框体断言错误，旧断言描述的是历史帧图。需根据当前 PNG 像素和 `pack.json` 框体核对哪些是已更新的资源契约，不能直接抹掉覆盖测试。
+
 ## 2026-12-13 · 宠物帧失败根因
 
 - **检查**：对比测试用的 `app/assets/pets/deepy-whale/*.png` 与 `app/tool/pet_src/deepy-whale/assets/*.apng`，并查看两者实际像素。登记源 APNG 是旧版像素鲸，当前打包 PNG 是问问仔 3D 动画，`pack.json` 仍有更宽的动画格；生成器重建会恢复像素鲸，因此本轮保留当前 1.8.2 包内画面，不替换用户可见资源。实际可见像素仍完整落在声明格与显示窗口内。

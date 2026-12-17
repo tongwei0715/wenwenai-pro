@@ -98,6 +98,7 @@ const _iconsAndData = <LicenseEntry>[
   LicenseEntryWithLineBreaks(<String>['Phosphor Icons'], _phosphorMit),
   LicenseEntryWithLineBreaks(<String>['Material Icons'], _materialIconsNotice + _apache2),
   LicenseEntryWithLineBreaks(<String>['discourse-emojis'], _discourseEmojisMit),
+  LicenseEntryWithLineBreaks(<String>['Lobe Icons'], _lobeIconsMit),
   LicenseEntryWithLineBreaks(<String>['contract-review-pro'], _contractReviewProMit),
   LicenseEntryWithLineBreaks(<String>['Chart.js'], _chartJsMit),
   LicenseEntryWithLineBreaks(<String>['@kurkle/color'], _kurkleColorMit),
@@ -133,7 +134,7 @@ SOFTWARE.
 ''';
 const _nodeMit =
     '''
-Node.js 24.22.1
+Node.js 24.22.3 (Android) / 24.22.1 (iOS, HarmonyOS)
 Copyright Node.js contributors. All rights reserved.
 
 $_mitTerms
@@ -371,6 +372,17 @@ const _phosphorMit = '''
 MIT License
 
 Copyright (c) 2023 Phosphor Icons
+
+$_mitTerms''';
+
+/// Lobe Icons: the external agents' marks (`assets/agents/`), from `@lobehub/icons-static-png`.
+const _lobeIconsMit = '''
+Lobe Icons 2.13.0 (https://github.com/lobehub/lobe-icons), the agent marks in assets/agents.
+The marks are their owners' trademarks.
+
+MIT License
+
+Copyright (c) 2023 LobeHub
 
 $_mitTerms''';
 

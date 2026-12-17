@@ -59,6 +59,7 @@ class ManagedSkillInstallerTest {
             "dsh-go-support",
             "companion-adapt",
             "pet-theme",
+            "dsh-go-visual",
             "contract-review-pro",
             "official-document",
             "web-design-studio",

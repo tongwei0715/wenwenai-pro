@@ -54,6 +54,7 @@ import '../ui/share_hosted/hosted_link_host.dart' show registerHostedLinks;
 import 'link_router.dart';
 import 'page_links.dart' show pageLinkResolverProvider, registerPageLinks;
 import 'plugin_links.dart' show registerPluginLinks;
+import 'computer_links.dart';
 import 'social_invite_links.dart';
 
 export 'link_router.dart';
@@ -74,11 +75,13 @@ class _LinkHostState extends ConsumerState<LinkHost> {
   late final VoidCallback _offPlugins;
   late final VoidCallback _offPages;
   late final VoidCallback _offSocial;
+  late final VoidCallback _offComputers;
 
   @override
   void initState() {
     super.initState();
     _router = ref.read(linkRouterProvider);
+    _offComputers = registerComputerLinks(_router);
     final companionShown = ref.read(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
     _offSocial = companionShown
         ? registerSocialInviteLinks(_router, ref.read(pendingSocialInviteProvider.notifier))
@@ -112,6 +115,7 @@ class _LinkHostState extends ConsumerState<LinkHost> {
   @override
   void dispose() {
     _offSocial();
+    _offComputers();
     _offHosted();
     _offPlugins();
     _offPages();
