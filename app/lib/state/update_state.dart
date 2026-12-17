@@ -320,6 +320,13 @@ class AppUpdateController extends Notifier<AppUpdateState> {
   static const _latestKey = 'update_latest';
   static const _installedKey = 'update_installed_sha256';
   static const _patchFailedKey = 'update_patch_failed';
+  static const _promptedVersionKey = 'update_prompted_version';
+  static const _promptedAtKey = 'update_prompted_at';
+
+  /// Automatic check & non-intrusive per-version prompt cadence for installable builds.
+  static const foregroundCheckInterval = Duration(minutes: 15);
+  static const failureRetryInterval = Duration(minutes: 15);
+  static const sameVersionPromptCooldown = Duration(hours: 24);
 
   /// Free space wanted on top of twice the APK (download + install staging).
   static const _spareBytes = 64 * 1024 * 1024;
@@ -332,6 +339,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
   Future<String?>? _installedHash;
   bool _privilegedDispatching = false;
   int _reconcileRead = 0;
+  bool _coldLaunchChecked = false;
+  (String?, int?)? _lastPromptSnapshot;
 
   /// Bumped per download and install attempt: a late answer from an abandoned
   /// one, or a check that started before it, can't change what it works on.
@@ -402,6 +411,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
     if (latest == null) {
       // Updated (or nothing pending): drop the offer and any leftover APK.
       unawaited(prefs.remove(_latestKey));
+      unawaited(prefs.remove(_promptedVersionKey));
+      unawaited(prefs.remove(_promptedAtKey));
       // A new download must not race this walk and have its verified APK deleted.
       await _cleanDownloads();
       if (!ref.mounted) return;
@@ -521,7 +532,11 @@ class AppUpdateController extends Notifier<AppUpdateState> {
             check: keepOffer ? UpdateCheckPhase.available : UpdateCheckPhase.upToDate,
             problem: () => null, privilegedErrorCode: () => null, apkHere: false,
           );
-          if (!keepOffer) unawaited(_prefs?.remove(_latestKey));
+          if (!keepOffer) {
+            unawaited(_prefs?.remove(_latestKey));
+            unawaited(_prefs?.remove(_promptedVersionKey));
+            unawaited(_prefs?.remove(_promptedAtKey));
+          }
           return;
         }
       } catch (_) {}
@@ -618,9 +633,14 @@ class AppUpdateController extends Notifier<AppUpdateState> {
 
   // ── Checking ───────────────────────────────────────────────────────────────
 
-  /// The launch check: runs only when enabled and due ([isAutoCheckDue]).
-  /// True when the caller should offer the update (newer and not skipped).
+  /// The launch and resume check: runs when enabled and due.
+  ///
+  /// Installable Android builds check on cold launch and every 15 minutes when
+  /// returning to the foreground, while limiting repeated prompts for the same
+  /// unskipped version to once per 24 hours. HarmonyOS retains the 24 h / 4 h cadence.
+  /// True when the caller should present the update offer.
   Future<bool> autoCheckIfDue() async {
+    _lastPromptSnapshot = null;
     await ready;
     final prefs = _prefs;
     if (!ref.mounted || prefs == null || !state.checkable || !state.autoCheck || state.busy) return false;
@@ -629,15 +649,80 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
     }
 
-    if (!isAutoCheckDue(now: _now(), lastChecked: at(_checkedKey), lastAttempt: at(_attemptKey))) return false;
-    await check();
-    // Switched off while the check was in flight: keep the result, skip the offer.
-    return ref.mounted &&
+    if (_noticeOnly) {
+      if (!isAutoCheckDue(now: _now(), lastChecked: at(_checkedKey), lastAttempt: at(_attemptKey))) return false;
+      await check();
+      // Switched off while the check was in flight: keep the result, skip the offer.
+      return ref.mounted &&
+          state.autoCheck &&
+          state.checkFailure == null &&
+          state.hasUpdate &&
+          !state.isSkipped &&
+          state.noticePage != null;
+    }
+
+    final now = _now();
+    final networkDue = !_coldLaunchChecked
+        ? isAutoCheckDue(
+            now: now,
+            lastChecked: null,
+            lastAttempt: at(_attemptKey),
+            retryAfterFailure: failureRetryInterval,
+          )
+        : isAutoCheckDue(
+            now: now,
+            lastChecked: at(_checkedKey),
+            lastAttempt: at(_attemptKey),
+            interval: foregroundCheckInterval,
+            retryAfterFailure: failureRetryInterval,
+          );
+    if (networkDue) {
+      _coldLaunchChecked = true;
+      await check();
+      if (!ref.mounted || state.checkFailure != null) return false;
+    }
+    final readyToOffer = ref.mounted &&
         state.autoCheck &&
         state.checkFailure == null &&
         state.hasUpdate &&
         !state.isSkipped &&
-        (state.noticeOnly ? state.noticePage != null : state.asset != null);
+        state.asset != null;
+    if (!readyToOffer) return false;
+
+    final latestVer = state.latest!.version;
+    final promptedVer = AppVersion.tryParse(prefs.getString(_promptedVersionKey));
+    final promptedAt = at(_promptedAtKey);
+    final currentNow = _now();
+    final sameVersion = promptedVer != null && promptedVer.compareTo(latestVer) == 0;
+    final cooldownActive = sameVersion &&
+        promptedAt != null &&
+        !currentNow.isBefore(promptedAt) &&
+        currentNow.difference(promptedAt) < sameVersionPromptCooldown;
+    if (cooldownActive) return false;
+
+    _lastPromptSnapshot = (prefs.getString(_promptedVersionKey), prefs.getInt(_promptedAtKey));
+    await prefs.setString(_promptedVersionKey, latestVer.toString());
+    await prefs.setInt(_promptedAtKey, currentNow.millisecondsSinceEpoch);
+    return true;
+  }
+
+  /// Restores the prompt-cooldown record when a caller decides not to show the
+  /// offer right now (e.g. keyboard open or modal route covering the shell).
+  Future<void> deferLatestPrompt() async {
+    final snap = _lastPromptSnapshot;
+    final prefs = _prefs;
+    _lastPromptSnapshot = null;
+    if (snap == null || prefs == null) return;
+    if (snap.$1 == null) {
+      await prefs.remove(_promptedVersionKey);
+    } else {
+      await prefs.setString(_promptedVersionKey, snap.$1!);
+    }
+    if (snap.$2 == null) {
+      await prefs.remove(_promptedAtKey);
+    } else {
+      await prefs.setInt(_promptedAtKey, snap.$2!);
+    }
   }
 
   /// Asks the sources for the latest release. Concurrent calls share one check;
@@ -679,6 +764,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
           unawaited(prefs?.setString(_latestKey, jsonEncode(offer.toManifestJson())));
         } else {
           unawaited(prefs?.remove(_latestKey));
+          unawaited(prefs?.remove(_promptedVersionKey));
+          unawaited(prefs?.remove(_promptedAtKey));
         }
         if (changed) _apk = null;
         state = state.copyWith(

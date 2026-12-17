@@ -1,7 +1,7 @@
 {
   "updateCheck": "Check for updates",
   "updateAutoCheck": "Check automatically",
-  "updateAutoCheckDaily": "Once a day",
+  "updateAutoCheckDaily": "Checks quietly on launch and resume",
   "updateTileDownloading": "Downloading",
   "updateTileDownloadingPercent": "Downloading {percent}%",
   "updateTileVerifying": "Verifying",

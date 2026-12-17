@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.1.1`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.1.2`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -41,8 +41,9 @@
 
 所有可独立新增的品牌逻辑、词条、技能与桌宠均放进专属目录/分片，未来 `git merge upstream/vX.Y.Z` 时这些文件几乎不会发生三方冲突：
 
-- **专属 UI 与品牌总控（`app/lib/ui/wenwen/`，共 9 个现役文件）**：
+- **专属 UI 与品牌总控（`app/lib/ui/wenwen/`，共 10 个现役文件）**：
   - `wenwen_brand_hooks.dart` — 品牌中枢：`WenWenBrand`（电光蓝 `#2F5BFF` / 思考态提亮、`isMechaPersona` 主题+桌宠驱动人格分层、`headerStatus` 顶栏词映射）、`WenWenWaitingIndicator`（等待首字双气泡呼吸脉冲）、`WenWenReplyHeader`（AI 回复抬头）、`WenWenDrawerGems`（抽屉高频入口）、`WenWenSetupSpotlight`（首次解压等待轮播）。
+  - `wenwen_update_dialog.dart` — 新版本雾蓝毛玻璃居中升级弹窗（`WenWenUpdateDialog` / `showWenWenUpdateDialog` / `extractReleaseHighlights`：双气泡标 + 四芒星呼吸流光 + 金属版本号胶囊 + 精选 3 条亮点 + 无损数据提示 + 「稍后 / 立即升级」闭环，支持关于页效果预览）。
   - `wenwen_empty_deck.dart` — 极简空白对话首屏（`WenWenEmptyDeck`，含 `BrandMark`、渐变问候、动态读取 `DshSurfaces` 的建议胶囊、`WenWenEvolutionController` 自动晋升的高频自适应智能胶囊与百宝箱入口）。
   - `wenwen_sparkle.dart` — 问候语渐变动效与电光蓝渐变色板（`WenWenGradientText` 等）。
   - `wenwen_treasure_box.dart` — 「问问百宝箱」可视化微应用表单页（`WenWenTreasureBoxPage`、`WenWenWorkflowCardIcon`，整合 `contract-review-pro` / `official-document` / `web-design-studio` 等预置工作流、支持关键词搜索/「常用与进化」智能分类、本机自定义卡片、首页置顶与可选 `cards.json` 离线防锁死拉取）。

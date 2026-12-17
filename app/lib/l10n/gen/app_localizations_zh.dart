@@ -33048,7 +33048,7 @@ class L10nZh extends L10n {
   String get updateAutoCheck => '自动检查更新';
 
   @override
-  String get updateAutoCheckDaily => '每天检查一次';
+  String get updateAutoCheckDaily => '启动与切回前台时静默检查';
 
   @override
   String get updateTileDownloading => '下载中';
@@ -36398,6 +36398,36 @@ class L10nZh extends L10n {
 
   @override
   String get wenwenEvolutionSourceLocal => '手动创建';
+
+  @override
+  String get wenwenUpdateNowCta => '立即升级';
+
+  @override
+  String get wenwenUpdateDefaultHighlight => '性能优化与体验细节打磨，对话与设置无损保留。';
+
+  @override
+  String get wenwenUpdateMoreDetails => '完整说明与安装选项';
+
+  @override
+  String get wenwenUpdatePreviewBadge => '效果预览';
+
+  @override
+  String get wenwenUpdatePreviewTitle => '预览新版本弹窗';
+
+  @override
+  String get wenwenUpdatePreviewSub => '查看后台发包后的前台精致升级卡片';
+
+  @override
+  String get wenwenUpdatePreviewToast => '当前已是最新版本，后台发布新包后会自动弹出此卡片';
+
+  @override
+  String get wenwenUpdatePreviewNote1 => '全新雾蓝毛玻璃升级弹窗，后台发包后前台自动轻盈提醒';
+
+  @override
+  String get wenwenUpdatePreviewNote2 => '侧边栏设置圆钮新增克制小蓝点，点选「稍后」也不漏看新版本';
+
+  @override
+  String get wenwenUpdatePreviewNote3 => '断点续传与 SHA-256 校验直连覆盖安装，聊天记录与沙箱完整保留';
 
   @override
   String get workshopTitle => '创意工坊';

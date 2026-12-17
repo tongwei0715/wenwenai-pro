@@ -60369,7 +60369,7 @@ abstract class L10n {
   /// No description provided for @updateAutoCheckDaily.
   ///
   /// In zh, this message translates to:
-  /// **'每天检查一次'**
+  /// **'启动与切回前台时静默检查'**
   String get updateAutoCheckDaily;
 
   /// No description provided for @updateTileDownloading.
@@ -66115,6 +66115,66 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'手动创建'**
   String get wenwenEvolutionSourceLocal;
+
+  /// No description provided for @wenwenUpdateNowCta.
+  ///
+  /// In zh, this message translates to:
+  /// **'立即升级'**
+  String get wenwenUpdateNowCta;
+
+  /// No description provided for @wenwenUpdateDefaultHighlight.
+  ///
+  /// In zh, this message translates to:
+  /// **'性能优化与体验细节打磨，对话与设置无损保留。'**
+  String get wenwenUpdateDefaultHighlight;
+
+  /// No description provided for @wenwenUpdateMoreDetails.
+  ///
+  /// In zh, this message translates to:
+  /// **'完整说明与安装选项'**
+  String get wenwenUpdateMoreDetails;
+
+  /// No description provided for @wenwenUpdatePreviewBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'效果预览'**
+  String get wenwenUpdatePreviewBadge;
+
+  /// No description provided for @wenwenUpdatePreviewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'预览新版本弹窗'**
+  String get wenwenUpdatePreviewTitle;
+
+  /// No description provided for @wenwenUpdatePreviewSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看后台发包后的前台精致升级卡片'**
+  String get wenwenUpdatePreviewSub;
+
+  /// No description provided for @wenwenUpdatePreviewToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前已是最新版本，后台发布新包后会自动弹出此卡片'**
+  String get wenwenUpdatePreviewToast;
+
+  /// No description provided for @wenwenUpdatePreviewNote1.
+  ///
+  /// In zh, this message translates to:
+  /// **'全新雾蓝毛玻璃升级弹窗，后台发包后前台自动轻盈提醒'**
+  String get wenwenUpdatePreviewNote1;
+
+  /// No description provided for @wenwenUpdatePreviewNote2.
+  ///
+  /// In zh, this message translates to:
+  /// **'侧边栏设置圆钮新增克制小蓝点，点选「稍后」也不漏看新版本'**
+  String get wenwenUpdatePreviewNote2;
+
+  /// No description provided for @wenwenUpdatePreviewNote3.
+  ///
+  /// In zh, this message translates to:
+  /// **'断点续传与 SHA-256 校验直连覆盖安装，聊天记录与沙箱完整保留'**
+  String get wenwenUpdatePreviewNote3;
 
   /// No description provided for @workshopTitle.
   ///

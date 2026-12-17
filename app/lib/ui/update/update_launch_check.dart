@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../state/notify_state.dart' show launchNoticeShownProvider;
 import '../../state/update_state.dart';
+import '../wenwen/wenwen_update_dialog.dart';
 import 'update_sheet.dart';
 
 /// Mounted once in the home shell; draws nothing.
@@ -60,9 +61,17 @@ class _UpdateLaunchCheckState extends ConsumerState<UpdateLaunchCheck> {
       // Don't cover a page or sheet the person is in, or interrupt typing (raw
       // view insets: a Scaffold on the way may have consumed the keyboard's).
       // The mark in 设置 → 关于 stays either way.
-      if (ModalRoute.of(context)?.isCurrent == false || View.of(context).viewInsets.bottom > 0) return;
+      if (ModalRoute.of(context)?.isCurrent == false || View.of(context).viewInsets.bottom > 0) {
+        unawaited(ref.read(appUpdateProvider.notifier).deferLatestPrompt());
+        return;
+      }
       ref.read(launchNoticeShownProvider.notifier).set(true);
-      await showUpdateSheet(context);
+      final current = ref.read(appUpdateProvider);
+      if (current.hasSelfUpdateResult || current.busy) {
+        await showUpdateSheet(context);
+      } else {
+        await showWenWenUpdateDialog(context);
+      }
     } finally {
       _running = false;
     }

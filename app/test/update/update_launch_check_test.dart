@@ -5,7 +5,7 @@ import 'package:dsh_app/state/notify_state.dart';
 import 'package:dsh_app/state/star_prompt.dart';
 import 'package:dsh_app/state/update_state.dart';
 import 'package:dsh_app/ui/update/update_launch_check.dart';
-import 'package:dsh_app/ui/update/update_sheet.dart';
+import 'package:dsh_app/ui/wenwen/wenwen_update_dialog.dart';
 import 'package:dsh_app/update/privileged_installer.dart';
 import 'package:dsh_app/update/update_config.dart';
 import 'package:dsh_app/update/update_http.dart';
@@ -90,12 +90,12 @@ void _foreground(WidgetTester tester) =>
     _lifecycle(tester, const [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]);
 
 void main() {
-  testWidgets('Later leaves the offer intact; resume checks again only after 24 hours', (tester) async {
+  testWidgets('Later cools down the same version for 24h while 15m resumes surface newer releases at once', (tester) async {
     var now = DateTime.utc(2026, 11, 26);
     var version = '1.2.0';
     final http = FakeHttp({_manifest: (_, _) => _ReleaseResponse(version)});
     final container = await _mount(tester, http, () => now);
-    final sheet = find.byType(UpdateSheet, skipOffstage: false);
+    final dialog = find.byType(WenWenUpdateDialog, skipOffstage: false);
 
     _background(tester);
     _foreground(tester);
@@ -106,39 +106,51 @@ void main() {
     expect(http.urls, [_manifest]);
     expect(container.read(appUpdateProvider).checkFailure, isNull);
     expect(container.read(appUpdateProvider).check, UpdateCheckPhase.available);
-    expect(sheet, findsOneWidget);
-    expect(find.text('DSH 1.2.0'), findsOneWidget);
+    expect(dialog, findsOneWidget);
+    expect(find.text('问问Ai 1.2.0'), findsOneWidget);
 
     await tester.tap(find.text('稍后'));
     await tester.pumpAndSettle();
-    expect(sheet, findsNothing);
+    expect(dialog, findsNothing);
     expect(container.read(appUpdateProvider).hasUpdate, isTrue);
     expect(container.read(appUpdateProvider).isSkipped, isFalse);
 
-    now = now.add(const Duration(hours: 23, minutes: 59));
+    now = now.add(const Duration(minutes: 15));
     _background(tester);
-    _foreground(tester);
-    await tester.pumpAndSettle();
-    expect(http.urls, [_manifest]);
-    expect(sheet, findsNothing);
-
-    _background(tester);
-    now = now.add(const Duration(minutes: 1));
-    version = '1.3.0';
-    await tester.pump();
-    expect(http.urls, [_manifest]);
     _foreground(tester);
     await tester.pumpAndSettle();
     expect(http.urls, [_manifest, _manifest]);
-    expect(sheet, findsOneWidget);
-    expect(find.text('DSH 1.3.0'), findsOneWidget);
+    expect(dialog, findsNothing, reason: 'same version checked quietly without repeating prompt');
+
+    _background(tester);
+    now = now.add(const Duration(minutes: 15));
+    version = '1.3.0';
+    await tester.pump();
+    expect(http.urls, [_manifest, _manifest]);
+    _foreground(tester);
+    await tester.pumpAndSettle();
+    expect(http.urls, [_manifest, _manifest, _manifest]);
+    expect(dialog, findsOneWidget);
+    expect(find.text('问问Ai 1.3.0'), findsOneWidget);
+
+    await tester.tap(find.text('稍后'));
+    await tester.pumpAndSettle();
+    expect(dialog, findsNothing);
+
+    now = now.add(const Duration(hours: 24));
+    _background(tester);
+    _foreground(tester);
+    await tester.pumpAndSettle();
+    expect(http.urls, [_manifest, _manifest, _manifest, _manifest]);
+    expect(dialog, findsOneWidget);
+    expect(find.text('问问Ai 1.3.0'), findsOneWidget);
   });
 
-  testWidgets('a check finishing in the background keeps the offer without opening a sheet', (tester) async {
+  testWidgets('a check finishing in the background keeps the offer without opening a dialog', (tester) async {
     final answer = Completer<UpdateHttpResponse>();
     final http = FakeHttp({_manifest: (_, _) => answer.future});
     final container = await _mount(tester, http, () => DateTime.utc(2026, 11, 26));
-    final sheet = find.byType(UpdateSheet, skipOffstage: false);
+    final dialog = find.byType(WenWenUpdateDialog, skipOffstage: false);
 
     _background(tester);
     await tester.pump(_launchDelay);
@@ -158,6 +170,6 @@ void main() {
     _foreground(tester);
     await tester.pumpAndSettle();
     expect(http.urls, [_manifest]);
-    expect(sheet, findsNothing);
+    expect(dialog, findsNothing);
   });
 }

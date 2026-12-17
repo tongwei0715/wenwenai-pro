@@ -20,6 +20,22 @@
 
 ---
 
+## 2026-12-18 · v2.1.2 新增雾蓝毛玻璃新版本精致弹窗、15 分钟静默快检与侧边栏轻提醒
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/update-popup-v212`（基线 `9a1f57608`）
+- **解决了什么问题**：① 在 Layer 1 隔离层新增雾蓝毛玻璃居中新版本弹窗 [wenwen_update_dialog.dart](app/lib/ui/wenwen/wenwen_update_dialog.dart)（含双气泡 Logo、四芒星✦流光、单枚金属质感版本胶囊、Markdown 自动提取 3 条精简亮点、「稍后 / 立即升级」及查看完整安装选项）；② 将 Android 端自动检测周期从 24 小时提速为「冷启动 6 秒后 + 切回前台满 15 分钟静默快检」，同时对同一版本点「稍后」保留 24 小时弹窗冷却（出现更新版本立即提示、输入或处于二级页时延迟补弹，鸿蒙保留原 24h 契约）；③ 在侧边栏左下角「设置」圆钮叠加强调整体尺寸零改动的克制小蓝点（`identity-settings-update-dot`），并在「设置 › 关于 问问Ai Pro」加入「预览新版本弹窗」入口。
+- **新发现了什么问题**：无（测试排查确认 `WenWenSparkle(spinning: true)` 与 `MetalBadge` 的循环帧受 `AppMotion.reduced` 门控，开启系统减少动画或使用默认 `goldenApp` 时自动定格静止帧，不会阻塞 `pumpAndSettle`）。
+- **解决思路与修改文件**：
+  - 弹窗与状态：`app/lib/ui/wenwen/wenwen_update_dialog.dart`、`app/lib/ui/update/update_launch_check.dart`、`app/lib/state/update_state.dart`（新增 `foregroundCheckInterval` / `failureRetryInterval` 15 分钟与 `sameVersionPromptCooldown` 24 小时、`deferLatestPrompt`）、`app/lib/ui/shell/sessions_drawer.dart`、`app/lib/ui/settings/about_page.dart`。
+  - 词库与版本：`app/lib/l10n/parts/{wenwen,update}_{zh,en}.arb`（及合并产物 `app_{zh,en}.arb`、`gen/`）、`app/pubspec.yaml`（`2.1.2+1`）、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 产物）。
+  - 测试与发布：新增 `app/test/ui/wenwen/wenwen_update_dialog_test.dart`，更新 `app/test/update/{update_state_test,update_launch_check_test}.dart` 与 `app/test/settings/index/index_sync_test.dart`，升级 `.github/workflows/{ci,build-apk}.yml` 与 `AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持 10 条）。
+- **具体实现与验证结果**：
+  - 在 Orca 子工作树 `/Users/stark-tw/orca/workspaces/wenwenai-pro/update-popup-v212` 运行全套文档/品牌/生成链门禁、`flutter analyze --no-pub` 与定向 Flutter 回归（含更新状态、启动检测、新弹窗、关于页、抽屉几何及 `arch/` 架构导入检查）后合入 `main` 并触发云端 `.p12` 正式版 `v2.1.2` 发版与官网 OTA 同步。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：真机从 `v2.1.1` OTA 升级到 `v2.1.2` 后，后续再发 `v2.1.3+` 时会在前台自动体验新弹窗（当前 `v2.1.2` 可直接在「设置 › 关于 问问Ai Pro › 预览新版本弹窗」查看效果）。
+  - 严禁触碰的逻辑：不要改变 `isAutoCheckDue()` 顶层函数默认签名与 `AppUpdateController.autoCheckIfDue()` 零参签名（`ohos_notice_contract_test.dart` 与 `FakeUpdate` 依赖此契约）；保持 `_RoundButton` 外层 `GlassSurface` 44×44 几何尺寸不变。
+  - 注意事项：`WenWenUpdateDialog` 严格限制单页最多 1 枚 `MetalBadge`，颜色与图标全部走 `Theme`/`DshColors`/`AppIcons`。
+
 ## 2026-12-18 · v2.1.1 彻底清除 Agent 预设/插件清单/分享配置「伙伴」残留、清洗提示文案并加固防呆门禁
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/remove-companion-presets-v211` → 合入 `main`（基线 `7a18ee551`）
@@ -167,11 +183,3 @@
 - **结果**：维护者确认，最近重新制作的 1.8.2 版本已解决 App 启动后运行环境无法运行的问题。
 - **验证范围**：这是版本使用反馈；本地没有新增设备型号、Android 版本或复现步骤数据。不要将它等同于全机型实测覆盖。
 - **接续**：如后续回归，记录具体设备型号、Android 版本、安装包来源及启动日志，再沿 `RuntimeInstaller` 安装与恢复流程排查。
-
-## 2026-12-13 · Android 全量 JVM 单测复跑
-
-- **目标**：继续排查 Android 全量 JVM 单测失败，并验证运行时归档校验改动。
-- **做法**：在 `app/android` 执行 `./gradlew :app:testArm64DebugUnitTest --continue`；随后仅运行 `RuntimeInstallerRecoveryTest` 定位确认本次安装器改动。
-- **改动**：`RuntimeInstaller.kt` 对未压缩资产优先通过 `openFd`/`AssetSeekableInputStream` 读取做 SHA-256 校验；新增流式摘要函数处理短读、零长度读取并统计实际字节数；校验失败时日志记录文件名、字节数及摘要前后缀。`RuntimeInstallerRecoveryTest.kt` 增加高位字节、短读和零长度读取覆盖。
-- **验证**：定向 `RuntimeInstallerRecoveryTest` 通过。全量任务完成 4,989 条，17 条失败、13 条跳过。失败分布：品牌名称/标签断言 3 条、`ProotTempFilesTest` 6 条、`PetFramesTest` 5 条、`ProcessLaunchGuardTest` 1 条、`PhoneSkillArchivePruneTest` 1 条、`L2sMigrationTest` 1 条。上述失败尚未逐一修复；查看 `app/build/app/test-results/testArm64DebugUnitTest/` 中 XML 报告继续定位。构建同时输出 AGP/Kotlin 插件弃用警告。
-- **接续**：先判别 17 条失败中哪些是问问品牌迁移后的过期断言、macOS JVM 环境差异或真实回归，再按源码与测试契约修复。Android JVM 测试不替代不同 Android 版本及厂商真机验证。

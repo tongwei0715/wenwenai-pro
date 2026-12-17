@@ -13,6 +13,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../update/update_tiles.dart';
+import '../wenwen/wenwen_update_dialog.dart';
 import 'settings_widgets.dart';
 
 String installedVersionLabel(WidgetRef ref) {
@@ -41,6 +42,13 @@ class AboutPage extends ConsumerWidget {
               value: Text(version, style: AppType.tabular(theme.textTheme.bodyMedium!)),
             ),
             const AppUpdateTiles(),
+            SettingsTile(
+              key: const ValueKey('about-preview-update-dialog'),
+              title: l10n.wenwenUpdatePreviewTitle,
+              subtitle: l10n.wenwenUpdatePreviewSub,
+              trailing: Icon(AppIcons.featured, size: 18, color: theme.colorScheme.primary),
+              onTap: () => unawaited(showWenWenUpdateDialog(context, preview: true)),
+            ),
             SettingsTile(
               key: const ValueKey('about-official-website'),
               title: l10n.wenwenOfficialWebsite,

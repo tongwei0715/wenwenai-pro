@@ -17,9 +17,9 @@ import 'support.dart';
 
 const _m1 = UpdateMirror(id: 'm1', label: 'mirror-one.example', prefix: 'https://mirror-one.example/');
 const _sources = UpdateSources(mirrors: [UpdateMirror.github, _m1]);
-const _api = 'https://api.github.com/repos/ccch1mneyyy/dsh-go/releases/latest';
-const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
-const _apkUrl = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk';
+const _api = 'https://api.github.com/repos/$updateRepo/releases/latest';
+const _manifest = 'https://github.com/$updateRepo/releases/latest/download/update.json';
+const _apkUrl = 'https://github.com/$updateRepo/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk';
 
 final _apk = utf8.encode('PK pretend this is DSH 1.2.0 for arm64');
 
@@ -128,9 +128,10 @@ void main() {
       expect(state.autoCheck, isTrue);
     });
 
-    test('daily auto check: offers once, then waits a day', () async {
+    test('auto check: cold start offers once, 15m poll stays silent for same version until newer ships or 24h elapses', () async {
       const m1 = 'https://mirror-one.example/$_manifest';
-      http.routes[m1] = (_, _) => textResponse(jsonEncode(_release()));
+      var remoteVersion = '1.2.0';
+      http.routes[m1] = (_, _) => textResponse(jsonEncode(_release(version: remoteVersion)));
       final c = container();
       final controller = await ready(c);
 
@@ -141,14 +142,41 @@ void main() {
       expect(state.asset!.name, 'dsh-go-1.2.0-arm64.apk');
       expect(http.urls, [_manifest, _api, m1]);
 
-      now = now.add(const Duration(hours: 5));
+      now = now.add(const Duration(minutes: 5));
       expect(await controller.autoCheckIfDue(), isFalse);
-      expect(http.requests, hasLength(3), reason: 'throttled');
+      expect(http.requests, hasLength(3), reason: 'throttled within 15 minutes');
 
-      now = now.add(const Duration(hours: 20));
+      now = now.add(const Duration(minutes: 10));
       http.requests.clear();
-      expect(await controller.autoCheckIfDue(), isTrue);
+      expect(await controller.autoCheckIfDue(), isFalse, reason: 'same version stays in 24h prompt cooldown');
       expect(http.urls, [_manifest, _api, m1]);
+
+      remoteVersion = '1.3.0';
+      now = now.add(const Duration(minutes: 15));
+      http.requests.clear();
+      expect(await controller.autoCheckIfDue(), isTrue, reason: 'newer release bypasses prior-version cooldown');
+      expect(c.read(appUpdateProvider).latest!.version.name, '1.3.0');
+      expect(http.urls, [_manifest, _api, m1]);
+
+      now = now.add(const Duration(hours: 24));
+      http.requests.clear();
+      expect(await controller.autoCheckIfDue(), isTrue, reason: 'same version offers again after 24 hours');
+      expect(http.urls, [_manifest, _api, m1]);
+    });
+
+    test('deferLatestPrompt restores prompt eligibility before the cooldown expires', () async {
+      const m1 = 'https://mirror-one.example/$_manifest';
+      http.routes[m1] = (_, _) => textResponse(jsonEncode(_release()));
+      final c = container();
+      final controller = await ready(c);
+
+      expect(await controller.autoCheckIfDue(), isTrue);
+      await controller.deferLatestPrompt();
+      http.requests.clear();
+
+      now = now.add(const Duration(minutes: 2));
+      expect(await controller.autoCheckIfDue(), isTrue);
+      expect(http.requests, isEmpty, reason: 'deferred prompt uses cached offer without re-fetching');
     });
 
     test('a build without the APK installer (HarmonyOS) never checks or offers', () async {

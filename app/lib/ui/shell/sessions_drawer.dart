@@ -28,6 +28,7 @@ import '../../state/session_deletion_state.dart';
 import '../../state/session_list_refresh.dart';
 import '../../state/sessions_state.dart';
 import '../../state/slim_mode_state.dart';
+import '../../state/update_state.dart' show appUpdateProvider;
 import '../../state/read_list_cache.dart';
 import '../../state/read_list_identity.dart';
 import '../../state/workspaces_state.dart';
@@ -1100,6 +1101,7 @@ class IdentityBar extends ConsumerWidget {
     final view = watchHostStatus(ref, host, showRelayPath: true);
     final statusLabel = view.label;
     final tint = hostKindTint(host.kind);
+    final hasUpdate = ref.watch(appUpdateProvider.select((s) => s.checkable && s.hasUpdate && !s.isSkipped));
     return Padding(
       // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
       // avatar on the 20 text line, the last button's edge at 10. The host
@@ -1203,6 +1205,7 @@ class IdentityBar extends ConsumerWidget {
             tooltip: l10n.commonSettings,
             onTap: onSettings,
             onLongPress: onSettingsHold,
+            badge: hasUpdate,
           ),
         ],
       ),
@@ -1212,23 +1215,54 @@ class IdentityBar extends ConsumerWidget {
 
 /// 44dp pill-glass circle (no blur: the drawer is already glass).
 class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.icon, required this.tooltip, required this.onTap, this.onLongPress});
+  const _RoundButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+    this.onLongPress,
+    this.badge = false,
+  });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
+  final bool badge;
 
   @override
   Widget build(BuildContext context) {
     final hold = onLongPress;
+    final scheme = Theme.of(context).colorScheme;
     Widget button = SizedBox.square(
       dimension: IdentityBar.keySize,
-      child: GlassSurface(
-        tier: GlassTier.pill,
-        circle: true,
-        onTap: onTap,
-        child: Center(child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: GlassSurface(
+              tier: GlassTier.pill,
+              circle: true,
+              onTap: onTap,
+              child: Center(child: Icon(icon, size: 22, color: scheme.onSurface)),
+            ),
+          ),
+          if (badge)
+            Positioned(
+              top: 3,
+              right: 3,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  key: const ValueKey('identity-settings-update-dot'),
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: scheme.surface, width: 1.5),
+                  ),
+                  child: const SizedBox.square(dimension: 9),
+                ),
+              ),
+            ),
+        ],
       ),
     );
     if (hold != null) {

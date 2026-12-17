@@ -70,4 +70,4 @@ jobs:
 
       - name: Flutter Pro & architecture regression tests
         run: |
-          (cd app && DSH_TEST_FONT_DIR="$HOME/test-fonts" flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart)
+          (cd app && DSH_TEST_FONT_DIR="$HOME/test-fonts" flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart test/update/update_state_test.dart test/update/update_launch_check_test.dart)

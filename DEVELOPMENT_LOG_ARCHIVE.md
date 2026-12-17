@@ -2,6 +2,14 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · Android 全量 JVM 单测复跑
+
+- **目标**：继续排查 Android 全量 JVM 单测失败，并验证运行时归档校验改动。
+- **做法**：在 `app/android` 执行 `./gradlew :app:testArm64DebugUnitTest --continue`；随后仅运行 `RuntimeInstallerRecoveryTest` 定位确认本次安装器改动。
+- **改动**：`RuntimeInstaller.kt` 对未压缩资产优先通过 `openFd`/`AssetSeekableInputStream` 读取做 SHA-256 校验；新增流式摘要函数处理短读、零长度读取并统计实际字节数；校验失败时日志记录文件名、字节数及摘要前后缀。`RuntimeInstallerRecoveryTest.kt` 增加高位字节、短读和零长度读取覆盖。
+- **验证**：定向 `RuntimeInstallerRecoveryTest` 通过。全量任务完成 4,989 条，17 条失败、13 条跳过。失败分布：品牌名称/标签断言 3 条、`ProotTempFilesTest` 6 条、`PetFramesTest` 5 条、`ProcessLaunchGuardTest` 1 条、`PhoneSkillArchivePruneTest` 1 条、`L2sMigrationTest` 1 条。上述失败尚未逐一修复；查看 `app/build/app/test-results/testArm64DebugUnitTest/` 中 XML 报告继续定位。构建同时输出 AGP/Kotlin 插件弃用警告。
+- **接续**：先判别 17 条失败中哪些是问问品牌迁移后的过期断言、macOS JVM 环境差异或真实回归，再按源码与测试契约修复。Android JVM 测试不替代不同 Android 版本及厂商真机验证。
+
 ## 2026-12-13 · 17 条 Android JVM 失败复现
 
 - **做法**：重跑 `./gradlew :app:testArm64DebugUnitTest --continue`，再核对逐测试输出和 XML 报告，避免定向测试覆盖上次全量报告后只凭旧数字判断。

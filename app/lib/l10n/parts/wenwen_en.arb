@@ -127,5 +127,15 @@
   "wenwenEvolutionEvolvedBadge": "Evolved",
   "wenwenEvolutionDelete": "Delete Workflow",
   "wenwenEvolutionSourceEngine": "Evolved by AI",
-  "wenwenEvolutionSourceLocal": "User Created"
+  "wenwenEvolutionSourceLocal": "User Created",
+  "wenwenUpdateNowCta": "Upgrade now",
+  "wenwenUpdateDefaultHighlight": "Performance refinements and UX polish — all chats and settings stay intact.",
+  "wenwenUpdateMoreDetails": "Full release notes & install options",
+  "wenwenUpdatePreviewBadge": "Preview",
+  "wenwenUpdatePreviewTitle": "Preview update popup",
+  "wenwenUpdatePreviewSub": "Preview the glass update card shown when a new release ships",
+  "wenwenUpdatePreviewToast": "You’re on the latest version — this card pops up automatically when a new build ships",
+  "wenwenUpdatePreviewNote1": "Refined frosted-glass update popup when a new release is published",
+  "wenwenUpdatePreviewNote2": "Subtle accent dot on the drawer Settings key when an update is waiting",
+  "wenwenUpdatePreviewNote3": "Resumable download with SHA-256 check — chats and Linux sandbox stay intact"
 }

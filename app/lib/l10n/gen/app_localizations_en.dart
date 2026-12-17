@@ -34682,7 +34682,7 @@ class L10nEn extends L10n {
   String get updateAutoCheck => 'Check automatically';
 
   @override
-  String get updateAutoCheckDaily => 'Once a day';
+  String get updateAutoCheckDaily => 'Checks quietly on launch and resume';
 
   @override
   String get updateTileDownloading => 'Downloading';
@@ -38201,6 +38201,38 @@ class L10nEn extends L10n {
 
   @override
   String get wenwenEvolutionSourceLocal => 'User Created';
+
+  @override
+  String get wenwenUpdateNowCta => 'Upgrade now';
+
+  @override
+  String get wenwenUpdateDefaultHighlight =>
+      'Performance refinements and UX polish — all chats and settings stay intact.';
+
+  @override
+  String get wenwenUpdateMoreDetails => 'Full release notes & install options';
+
+  @override
+  String get wenwenUpdatePreviewBadge => 'Preview';
+
+  @override
+  String get wenwenUpdatePreviewTitle => 'Preview update popup';
+
+  @override
+  String get wenwenUpdatePreviewSub => 'Preview the glass update card shown when a new release ships';
+
+  @override
+  String get wenwenUpdatePreviewToast =>
+      'You’re on the latest version — this card pops up automatically when a new build ships';
+
+  @override
+  String get wenwenUpdatePreviewNote1 => 'Refined frosted-glass update popup when a new release is published';
+
+  @override
+  String get wenwenUpdatePreviewNote2 => 'Subtle accent dot on the drawer Settings key when an update is waiting';
+
+  @override
+  String get wenwenUpdatePreviewNote3 => 'Resumable download with SHA-256 check — chats and Linux sandbox stay intact';
 
   @override
   String get workshopTitle => 'Workshop';

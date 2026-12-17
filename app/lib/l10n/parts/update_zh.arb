@@ -1,7 +1,7 @@
 {
   "updateCheck": "检查更新",
   "updateAutoCheck": "自动检查更新",
-  "updateAutoCheckDaily": "每天检查一次",
+  "updateAutoCheckDaily": "启动与切回前台时静默检查",
   "updateTileDownloading": "下载中",
   "updateTileDownloadingPercent": "下载中 {percent}%",
   "@updateTileDownloadingPercent": {
