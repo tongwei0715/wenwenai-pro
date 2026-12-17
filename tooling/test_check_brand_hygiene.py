@@ -67,6 +67,21 @@ def _seed_minimal_clean_repo(root: pathlib.Path) -> None:
         "app/ohos/entry/src/main/ets/runtime/ManagedSkillCore.ets",
         "const s = ['contract-review-pro', 'official-document', 'web-design-studio', 'wenwen-self-evolve'];\n",
     )
+    _write(
+        root,
+        "app/lib/state/features_state.dart",
+        "Future<List<AgentPresetInfo>?> fn(client) async => newChatPresets(await client.listAgentPresets());\n",
+    )
+    _write(
+        root,
+        "app/lib/state/engine_settings_state.dart",
+        "final ok = !hiddenNewChatPresets.contains('standard');\n",
+    )
+    _write(
+        root,
+        "app/lib/share_code/profile_export.dart",
+        "final ok = !hiddenNewChatPresets.contains('standard');\n",
+    )
 
 
 class BrandHygieneTest(unittest.TestCase):
@@ -82,7 +97,7 @@ class BrandHygieneTest(unittest.TestCase):
                 "app/android/app/build.gradle.kts",
                 'applicationId = "cn.wenwenai.app"\nelse -> "问问Ai"\n',
             )
-            _write(root, "app/lib/l10n/parts/bad_zh.arb", '{"badKey": "欢迎使用 DSH Go"}\n')
+            _write(root, "app/lib/l10n/parts/bad_zh.arb", '{"badKey": "欢迎使用 DSH Go", "botsPetFadeIdleHint": "宠物和伙伴会淡一些"}\n')
             _write(root, "app/lib/l10n/parts/bad_muse_zh.arb", '{"badMuse": "这只Muse很可爱"}\n')
             _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
 
@@ -90,6 +105,7 @@ class BrandHygieneTest(unittest.TestCase):
             joined = "\n".join(errors)
             self.assertIn("cn.wenwenai.pro", joined)
             self.assertIn("bad_zh.arb [badKey]", joined)
+            self.assertIn("bad_zh.arb [botsPetFadeIdleHint]", joined)
             self.assertIn("bad_muse_zh.arb [badMuse]", joined)
             self.assertIn("bad_widget.dart", joined)
 

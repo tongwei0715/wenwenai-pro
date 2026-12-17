@@ -13,6 +13,8 @@ import 'dart:convert';
 import 'package:dsh_client/dsh_client.dart';
 
 import '../l10n/l10n.dart';
+import '../state/new_chat_modes.dart' show hiddenNewChatPresets;
+import '../state/slim_mode_state.dart' show SlimFeature, SlimModeState;
 import 'guest_fs.dart';
 import 'namespace_labels.dart';
 import 'plugin_share.dart';
@@ -154,8 +156,9 @@ ProfileExportSource buildWorkshopSetupExportSource({
   final items = <ExportItem>[];
   final workshopMap = <String, SharedWorkshopItem>{};
   final pluginMap = <String, SharedPlugin>{};
+  final hideCompanion = SlimModeState.retiredFeatures.contains(SlimFeature.companion);
   for (final w in workshop.take(ProfileShare.maxWorkshopItems)) {
-    if (workshopMap.containsKey(w.identity)) continue;
+    if ((hideCompanion && w.kind == 'companion') || workshopMap.containsKey(w.identity)) continue;
     workshopMap[w.identity] = w;
     items.add(
       ExportItem(
@@ -257,7 +260,9 @@ Future<ProfileExportSource> loadProfileExport(
       }
       final declared = [
         for (final row in bundle.rows)
-          if (row.moduleName == agentPresetModule && row.rowId.startsWith('preset-'))
+          if (row.moduleName == agentPresetModule &&
+              row.rowId.startsWith('preset-') &&
+              !hiddenNewChatPresets.contains(row.rowId.substring('preset-'.length)))
             row.rowId.substring('preset-'.length),
       ];
       final presetList = [
@@ -326,8 +331,9 @@ Future<ProfileExportSource> loadProfileExport(
   }
 
   // Workshop items installed on this device.
+  final hideCompanion = SlimModeState.retiredFeatures.contains(SlimFeature.companion);
   for (final w in workshop.take(ProfileShare.maxWorkshopItems)) {
-    if (workshopMap.containsKey(w.identity)) continue;
+    if ((hideCompanion && w.kind == 'companion') || workshopMap.containsKey(w.identity)) continue;
     workshopMap[w.identity] = w;
     items.add(
       ExportItem(

@@ -20,6 +20,7 @@ import '../../../l10n/l10n.dart';
 import '../../../state/connection_state.dart';
 import '../../../state/features_state.dart';
 import '../../../state/hosts_state.dart';
+import '../../../state/new_chat_modes.dart' show hiddenNewChatPresets;
 import '../../../state/preset_editor_state.dart';
 import '../../../state/read_list_identity.dart';
 import '../../common/discard_guard.dart';
@@ -253,7 +254,7 @@ class _PresetEditorPageState extends ConsumerState<PresetEditorPage> {
     final colors = DshColors.of(context);
     final connected = ref.watch(readListLiveConnectionProvider) != null;
     final presets = ref.watch(agentPresetsProvider).value ?? const <AgentPresetInfo>[];
-    final taken = {for (final p in presets) p.id};
+    final taken = {...hiddenNewChatPresets, for (final p in presets) p.id};
     final doc = ref.watch(agentPresetDocumentProvider(_base));
     if (doc case AsyncData(:final value) when _loadedBase != _base) {
       final firstLoad = _loadedBase == null;

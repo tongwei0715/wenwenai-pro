@@ -8879,7 +8879,7 @@ abstract class L10n {
   /// No description provided for @botsPetFadeIdleHint.
   ///
   /// In zh, this message translates to:
-  /// **'没事时宠物和伙伴会淡一些，少挡屏幕'**
+  /// **'没事时宠物会淡一些，少挡屏幕'**
   String get botsPetFadeIdleHint;
 
   /// No description provided for @botsPetOverlayShows.
@@ -50463,13 +50463,13 @@ abstract class L10n {
   /// No description provided for @speechBackdropHint.
   ///
   /// In zh, this message translates to:
-  /// **'图片会虚化、压暗，字幕看得清。选伙伴时，她会跟着声音说话。'**
+  /// **'图片会虚化、压暗，字幕看得清。'**
   String get speechBackdropHint;
 
   /// No description provided for @speechBackdropHintChange.
   ///
   /// In zh, this message translates to:
-  /// **'再点一次「我的图片」可以换一张。选伙伴时，她会跟着声音说话。'**
+  /// **'再点一次「我的图片」可以换一张。'**
   String get speechBackdropHintChange;
 
   /// No description provided for @speechBackdropNoCompanion.
@@ -66911,7 +66911,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'在「发现」里装上的宠物和伙伴会列在这里。'**
+  /// **'在「发现」里装上的宠物和主题会列在这里。'**
   String get workshopInstalledEmptyMessage;
 
   /// No description provided for @workshopInstalledEmptyAction.
@@ -67247,7 +67247,7 @@ abstract class L10n {
   /// No description provided for @workshopMineEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'做了宠物或伙伴的话，可以发上来给大家用。'**
+  /// **'做了宠物或主题的话，可以发上来给大家用。'**
   String get workshopMineEmptyMessage;
 
   /// No description provided for @workshopMineEmptyFiltered.

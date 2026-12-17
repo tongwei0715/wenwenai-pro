@@ -363,6 +363,17 @@ void main() {
     expect(effective(safeMode: true), 'workspace-write');
     expect(effective(local: false), 'workspace-write');
   });
+
+  test('agentPresetsProvider hides companion and diagnostics presets from preset lists', () async {
+    final host = _Host()..presets.add({'id': 'dsh-go-diagnostics', 'name': 'Diagnostics'});
+    final container = ProviderContainer(
+      overrides: [activeConnectionProvider.overrideWithValue(AsyncData<HostConnection?>(host.connection))],
+    );
+    addTearDown(container.dispose);
+
+    final presets = await container.read(agentPresetsProvider.future);
+    expect(presets?.map((p) => p.id), ['standard', 'minimal']);
+  });
 }
 
 const _flash = ModelSelection(provider: 'deepseek-official', model: 'deepseek-flash');

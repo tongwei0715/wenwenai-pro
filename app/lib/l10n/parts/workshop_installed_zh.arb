@@ -1,6 +1,6 @@
 {
   "workshopInstalledEmptyTitle": "还没有从工坊装过东西",
-  "workshopInstalledEmptyMessage": "在「发现」里装上的宠物和伙伴会列在这里。",
+  "workshopInstalledEmptyMessage": "在「发现」里装上的宠物和主题会列在这里。",
   "workshopInstalledEmptyAction": "去发现",
   "workshopInstalledLoadFailedTitle": "读不出已安装的内容",
   "workshopInstalledLoadStale": "没能重新读取，显示的是上一次的。",

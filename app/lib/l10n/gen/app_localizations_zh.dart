@@ -4841,7 +4841,7 @@ class L10nZh extends L10n {
   String get botsPetFadeIdle => '闲着时变淡';
 
   @override
-  String get botsPetFadeIdleHint => '没事时宠物和伙伴会淡一些，少挡屏幕';
+  String get botsPetFadeIdleHint => '没事时宠物会淡一些，少挡屏幕';
 
   @override
   String get botsPetOverlayShows => '悬浮窗里显示';
@@ -27606,10 +27606,10 @@ class L10nZh extends L10n {
   String get speechBackdropCompanion => '伙伴';
 
   @override
-  String get speechBackdropHint => '图片会虚化、压暗，字幕看得清。选伙伴时，她会跟着声音说话。';
+  String get speechBackdropHint => '图片会虚化、压暗，字幕看得清。';
 
   @override
-  String get speechBackdropHintChange => '再点一次「我的图片」可以换一张。选伙伴时，她会跟着声音说话。';
+  String get speechBackdropHintChange => '再点一次「我的图片」可以换一张。';
 
   @override
   String get speechBackdropNoCompanion => '先在伙伴小屋里请她住进来，才能把她放进通话里。';
@@ -36816,7 +36816,7 @@ class L10nZh extends L10n {
   String get workshopInstalledEmptyTitle => '还没有从工坊装过东西';
 
   @override
-  String get workshopInstalledEmptyMessage => '在「发现」里装上的宠物和伙伴会列在这里。';
+  String get workshopInstalledEmptyMessage => '在「发现」里装上的宠物和主题会列在这里。';
 
   @override
   String get workshopInstalledEmptyAction => '去发现';
@@ -36988,7 +36988,7 @@ class L10nZh extends L10n {
   String get workshopMineEmptyTitle => '还没有投稿';
 
   @override
-  String get workshopMineEmptyMessage => '做了宠物或伙伴的话，可以发上来给大家用。';
+  String get workshopMineEmptyMessage => '做了宠物或主题的话，可以发上来给大家用。';
 
   @override
   String get workshopMineEmptyFiltered => '没有这类投稿';

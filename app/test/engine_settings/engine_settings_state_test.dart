@@ -269,7 +269,7 @@ void main() {
       final items = inventoryItems(inventory, bundles);
       final loop = items.global.firstWhere((i) => i.entryId == 'include:agent-loop');
       expect(loop.title, isNot(contains('@deepseek-ai')));
-      expect(loop.source, 'DSH 内置');
+      expect(loop.source, '问问Ai 内置');
       expect(loop.version, '0.2.1-rc.2');
       expect(loop.status, InventoryStatus.running);
       expect(loop.rowId, 'agent-loop');
@@ -306,6 +306,40 @@ void main() {
       expect(shortModuleName('@deepseek-ai/cordis-plugin-timer'), 'timer');
       expect(shortModuleName('cordis:include'), 'include');
       expect(shortModuleName('my-plugin'), 'my-plugin');
+    });
+
+    test('inventoryItems omits hidden companion and diagnostics presets', () {
+      final inventory = PluginInventory(
+        entries: const [
+          PluginInventoryEntry(entryId: 'include:tool-bash', moduleName: '@deepseek-ai/dsh-tool-bash', enabled: false),
+        ],
+        presets: const [
+          PresetPlugins(
+            id: 'standard',
+            name: '标准',
+            isDefault: true,
+            rows: [PresetPluginRow(entryId: 'tool-bash', moduleName: '@deepseek-ai/dsh-tool-bash', enabled: true)],
+          ),
+          PresetPlugins(
+            id: 'dsh-go-companion',
+            name: '伙伴',
+            rows: [PresetPluginRow(entryId: 'tool-bash', moduleName: '@deepseek-ai/dsh-tool-bash', enabled: true)],
+          ),
+          PresetPlugins(
+            id: 'dsh-go-companion-full',
+            name: '伙伴·完整',
+            rows: [PresetPluginRow(entryId: 'tool-bash', moduleName: '@deepseek-ai/dsh-tool-bash', enabled: true)],
+          ),
+          PresetPlugins(
+            id: 'dsh-go-diagnostics',
+            name: '诊断',
+            rows: [PresetPluginRow(entryId: 'tool-bash', moduleName: '@deepseek-ai/dsh-tool-bash', enabled: true)],
+          ),
+        ],
+      );
+      final items = inventoryItems(inventory, const []);
+      expect(items.presets.keys, ['standard']);
+      expect(items.global.single.enabledIn, ['标准']);
     });
   });
 }

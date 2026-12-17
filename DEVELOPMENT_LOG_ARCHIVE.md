@@ -2,6 +2,12 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 17 条 Android JVM 失败复现
+
+- **做法**：重跑 `./gradlew :app:testArm64DebugUnitTest --continue`，再核对逐测试输出和 XML 报告，避免定向测试覆盖上次全量报告后只凭旧数字判断。
+- **结果**：再次得到 4,989 条、17 条失败、13 条跳过，确认需继续处理。失败用例为 `PictureShortcutsTest` 1、`LauncherManifestTest` 1、`ShareNamesTest` 1、`PetFramesTest` 5、`ProotTempFilesTest` 6、`ProcessLaunchGuardTest` 1、`PhoneSkillArchivePruneTest` 1、`L2sMigrationTest` 1。上一节的全量结果与本次一致。
+- **接续**：按失败族查看源码、测试和实际资源：品牌预期、PNG 解码格式假设、`/proc` 平台边界、Dart 源码扫描、归档发布拒绝路径及迁移临时文件恢复。修复后分组回归，再跑全量。
+
 ## 2026-12-13 · 17 条失败根因分类
 
 - **已确认的过期/平台前提**：品牌三条仍断言 DSH Go 的名称；宠物帧测试的手写 PNG 解析器只接受调色板图，但实际随包帧是 RGBA；macOS JDK 文件系统提供普通 `UnixDirectoryStream`，不提供测试所需的 `SecureDirectoryStream`；`/proc/self` PID 用例仅适用于 Linux；迁移测试里的大小写差异文件在默认大小写不敏感的 macOS 临时卷上与合法小写临时文件别名；源码门禁未区分 Android 禁止进程启动与 macOS 专用 `lsof` 查询。

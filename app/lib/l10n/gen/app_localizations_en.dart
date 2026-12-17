@@ -5063,7 +5063,7 @@ class L10nEn extends L10n {
   String get botsPetFadeIdle => 'Fade when idle';
 
   @override
-  String get botsPetFadeIdleHint => 'With nothing going on, the pet and your companion fade back a little';
+  String get botsPetFadeIdleHint => 'With nothing going on, the pet fades back a little';
 
   @override
   String get botsPetOverlayShows => 'Show in the floating window';
@@ -28998,12 +28998,10 @@ class L10nEn extends L10n {
   String get speechBackdropCompanion => 'Companion';
 
   @override
-  String get speechBackdropHint =>
-      'Pictures are softened and darkened so captions stay readable. With your companion, she speaks along with the voice.';
+  String get speechBackdropHint => 'Pictures are softened and darkened so captions stay readable.';
 
   @override
-  String get speechBackdropHintChange =>
-      'Tap My picture again to change it. With your companion, she speaks along with the voice.';
+  String get speechBackdropHintChange => 'Tap My picture again to change it.';
 
   @override
   String get speechBackdropNoCompanion => 'Set her up in the companion room first to bring her into calls.';
@@ -38633,7 +38631,7 @@ class L10nEn extends L10n {
   String get workshopInstalledEmptyTitle => 'Nothing from the Workshop yet';
 
   @override
-  String get workshopInstalledEmptyMessage => 'Pets and companions you get in Browse show up here.';
+  String get workshopInstalledEmptyMessage => 'Pets and themes you get in Browse show up here.';
 
   @override
   String get workshopInstalledEmptyAction => 'Browse';
@@ -38815,7 +38813,7 @@ class L10nEn extends L10n {
   String get workshopMineEmptyTitle => 'No submissions yet';
 
   @override
-  String get workshopMineEmptyMessage => 'Made a pet or a companion? Send it in for others to use.';
+  String get workshopMineEmptyMessage => 'Made a pet or a theme? Send it in for others to use.';
 
   @override
   String get workshopMineEmptyFiltered => 'Nothing with this status';

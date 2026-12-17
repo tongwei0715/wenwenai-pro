@@ -717,7 +717,7 @@
   "botsPetWhenActive": "有事时显示",
   "botsPetAlways": "一直显示",
   "botsPetFadeIdle": "闲着时变淡",
-  "botsPetFadeIdleHint": "没事时宠物和伙伴会淡一些，少挡屏幕",
+  "botsPetFadeIdleHint": "没事时宠物会淡一些，少挡屏幕",
   "botsPetOverlayShows": "悬浮窗里显示",
   "botsPetOverlayPixel": "像素宠物",
   "botsPetOverlayCompanion": "小屋里的她",

@@ -15,6 +15,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 ARB_ALLOWED_ENV_KEYS = {"shellSkillInstallDirectory"}
+NON_COMPANION_ARB_KEYS = frozenset({
+    "speechBackdropHint",
+    "speechBackdropHintChange",
+    "botsPetFadeIdleHint",
+    "workshopInstalledEmptyMessage",
+    "workshopMineEmptyMessage",
+})
 
 ARB_LEAK_RE = re.compile(
     r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|ccchimneyyy|liguobao|"
@@ -151,6 +158,24 @@ def _check_identity_and_redlines(root: Path, errors: list[str]) -> None:
         ),
         errors,
     )
+    _require_contains(
+        root,
+        "app/lib/state/features_state.dart",
+        ("newChatPresets(await client.listAgentPresets())",),
+        errors,
+    )
+    _require_contains(
+        root,
+        "app/lib/state/engine_settings_state.dart",
+        ("!hiddenNewChatPresets.contains(",),
+        errors,
+    )
+    _require_contains(
+        root,
+        "app/lib/share_code/profile_export.dart",
+        ("hiddenNewChatPresets.contains(",),
+        errors,
+    )
 
 
 def _check_arb(root: Path, errors: list[str]) -> None:
@@ -172,6 +197,12 @@ def _check_arb(root: Path, errors: list[str]) -> None:
             if match:
                 rel = path.relative_to(root)
                 errors.append(f"{rel} [{key}]: brand leak {match.group(0)!r} in {value!r}")
+            if key in NON_COMPANION_ARB_KEYS:
+                rel = path.relative_to(root)
+                if path.name.endswith("_zh.arb") and "伙伴" in value:
+                    errors.append(f"{rel} [{key}]: companion leak '伙伴' in {value!r}")
+                elif path.name.endswith("_en.arb") and re.search(r"\bcompanion\b", value, re.IGNORECASE):
+                    errors.append(f"{rel} [{key}]: companion leak 'companion' in {value!r}")
 
 
 def _check_android_res(root: Path, errors: list[str]) -> None:

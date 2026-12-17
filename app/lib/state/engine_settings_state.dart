@@ -20,6 +20,7 @@ import '../l10n/l10n.dart';
 import 'connection_state.dart';
 import 'engine_error_text.dart';
 import 'media_catalog.dart' show mediaKeyRefsOf;
+import 'new_chat_modes.dart' show hiddenNewChatPresets;
 import 'plugins_state.dart';
 
 export 'package:dsh_client/dsh_client.dart'
@@ -1124,8 +1125,12 @@ String? chineseText(LocalizedText? text) {
 
   String titleOf(PluginDisplayMeta? meta, String moduleName) => chineseText(meta?.title) ?? shortModuleName(moduleName);
 
+  final visiblePresets = [
+    for (final p in inventory.presets)
+      if (!hiddenNewChatPresets.contains(p.id)) p,
+  ];
   final providedBy = <String, List<String>>{};
-  for (final preset in inventory.presets) {
+  for (final preset in visiblePresets) {
     for (final row in preset.rows) {
       if (row.enabled || row.conditional) {
         (providedBy[row.moduleName] ??= []).add(preset.name ?? preset.id);
@@ -1154,7 +1159,7 @@ String? chineseText(LocalizedText? text) {
       }(),
   ];
   final presets = {
-    for (final preset in inventory.presets)
+    for (final preset in visiblePresets)
       preset.id: [
         for (final row in preset.rows)
           () {
@@ -1220,6 +1225,14 @@ final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((
     }
   }
   final bundles = await ref.watch(installedPluginsProvider.future).catchError((Object _) => null) ?? const [];
-  final items = inventoryItems(inventory, bundles);
-  return InventorySnapshot(inventory: inventory, global: items.global, presets: items.presets);
+  final visibleInventory = PluginInventory(
+    entries: inventory.entries,
+    presets: [
+      for (final p in inventory.presets)
+        if (!hiddenNewChatPresets.contains(p.id)) p,
+    ],
+    managementAvailable: inventory.managementAvailable,
+  );
+  final items = inventoryItems(visibleInventory, bundles);
+  return InventorySnapshot(inventory: visibleInventory, global: items.global, presets: items.presets);
 }, retry: (_, _) => null);

@@ -4,6 +4,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_state.dart';
+import 'new_chat_modes.dart' show newChatPresets;
 
 /// The active host's client, or null while not connected.
 DshClient? _client(Ref ref) => ref.watch(activeConnectionProvider).value?.client;
@@ -86,7 +87,7 @@ final agentPresetsProvider = FutureProvider.autoDispose<List<AgentPresetInfo>?>(
   final client = _client(ref);
   if (client == null) return null;
   _refreshOn(ref, client, const {'agent-preset/selected', 'settings/document-updated'});
-  return client.listAgentPresets();
+  return newChatPresets(await client.listAgentPresets());
 });
 
 /// One preset's YAML.
