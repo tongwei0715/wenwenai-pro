@@ -175,13 +175,13 @@
 
 ### 5.2 本地 macOS 调试版 APK 构建说明
 
-本地宿主机无 Android NDK，也未存放正式签名私钥（仅在 GitHub Secrets），只能打出 `CN=Android Debug` 签名的本地验收包（安装前须卸载云端正式签名版）：
+本地宿主机无 Android NDK，也未存放正式签名私钥（仅在 GitHub Secrets），本地编译只能打出 `CN=Android Debug` 签名包。**日常真机验收请默认加 `--side` 参数**，会生成独立包名 `cn.wenwenai.pro.test`（桌面名称「问问Ai Pro 测试」），可直接与手机上云端 `.p12` 正式版 `cn.wenwenai.pro`（「问问Ai Pro」）**双开并存**、免卸载也不影响正式版 OTA 签名（仅当刻意测试主包名覆盖或冷安装时才省略 `--side` 并先卸载正式版）：
 
 1. 从上游 `ccch1mneyyy/dsh-Go` 对应 Release 下载同版本 `dsh-go-<VER>-arm64.apk`，解压 `assets/runtime/*`、`lib/arm64-v8a/libproot*.so`、`libtalloc.so`、`libandroid-shmem.so` 到 `runtime/out/arm64-v8a/`，以及 `libtawcroot.so` 到 `runtime/out-tawcroot/jniLibs/arm64-v8a/` 并写入 `runtime/out-tawcroot/manifest.json`（`{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}`），随后跑 `python3 -I tooling/check_runtime_bundle.py arm64` 校验。
 2. 构建命令（按当前维护机 JDK 17 路径调整 `JAVA_HOME`）：
    ```bash
    env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home DSH_MAVEN_MIRRORS=0 \
-     bash tooling/build-apk.sh -f arm64 --build-name 1.8.301 --keep-daemon --no-companion --no-star -- \
+     bash tooling/build-apk.sh -f arm64 --side --build-name 2.1.001 --keep-daemon --no-companion --no-star -- \
      --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
    ```
    （本地 Gradle 9.3.1 压缩包如从官方源已缓存于 `~/.gradle/wrapper/dists/gradle-9.3.1-all/`，关闭代理镜像环境变量 `DSH_MAVEN_MIRRORS=0` 可避开截断或超时。）

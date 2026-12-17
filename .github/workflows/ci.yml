@@ -48,6 +48,26 @@ jobs:
         run: |
           (cd app && flutter pub get && flutter analyze --no-pub)
 
+      - name: Cache Noto Sans CJK test fonts
+        id: cjk-fonts
+        uses: actions/cache@v4
+        with:
+          path: ~/test-fonts
+          key: noto-cjk-test-fonts-ubuntu24-v1
+
+      - name: Download Noto Sans CJK test fonts
+        if: steps.cjk-fonts.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update -q
+          apt-get download fonts-noto-cjk fonts-noto-cjk-extra
+          for deb in fonts-noto-cjk*.deb; do dpkg-deb -x "$deb" unpacked; done
+          mkdir -p ~/test-fonts
+          cp unpacked/usr/share/fonts/opentype/noto/NotoSansCJK-{Regular,Bold,Light}.ttc ~/test-fonts/
+          test -s ~/test-fonts/NotoSansCJK-Light.ttc
+          test -s ~/test-fonts/NotoSansCJK-Regular.ttc
+          test -s ~/test-fonts/NotoSansCJK-Bold.ttc
+
       - name: Flutter Pro & architecture regression tests
         run: |
-          (cd app && flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart)
+          (cd app && DSH_TEST_FONT_DIR="$HOME/test-fonts" flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart)

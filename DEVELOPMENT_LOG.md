@@ -20,6 +20,23 @@
 
 ---
 
+## 2026-12-17 · 修复云端 CI 中文字体门禁、清理官网残余酒馆卡片并固化 --side 双开测试规范
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/post-v210-ci-site-hygiene` → 合入 `main`（基线 `6de1fcb8`）
+- **解决了什么问题**：① 定位云端 `v1.8.2` 与 `v2.1.0` 正式包实为同一枚永久 `.p12` 证书签名，真机提示“签名不一致”是因为手机此前装有本机 Debug 测试包（需卸载旧测试包后从官网全新安装一次即可开启永久 OTA）；② 修复 `.github/workflows/ci.yml` 在 Ubuntu 24.04 缺少 Noto Sans CJK 测试字体导致的 `CI OK` 失败；③ 清理 `wenwenai.cn`（`gh-pages`）中部功能卡残留的「酒馆玩法包与 AI 做卡工具」及“三套专业技能”旧文案，并同步固化进 `.github/workflows/build-apk.yml`；④ 在 `AGENTS.md`、`AI_DEV_HANDOFF.md` 固化 `--side` 独立测试包双开规范，并清理已合入的 `sync-v210` 临时子工作树。
+- **新发现了什么问题**：`test_fonts.dart` 在 Ubuntu 24.04 需要 `fonts-noto-cjk` 与 `fonts-noto-cjk-extra` 中的 `NotoSansCJK-{Light,Regular,Bold}.ttc` 才能运行含 `test/arch/` 在内的 Flutter 门禁，直接靠系统默认字体路径会因缺 `Light` 字重报 `StateError`。
+- **解决思路与修改文件**：
+  - `.github/workflows/ci.yml`：使用 `actions/cache@v4` 缓存并在缺失时提取 `NotoSansCJK-{Light,Regular,Bold}.ttc` 到 `~/test-fonts`，传入 `DSH_TEST_FONT_DIR="$HOME/test-fonts"`。
+  - `.github/workflows/build-apk.yml` & `gh-pages` `index.html`：将中部卡片 `s3.f4`、`s3.f5` 中英双语升级为「多 Agent 蜂巢协作与电脑配对」与「问问百宝箱、5 套内置技能与定时任务」，已同步推送上线 `gh-pages`（`05137bdf`）。
+  - 规范与日志：`AGENTS.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条滚动上限，移出最旧一条至归档）。
+- **具体实现与验证结果**：
+  - 本地门禁：`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py`、`l10n_merge.py --check`、`guide_sync.py --check`、YAML 语法解析及 `git diff --check` 全部通过；通过 `apksigner` 与远端范围读取实测确认云端 `v1.8.2` 与 `v2.1.0` 签名 SHA-256 指纹一致（`20:DD:E5:53...`）。
+  - 云端验证：已先推送 `gh-pages`（`05137bdf`）更新官网功能卡片，推送 `main` 后即时跟进检查云端 `CI OK` 与官网页面渲染结果。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：待维护者手机全新安装 `v2.1.0` 正式版使用确认；后续如有 UI/原生改动需要手机预览，一律加 `--side` 编译免覆盖正式版。
+  - 严禁触碰的逻辑：不要修改 `gh-pages` 上 `assets/icons/04-tavern-studio.png` 文件名引用以免在后续增量发版中破坏未更新资源；不要提交 `.p12` 或 `key.properties`。
+  - 注意事项：`sync-v210` 临时子工作树已清理，后续新开功能分支统一从干净的 `main` 拉起。
+
 ## 2026-12-17 · 同步上游 v2.1.0（跨 5 版本升级）、全量品牌脱敏与 v2.1.0 发版准备
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `sync/upstream-v2.1.0` → 合入 `main`（基线 `1ca64a4d`）
@@ -146,9 +163,3 @@
 - **做法**：重跑 `./gradlew :app:testArm64DebugUnitTest --continue`，再核对逐测试输出和 XML 报告，避免定向测试覆盖上次全量报告后只凭旧数字判断。
 - **结果**：再次得到 4,989 条、17 条失败、13 条跳过，确认需继续处理。失败用例为 `PictureShortcutsTest` 1、`LauncherManifestTest` 1、`ShareNamesTest` 1、`PetFramesTest` 5、`ProotTempFilesTest` 6、`ProcessLaunchGuardTest` 1、`PhoneSkillArchivePruneTest` 1、`L2sMigrationTest` 1。上一节的全量结果与本次一致。
 - **接续**：按失败族查看源码、测试和实际资源：品牌预期、PNG 解码格式假设、`/proc` 平台边界、Dart 源码扫描、归档发布拒绝路径及迁移临时文件恢复。修复后分组回归，再跑全量。
-
-## 2026-12-13 · 17 条失败根因分类
-
-- **已确认的过期/平台前提**：品牌三条仍断言 DSH Go 的名称；宠物帧测试的手写 PNG 解析器只接受调色板图，但实际随包帧是 RGBA；macOS JDK 文件系统提供普通 `UnixDirectoryStream`，不提供测试所需的 `SecureDirectoryStream`；`/proc/self` PID 用例仅适用于 Linux；迁移测试里的大小写差异文件在默认大小写不敏感的 macOS 临时卷上与合法小写临时文件别名；源码门禁未区分 Android 禁止进程启动与 macOS 专用 `lsof` 查询。
-- **待核实**：技能归档失败位于 `AccessDeniedException.file` 路径断言；需输出规范化路径确认 macOS `/var` 与 `/private/var` 别名。生产发布逻辑尚无证据显示丢失已提交历史。
-- **计划修复**：更新品牌断言；扩展测试 PNG 解码器支持 RGBA；仅在缺少安全目录流时跳过依赖该能力的竞态用例，并单测不支持时安全拒绝；Linux 专属 `/proc` 用例加平台前置；让源码门禁只放行精确的 macOS `lsof` 调用；归档失败路径按 canonical path 比较；将迁移测试文件名换成跨文件系统不别名的非十六进制相似名。

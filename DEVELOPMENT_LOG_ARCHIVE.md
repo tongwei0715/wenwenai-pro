@@ -2,6 +2,12 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 17 条失败根因分类
+
+- **已确认的过期/平台前提**：品牌三条仍断言 DSH Go 的名称；宠物帧测试的手写 PNG 解析器只接受调色板图，但实际随包帧是 RGBA；macOS JDK 文件系统提供普通 `UnixDirectoryStream`，不提供测试所需的 `SecureDirectoryStream`；`/proc/self` PID 用例仅适用于 Linux；迁移测试里的大小写差异文件在默认大小写不敏感的 macOS 临时卷上与合法小写临时文件别名；源码门禁未区分 Android 禁止进程启动与 macOS 专用 `lsof` 查询。
+- **待核实**：技能归档失败位于 `AccessDeniedException.file` 路径断言；需输出规范化路径确认 macOS `/var` 与 `/private/var` 别名。生产发布逻辑尚无证据显示丢失已提交历史。
+- **计划修复**：更新品牌断言；扩展测试 PNG 解码器支持 RGBA；仅在缺少安全目录流时跳过依赖该能力的竞态用例，并单测不支持时安全拒绝；Linux 专属 `/proc` 用例加平台前置；让源码门禁只放行精确的 macOS `lsof` 调用；归档失败路径按 canonical path 比较；将迁移测试文件名换成跨文件系统不别名的非十六进制相似名。
+
 ## 2026-12-13 · 第一轮跨平台单测修复
 
 - **改动**：同步三个品牌/扩展名断言为问问 Ai Pro 当前契约；PNG 测试解析器支持随包 RGBA 图；`ProotTempFilesTest` 对缺少 `SecureDirectoryStream` 的宿主安全跳过竞态细节，并验证不支持时保留目录且不探测 PID，`/proc` 用例限制 Linux；进程启动源码门禁只放行 companion journal 内 macOS 分支的唯一 `/usr/sbin/lsof` 调用，其他 Dart 进程启动仍拒绝；归档路径断言使用 canonical path；L2s 用户文件夹具改成跨大小写不敏感文件系统也不与临时文件重名。
