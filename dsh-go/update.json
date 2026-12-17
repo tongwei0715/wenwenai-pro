@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.1.1+12180047",
-  "tag": "v2.1.1",
-  "title": "问问Ai Pro 2.1.1",
-  "publishedAt": "2026-12-17T16:59:55Z",
-  "notes": "### 中文\n\n- **彻底清理 Agent 预设与文案「伙伴」残留**：从 `设置 › 个性化 › Agent 预设`、新建预设基准、插件清单及配置分享数据源彻底屏蔽隐藏的「伙伴 / 伙伴·完整 / 诊断」预设，清除通话背景、宠物淡出及创意工坊空状态提示语里的残余字样，并在品牌门禁中加入防回潮断言。\n- **延续 v2.1.0 全量底座与 AI 协同能力**：内置 Ubuntu 24.04 + Node.js 24.22.3 运行时，支持多 Agent 蜂巢协作、电脑扫码免账号直连、问问百宝箱 5 套托管技能（含视觉设计）及端侧自我进化。\n- **纯净隐私与直接在线更新**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久 `.p12` 证书签名；已装 `v2.1.0` / `v1.8.2` 正式版可在应用内「设置 › 关于 › 检查更新」直接覆盖升级。\n\n### English\n\n- **Clean Companion Preset & Copy Removal**: Filtered hidden Companion and Diagnostics presets out of Agent Presets, Preset Editor, Plugin Inventory, and Profile Export, cleaned residual hints in voice/pets/workshop copy, and locked an automated hygiene regression check.\n- **v2.1.0 Runtime & Hive Workstation**: Built on Ubuntu 24.04 + Node.js 24.22.3 with interactive task timeline controls, Multi-Agent Hive rooms, PC QR pairing, WenWen Treasure Box, Self-Evolution, and 5 managed skills.\n- **Zero-Telemetry & Direct OTA**: Package `cn.wenwenai.pro` with permanent release signing for seamless in-app updates from `v2.1.0` / `v1.8.2`.",
+  "version": "2.1.2+12180135",
+  "tag": "v2.1.2",
+  "title": "问问Ai Pro 2.1.2",
+  "publishedAt": "2026-12-17T17:50:27Z",
+  "notes": "### 中文\n\n- **新增「问问雾蓝玻璃」新版本精致弹窗**：后台打完新包后，冷启动与切回前台满 15 分钟自动静默检测；发现新版本即弹出带双气泡标识、四芒星✦流光、金属质感版本号胶囊与精选更新亮点的居中毛玻璃卡片，支持一键直连升级并保留全部对话与沙箱数据。\n- **克制防打扰与侧边栏小蓝点提醒**：同一新版本点选「稍后」后 24 小时内不重复强弹（若有更新版本会立即弹出），同时在侧边栏左下角「设置」圆钮保留克制电光蓝提示点；「设置 › 关于 问问Ai Pro」支持随时点击「预览新版本弹窗」。\n- **纯净隐私与直接在线更新**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久 `.p12` 证书签名；已装 `v2.1.1` / `v2.1.0` / `v1.8.2` 正式版可在应用内直接覆盖升级。\n\n### English\n\n- **Exquisite Frosted-Glass Update Popup**: Quietly polls on launch and after 15 minutes in background, presenting a centered frosted-glass card with BrandMark, animated WenWen Sparkle, metal version badge, and curated release highlights with one-tap resumable upgrade.\n- **Non-Intrusive Cadence & Drawer Dot**: Cooling down the same unskipped version for 24 hours after tapping Later (while immediately surfacing newer releases), paired with a subtle accent dot on the drawer Settings key and an instant preview entry in Settings › About.\n- **Zero-Telemetry & Direct OTA**: Package `cn.wenwenai.pro` with permanent `.p12` signing for seamless in-app upgrades from `v2.1.1` / `v2.1.0` / `v1.8.2`.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.1.1-arm64.apk",
-      "size": 283784089,
-      "sha256": "f735f0a702475476ffeb721d7119479d85e1fb47a8d2993593302cb73faac940",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.1/dsh-go-2.1.1-arm64.apk"
+      "name": "dsh-go-2.1.2-arm64.apk",
+      "size": 283794858,
+      "sha256": "191416ef515bc9276f9f32287968b7568e3a032d1a81b9275a56079dcd0b1bf4",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.1"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.2"
 }
