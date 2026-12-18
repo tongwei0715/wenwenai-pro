@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.1.2+12180135",
-  "tag": "v2.1.2",
-  "title": "问问Ai Pro 2.1.2",
-  "publishedAt": "2026-12-17T17:50:27Z",
-  "notes": "### 中文\n\n- **新增「问问雾蓝玻璃」新版本精致弹窗**：后台打完新包后，冷启动与切回前台满 15 分钟自动静默检测；发现新版本即弹出带双气泡标识、四芒星✦流光、金属质感版本号胶囊与精选更新亮点的居中毛玻璃卡片，支持一键直连升级并保留全部对话与沙箱数据。\n- **克制防打扰与侧边栏小蓝点提醒**：同一新版本点选「稍后」后 24 小时内不重复强弹（若有更新版本会立即弹出），同时在侧边栏左下角「设置」圆钮保留克制电光蓝提示点；「设置 › 关于 问问Ai Pro」支持随时点击「预览新版本弹窗」。\n- **纯净隐私与直接在线更新**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久 `.p12` 证书签名；已装 `v2.1.1` / `v2.1.0` / `v1.8.2` 正式版可在应用内直接覆盖升级。\n\n### English\n\n- **Exquisite Frosted-Glass Update Popup**: Quietly polls on launch and after 15 minutes in background, presenting a centered frosted-glass card with BrandMark, animated WenWen Sparkle, metal version badge, and curated release highlights with one-tap resumable upgrade.\n- **Non-Intrusive Cadence & Drawer Dot**: Cooling down the same unskipped version for 24 hours after tapping Later (while immediately surfacing newer releases), paired with a subtle accent dot on the drawer Settings key and an instant preview entry in Settings › About.\n- **Zero-Telemetry & Direct OTA**: Package `cn.wenwenai.pro` with permanent `.p12` signing for seamless in-app upgrades from `v2.1.1` / `v2.1.0` / `v1.8.2`.",
+  "version": "2.1.3+12190238",
+  "tag": "v2.1.3",
+  "title": "问问Ai Pro 2.1.3",
+  "publishedAt": "2026-12-18T18:52:12Z",
+  "notes": "### 中文\n\n- **同步升级至最新 `v2.1.3` 核心底座（运行时基线 `v2.1.1`）**：集成上游最新稳定修复与改进，完整保留「问问Ai Pro」6 国界面语言、百宝箱场景工坊与自我进化核心能力。\n- **雾蓝毛玻璃弹窗直推升级与纯净精简体验**：支持冷启动与切换前台 15 分钟静默 OTA 检测（居中毛玻璃弹窗一键覆盖升级），屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」，保持 `cn.wenwenai.pro` 零遥测隐私基线与永久 `.p12` 证书签名。\n\n### English\n\n- **Core Sync to `v2.1.3` (Runtime Base `v2.1.1`)**: Integrates the latest upstream fixes and multi-locale improvements alongside WenWenAi Pro Studio workflows and self-evolution capabilities.\n- **Frosted-Glass OTA & Clean Pro Experience**: Quietly checks updates on launch and after 15 minutes in background with direct in-place upgrades under the permanent `cn.wenwenai.pro` `.p12` signature, keeping companion/tavern/whale-island presets retired with zero telemetry.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.1.2-arm64.apk",
-      "size": 283794858,
-      "sha256": "191416ef515bc9276f9f32287968b7568e3a032d1a81b9275a56079dcd0b1bf4",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk"
+      "name": "dsh-go-2.1.3-arm64.apk",
+      "size": 286416844,
+      "sha256": "e34f582e6a6ab0c4145f891c8cd518117b6a97fe1af5852baefb50799229adfd",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.3/dsh-go-2.1.3-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.2"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.3"
 }
