@@ -1,5 +1,5 @@
-@import url("./tokens.css?v=w31-20261217");
-@import url("./base.css?v=w31-20261217");
+@import url("./tokens.css?v=20261219a");
+@import url("./base.css?v=20261219a");
 
 /* ==========================================================================
    W31 Architectural Gallery Styles — 问问Ai (wenwenai.cn)
@@ -514,27 +514,43 @@ body.dark .hero-screen-frame {
 
 .hero-screen-frame img {
   width: 100%;
-  aspect-ratio: 840 / 1826;
+  aspect-ratio: 1080 / 2400;
   object-fit: cover;
   border-radius: var(--radius-device);
   cursor: zoom-in;
-  transition: opacity var(--dur-micro) var(--ease-gallery);
+  transition: opacity var(--dur-micro) var(--ease-gallery), filter var(--dur-short) var(--ease-gallery);
 }
 
 .hero-screen-frame img:active {
   opacity: 0.88;
 }
 
+/* Unified Light-theme product screenshots: soft eye-care adaptation on dark surfaces */
 :root[data-mode="dark"] [data-kind="product"] img,
-body.dark [data-kind="product"] img {
-  filter: brightness(0.84) contrast(1.04) saturate(0.96);
+body.dark [data-kind="product"] img,
+.download-visual img {
+  filter: brightness(0.92) contrast(0.985) saturate(0.98);
+  transition: transform var(--dur-gallery) var(--ease-gallery),
+              filter var(--dur-short) var(--ease-gallery),
+              opacity var(--dur-micro) var(--ease-gallery);
+}
+
+:root[data-mode="dark"] [data-kind="product"] img:hover,
+body.dark [data-kind="product"] img:hover,
+:root[data-mode="dark"] [data-kind="product"] img:focus-visible,
+body.dark [data-kind="product"] img:focus-visible,
+.download-visual img:hover,
+.download-visual img:focus-visible {
+  filter: brightness(0.97) contrast(0.995);
 }
 
 :root[data-mode="dark"] .trio-shot img,
 body.dark .trio-shot img,
 :root[data-mode="dark"] .remote-split-imgs img,
-body.dark .remote-split-imgs img {
-  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 201, 60, 0.14);
+body.dark .remote-split-imgs img,
+:root[data-mode="dark"] .gallery-viewport,
+body.dark .gallery-viewport {
+  box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(255, 201, 60, 0.16);
 }
 
 /* Layer 3: Vertical Transparent Architectural Foreground Louver (90-deg coherent depth) */
@@ -694,14 +710,14 @@ section[id] {
 .trio-shot img {
   width: 100%;
   max-width: 240px;
-  aspect-ratio: 840 / 1826;
+  aspect-ratio: 1080 / 2400;
   object-fit: cover;
   background: #0F1422;
   border-radius: 22px;
   border: 6px solid var(--color-device-bezel);
   box-shadow: var(--shadow-card);
   cursor: zoom-in;
-  transition: transform var(--dur-gallery) var(--ease-gallery);
+  transition: transform var(--dur-gallery) var(--ease-gallery), filter var(--dur-short) var(--ease-gallery);
 }
 
 .trio-shot img:hover {
@@ -877,8 +893,9 @@ section[id] {
 
 .gallery-viewport {
   position: relative;
+  box-sizing: content-box;
   width: clamp(216px, 19.5vw, 256px);
-  aspect-ratio: 840 / 1826;
+  aspect-ratio: 1080 / 2400;
   padding: 9px;
   border-radius: calc(var(--radius-device) + 4px);
   background: var(--color-device-bezel);
@@ -969,7 +986,7 @@ section[id] {
 
 .remote-split-imgs img {
   width: 100%;
-  aspect-ratio: 840 / 1826;
+  aspect-ratio: 1080 / 2400;
   object-fit: cover;
   border-radius: 22px;
   border: 6px solid var(--color-device-bezel);
@@ -1580,12 +1597,12 @@ body.dark .ascii-plate {
 
 .download-visual img {
   width: clamp(220px, 20vw, 270px);
-  aspect-ratio: 840 / 1826;
+  aspect-ratio: 1080 / 2400;
   object-fit: cover;
   background: #0F1422;
   border-radius: var(--radius-device);
   border: 7px solid #070A12;
-  box-shadow: 0 30px 68px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(244, 245, 248, 0.14);
+  box-shadow: 0 30px 68px -20px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(255, 201, 60, 0.16);
   cursor: zoom-in;
 }
 
@@ -1670,9 +1687,11 @@ body.dark .ascii-plate {
   max-height: 86vh;
   width: auto;
   height: auto;
+  aspect-ratio: 1080 / 2400;
   border-radius: 26px;
   border: 6px solid #0B0F19;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  filter: none;
   transform: scale(0.95);
   transition: transform 220ms var(--ease-exit);
 }

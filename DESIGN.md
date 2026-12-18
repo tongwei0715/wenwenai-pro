@@ -10,7 +10,7 @@
 - 浅色主强调色为 `--color-accent`（`#2F5BFF`），14px 以下小字号序号与链接统一使用 `--color-accent-text`（`#1D40CC`，对比度 `> 6.5:1`）确保无障碍达标（Agent 推断）。
 - 深色底面定义于 `tokens.css`：`--color-paper`（`#0B0F19`）、`--color-paper-2`（`#121826`）、`--color-surface`（`#141B2B`）、骨白正文 `--color-ink`（`#F4F5F8`）（用户确认）。
 - 深色主强调色为 `--color-accent`（`#FFC93C`）与 `--color-accent-ink`（`#0B0F19`），辅以 `--color-optical-blue`（`#4D73FF`）光学微光（用户确认）。
-- 全站禁止引入无关红/绿状态色块与多色霓虹渐变；暗色模式下真机白底截图统一柔和压暗并配低对比微金细边，6 枚透明图标使用径向微光托底防贴纸感（用户确认）。
+- 全站禁止引入无关红/绿状态色块与多色霓虹渐变；全站 8 张 `问问Ai Pro v2.1.2` 真机截图统一采用 `1080×2400`（`0.4500` 比例）浅色纯净界面实拍，暗色主题及 `#download` 暗夜下载区统一施加柔光护眼压暗（`brightness(0.92) contrast(0.985) saturate(0.98)`，悬停/聚焦柔升至 `brightness(0.97)`，灯箱放大还原 `filter: none` 原彩）并配低对比微金细边与深曜石阴影，6 枚透明图标使用径向微光托底防贴纸感（用户确认）。
 
 ## 3. 字体分轨与排版节奏
 - 大标题与章节名使用编辑衬线 `--font-display`（`Newsreader` / `Noto Serif SC` / `Songti SC`），正文使用无衬线 `--font-body`（`Plus Jakarta Sans` / `PingFang SC`）（用户确认）。
@@ -21,7 +21,7 @@
 ## 4. 三层前景视差与净板资产规范
 - 首屏采用三层纵深栈：`--z-art-bg`（`0`，建筑百叶净板 `assets/art/hero-w31.webp` / `assets/art/finale-nocturne.webp`）→ `--z-stage`（`2`，左侧标题与右侧真机舞台）→ `--z-art-fg`（`3`，`pointer-events: none` 透明竖向建筑前景百叶 `assets/art/fg-louver-vertical.png` / `assets/art/fg-louver-vertical-dark.png`）（用户确认）。
 - 透明前景层在桌面端贴靠视口右缘、与背景百叶保持 90° 竖向一致；平板端（`<=64rem`）收窄为 `32–48px` 超窄低不透明度边饰、手机端（`<=44rem`）隐藏并右移背景光缝，确保三端零遮挡（用户确认）。
-- 首屏底缘通过 `.hero-section::after` 漫融渐变衔接 `--color-paper`；中段浅色用 `assets/art/mid-louver-macro.webp`，暗色切为同源曜石夜色百叶 `assets/art/finale-nocturne.webp`，全站 8 张真实截图跨区块零撞图（用户确认）。
+- 首屏底缘通过 `.hero-section::after` 漫融渐变衔接 `--color-paper`；中段浅色用 `assets/art/mid-louver-macro.webp`，暗色切为同源曜石夜色百叶 `assets/art/finale-nocturne.webp`，全站 8 张 `1080×2400` 统一浅色真机截图（`assets/features/01..08-*.webp`）跨区块零撞图（用户确认）。
 
 ## 5. 成套透明能力图标构造规则
 - 3×2 核心能力网格采用 6 枚统一风格透明 PNG 图标：`assets/icons/01-multi-model.png`、`assets/icons/02-linux-engine.png`、`assets/icons/03-live-voice.png`、`assets/icons/04-tavern-studio.png`、`assets/icons/05-plugins-skills.png`、`assets/icons/06-local-privacy.png`（用户确认）。
