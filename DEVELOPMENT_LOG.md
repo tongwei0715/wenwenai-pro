@@ -20,6 +20,23 @@
 
 ---
 
+## 2026-12-19 · v2.1.3 建立每 4 小时全自动上游同步与发前必审机制、并完成 dsh-Go v2.1.1 → 问问Ai Pro v2.1.3 首轮同步
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `sync/upstream-v2.1.1` → 合入 `main`（基线 `7f6df4929`）
+- **解决了什么问题**：① 构建可无交互复用的 [upstream_sync_helper.py](tooling/upstream_sync_helper.py)（零 Token 预检、跨无共同祖先的 3-way 树合并防 Tag 碰撞、6 国语言 ARB/Android XML/iOS `.strings`/鸿蒙 `string.json` 脱敏及单调递增版本升级），并将 [check_brand_hygiene.py](tooling/check_brand_hygiene.py) 扩展至全部 6 国 ARB、Android `<plurals>`/`<string-array>`、iOS `.strings`（含 Swift `AppLocalizer` 键对齐）与鸿蒙 `element/string.json`；② 在隔离工作树 `sync-v211` 完成上游 `v2.1.1`（`RUNTIME_BASE_TAG: v2.1.1`）→ **问问Ai Pro `v2.1.3`** 全量同步，补齐 `wenwen_{es,ja,ko,ru}.arb` 完整 104 词条翻译及渠道/设置/关于页/桌面端脱敏；③ 将**发前强制对抗式代码审查门禁**固化进 [AGENTS.md](AGENTS.md) 与 [AI_DEV_HANDOFF.md](AI_DEV_HANDOFF.md)，完成发前只读审查清零后合入推送并配置每 4 小时 Orca 自动同步发布任务。
+- **新发现了什么问题**：发前独立只读审查与扩面门禁共检出并修复 7 项核心缺陷：① `read-tree` 暂存旧冲突索引（提交前全量显式 `git add` 覆盖并复核零标记）；② `parse_semver` 预发布 tuple 类型混用会触发 `TypeError`；③ `scrub_text` 原 `\b` 边界无法匹配韩/日文粘连后缀（如 `DSH에`/`WenWenAi Go가`/`chimneys.ai를`）且遗漏 4 国本地化鲸鱼词/免责声明/关键词及鸿蒙 `string.json`、`NotifyPlugin.ets` 回落名、`CONTRIBUTING*.md` 首页链接、桌面下载目录与 `about_page_test.dart` 反 `DeepSeek` 断言（已全部修清并通过门禁）；④ 上游新增 `ja/ru/es/ko` 与 `AppLocalizer` 机制已由门禁长期锁死防回潮。
+- **解决思路与修改文件**：
+  - 自动化与门禁：`tooling/upstream_sync_helper.py`、`tooling/test_upstream_sync_helper.py`、`tooling/check_brand_hygiene.py`、`tooling/test_check_brand_hygiene.py`、`.github/workflows/{ci,build-apk}.yml`。
+  - 合并、六语与三端脱敏：`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`app/lib/desktop/native/files_channel.dart`、`app/lib/ui/remote/{agents_page.dart,model_channel_page.dart,channels/channel_form_users.dart,channels/channel_overview.dart}`、`app/lib/ui/shell/sessions_drawer.dart`、`app/ios/Runner/PetOverlay/{IOSPetOverlay,PetOverlayFrameRenderer}.swift`、`app/ios/Runner/*.lproj/*.strings`、`app/android/app/src/main/res/values*/*.xml`、`app/ohos/entry/src/main/ets/plugins/NotifyPlugin.ets`、`app/ohos/entry/src/main/resources/*/element/string.json`、`app/lib/l10n/parts/*`（含新建 `wenwen_{es,ja,ko,ru}.arb` 及 `gen/` 产物）、`docs/guide/`、`packages/`、`runtime/`、`app/test/{settings/about_page_test,ui/wenwen/wenwen_update_dialog_test}.dart`。
+  - 规范与日志：`AGENTS.md`、`AI_DEV_HANDOFF.md`、`README.md`、`README.en.md`、`CONTRIBUTING.md`、`CONTRIBUTING.en.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条）。
+- **具体实现与验证结果**：
+  - 门禁与单测（终改后全部重跑通过）：`l10n_merge.py --check`（111 parts, 11551 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py`（5/5 OK）、`test_l10n_merge.py` + `test_l10n_identifiers.py`（37/37 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（39 pass / 1 skip）、`sdk/plugin-kit npm test`（136 pass / 12 skip）与 YAML 解析。
+  - Flutter 验证：`(cd app && flutter analyze --no-pub)`（0 issues）；11 组定向回归套件（`test/arch/`、`schema_sync_test`、`wenwen_self_evolve_skill_test`、`test/ui/wenwen/` 含 6 语言弹窗、`slim_mode_test`、`new_chat_options_test`、`update_{state,launch_check}_test`、`about_page_test` 6 语言含反 DeepSeek 断言、`drawer_geometry_test`、`model_channels_ui_test`）**132/132 全部通过**。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：由本轮流水线合并 `main`、挂载 4 小时 Orca 自动任务、触发 `build-apk.yml`（`2.1.3`）并校验 `v2.1.3` Release 与 `wenwenai.cn/dsh-go/update.json` 上线。
+  - 严禁触碰的逻辑：禁止使用 `git fetch upstream --tags` 污染本仓 Tag；禁止物理删 `app/lib/companion/`、`packages/dsh_tavern/`；保持 iOS `.strings` LHS 键与 Swift `AppLocalizer.string` 完全一致。
+  - 注意事项：每次手动或自动同步发布新版本，**必须先执行独立只读代码审查并清零所有 P0/P1/P2 问题**再合入推送。
+
 ## 2026-12-18 · v2.1.2 新增雾蓝毛玻璃新版本精致弹窗、15 分钟静默快检与侧边栏轻提醒
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/update-popup-v212`（基线 `9a1f57608`）
@@ -177,9 +194,3 @@
   - 未完成事项：① 确认并提交 `fix/runtime-verify-pread` 上现有 13 个测试修复文件与本次 4 个规范文件；② 另开小步在 `app/lib/state/slim_mode_state.dart`、`app/lib/ui/onboarding/slim_step.dart`、`app/lib/ui/settings/slim_mode_section.dart` 彻底隐藏“伙伴”和“酒馆”（保留桌宠/百宝箱/手机操控）。
   - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或底层 `/dsh-go/v1/*` 协议；不要手改 `app/lib/l10n/gen/` 等生成产物。
   - 注意事项：`DEVELOPMENT_LOG.md` 当前已有 10 条记录，下一次新增日志时请把最旧的一条移入 `DEVELOPMENT_LOG_ARCHIVE.md`。
-
-## 2026-12-13 · 1.8.2 启动运行环境修复反馈
-
-- **结果**：维护者确认，最近重新制作的 1.8.2 版本已解决 App 启动后运行环境无法运行的问题。
-- **验证范围**：这是版本使用反馈；本地没有新增设备型号、Android 版本或复现步骤数据。不要将它等同于全机型实测覆盖。
-- **接续**：如后续回归，记录具体设备型号、Android 版本、安装包来源及启动日志，再沿 `RuntimeInstaller` 安装与恢复流程排查。

@@ -556,7 +556,7 @@ export default class NotifyPlugin implements FlutterPlugin, AbilityAware, NewWan
           throw new NotifyError('bad_args', '计时提醒缺少有效的时间或文字。');
         }
         // Public SDK content fields cannot be empty.
-        await TimerReminders.schedule(id, at as number, title || 'DSH Go', text || title || 'DSH Go',
+        await TimerReminders.schedule(id, at as number, title || '问问Ai', text || title || '问问Ai',
           this.bundleName, this.abilityName);
         return null;
       }

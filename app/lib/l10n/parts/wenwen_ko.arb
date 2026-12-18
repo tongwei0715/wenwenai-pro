@@ -1,0 +1,142 @@
+{
+  "@@locale": "ko",
+  "wenwenBrandShort": "WenWenAi",
+  "wenwenWelcomeSubtitle": "계약 검토, 문서 작성, 화면 제어까지 · 주머니 속 개인 AI 비서",
+  "wenwenEmptySubtitle": "오늘 어떤 일을 도와드릴까요?",
+  "wenwenTreasureBox": "시나리오 스튜디오",
+  "wenwenTreasureTitle": "WenWen 보물함",
+  "wenwenTreasureSubtitle": "워크플로를 고르고 두 칸만 채우면 전문 스킬과 화면 제어를 즉시 실행해요",
+  "wenwenTreasureBannerTitle": "WenWen 보물함 · 가이드 워크플로",
+  "wenwenTreasureBannerSub": "엄선 12종 워크플로 · 원탭으로 전문 스킬과 화면 제어 실행",
+  "wenwenRunWorkflow": "WenWenAi로 실행",
+  "wenwenRunWorkflowMecha": "WenWen으로 즉시 실행",
+  "wenwenDrawerPhoneControl": "휴대폰 화면 제어",
+  "wenwenDrawerAllFeatures": "스킬 및 전체 기능",
+  "wenwenSkinSectionTitle": "WenWen 공식 시그니처 스킨",
+  "wenwenSkinSectionSub": "원탭 스타일 전환 · 전용 테마",
+  "wenwenSkinDefaultTitle": "WenWen 일렉트릭",
+  "wenwenSkinDefaultSub": "선명한 데이라이트 & 옵시디언 · 일렉트릭 블루",
+  "wenwenSkinCrimsonTitle": "크림슨 아머",
+  "wenwenSkinCrimsonSub": "크림슨 골드 · 녹턴 글로우",
+  "wenwenSkinObsidianTitle": "옵시디언 커맨드",
+  "wenwenSkinObsidianSub": "순수 OLED 블랙 · 리퀴드 골드",
+  "wenwenSkinPaperTitle": "동양 한지",
+  "wenwenSkinPaperSub": "에디토리얼 세리프 · 눈이 편안한 테마",
+  "wenwenSkinApplied": "\"{name}\" 테마를 적용했어요",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenThemeDefaultTitle": "WenWen 일렉트릭 글래스 (기본)",
+  "wenwenThemeDefaultSub": "미니멀 캔버스, 4단계 반투명 글래스 & 일렉트릭 별빛",
+  "wenwenShareTemplate": "WenWen",
+  "wenwenOfficialWebsite": "공식 웹사이트",
+  "wenwenRemoteService": "WenWen 원격",
+  "wenwenCoreLabel": "AI 코어",
+  "wenwenSetupTip1": "계약 검토, 공문서 작성, 웹 디자인 등 전문 스킬 기본 탑재",
+  "wenwenSetupTip2": "스크립트와 도구를 위한 기기 내 격리 샌드박스 — 데이터는 기기에 안전하게 보관",
+  "wenwenSetupTip3": "권한 허용 시 앱 간 화면 읽기 및 자동화 지원",
+  "wenwenPetMuse": "WenWen",
+  "wenwenPetMecha": "사이버 티타늄 메카",
+  "wenwenPetMarkW": "크림슨 Mark-W",
+  "wenwenProviderGuideTitle": "WenWenAi 빠른 연결",
+  "wenwenProviderGuideSub": "프리셋 엔드포인트를 선택해 기본 URL을 자동 입력하고 API Key만 추가하세요",
+  "wenwenProviderPresetOfficialBadge": "WenWenAi 허브",
+  "wenwenProviderPresetOfficialName": "WenWenAi API 허브",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter",
+  "wenwenProviderPresetVolcBadge": "Volcano Ark",
+  "wenwenProviderPresetVolcName": "Volcano Ark",
+  "wenwenProviderCopiedReady": "{name} URL을 복사했어요. 엔진이 준비되면 붙여넣기 하세요.",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "읽기 전용 호스트: {name} URL을 클립보드에 복사했어요",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "전체 모델 설정 가이드는 wenwenai.cn에서 확인하세요",
+  "wenwenTreasureAllCategory": "전체",
+  "wenwenTreasureSmartCategory": "즐겨찾기 · 진화",
+  "wenwenTreasureSearchHint": "워크플로, 스킬, 작업 검색…",
+  "wenwenTreasureSearchEmpty": "일치하는 워크플로가 없어요",
+  "wenwenTreasureDefaultNote": "\"{title}\" 프롬프트를 불러왔어요 — 확인 후 전송하세요",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "초안을 입력했어요 — 세부 내용을 다듬어 전송하세요",
+  "wenwenFieldUnspecified": "(지정 안 함)",
+  "wenwenPlusTreasureSub": "가격 비교, 영수증 정리, 정시 브리핑 및 전문 스킬 미니앱",
+  "wenwenPlusPhoneSub": "화면 자동화 및 접근성 권한 구성",
+  "wenwenEvolutionTitle": "WenWen 자기 진화 허브",
+  "wenwenEvolutionSubtitle": "자기 진화 코어: 취향 기억, 맞춤 워크플로 및 사용자 스킬",
+  "wenwenPlusEvolutionSub": "취향 학습, 대화의 워크플로화 및 맞춤 스킬 제작",
+  "wenwenEvolutionStatRules": "플레이북 규칙",
+  "wenwenEvolutionStatCards": "진화 앱",
+  "wenwenEvolutionStatSkills": "사용자 스킬",
+  "wenwenEvolutionStatRuns": "누적 실행",
+  "wenwenEvolutionActionsTitle": "자기 진화 작업",
+  "wenwenEvolutionActionPlaybookTitle": "취향 및 플레이북 추출",
+  "wenwenEvolutionActionPlaybookSub": "스타일 규칙과 교훈을 로컬 playbook.md로 추출해 다음 대화에 반영",
+  "wenwenEvolutionActionCardTitle": "대화를 워크플로로 저장",
+  "wenwenEvolutionActionCardSub": "검증된 대화 흐름을 재사용 가능한 폼 카드로 변환",
+  "wenwenEvolutionActionCapsuleTitle": "빠른 실행 캡슐 진화",
+  "wenwenEvolutionActionCapsuleSub": "ui.json으로 입력창 위에 자주 쓰는 단축 버튼 추가",
+  "wenwenEvolutionActionAuditTitle": "자기 점검 및 정리",
+  "wenwenEvolutionActionAuditSub": "로컬 진화 자산을 점검하고 오래된 규칙을 정리",
+  "wenwenEvolutionManualCreate": "사용자 워크플로 만들기",
+  "wenwenEvolutionManualHint": "로컬/원격 어디서든 언제나 개인 폼 카드를 만들 수 있어요",
+  "wenwenEvolutionFormTitle": "워크플로 제목",
+  "wenwenEvolutionFormCategory": "카테고리",
+  "wenwenEvolutionFormSubtitle": "짧은 설명",
+  "wenwenEvolutionFormPrompt": "프롬프트 템플릿 (빠른 입력에는 {{input}} 사용)",
+  "wenwenEvolutionFormDefaultCategory": "나의 진화",
+  "wenwenEvolutionFormInputLabel": "맥락 또는 세부 정보",
+  "wenwenEvolutionFormInputHint": "세부 내용을 입력하거나 비워 두고 대화에서 첨부…",
+  "wenwenEvolutionFormSave": "보물함에 저장",
+  "wenwenEvolutionSavedNotice": "\"{title}\"을(를) WenWen 보물함에 추가했어요",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "학습된 플레이북",
+  "wenwenEvolutionPlaybookEmpty": "아직 플레이북 규칙이 없어요. 위 \"취향 추출\"을 눌러 학습을 시작하세요.",
+  "wenwenEvolutionCustomCardsHeader": "진화 및 사용자 워크플로",
+  "wenwenEvolutionCustomCardsEmpty": "아직 저장된 워크플로가 없어요. 새로 만들거나 대화 저장을 요청해 보세요.",
+  "wenwenEvolutionUserSkillsHeader": "직접 만든 스킬",
+  "wenwenEvolutionPin": "홈 및 즐겨찾기에 고정",
+  "wenwenEvolutionUnpin": "고정 해제",
+  "wenwenEvolutionPinnedBadge": "고정됨",
+  "wenwenEvolutionEvolvedBadge": "진화됨",
+  "wenwenEvolutionDelete": "워크플로 삭제",
+  "wenwenEvolutionSourceEngine": "AI가 진화시킴",
+  "wenwenEvolutionSourceLocal": "사용자 제작",
+  "wenwenUpdateNowCta": "지금 업데이트",
+  "wenwenUpdateDefaultHighlight": "성능 개선 및 사용성 다듬기 — 모든 대화와 설정은 그대로 유지돼요.",
+  "wenwenUpdateMoreDetails": "전체 출시 노트 및 설치 옵션",
+  "wenwenUpdatePreviewBadge": "미리보기",
+  "wenwenUpdatePreviewTitle": "업데이트 팝업 미리보기",
+  "wenwenUpdatePreviewSub": "새 버전이 배포될 때 표시되는 반투명 업데이트 카드 확인",
+  "wenwenUpdatePreviewToast": "현재 최신 버전입니다 — 새 빌드가 배포되면 이 카드가 자동으로 표시돼요",
+  "wenwenUpdatePreviewNote1": "새 버전 배포 시 세련된 반투명 글래스 업데이트 카드 자동 표시",
+  "wenwenUpdatePreviewNote2": "대기 중인 업데이트가 있으면 서랍 메뉴 설정 아이콘에 작은 점 표시",
+  "wenwenUpdatePreviewNote3": "SHA-256 검증 이어받기 지원 — 대화 기록과 Linux 샌드박스 그대로 유지"
+}

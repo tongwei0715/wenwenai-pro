@@ -99,6 +99,12 @@ void main() {
         await tester.ensureVisible(row);
         await tester.pumpAndSettle();
         expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
+        final l10n = lookupL10n(locale);
+        final disclaimer = find.text(l10n.stateAppDisclaimer);
+        await tester.ensureVisible(disclaimer);
+        await tester.pumpAndSettle();
+        expect(disclaimer.hitTestable(), findsOneWidget);
+        expect(find.textContaining('DeepSeek'), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }

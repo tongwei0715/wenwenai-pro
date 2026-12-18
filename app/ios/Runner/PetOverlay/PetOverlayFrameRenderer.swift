@@ -165,7 +165,6 @@ final class PetOverlayFrameRenderer {
   }
 
   private static var pausedLine: String {
-    Locale.preferredLanguages.first?.hasPrefix("zh") == true
-      ? "已暂停 · 返回 问问Ai 继续或停止" : "Paused · Return to 问问Ai to continue or stop"
+    AppLocalizer.string("Paused · Return to Wenwen.ai to continue or stop")
   }
 }

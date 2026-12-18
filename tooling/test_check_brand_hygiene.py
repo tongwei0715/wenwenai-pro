@@ -98,7 +98,12 @@ class BrandHygieneTest(unittest.TestCase):
                 'applicationId = "cn.wenwenai.app"\nelse -> "问问Ai"\n',
             )
             _write(root, "app/lib/l10n/parts/bad_zh.arb", '{"badKey": "欢迎使用 DSH Go", "botsPetFadeIdleHint": "宠物和伙伴会淡一些"}\n')
+            _write(root, "app/lib/l10n/parts/bad_ko.arb", '{"badKo": "WenWenAi Go에 물어보세요", "badDomain": "chimneys.ai를 열기"}\n')
             _write(root, "app/lib/l10n/parts/bad_muse_zh.arb", '{"badMuse": "这只Muse很可爱"}\n')
+            _write(root, "app/lib/l10n/parts/search_ja.arb", '{"searchKwSlimMode": "シンプル,タバーン"}\n')
+            _write(root, "app/android/app/src/main/res/values-ko/plurals.xml", '<resources><plurals name="p"><item quantity="other">DSH에 물어보기</item></plurals></resources>\n')
+            _write(root, "app/ios/Runner/ko.lproj/InfoPlist.strings", '"NSCameraUsageDescription" = "DSH에 보내기";\n')
+            _write(root, "app/ohos/entry/src/main/resources/ja_JP/element/string.json", '{"string":[{"name":"EntryAbility_label","value":"DSH Go"}]}\n')
             _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
 
             errors = hygiene.check_repo(root)
@@ -106,7 +111,13 @@ class BrandHygieneTest(unittest.TestCase):
             self.assertIn("cn.wenwenai.pro", joined)
             self.assertIn("bad_zh.arb [badKey]", joined)
             self.assertIn("bad_zh.arb [botsPetFadeIdleHint]", joined)
+            self.assertIn("bad_ko.arb [badKo]", joined)
+            self.assertIn("bad_ko.arb [badDomain]", joined)
             self.assertIn("bad_muse_zh.arb [badMuse]", joined)
+            self.assertIn("search_ja.arb [searchKwSlimMode]", joined)
+            self.assertIn("values-ko/plurals.xml [p]", joined)
+            self.assertIn("ko.lproj/InfoPlist.strings [NSCameraUsageDescription]", joined)
+            self.assertIn("ja_JP/element/string.json [EntryAbility_label]", joined)
             self.assertIn("bad_widget.dart", joined)
 
 

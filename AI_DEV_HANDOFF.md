@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.1.2`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.1.3`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.1`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -126,39 +126,36 @@
 
 ## 4. 同步上游 `dsh-Go` 新版本标准作业流程（Upstream Sync SOP）
 
-当上游 `ccch1mneyyy/dsh-Go` 发布新 Release（假设目标标签 `vX.Y.Z`）时，按以下步骤增量合并：
+当上游 `ccch1mneyyy/dsh-Go` 发布新 Release（假设目标标签 `vX.Y.Z`）时，优先通过 [tooling/upstream_sync_helper.py](./tooling/upstream_sync_helper.py) 与 Orca 每 4 小时自动化流水线增量同步（**禁止 `git fetch upstream --tags` 以防与 Pro 自身标签冲突**）：
 
-1. **拉取上游标签并开启工作分支**：
+1. **零 Token 预检与隔离工作树**：
    ```bash
-   git fetch origin main
-   git fetch upstream --tags
-   git switch -c sync/upstream-vX.Y.Z origin/main
+   python3 tooling/upstream_sync_helper.py check --quiet
+   # 若退出 0 表示上游已有含 arm64.apk 的新 Release，由 Orca 开设独立 child worktree 后执行三方合流：
+   python3 tooling/upstream_sync_helper.py apply-merge --base-tag <旧RUNTIME_BASE_TAG> --target-tag vX.Y.Z
    ```
-2. **比对上游增量变更并合并**：
+   - 重点排查上述 **§2 Layer 2** 中的 UI 挂载点 + `build.gradle.kts` / `AndroidManifest.xml` / `update_config.dart` / `usage_net.dart`、`app/lib/ui/remote/channels/*` 及新增多语言 ARB/iOS `.strings`；
+   - `packages/`、`runtime/` 直接采用上游新版本。
+2. **多语言脱敏与严格递增版本号同步**：
    ```bash
-   git diff --stat HEAD..vX.Y.Z
-   git merge vX.Y.Z
+   python3 tooling/upstream_sync_helper.py desensitize-l10n
+   python3 tooling/upstream_sync_helper.py bump-version --pro-version <NEXT_PRO_VER> --runtime-tag vX.Y.Z --runtime-sha256 <ARM64_SHA256>
    ```
-   - 重点排查上述 **§2 Layer 2** 中的 11 个 UI 挂载点 + `build.gradle.kts` / `AndroidManifest.xml` / `update_config.dart` / `usage_net.dart` 是否发生行号漂移或新引入的用户可见文案/界面；
-   - `packages/`、`runtime/` 直接完全采用上游新版本。
-3. **更新版本号与运行时底包基线（4 处必须同步）**：
-   - `app/pubspec.yaml` → `version: X.Y.Z+1`
-   - `app/lib/state/app_info.dart` → `defaultValue: 'X.Y.Z+1'`
-   - `docs/guide/README.md` 与 `docs/guide/harmony/README.md` 顶部版本号
-   - `.github/workflows/build-apk.yml` → `RUNTIME_BASE_TAG: vX.Y.Z`
-4. **运行生成链与门禁检查**：
+   - 自动按 `l10n_merge.py` `LANGS`（当前为 `zh/en/ja/ru/es/ko`）补全 `wenwen_<lang>.arb`、清洗 ARB/Android XML/iOS `.strings` 并保护 ICU `{placeholder}`，同时同步 `app/pubspec.yaml`、`app_info.dart`、`docs/guide/{,harmony/}README.md`、`README*.md`、`AI_DEV_HANDOFF.md` 与 `.github/workflows/build-apk.yml`。
+3. **运行生成链、门禁与 Flutter 回归**：
    ```bash
-   python3 app/tool/l10n_merge.py --no-gen
-   (cd app && flutter gen-l10n)
-   python3 app/tool/guide_sync.py
-   python3 tooling/check_brand_hygiene.py
-   python3 -m unittest tooling/test_check_brand_hygiene.py
-   python3 tooling/check_docs_hygiene.py
-   (cd app && flutter pub get && flutter analyze --no-pub)
+   (cd app && flutter pub get)
+   python3 app/tool/l10n_merge.py && python3 app/tool/guide_sync.py
+   python3 tooling/check_brand_hygiene.py && python3 tooling/check_docs_hygiene.py
+   python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py
+   (cd app && flutter analyze --no-pub)
    ```
-   - 若 `check_brand_hygiene.py` 报出上游新功能带来的 `DSH` / `Deepy` / 上游域名泄漏：在对应 ARB/guide/UI 最小脱敏清洗后重新执行上述校验，切勿暴力全局替换破坏内部协议。
-   - 确认保留 Pro 本地入口裁减策略（例如后续通过 `SlimMode` 屏蔽“伙伴”与“酒馆”入口时，不得在同步上游时误恢复入口或误删底层兼容文件），并核对 `.gitignore` 凭据拦截未被上游覆盖。
-5. **经维护者确认后提交、推送并触发云端构建签名 APK**。
+   - 确认保留 Pro 本地入口裁减策略（通过 `SlimMode` 屏蔽“伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设”），并核对 `.gitignore` 凭据拦截未被上游覆盖。
+4. **发前强制代码审查门禁（Pre-Push Code Review Gate）**：
+   - 在任何 `git commit`、`git push origin main` 或触发 `build-apk.yml` 前，必须独立执行只读代码审查（对照 `.agents/skills/review/SKILL.md` 五轴与全部红线）；
+   - 将真实 P0/P1/P2 缺陷修清后重新跑绿全套门禁、`flutter analyze` 与单测，才允许合并推送并发布到 GitHub Release 与 `wenwenai.cn`。
+5. **Orca 自动化熔断与推送发版**：
+   - Orca 定时任务（`0 */4 * * *`，`Asia/Shanghai`）先以 shell precheck 轮询 `upstream_sync_helper.py check --quiet`（无新版本退出 `1` 即跳过、消耗 0 LLM Token）；有新版本时自动走完第 1~4 步并触发 `.github/workflows/build-apk.yml` 推向用户端（若冲突/测试/审查失败则立即熔断并通知 `bot:stark`，绝不带病推送）。
 
 ---
 
@@ -227,9 +224,10 @@
    - 在 Layer 1 零冲突隔离层新增「问问自我进化闭环」（`wenwen-self-evolve` 托管技能 + `WenWenEvolutionController` + `WenWenEvolutionPage` + 百宝箱搜索/智能分类/自建卡片 + 首屏智能常驻胶囊）；
    - 已编出 `dist/wenwen-ai-pro-1.8.304-arm64.apk`（`versionCode='12160431'`、`235,407,196` 字节、SHA-256 `712b0d3d11cfae1b6c033279fa44a318594f2024954ce19e0805ac2cf76aa49a`），所有 12 项门禁、`flutter analyze`（0 issues）、25 组非 golden Flutter 回归（333/333）与 Android 定向 5 类 JVM 单测（49/49）全绿，并已完成 `.gitignore` 与本文档避坑条目的同步迭代。
    - **待办**：待用户手机安装 `dist/wenwen-ai-pro-1.8.304-arm64.apk` 验收通过并确认后，补跑全量 Android JVM 单测、合入 `main` 并 `git push` / 按需触发云端正式构建。
-8. **上游 `v2.1.0` 全量同步与 `v2.1.0` 正式版发布准备（`sync/upstream-v2.1.0` → `main`）**：
-   - 完成 `v1.8.2` → `v2.1.0` 三方合流，全量脱敏新增 ARB 词条、4 套使用指南与 5 个新建 UI 文件（`acp:dsh` 统一展示为 `l10n.agentBackendDsh`），四端托管技能白名单合流为 5 项（4 Pro + `dsh-go-visual`）；
-   - 将 `build-apk.yml` 的 `RUNTIME_BASE_TAG` 切至 `v2.1.0` 并对齐 W31 官网 `wenwenai.cn` 自动同步正则（同步清理顶部与下载卡残留的“酒馆”旧文案，改为百宝箱/多 Agent 协作/电脑扫码配对），版本号统一为标准 `2.1.0+1` 以兼容 `AppVersion` OTA 比较并推上 `main` 触发正式云端签名发布。
+8. **上游 `v2.1.0` 全量同步与 `v2.1.0~v2.1.2` 体验精简/弹窗 OTA 发布（已合入 `main`）**：
+   - 完成 `v1.8.2` → `v2.1.0` 三方合流，全量脱敏新增 ARB 词条、4 套使用指南与新建 UI 文件；`v2.1.1` 在数据源头彻底清除 `Agent 预设` / 插件清单 / 分享配置「伙伴」残留并固化防回潮门禁；`v2.1.2` 在 Layer 1 隔离层新增雾蓝毛玻璃居中更新弹窗、15 分钟前台 OTA 静默检测（24h 同版本冷却）及侧边栏设置小蓝点，上线 GitHub Release 与 `wenwenai.cn`。
+9. **`v2.1.3` 上游 `v2.1.1` 首轮全量同步、4 小时 Orca 自动同步流水线与发前强制审查门禁**：
+   - 建立 `tooling/upstream_sync_helper.py`、扩展 6 语言 ARB 与 iOS `.strings` 品牌门禁，将上游 `v2.1.1`（含新增日/俄/西/韩 4 国语言界面与渠道筛选升级）同步为 **问问Ai Pro `v2.1.3`**，接入 Orca 每 4 小时自动同步发版任务并将“每次发版前必须完成独立代码审查与修复复验”固化进 `AGENTS.md` 与流水线。
 
 ---
 

@@ -14,7 +14,7 @@
     },
     {
       "name": "EntryAbility_label",
-      "value": "问问Ai"
+      "value": "Wenwen.ai"
     },
     {
       "name": "mic_reason",
@@ -66,7 +66,7 @@
     },
     {
       "name": "companion_widget_name",
-      "value": "问问"
+      "value": "WenWen"
     },
     {
       "name": "companion_widget_waiting",

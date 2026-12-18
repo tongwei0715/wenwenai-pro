@@ -186,14 +186,8 @@ void main() {
 
         expect(find.byType(MetalBadge), findsOneWidget);
         expect(find.text('v2.1.2'), findsOneWidget);
-        expect(
-          find.text(locale == AppLocale.zhCN ? '发现新版本' : 'New version available'),
-          findsOneWidget,
-        );
-        expect(
-          find.text(locale == AppLocale.zhCN ? '问问Ai 2.1.2' : 'WenWenAi 2.1.2'),
-          findsOneWidget,
-        );
+        expect(find.text(appL10n.updateNewVersionFound), findsOneWidget);
+        expect(find.text('${appL10n.wenwenBrandShort} 2.1.2'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

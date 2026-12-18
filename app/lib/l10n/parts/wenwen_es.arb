@@ -1,0 +1,142 @@
+{
+  "@@locale": "es",
+  "wenwenBrandShort": "WenWenAi",
+  "wenwenWelcomeSubtitle": "Revisa contratos, redacta documentos, controla tu pantalla · Tu asesor de IA de bolsillo",
+  "wenwenEmptySubtitle": "¿En qué puedo ayudarte hoy?",
+  "wenwenTreasureBox": "Estudio de escenarios",
+  "wenwenTreasureTitle": "Estudio WenWen",
+  "wenwenTreasureSubtitle": "Elige un flujo, completa dos campos y lanza habilidades pro o acciones en pantalla",
+  "wenwenTreasureBannerTitle": "Estudio WenWen · Flujos guiados",
+  "wenwenTreasureBannerSub": "12 flujos guiados · Lanza habilidades pro y acciones en pantalla con un toque",
+  "wenwenRunWorkflow": "Ejecutar con WenWenAi",
+  "wenwenRunWorkflowMecha": "Ejecutar con WenWen",
+  "wenwenDrawerPhoneControl": "Control de pantalla del móvil",
+  "wenwenDrawerAllFeatures": "Habilidades y funciones",
+  "wenwenSkinSectionTitle": "Temas exclusivos WenWen",
+  "wenwenSkinSectionSub": "Cambio en un toque · Estilos exclusivos",
+  "wenwenSkinDefaultTitle": "WenWen Eléctrico",
+  "wenwenSkinDefaultSub": "Luz nítida y Obsidiana · Azul eléctrico",
+  "wenwenSkinCrimsonTitle": "Armadura Carmesí",
+  "wenwenSkinCrimsonSub": "Oro carmesí · Brillo nocturno",
+  "wenwenSkinObsidianTitle": "Mando Obsidiana",
+  "wenwenSkinObsidianSub": "Negro OLED puro · Oro líquido",
+  "wenwenSkinPaperTitle": "Papel Oriental",
+  "wenwenSkinPaperSub": "Tipografía editorial · Descanso visual",
+  "wenwenSkinApplied": "Tema \"{name}\" aplicado",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenThemeDefaultTitle": "Cristal Eléctrico WenWen (Predeterminado)",
+  "wenwenThemeDefaultSub": "Lienzo minimalista, cristal esmerilado de 4 niveles y destello eléctrico",
+  "wenwenShareTemplate": "WenWen",
+  "wenwenOfficialWebsite": "Sitio web oficial",
+  "wenwenRemoteService": "WenWen Remoto",
+  "wenwenCoreLabel": "Núcleo IA",
+  "wenwenSetupTip1": "Habilidades integradas para revisión de contratos, documentos oficiales y diseño web",
+  "wenwenSetupTip2": "Entorno local aislado para scripts y herramientas — tus datos no salen del dispositivo",
+  "wenwenSetupTip3": "Lectura de pantalla y automatización entre apps cuando lo autorices",
+  "wenwenPetMuse": "WenWen",
+  "wenwenPetMecha": "Mecha Titanio Cibernético",
+  "wenwenPetMarkW": "Carmesí Mark-W",
+  "wenwenProviderGuideTitle": "Conexión rápida WenWenAi",
+  "wenwenProviderGuideSub": "Elige un endpoint predefinido para rellenar la URL base — solo añade tu API Key",
+  "wenwenProviderPresetOfficialBadge": "WenWenAi Hub",
+  "wenwenProviderPresetOfficialName": "WenWenAi API Hub",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter",
+  "wenwenProviderPresetVolcBadge": "Volcano Ark",
+  "wenwenProviderPresetVolcName": "Volcano Ark",
+  "wenwenProviderCopiedReady": "Se copió la URL de {name}. Pégala cuando el motor esté listo.",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "Host de solo lectura: URL de {name} copiada al portapapeles",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "Visita wenwenai.cn para ver las guías completas de modelos",
+  "wenwenTreasureAllCategory": "Todo",
+  "wenwenTreasureSmartCategory": "Favoritos y evoluciones",
+  "wenwenTreasureSearchHint": "Buscar flujos, habilidades o tareas…",
+  "wenwenTreasureSearchEmpty": "No se encontraron flujos coincidentes",
+  "wenwenTreasureDefaultNote": "Instrucción \"{title}\" cargada — revisa y envía",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "Borrador listo — personaliza los detalles antes de enviar",
+  "wenwenFieldUnspecified": "(Sin especificar)",
+  "wenwenPlusTreasureSub": "Miniaplicaciones guiadas para comparar precios, facturas, resúmenes y habilidades",
+  "wenwenPlusPhoneSub": "Configura permisos de accesibilidad y automatización de pantalla",
+  "wenwenEvolutionTitle": "Centro de Evolución WenWen",
+  "wenwenEvolutionSubtitle": "Núcleo autoevolutivo: memoria de preferencias, flujos y habilidades propias",
+  "wenwenPlusEvolutionSub": "Aprende preferencias, convierte chats en flujos y crea habilidades",
+  "wenwenEvolutionStatRules": "Reglas de estilo",
+  "wenwenEvolutionStatCards": "Apps evolucionadas",
+  "wenwenEvolutionStatSkills": "Habilidades propias",
+  "wenwenEvolutionStatRuns": "Ejecuciones",
+  "wenwenEvolutionActionsTitle": "Acciones de autoevolución",
+  "wenwenEvolutionActionPlaybookTitle": "Extraer preferencias y manual",
+  "wenwenEvolutionActionPlaybookSub": "Destila reglas y aprendizajes en playbook.md local para futuros chats",
+  "wenwenEvolutionActionCardTitle": "Convertir chat en flujo",
+  "wenwenEvolutionActionCardSub": "Pide a WenWen transformar un flujo probado en una tarjeta reutilizable",
+  "wenwenEvolutionActionCapsuleTitle": "Evolucionar accesos rápidos",
+  "wenwenEvolutionActionCapsuleSub": "Añade atajos frecuentes sobre el cuadro de texto mediante ui.json",
+  "wenwenEvolutionActionAuditTitle": "Autocrítica y revisión",
+  "wenwenEvolutionActionAuditSub": "Inspecciona activos locales y limpia reglas obsoletas",
+  "wenwenEvolutionManualCreate": "Crear flujo personalizado",
+  "wenwenEvolutionManualHint": "Crea un formulario propio en cualquier momento — local o remoto",
+  "wenwenEvolutionFormTitle": "Título del flujo",
+  "wenwenEvolutionFormCategory": "Categoría",
+  "wenwenEvolutionFormSubtitle": "Descripción breve",
+  "wenwenEvolutionFormPrompt": "Plantilla de prompt (usa {{input}} para entrada rápida)",
+  "wenwenEvolutionFormDefaultCategory": "Mis evoluciones",
+  "wenwenEvolutionFormInputLabel": "Contexto o detalles",
+  "wenwenEvolutionFormInputHint": "Escribe los detalles o déjalo vacío para adjuntar en el chat…",
+  "wenwenEvolutionFormSave": "Guardar en Estudio",
+  "wenwenEvolutionSavedNotice": "Se añadió \"{title}\" al Estudio WenWen",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "Manual aprendido",
+  "wenwenEvolutionPlaybookEmpty": "Aún no hay reglas guardadas. Toca \"Extraer preferencias\" para comenzar.",
+  "wenwenEvolutionCustomCardsHeader": "Flujos evolucionados y propios",
+  "wenwenEvolutionCustomCardsEmpty": "Aún no hay flujos guardados. Crea uno o pide a WenWen guardar un chat.",
+  "wenwenEvolutionUserSkillsHeader": "Habilidades creadas por ti",
+  "wenwenEvolutionPin": "Fijar en inicio y favoritos",
+  "wenwenEvolutionUnpin": "Desfijar",
+  "wenwenEvolutionPinnedBadge": "Fijado",
+  "wenwenEvolutionEvolvedBadge": "Evolucionado",
+  "wenwenEvolutionDelete": "Eliminar flujo",
+  "wenwenEvolutionSourceEngine": "Evolucionado por IA",
+  "wenwenEvolutionSourceLocal": "Creado por usuario",
+  "wenwenUpdateNowCta": "Actualizar ahora",
+  "wenwenUpdateDefaultHighlight": "Mejoras de rendimiento y pulido de interfaz — tus chats y ajustes quedan intactos.",
+  "wenwenUpdateMoreDetails": "Notas completas y opciones de instalación",
+  "wenwenUpdatePreviewBadge": "Vista previa",
+  "wenwenUpdatePreviewTitle": "Previsualizar aviso de actualización",
+  "wenwenUpdatePreviewSub": "Mira la tarjeta translúcida que aparece al publicar una nueva versión",
+  "wenwenUpdatePreviewToast": "Ya tienes la última versión — esta tarjeta aparecerá automáticamente cuando salga una nueva",
+  "wenwenUpdatePreviewNote1": "Tarjeta esmerilada de actualización al publicarse una nueva compilación",
+  "wenwenUpdatePreviewNote2": "Punto discreto en Ajustes del panel cuando hay una actualización pendiente",
+  "wenwenUpdatePreviewNote3": "Descarga reanudable con verificación SHA-256 — chats y entorno Linux intactos"
+}

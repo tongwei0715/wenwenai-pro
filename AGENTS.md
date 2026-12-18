@@ -16,14 +16,15 @@ dsh-Go / wenwenai-pro：Flutter UI + Dart 客户端 + 补丁 DSH 引擎；Androi
 
 > `先读取 AGENTS.md、AI_DEV_HANDOFF.md 和 DEVELOPMENT_LOG.md 最新 3 条，了解当前进度与规范后，用白话向我汇报现在处于哪一步，等我确认下一步再动手。`
 
-## 标准 6 步开发闭环（SOP）
+## 标准开发闭环（SOP）
 
 1. **需求对齐**：Antigravity 读交接手册与最新日志，用白话给方案并确认分工。
 2. **Git 备份建分支**：确保当前工作区干净或已确认，从 `main` 建隔离分支 `git switch -c feat/<主题>`（或 `fix/<主题>`）。
 3. **派单 / 小步编码**：按下方分工表执行，严格控制改动文件范围。
 4. **分级自动检查 + 本地编包真机实测（三位尾号递增 + `--side` 双开防签名冲突）**：跑通对应检查命令；涉及界面或原生改动时，日常编包加 `--side`（独立包名 `cn.wenwenai.pro.test`「问问Ai Pro 测试」，与手机正式版并存双开免卸载）并将三位尾号递增（如 `2.1.001` → `2.1.002`，输出独立文件名 `dist/wenwen-ai-pro-<版本>-side-arm64.apk` 防混装），附验收清单**先让用户手机实测通过，暂不合并与推送**。
-5. **更新日志**：按 `DEVELOPMENT_LOG.md` 模板在顶部追加记录（保留最近 10 条，更早移入 `DEVELOPMENT_LOG_ARCHIVE.md`）。
-6. **Git 存档合入推送**：仅在用户真机验收通过并明确确认后，显式逐路径 `git add`、`git commit`、合入 `main` 并按需 `git push`，写清下一棒接力指引。
+5. **发前强制对抗式代码审查门禁（每次新版本必走）**：无论是手动发版还是每 4 小时全自动上游同步，新版本在执行 `git commit` / `git push` / 触发云端正式包与官网发布前，**必须**先执行独立纯只读代码审查（`/互审` / [review](.agents/skills/review/SKILL.md)，对照五轴与全部红线），将真实缺陷全部修清并重新跑绿全部门禁、`flutter analyze` 与单测后才允许推送发布。
+6. **更新日志**：按 `DEVELOPMENT_LOG.md` 模板在顶部追加记录（保留最近 10 条，更早移入 `DEVELOPMENT_LOG_ARCHIVE.md`）。
+7. **Git 存档合入推送**：仅在完成发前代码审查修复清零（手工改动经用户确认/真机验收）后，显式逐路径 `git add`、`git commit`、合入 `main` 并按需 `git push`，按需触发云端构建并写清下一棒接力指引。
 
 ## 多 Agent 分工与防冲突约束
 

@@ -4,7 +4,7 @@
 
 # 问问Ai Pro（`tongwei0715/wenwenai-pro`）
 
-**问问Ai Pro** 已合仓为唯一长期维护的主仓库（原独立同步仓 `wenwenai-plus` 停止功能演进）。基于上游 `dsh-Go` `v1.8.2` 底座构建，采用**独立增量资产 + 极薄单行挂载点 + 自动化品牌与协议门禁**三层架构：在保持底层引擎与全端能力 100% 与上游对齐的同时，实现全界面「问问Ai」专属品牌化并可长期无痛同步上游更新。
+**问问Ai Pro** 已合仓为唯一长期维护的主仓库（原独立同步仓 `wenwenai-plus` 停止功能演进）。持续增量同步上游 `dsh-Go` 最新底座（已合入 `v2.1.1` 及 `packages/` / `runtime/`），采用**独立增量资产 + 极薄单行挂载点 + 自动化品牌与协议门禁**三层架构：在保持底层引擎与 6 国语言全端能力 100% 与上游对齐的同时，实现全界面「问问Ai」专属品牌化并支持每 4 小时自动追踪同步。
 
 ## 产品身份与核心配置
 
@@ -15,15 +15,15 @@
 | **Android 包名 (`applicationId`)** | `cn.wenwenai.pro` |
 | **唤醒协议 (`scheme`)** | `wenwenpro://`（同时兼容 `wenwen://` 与 `dshgo://`） |
 | **分享文件扩展名** | `.wenwen` |
-| **当前基线版本** | `1.8.301`（`RUNTIME_BASE_TAG: v1.8.2`） |
+| **当前基线版本** | `2.1.3`（`RUNTIME_BASE_TAG: v2.1.1`） |
 | **遥测上报** | 默认彻底关闭（`UsageBuild.active = false`） |
 | **开源许可** | [AGPL-3.0](./LICENSE) · 衍生说明见 [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
 ## 三层二开架构一览
 
-1. **独立增量资产层**：[app/lib/ui/wenwen/](./app/lib/ui/wenwen/)、独立词库 [wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb) / [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb)、3 套内置技能（`contract-review-pro`、`official-document`、`web-design-studio`）、原生桌宠「问问」（`wenwen-muse`）、[DESIGN.md](./DESIGN.md) 与 [brand_assets/](./brand_assets/)。
-2. **极薄挂载点层**：在核心上游 UI 文件中仅保留 1～2 行导出调用（集中通过 [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart) 分派），协议层 `packages/` 与 `runtime/` 保持零改动。
-3. **自动化门禁与发版层**：[check_brand_hygiene.py](./tooling/check_brand_hygiene.py)、[ci.yml](./.github/workflows/ci.yml) 与 [build-apk.yml](./.github/workflows/build-apk.yml) 自动校验品牌隔离与协议红线并产出签名 `arm64` APK 与 `update.json`。
+1. **独立增量资产层**：[app/lib/ui/wenwen/](./app/lib/ui/wenwen/)、独立词库（[wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb) / [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb) 及 `ja/ru/es/ko` 分片）、5 套内置托管技能（`contract-review-pro`、`official-document`、`web-design-studio`、`wenwen-self-evolve`、`dsh-go-visual`）、原生桌宠「问问」（`wenwen-muse`）、[DESIGN.md](./DESIGN.md) 与 [brand_assets/](./brand_assets/)。
+2. **极薄挂载点层**：在核心上游 UI 文件中仅保留精简导出调用（集中通过 [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart) 分派），协议层 `packages/` 与 `runtime/` 直接继承上游。
+3. **自动化门禁与发版层**：[check_brand_hygiene.py](./tooling/check_brand_hygiene.py)、[upstream_sync_helper.py](./tooling/upstream_sync_helper.py)、[ci.yml](./.github/workflows/ci.yml) 与 [build-apk.yml](./.github/workflows/build-apk.yml) 自动校验 6 国语言品牌隔离与协议红线并产出签名 `arm64` APK 与 `update.json`。
 
 ## 开发者与跨 AI 接力文档
 

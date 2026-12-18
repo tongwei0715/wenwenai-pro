@@ -4,7 +4,7 @@
 
 # WenWenAi Pro (`tongwei0715/wenwenai-pro`)
 
-**WenWenAi Pro** is the sole actively maintained repository after consolidating from the earlier `wenwenai-plus` pipeline. Built on top of the upstream `dsh-Go` `v1.8.2` core, it uses a **three-layer isolation architecture** (isolated brand assets + thin single-line hooks + automated hygiene gates) to preserve 100% functional parity with upstream while maintaining an exclusive user-facing brand identity and low-friction upstream updates.
+**WenWenAi Pro** is the sole actively maintained repository after consolidating from the earlier `wenwenai-plus` pipeline. Continuously synced with the latest upstream `dsh-Go` core (updated through `v2.1.1` across `packages/` and `runtime/`), it uses a **three-layer isolation architecture** (isolated brand assets + thin hooks + automated 6-locale hygiene gates) to preserve full functional parity with upstream while maintaining exclusive brand identity and automated 4-hour upstream syncs.
 
 ## Identity & Baseline
 
@@ -15,15 +15,15 @@
 | **Android `applicationId`** | `cn.wenwenai.pro` |
 | **Deep Link Scheme** | `wenwenpro://` (backward-compatible with `wenwen://` and `dshgo://`) |
 | **Share File Extension** | `.wenwen` |
-| **Upstream Baseline** | `1.8.301` (`RUNTIME_BASE_TAG: v1.8.2`) |
+| **Upstream Baseline** | `2.1.3` (`RUNTIME_BASE_TAG: v2.1.1`) |
 | **Telemetry** | Disabled by default (`UsageBuild.active = false`) |
 | **License** | [AGPL-3.0](./LICENSE) · See [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
 ## Three-Layer Architecture
 
-1. **Isolated Brand Assets**: [app/lib/ui/wenwen/](./app/lib/ui/wenwen/), standalone l10n parts ([wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb), [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb)), bundled Pro skills (`contract-review-pro`, `official-document`, `web-design-studio`), Pro pet `WenWen` (`wenwen-muse`), [DESIGN.md](./DESIGN.md), and [brand_assets/](./brand_assets/).
-2. **Thin Single-Line Hooks**: Upstream UI files keep only 1–2 line dispatches routed through [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart); `packages/` and `runtime/` remain untouched.
-3. **Automated Hygiene & Release Gates**: [check_brand_hygiene.py](./tooling/check_brand_hygiene.py), [ci.yml](./.github/workflows/ci.yml), and [build-apk.yml](./.github/workflows/build-apk.yml) enforce brand isolation and protocol redlines before building signed `arm64` APKs and `update.json`.
+1. **Isolated Brand Assets**: [app/lib/ui/wenwen/](./app/lib/ui/wenwen/), standalone 6-locale l10n parts ([wenwen_zh.arb](./app/lib/l10n/parts/wenwen_zh.arb), [wenwen_en.arb](./app/lib/l10n/parts/wenwen_en.arb), plus `ja/ru/es/ko`), 5 bundled skills (`contract-review-pro`, `official-document`, `web-design-studio`, `wenwen-self-evolve`, `dsh-go-visual`), Pro pet `WenWen` (`wenwen-muse`), [DESIGN.md](./DESIGN.md), and [brand_assets/](./brand_assets/).
+2. **Thin Hooks**: Upstream UI files keep minimal dispatches routed through [wenwen_brand_hooks.dart](./app/lib/ui/wenwen/wenwen_brand_hooks.dart); `packages/` and `runtime/` sync cleanly with upstream.
+3. **Automated Hygiene & Release Gates**: [check_brand_hygiene.py](./tooling/check_brand_hygiene.py), [upstream_sync_helper.py](./tooling/upstream_sync_helper.py), [ci.yml](./.github/workflows/ci.yml), and [build-apk.yml](./.github/workflows/build-apk.yml) enforce 6-locale brand isolation and protocol redlines before building signed `arm64` APKs and `update.json`.
 
 ## Documentation & Agent Handoff
 

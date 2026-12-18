@@ -1,0 +1,142 @@
+{
+  "@@locale": "ru",
+  "wenwenBrandShort": "WenWenAi",
+  "wenwenWelcomeSubtitle": "Проверка договоров, документы, управление экраном · Ваш карманный ИИ-советник",
+  "wenwenEmptySubtitle": "Чем помочь вам сегодня?",
+  "wenwenTreasureBox": "Студия сценариев",
+  "wenwenTreasureTitle": "Шкатулка WenWen",
+  "wenwenTreasureSubtitle": "Выберите сценарий, заполните пару полей и запустите про-навык или действие на экране",
+  "wenwenTreasureBannerTitle": "Шкатулка WenWen · Управляемые сценарии",
+  "wenwenTreasureBannerSub": "12 сценариев · Запуск про-навыков и действий на экране в одно касание",
+  "wenwenRunWorkflow": "Запустить в WenWenAi",
+  "wenwenRunWorkflowMecha": "Выполнить с WenWen",
+  "wenwenDrawerPhoneControl": "Управление экраном",
+  "wenwenDrawerAllFeatures": "Навыки и все функции",
+  "wenwenSkinSectionTitle": "Фирменные темы WenWen",
+  "wenwenSkinSectionSub": "Смена в одно касание · Фирменный стиль",
+  "wenwenSkinDefaultTitle": "WenWen Электрик",
+  "wenwenSkinDefaultSub": "Ясный день и обсидиан · Электрик синий",
+  "wenwenSkinCrimsonTitle": "Алая броня",
+  "wenwenSkinCrimsonSub": "Алое золото · Ночное сияние",
+  "wenwenSkinObsidianTitle": "Командный обсидиан",
+  "wenwenSkinObsidianSub": "Чистый чёрный OLED · Жидкое золото",
+  "wenwenSkinPaperTitle": "Восточная бумага",
+  "wenwenSkinPaperSub": "Книжный шрифт · Бережный для глаз",
+  "wenwenSkinApplied": "Тема «{name}» применена",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenThemeDefaultTitle": "Электрическое стекло WenWen (по умолчанию)",
+  "wenwenThemeDefaultSub": "Минимализм, 4 уровня матового стекла и звёздное сияние",
+  "wenwenShareTemplate": "WenWen",
+  "wenwenOfficialWebsite": "Официальный сайт",
+  "wenwenRemoteService": "WenWen Удалёнка",
+  "wenwenCoreLabel": "Ядро ИИ",
+  "wenwenSetupTip1": "Встроенные про-навыки: проверка договоров, официальные письма и веб-дизайн",
+  "wenwenSetupTip2": "Изолированная песочница на устройстве — ваши данные остаются локально",
+  "wenwenSetupTip3": "Чтение экрана и автоматизация между приложениями после вашего разрешения",
+  "wenwenPetMuse": "WenWen",
+  "wenwenPetMecha": "Кибер-титановая меха",
+  "wenwenPetMarkW": "Алая Mark-W",
+  "wenwenProviderGuideTitle": "Быстрое подключение WenWenAi",
+  "wenwenProviderGuideSub": "Выберите пресет для автозаполнения адреса API — останется ввести ключ",
+  "wenwenProviderPresetOfficialBadge": "WenWenAi Хаб",
+  "wenwenProviderPresetOfficialName": "WenWenAi API Хаб",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter",
+  "wenwenProviderPresetVolcBadge": "Volcano Ark",
+  "wenwenProviderPresetVolcName": "Volcano Ark",
+  "wenwenProviderCopiedReady": "Адрес {name} скопирован. Вставьте его после запуска движка.",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "Хост только для чтения: адрес {name} скопирован в буфер обмена",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "Полные инструкции по настройке моделей — на wenwenai.cn",
+  "wenwenTreasureAllCategory": "Все",
+  "wenwenTreasureSmartCategory": "Избранное и эволюция",
+  "wenwenTreasureSearchHint": "Поиск сценариев, навыков и задач…",
+  "wenwenTreasureSearchEmpty": "Подходящих сценариев не найдено",
+  "wenwenTreasureDefaultNote": "Шаблон «{title}» загружен — проверьте и отправьте",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "Черновик готов — уточните детали перед отправкой",
+  "wenwenFieldUnspecified": "(Не указано)",
+  "wenwenPlusTreasureSub": "Мини-приложения для сравнения цен, счетов, сводок и про-навыков",
+  "wenwenPlusPhoneSub": "Настройка автоматизации экрана и спецвозможностей",
+  "wenwenEvolutionTitle": "Центр эволюции WenWen",
+  "wenwenEvolutionSubtitle": "Саморазвивающееся ядро: память предпочтений, сценарии и личные навыки",
+  "wenwenPlusEvolutionSub": "Запоминает стиль, сохраняет диалоги как карточки и создаёт навыки",
+  "wenwenEvolutionStatRules": "Правила стиля",
+  "wenwenEvolutionStatCards": "Эволюц. мини-прил.",
+  "wenwenEvolutionStatSkills": "Навыки",
+  "wenwenEvolutionStatRuns": "Запусков",
+  "wenwenEvolutionActionsTitle": "Действия эволюции",
+  "wenwenEvolutionActionPlaybookTitle": "Извлечь предпочтения в справочник",
+  "wenwenEvolutionActionPlaybookSub": "Сохранить правила стиля и уроки в локальный playbook.md",
+  "wenwenEvolutionActionCardTitle": "Превратить диалог в сценарий",
+  "wenwenEvolutionActionCardSub": "Попросить WenWen оформить удачный диалог в карточку с формой",
+  "wenwenEvolutionActionCapsuleTitle": "Улучшить быстрые кнопки",
+  "wenwenEvolutionActionCapsuleSub": "Добавить частые ярлыки над строкой ввода через ui.json",
+  "wenwenEvolutionActionAuditTitle": "Самопроверка и очистка",
+  "wenwenEvolutionActionAuditSub": "Проверить локальные правила и удалить устаревшие",
+  "wenwenEvolutionManualCreate": "Создать свой сценарий",
+  "wenwenEvolutionManualHint": "Создавайте личные карточки-формы в любой момент — локально или удалённо",
+  "wenwenEvolutionFormTitle": "Название сценария",
+  "wenwenEvolutionFormCategory": "Категория",
+  "wenwenEvolutionFormSubtitle": "Краткое описание",
+  "wenwenEvolutionFormPrompt": "Шаблон промпта ({{input}} для быстрого ввода)",
+  "wenwenEvolutionFormDefaultCategory": "Моя эволюция",
+  "wenwenEvolutionFormInputLabel": "Контекст или детали",
+  "wenwenEvolutionFormInputHint": "Укажите детали или оставьте пустым, чтобы добавить в чате…",
+  "wenwenEvolutionFormSave": "Сохранить в шкатулку",
+  "wenwenEvolutionSavedNotice": "«{title}» добавлено в шкатулку WenWen",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "Изученный справочник",
+  "wenwenEvolutionPlaybookEmpty": "Правил пока нет. Нажмите «Извлечь предпочтения», чтобы начать обучение.",
+  "wenwenEvolutionCustomCardsHeader": "Эволюционные и личные сценарии",
+  "wenwenEvolutionCustomCardsEmpty": "Пока нет сценариев. Создайте вручную или попросите WenWen сохранить диалог.",
+  "wenwenEvolutionUserSkillsHeader": "Пользовательские навыки",
+  "wenwenEvolutionPin": "Закрепить на главном экране",
+  "wenwenEvolutionUnpin": "Открепить",
+  "wenwenEvolutionPinnedBadge": "Закреплено",
+  "wenwenEvolutionEvolvedBadge": "Эволюция",
+  "wenwenEvolutionDelete": "Удалить сценарий",
+  "wenwenEvolutionSourceEngine": "Создано ИИ",
+  "wenwenEvolutionSourceLocal": "Создано вручную",
+  "wenwenUpdateNowCta": "Обновить сейчас",
+  "wenwenUpdateDefaultHighlight": "Улучшения производительности и интерфейса — все чаты и настройки сохраняются.",
+  "wenwenUpdateMoreDetails": "Подробности релиза и варианты установки",
+  "wenwenUpdatePreviewBadge": "Предпросмотр",
+  "wenwenUpdatePreviewTitle": "Предпросмотр окна обновления",
+  "wenwenUpdatePreviewSub": "Посмотрите матовую карточку, появляющуюся после выхода новой версии",
+  "wenwenUpdatePreviewToast": "У вас уже последняя версия — это окно появится само при выходе новой сборки",
+  "wenwenUpdatePreviewNote1": "Изящная матовая карточка обновления при публикации новой сборки",
+  "wenwenUpdatePreviewNote2": "Ненавязчивая точка у пункта «Настройки» в боковом меню, если обновление ждёт",
+  "wenwenUpdatePreviewNote3": "Докачка с проверкой SHA-256 — диалоги и песочница Linux останутся в сохранности"
+}

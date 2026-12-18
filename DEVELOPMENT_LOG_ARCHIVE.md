@@ -49,3 +49,9 @@
 - **验证**：`(cd app/android && ./gradlew :app:testArm64DebugUnitTest --continue)` 成功；XML 汇总 4,991 条，0 失败、0 错误、20 跳过。跳过项包含宿主不具备安全目录流及非 Linux 的 `/proc` 用例前置。`python3 tooling/check_docs_hygiene.py` 与 `git diff --check` 均通过。
 - **结果**：先前 17 条失败已消除；改动限于测试契约/测试夹具格式适配和 `PetFrames` 过时注释，没有更改运行时安装逻辑。本机 Gradle 仍会输出 AGP/Kotlin 插件弃用警告。
 - **Android 验收边界**：JVM 测试不等于 Android 真机覆盖；`ProotTempFiles` 在不支持 `SecureDirectoryStream` 的文件系统上会安全保留候选目录，记录清理不完整，后续启动重试。
+
+## 2026-12-13 · 1.8.2 启动运行环境修复反馈
+
+- **结果**：维护者确认，最近重新制作的 1.8.2 版本已解决 App 启动后运行环境无法运行的问题。
+- **验证范围**：这是版本使用反馈；本地没有新增设备型号、Android 版本或复现步骤数据。不要将它等同于全机型实测覆盖。
+- **接续**：如后续回归，记录具体设备型号、Android 版本、安装包来源及启动日志，再沿 `RuntimeInstaller` 安装与恢复流程排查。

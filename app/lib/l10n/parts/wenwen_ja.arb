@@ -1,0 +1,142 @@
+{
+  "@@locale": "ja",
+  "wenwenBrandShort": "WenWenAi",
+  "wenwenWelcomeSubtitle": "契約審査・公文書作成・画面操作まで · ポケットの中の AI パートナー秘書",
+  "wenwenEmptySubtitle": "今日はどのようなお手伝いをしましょうか？",
+  "wenwenTreasureBox": "シナリオ工房",
+  "wenwenTreasureTitle": "WenWen 宝箱",
+  "wenwenTreasureSubtitle": "ワークフローを選んで2項目入力するだけでプロ技能や画面操作を起動",
+  "wenwenTreasureBannerTitle": "WenWen 宝箱 · ガイド付きワークフロー",
+  "wenwenTreasureBannerSub": "厳選 12 ワークフロー · ワンタップでプロ技能と画面操作を実行",
+  "wenwenRunWorkflow": "WenWenAi で実行",
+  "wenwenRunWorkflowMecha": "WenWen で今すぐ実行",
+  "wenwenDrawerPhoneControl": "スマホ画面操作",
+  "wenwenDrawerAllFeatures": "スキルと全機能",
+  "wenwenSkinSectionTitle": "WenWen 公式シグネチャースキン",
+  "wenwenSkinSectionSub": "ワンタップ着せ替え · 専用ビジュアル",
+  "wenwenSkinDefaultTitle": "WenWen エレクトリック",
+  "wenwenSkinDefaultSub": "明快デイライト＆オブシディアン · エレクトリックブルー",
+  "wenwenSkinCrimsonTitle": "クリムゾンアーマー",
+  "wenwenSkinCrimsonSub": "紅蓮ゴールド · ノクターン輝き",
+  "wenwenSkinObsidianTitle": "オブシディアン指令",
+  "wenwenSkinObsidianSub": "純黒 OLED · リキッドゴールド",
+  "wenwenSkinPaperTitle": "東洋和紙",
+  "wenwenSkinPaperSub": "明朝エディトリアル · 目に優しい読書色",
+  "wenwenSkinApplied": "テーマ「{name}」を適用しました",
+  "@wenwenSkinApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenThemeDefaultTitle": "WenWen エレクトリックグラス（標準）",
+  "wenwenThemeDefaultSub": "ミニマルな余白、4段階フロストガラスと電光スターライト",
+  "wenwenShareTemplate": "WenWen",
+  "wenwenOfficialWebsite": "公式サイト",
+  "wenwenRemoteService": "WenWen リモート",
+  "wenwenCoreLabel": "AI コア",
+  "wenwenSetupTip1": "契約審査・公文書作成・Webデザインなどのプロ向けスキルを標準搭載",
+  "wenwenSetupTip2": "独立した端末内サンドボックスでスクリプト実行 — データは端末内に保存",
+  "wenwenSetupTip3": "許可後はアプリ横断での画面読み取り・価格比較・自動操作に対応",
+  "wenwenPetMuse": "WenWen",
+  "wenwenPetMecha": "サイバーチタンメカ",
+  "wenwenPetMarkW": "クリムゾン Mark-W",
+  "wenwenProviderGuideTitle": "WenWenAi クイック接続",
+  "wenwenProviderGuideSub": "プリセットを選ぶだけでベースURLを自動入力 — API Key のみで接続",
+  "wenwenProviderPresetOfficialBadge": "WenWenAi ハブ",
+  "wenwenProviderPresetOfficialName": "WenWenAi API ハブ",
+  "wenwenProviderPresetSiliconBadge": "SiliconFlow",
+  "wenwenProviderPresetOpenRouterBadge": "OpenRouter",
+  "wenwenProviderPresetVolcBadge": "Volcano Ark",
+  "wenwenProviderPresetVolcName": "Volcano Ark",
+  "wenwenProviderCopiedReady": "{name} の URL をコピーしました。エンジン準備後に貼り付けられます。",
+  "@wenwenProviderCopiedReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderCopiedReadOnly": "読み取り専用ホスト：{name} の URL をクリップボードにコピーしました",
+  "@wenwenProviderCopiedReadOnly": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenProviderWebsiteHint": "モデル設定の詳細ガイドは wenwenai.cn をご覧ください",
+  "wenwenTreasureAllCategory": "すべて",
+  "wenwenTreasureSmartCategory": "お気に入り・進化",
+  "wenwenTreasureSearchHint": "ワークフロー・スキル・タスクを検索…",
+  "wenwenTreasureSearchEmpty": "一致するワークフローが見つかりません",
+  "wenwenTreasureDefaultNote": "「{title}」のプロンプトを読み込みました — 確認して送信してください",
+  "@wenwenTreasureDefaultNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenComposeDefaultNote": "下書きを入力しました — 詳細を調整して送信してください",
+  "wenwenFieldUnspecified": "（未指定）",
+  "wenwenPlusTreasureSub": "価格比較・精算書作成・定時レポートなどのガイド付きミニアプリ",
+  "wenwenPlusPhoneSub": "画面自動操作とユーザー補助権限の設定",
+  "wenwenEvolutionTitle": "WenWen 自己進化ハブ",
+  "wenwenEvolutionSubtitle": "使うほど賢くなる自己進化基盤：好み記憶・ワークフロー化・自作スキル",
+  "wenwenPlusEvolutionSub": "好みを学習し、会話からアプリや独自スキルを生成",
+  "wenwenEvolutionStatRules": "スタイル規則",
+  "wenwenEvolutionStatCards": "進化アプリ",
+  "wenwenEvolutionStatSkills": "ユーザー技能",
+  "wenwenEvolutionStatRuns": "累計実行",
+  "wenwenEvolutionActionsTitle": "自己進化アクション",
+  "wenwenEvolutionActionPlaybookTitle": "好みとプレイブックを抽出",
+  "wenwenEvolutionActionPlaybookSub": "スタイル規則と教訓をローカル playbook.md に抽出し次回から適用",
+  "wenwenEvolutionActionCardTitle": "会話をワークフロー化",
+  "wenwenEvolutionActionCardSub": "うまくいった手順を再利用可能なフォームカードに変換",
+  "wenwenEvolutionActionCapsuleTitle": "クイックカプセルを進化",
+  "wenwenEvolutionActionCapsuleSub": "ui.json を通じて入力欄上部に高頻度ショートカットを追加",
+  "wenwenEvolutionActionAuditTitle": "自己点検・健全性チェック",
+  "wenwenEvolutionActionAuditSub": "ローカル資産を点検し古いルールを整理",
+  "wenwenEvolutionManualCreate": "カスタムワークフロー作成",
+  "wenwenEvolutionManualHint": "ローカルでもリモートでも独自のフォームカードを作成可能",
+  "wenwenEvolutionFormTitle": "ワークフロー名",
+  "wenwenEvolutionFormCategory": "カテゴリ",
+  "wenwenEvolutionFormSubtitle": "短い説明",
+  "wenwenEvolutionFormPrompt": "プロンプトテンプレート（クイック入力は {{input}} を使用）",
+  "wenwenEvolutionFormDefaultCategory": "マイ進化",
+  "wenwenEvolutionFormInputLabel": "補足・コンテキスト",
+  "wenwenEvolutionFormInputHint": "詳細を入力するか空欄のまま会話で添付…",
+  "wenwenEvolutionFormSave": "宝箱に保存",
+  "wenwenEvolutionSavedNotice": "「{title}」を WenWen 宝箱に追加しました",
+  "@wenwenEvolutionSavedNotice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wenwenEvolutionPlaybookHeader": "学習済みプレイブック",
+  "wenwenEvolutionPlaybookEmpty": "まだルールがありません。「好みを抽出」をタップして学習を開始しましょう。",
+  "wenwenEvolutionCustomCardsHeader": "進化・カスタムワークフロー",
+  "wenwenEvolutionCustomCardsEmpty": "カスタムワークフローはまだありません。新規作成または会話から保存できます。",
+  "wenwenEvolutionUserSkillsHeader": "作成済みスキル",
+  "wenwenEvolutionPin": "ホーム・お気に入りに固定",
+  "wenwenEvolutionUnpin": "固定解除",
+  "wenwenEvolutionPinnedBadge": "固定中",
+  "wenwenEvolutionEvolvedBadge": "進化済み",
+  "wenwenEvolutionDelete": "ワークフロー削除",
+  "wenwenEvolutionSourceEngine": "AI により進化",
+  "wenwenEvolutionSourceLocal": "手動作成",
+  "wenwenUpdateNowCta": "今すぐ更新",
+  "wenwenUpdateDefaultHighlight": "パフォーマンス改善と体験の磨き込み — 会話や設定はそのまま保持されます。",
+  "wenwenUpdateMoreDetails": "リリースノート全文とインストール方法",
+  "wenwenUpdatePreviewBadge": "プレビュー",
+  "wenwenUpdatePreviewTitle": "更新ポップアップをプレビュー",
+  "wenwenUpdatePreviewSub": "新バージョン公開時に表示されるすりガラス更新カードを確認",
+  "wenwenUpdatePreviewToast": "現在最新バージョンです — 新ビルド公開時にこのカードが自動表示されます",
+  "wenwenUpdatePreviewNote1": "新ビルド配信時に洗練されたすりガラスの更新カードを表示",
+  "wenwenUpdatePreviewNote2": "待機中の更新がある場合はサイドバー「設定」ボタンに小さなドット表示",
+  "wenwenUpdatePreviewNote3": "SHA-256 検証付き再開可能ダウンロード — 会話と Linux サンドボックスを保護"
+}

@@ -22,8 +22,8 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v2.1.0
-  RUNTIME_BASE_SHA256: 'a816d46644b0e74d277bdbce231cefa1689823457e235e1db50b34e2c54bb188'
+  RUNTIME_BASE_TAG: v2.1.1
+  RUNTIME_BASE_SHA256: 'e5084f4b83c5176915d071acce7e5d1e950b1636109e40a89dcf5a0b33b78378'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
 
@@ -52,7 +52,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VER="${GITHUB_REF#refs/tags/v}"
           else
-            VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9.]+)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.7.0")')
+            VER=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)", pathlib.Path("app/pubspec.yaml").read_text(), re.M); print(m.group(1) if m else "1.7.0")')
           fi
           VER="${VER#v}"
           if [[ ! "${VER}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
@@ -107,7 +107,7 @@ jobs:
           python3 app/tool/guide_sync.py
           python3 tooling/check_brand_hygiene.py
           python3 tooling/check_docs_hygiene.py
-          python3 -m unittest tooling/test_check_brand_hygiene.py
+          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/android/wenwen-pro-release.p12
           cat <<EOF > app/android/key.properties
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
@@ -120,18 +120,16 @@ jobs:
           (cd app && flutter pub get && flutter gen-l10n)
           bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
-          cat <<'EOF' > /tmp/pro-release-notes.md
+          cat <<EOF > /tmp/pro-release-notes.md
           ### 中文
 
-          - **新增「问问雾蓝玻璃」新版本精致弹窗**：后台打完新包后，冷启动与切回前台满 15 分钟自动静默检测；发现新版本即弹出带双气泡标识、四芒星✦流光、金属质感版本号胶囊与精选更新亮点的居中毛玻璃卡片，支持一键直连升级并保留全部对话与沙箱数据。
-          - **克制防打扰与侧边栏小蓝点提醒**：同一新版本点选「稍后」后 24 小时内不重复强弹（若有更新版本会立即弹出），同时在侧边栏左下角「设置」圆钮保留克制电光蓝提示点；「设置 › 关于 问问Ai Pro」支持随时点击「预览新版本弹窗」。
-          - **纯净隐私与直接在线更新**：包名 `cn.wenwenai.pro`，默认零遥测上报，固定永久 `.p12` 证书签名；已装 `v2.1.1` / `v2.1.0` / `v1.8.2` 正式版可在应用内直接覆盖升级。
+          - **同步升级至最新 \`${TAG}\` 核心底座（运行时基线 \`${RUNTIME_BASE_TAG}\`）**：集成上游最新稳定修复与改进，完整保留「问问Ai Pro」6 国界面语言、百宝箱场景工坊与自我进化核心能力。
+          - **雾蓝毛玻璃弹窗直推升级与纯净精简体验**：支持冷启动与切换前台 15 分钟静默 OTA 检测（居中毛玻璃弹窗一键覆盖升级），屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」，保持 \`cn.wenwenai.pro\` 零遥测隐私基线与永久 \`.p12\` 证书签名。
 
           ### English
 
-          - **Exquisite Frosted-Glass Update Popup**: Quietly polls on launch and after 15 minutes in background, presenting a centered frosted-glass card with BrandMark, animated WenWen Sparkle, metal version badge, and curated release highlights with one-tap resumable upgrade.
-          - **Non-Intrusive Cadence & Drawer Dot**: Cooling down the same unskipped version for 24 hours after tapping Later (while immediately surfacing newer releases), paired with a subtle accent dot on the drawer Settings key and an instant preview entry in Settings › About.
-          - **Zero-Telemetry & Direct OTA**: Package `cn.wenwenai.pro` with permanent `.p12` signing for seamless in-app upgrades from `v2.1.1` / `v2.1.0` / `v1.8.2`.
+          - **Core Sync to \`${TAG}\` (Runtime Base \`${RUNTIME_BASE_TAG}\`)**: Integrates the latest upstream fixes and multi-locale improvements alongside WenWenAi Pro Studio workflows and self-evolution capabilities.
+          - **Frosted-Glass OTA & Clean Pro Experience**: Quietly checks updates on launch and after 15 minutes in background with direct in-place upgrades under the permanent \`cn.wenwenai.pro\` \`.p12\` signature, keeping companion/tavern/whale-island presets retired with zero telemetry.
           EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist
@@ -175,6 +173,7 @@ jobs:
           RELEASE_VER: ${{ steps.ver.outputs.ver }}
         run: |
           rm -rf /tmp/wenwen_site
+          trap 'git worktree remove --force /tmp/wenwen_site >/dev/null 2>&1 || true' EXIT
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
           git worktree add -B gh-pages /tmp/wenwen_site refs/remotes/origin/gh-pages
           git -C /tmp/wenwen_site config user.name "WenWenAi Bot"
@@ -197,23 +196,23 @@ jobs:
               html = html.replace("tongwei0715/wenwenai-plus", repo_slug)
               html = html.replace("tongwei0715/dsh-Go", repo_slug)
               html = html.replace("cn.wenwenai.app", "cn.wenwenai.pro")
-              html = html.replace("wenwen-ai-pro-", "wenwen-ai-").replace("wenwen-ai-", "wenwen-ai-pro-")
+              html = re.sub(r"wenwen-ai-(?!pro-)(?=[0-9])", "wenwen-ai-pro-", html)
               html = re.sub(
-                  r"releases/download/v[0-9.]+/wenwen-ai-pro-[0-9.]+-arm64\.apk",
+                  r"releases/download/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?/wenwen-ai-pro-[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?-arm64\.apk",
                   f"releases/download/{release_tag}/wenwen-ai-pro-{release_ver}-arm64.apk",
                   html,
               )
               html = re.sub(
-                  r"releases/download/v[0-9.]+/dsh-go-[0-9.]+-arm64\.apk",
+                  r"releases/download/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?/dsh-go-[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?-arm64\.apk",
                   f"releases/download/{release_tag}/dsh-go-{release_ver}-arm64.apk",
                   html,
               )
               html = re.sub(
-                  r"wenwen-ai-pro-[0-9.]+-arm64\.apk",
+                  r"wenwen-ai-pro-[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?-arm64\.apk",
                   f"wenwen-ai-pro-{release_ver}-arm64.apk",
                   html,
               )
-              html = re.sub(r'id="hero-tagline-ver">\[?v[0-9.]+\]?', f'id="hero-tagline-ver">{release_tag}', html)
+              html = re.sub(r'id="hero-tagline-ver">\[?v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?\]?', f'id="hero-tagline-ver">{release_tag}', html)
               html = re.sub(r'(<span data-i18n="hero\.eyebrow">)[^<]*(</span>)', r'\g<1>新增问问百宝箱、多 Agent 蜂巢协作与电脑扫码配对\g<2>', html)
               html = re.sub(r"('hero\.eyebrow':\s*')[^']*(')", r"\g<1>Treasure Box workflows, multi-agent Hive &amp; PC QR pairing\g<2>", html)
               html = re.sub(r'(<p class="dl-hint" data-i18n="dl\.full_hint">)[^<]*(</p>)', r'\g<1>内置 Ubuntu 24.04 + 问问百宝箱 + 多 Agent 协作 + 问问桌宠 (cn.wenwenai.pro)\g<2>', html)
@@ -226,18 +225,18 @@ jobs:
               html = re.sub(r'(<p data-i18n="s3\.f5\.d">)[^<]*(</p>)', r'\g<1>内置合同审核、公文写作、网页设计工坊、自我进化与视觉设计五套专业技能，支持自造可视化微应用与按日历规则后台定时巡检。\g<2>', html)
               html = re.sub(r"('s3\.f5\.t':\s*')[^']*(')", r"\g<1>Treasure Box, 5 Built-in Skills &amp; Schedules\g<2>", html)
               html = re.sub(r"('s3\.f5\.d':\s*')[^']*(')", r"\g<1>Ships with contract review, formal writing, web design studio, self-evolution, and visual design skills, plus custom micro-apps and calendar schedules.\g<2>", html)
-              html = re.sub(r'(<span[^>]*id="hero-dl-full-ver"[^>]*>)\s*v[0-9.]+', rf'\g<1> {release_tag}', html)
-              html = re.sub(r"下载全能工作站版 v[0-9.]+", f"下载全能工作站版 v{release_ver}", html)
-              html = re.sub(r"Download Full Workstation v[0-9.]+", f"Download Full Workstation v{release_ver}", html)
+              html = re.sub(r'(<span[^>]*id="hero-dl-full-ver"[^>]*>)\s*v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?', rf'\g<1> {release_tag}', html)
+              html = re.sub(r"下载全能工作站版 v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", f"下载全能工作站版 v{release_ver}", html)
+              html = re.sub(r"Download Full Workstation v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", f"Download Full Workstation v{release_ver}", html)
               pub_date = (u_data.get("publishedAt") or "")[:10]
               badge_txt = f"v{release_ver} ({pub_date})" if pub_date else f"v{release_ver}"
-              html = re.sub(r'id="version-badge">v[0-9.]+(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
-              html = re.sub(r'id="dl-full-tag">v[0-9.]+', f'id="dl-full-tag">v{release_ver}', html)
+              html = re.sub(r'id="version-badge">v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\s*\([0-9-]+\))?', f'id="version-badge">{badge_txt}', html)
+              html = re.sub(r'id="dl-full-tag">v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?', f'id="dl-full-tag">v{release_ver}', html)
               size_mb = f"{u_data['assets']['arm64']['size'] / (1024 * 1024):.1f} MB"
               html = re.sub(r'id="dl-full-size">[0-9.]+ MB(?:\s*·)?\s*\.apk', f'id="dl-full-size">{size_mb} .apk', html)
-              html = re.sub(r'(<h2 id="cl-title-text">问问Ai <em>)v[0-9.]+(</em>)', rf'\g<1>{release_tag}\g<2>', html)
+              html = re.sub(r'(<h2 id="cl-title-text">问问Ai <em>)v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(</em>)', rf'\g<1>{release_tag}\g<2>', html)
               if pub_date:
-                  html = re.sub(r'(<p class="changelog-meta num" id="cl-eyebrow-text">)v[0-9.]+[，·]\s*最近更新\s*[0-9-]+', rf'\g<1>{release_tag} · 最近更新 {pub_date}', html)
+                  html = re.sub(r'(<p class="changelog-meta num" id="cl-eyebrow-text">)v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?[，·]\s*最近更新\s*[0-9-]+', rf'\g<1>{release_tag} · 最近更新 {pub_date}', html)
               rel_js = (
                   "            // AUTO_RELEASE_INFO_START\n"
                   "            let RELEASE_INFO = "

@@ -22,13 +22,41 @@ NON_COMPANION_ARB_KEYS = frozenset({
     "workshopInstalledEmptyMessage",
     "workshopMineEmptyMessage",
 })
+NO_RETIRED_KW_ARB_KEYS = frozenset({
+    "searchKwPets",
+    "searchKwPetOverlayShows",
+    "searchKwWorkshop",
+    "searchKwSlimMode",
+    "harmonyKwPets",
+})
+RETIRED_KW_LEAK_RE = re.compile(
+    r"伙伴|酒馆|鲸屿|\b(?:companion|tavern)\b|whale\s*island|"
+    r"compañer|taberna|ballena|クジラ|コンパニオン|タバーン|고래|컴패니언|태번|작은 고래|кит|компаньон|таверна",
+    re.IGNORECASE,
+)
+
+_AB = r"(?<![A-Za-z0-9_])"
+_AE = r"(?![A-Za-z0-9_])"
 
 ARB_LEAK_RE = re.compile(
-    r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|ccchimneyyy|liguobao|"
-    r"go\.dshtui\.com|chimneys\.ai|Deepy|小鲸鱼|鲸娘|小粉鱼|Pink fish|(?<![A-Za-z])Muse(?![A-Za-z])"
+    rf"{_AB}DSH{_AE}|WenWenAi\s+(?:Go|Remote|Web)|Wenwen\.ai\s+Go|"
+    rf"DeepSeek\s+Harness|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|ccchimneyyy|liguobao|"
+    rf"go\.dshtui\.com|chimneys\.ai(?![A-Za-z0-9_.-])|Deepy|小鲸鱼|鲸娘|小粉鱼|Pink fish|"
+    rf"[Ee]sta ballenita|Chica ballena|Pez rosa|このクジラ|クジラ娘|クジラちゃん|ピンクの魚|"
+    rf"고래 소녀|분홍 물고기|작은 고래|Девушка-кит|Девочка-кит|Розовая рыбка|[Кк]итён(?:ок|ка|ку|ком|ке)|"
+    rf"(?<![A-Za-z])Muse(?![A-Za-z])"
 )
 XML_LEAK_RE = re.compile(
-    r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|Deepy|小鲸鱼|鲸娘|小粉鱼|(?<![A-Za-z])Muse(?![A-Za-z])"
+    rf"{_AB}DSH{_AE}|WenWenAi\s+Go|Wenwen\.ai\s+Go|DeepSeek\s+Harness|dsh-go|dshfind|"
+    rf"dsh\.r2049\.cn|ccch1mneyyy|Deepy|小鲸鱼|鲸娘|小粉鱼|"
+    rf"Chica ballena|クジラちゃん|고래 소녀|Девочка-кит|Китёнок|(?<![A-Za-z])Muse(?![A-Za-z])"
+)
+IOS_LEAK_RE = re.compile(
+    rf"{_AB}DSH{_AE}|Wenwen\.ai\s+Go|WenWenAi\s+Go|DeepSeek\s+Harness|dsh-go|dsh\.r2049\.cn|ccch1mneyyy|Deepy|(?<![A-Za-z])Muse(?![A-Za-z])"
+)
+OHOS_LEAK_RE = re.compile(
+    rf"{_AB}DSH{_AE}|WenWenAi\s+Go|Wenwen\.ai\s+Go|DeepSeek\s+Harness|dshfind|ccch1mneyyy|Deepy|"
+    rf"Chica ballena|クジラちゃん|고래 소녀|Девочка-кит|Китёнок|(?<![A-Za-z])Muse(?![A-Za-z])"
 )
 GUIDE_LEAK_RE = re.compile(
     r"\bDSH\b|dsh-go|dshfind|dsh\.r2049\.cn|ccch1mneyyy|liguobao|Deepy|"
@@ -185,24 +213,25 @@ def _check_arb(root: Path, errors: list[str]) -> None:
     for path in sorted(parts_dir.glob("*.arb")):
         if path.name.startswith("._"):
             continue
-        if not (path.name.endswith("_zh.arb") or path.name.endswith("_en.arb")):
-            continue
         data = json.loads(path.read_text(encoding="utf-8"))
         for key, value in data.items():
             if key.startswith("@") or not isinstance(value, str):
                 continue
             if key in ARB_ALLOWED_ENV_KEYS:
                 continue
+            rel = path.relative_to(root)
             match = ARB_LEAK_RE.search(value)
             if match:
-                rel = path.relative_to(root)
                 errors.append(f"{rel} [{key}]: brand leak {match.group(0)!r} in {value!r}")
             if key in NON_COMPANION_ARB_KEYS:
-                rel = path.relative_to(root)
                 if path.name.endswith("_zh.arb") and "伙伴" in value:
                     errors.append(f"{rel} [{key}]: companion leak '伙伴' in {value!r}")
                 elif path.name.endswith("_en.arb") and re.search(r"\bcompanion\b", value, re.IGNORECASE):
                     errors.append(f"{rel} [{key}]: companion leak 'companion' in {value!r}")
+            if key in NO_RETIRED_KW_ARB_KEYS:
+                kw_match = RETIRED_KW_LEAK_RE.search(value)
+                if kw_match:
+                    errors.append(f"{rel} [{key}]: retired feature keyword {kw_match.group(0)!r} in {value!r}")
 
 
 def _check_android_res(root: Path, errors: list[str]) -> None:
@@ -216,13 +245,79 @@ def _check_android_res(root: Path, errors: list[str]) -> None:
             if xml_path.name.startswith("._"):
                 continue
             tree = ET.parse(xml_path)
-            for node in tree.getroot().iter("string"):
+            for node in tree.getroot():
+                if node.tag not in ("string", "plurals", "string-array"):
+                    continue
                 text = "".join(node.itertext())
                 match = XML_LEAK_RE.search(text)
                 if match:
                     rel = xml_path.relative_to(root)
                     name = node.attrib.get("name", "?")
                     errors.append(f"{rel} [{name}]: brand leak {match.group(0)!r}")
+
+
+def _check_ios_strings(root: Path, errors: list[str]) -> None:
+    runner_dir = root / "app/ios/Runner"
+    if not runner_dir.is_dir():
+        return
+    strings_line = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;')
+    en_keys: set[str] | None = None
+    lproj_keys: dict[str, set[str]] = {}
+    for lproj in sorted(runner_dir.glob("*.lproj")):
+        loc_keys: set[str] = set()
+        for s_path in sorted(lproj.glob("*.strings")):
+            if s_path.name.startswith("._"):
+                continue
+            rel = s_path.relative_to(root)
+            for line in s_path.read_text(encoding="utf-8").splitlines():
+                m = strings_line.match(line)
+                if not m:
+                    continue
+                lhs, rhs = m.groups()
+                if s_path.name == "Localizable.strings":
+                    loc_keys.add(lhs)
+                match = IOS_LEAK_RE.search(rhs)
+                if match:
+                    errors.append(f"{rel} [{lhs}]: brand leak {match.group(0)!r} in {rhs!r}")
+        if (lproj / "Localizable.strings").is_file():
+            lproj_keys[lproj.name] = loc_keys
+            if lproj.name == "en.lproj":
+                en_keys = loc_keys
+
+    # Verify Swift AppLocalizer.string("...") keys exist in Localizable.strings.
+    if en_keys is not None:
+        swift_key_re = re.compile(r'AppLocalizer\.string\(\s*"((?:[^"\\]|\\.)*)"')
+        for swift_path in sorted(runner_dir.rglob("*.swift")):
+            if swift_path.name.startswith("._"):
+                continue
+            text = swift_path.read_text(encoding="utf-8")
+            for m in swift_key_re.finditer(text):
+                key = m.group(1)
+                if key not in en_keys:
+                    rel = swift_path.relative_to(root)
+                    errors.append(f"{rel}: AppLocalizer key {key!r} missing from en.lproj/Localizable.strings")
+                elif "zh-Hans.lproj" in lproj_keys and key not in lproj_keys["zh-Hans.lproj"]:
+                    rel = swift_path.relative_to(root)
+                    errors.append(f"{rel}: AppLocalizer key {key!r} missing from zh-Hans.lproj/Localizable.strings")
+
+
+def _check_ohos_strings(root: Path, errors: list[str]) -> None:
+    ohos_res = root / "app/ohos/entry/src/main/resources"
+    if not ohos_res.is_dir():
+        return
+    for sj_path in sorted(ohos_res.glob("*/element/string.json")):
+        if sj_path.name.startswith("._"):
+            continue
+        rel = sj_path.relative_to(root)
+        data = json.loads(sj_path.read_text(encoding="utf-8"))
+        for item in data.get("string") or []:
+            if not isinstance(item, dict) or not isinstance(item.get("value"), str):
+                continue
+            name = item.get("name", "?")
+            val = item["value"]
+            match = OHOS_LEAK_RE.search(val)
+            if match:
+                errors.append(f"{rel} [{name}]: brand leak {match.group(0)!r} in {val!r}")
 
 
 def _strip_guide_tech_tokens(text: str) -> str:
@@ -288,6 +383,8 @@ def check_repo(root: Path) -> list[str]:
     _check_identity_and_redlines(root, errors)
     _check_arb(root, errors)
     _check_android_res(root, errors)
+    _check_ios_strings(root, errors)
+    _check_ohos_strings(root, errors)
     _check_guides(root, errors)
     _check_ui_dart(root, errors)
     return errors

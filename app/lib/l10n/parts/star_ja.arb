@@ -1,0 +1,20 @@
+{
+  "starPromptTitle": "{hours, plural, =0{WenWenはもう30分、WenWenAi Proでいっしょに過ごしてるよ⁠〜} =1{WenWenはもう1時間、WenWenAi Proでいっしょに過ごしてるよ⁠〜} other{WenWenはもう{hours}時間、WenWenAi Proでいっしょに過ごしてるよ⁠〜}}",
+  "starPromptBody": "これは無料のオープンソースプロジェクトです。モバイル体験が少しでも良くなっていたら、ぜひStarで応援してください！WenWenにとって大きな励みになります！",
+  "starPromptPlea": "お願いします〜 本当にすごく大事なんです！！",
+  "starPromptBody2": "ここを気に入ってくれたみたいですね！Starは数秒で終わりますが、もっと多くの人にWenWenAi Proを知ってもらえて、WenWenもさらに張り切れます！",
+  "starPromptPlea2": "あとはあなたのStarひとつだけ〜",
+  "starPromptBody3": "WenWenAi Proは無料・広告なしで、みなさんのStarのおかげで多くの人に届いています。少しでもお役に立てていたら、WenWenにStarを贈ってもらえませんか？",
+  "starPromptPlea3": "WenWen、目をキラキラさせて待ってます〜",
+  "starPromptBody4": "ずっとそばにいましたよ。WenWenAi Proが毎日開くアプリになっていたなら、Starは作者へのいちばんのお返しになります。",
+  "starPromptPlea4": "どうかお願いします、ほんのワンタップだけ〜",
+  "starPromptBody5": "これが最後のお願いです。押しても押さなくても、WenWenはこれからもずっとそばにいます。もしよければ、StarでWenWenを喜ばせてあげてくださいね！",
+  "starPromptPlea5": "これが最後のお願いです！",
+  "starPromptStar": "GitHubでStarをつける",
+  "starPromptDone": "もうStar済み",
+  "starPromptLater": "また今度",
+  "starSettingsTitle": "WenWenAi ProにStarをつける",
+  "starMonthTitle": "WenWenAi Proが1か月を迎えました⁠〜",
+  "starMonthBody": "パブリックベータ開始から1か月、WenWenAi Proは20以上のバージョンを公開し、たくさんの新機能を追加しながら、ずっと無料・オープンソースで続けてきました。Starが増えるほど多くの人に見つけてもらえます——1か月の記念日に、ひとつ応援していただけませんか？",
+  "starMonthPlea": "すでに3.5万人以上の方が星を灯してくれました。あとはあなたのひとつだけ⁠〜 AIをみんなのものにする夢をいっしょに応援しましょう！"
+}

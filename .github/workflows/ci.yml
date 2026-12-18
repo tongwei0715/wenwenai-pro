@@ -40,7 +40,7 @@ jobs:
           node sdk/plugin-kit/scripts/sync-skill.mjs --check
           python3 tooling/check_docs_hygiene.py
           python3 tooling/check_brand_hygiene.py
-          python3 -m unittest tooling/test_check_brand_hygiene.py
+          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py
           python3 -B tooling/ios/test-channel-contract.py
           python3 -I runtime/tests/test_patch_dsh.py
 
@@ -70,4 +70,4 @@ jobs:
 
       - name: Flutter Pro & architecture regression tests
         run: |
-          (cd app && DSH_TEST_FONT_DIR="$HOME/test-fonts" flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart test/update/update_state_test.dart test/update/update_launch_check_test.dart)
+          (cd app && DSH_TEST_FONT_DIR="$HOME/test-fonts" flutter test --no-pub test/arch/ test/ui_config/schema_sync_test.dart test/ui_config/wenwen_self_evolve_skill_test.dart test/ui/wenwen/ test/modes/slim_mode_test.dart test/chat/new_chat_options_test.dart test/update/update_state_test.dart test/update/update_launch_check_test.dart test/settings/about_page_test.dart test/remote/model_channels_ui_test.dart)
