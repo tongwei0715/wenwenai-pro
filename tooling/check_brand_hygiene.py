@@ -370,21 +370,22 @@ def _strip_dart_comments(text: str) -> str:
 
 
 def _check_ui_dart(root: Path, errors: list[str]) -> None:
-    ui_dir = root / "app/lib/ui"
-    if not ui_dir.is_dir():
-        return
-    for dart_path in sorted(ui_dir.rglob("*.dart")):
-        if dart_path.name.startswith("._") or dart_path.name == "third_party_licenses.dart":
+    for rel_dir in ("app/lib/ui", "app/lib/desktop/ui"):
+        ui_dir = root / rel_dir
+        if not ui_dir.is_dir():
             continue
-        body = _strip_dart_comments(dart_path.read_text(encoding="utf-8"))
-        for m in DART_SINGLE_STRING_RE.finditer(body):
-            lit = m.group(0)[1:-1]
-            if lit in UI_ALLOWED_EXACT or any(sub in lit for sub in UI_ALLOWED_SUBSTR):
+        for dart_path in sorted(ui_dir.rglob("*.dart")):
+            if dart_path.name.startswith("._") or dart_path.name == "third_party_licenses.dart":
                 continue
-            match = UI_LEAK_RE.search(lit)
-            if match:
-                rel = dart_path.relative_to(root)
-                errors.append(f"{rel}: UI string brand leak {match.group(0)!r} in {m.group(0)!r}")
+            body = _strip_dart_comments(dart_path.read_text(encoding="utf-8"))
+            for m in DART_SINGLE_STRING_RE.finditer(body):
+                lit = m.group(0)[1:-1]
+                if lit in UI_ALLOWED_EXACT or any(sub in lit for sub in UI_ALLOWED_SUBSTR):
+                    continue
+                match = UI_LEAK_RE.search(lit)
+                if match:
+                    rel = dart_path.relative_to(root)
+                    errors.append(f"{rel}: UI string brand leak {match.group(0)!r} in {m.group(0)!r}")
 
 
 def check_repo(root: Path) -> list[str]:

@@ -15,7 +15,7 @@
 | **Android `applicationId`** | `cn.wenwenai.pro` |
 | **Deep Link Scheme** | `wenwenpro://` (backward-compatible with `wenwen://` and `dshgo://`) |
 | **Share File Extension** | `.wenwen` |
-| **Upstream Baseline** | `2.1.4` (`RUNTIME_BASE_TAG: v2.1.1`) |
+| **Upstream Baseline** | `2.1.5` (`RUNTIME_BASE_TAG: v2.1.2`) |
 | **Telemetry** | Disabled by default (`UsageBuild.active = false`) |
 | **License** | [AGPL-3.0](./LICENSE) · See [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 

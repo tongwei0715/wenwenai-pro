@@ -4,5 +4,6 @@
   "desktopWindowTrayPair": "Emparejar teléfono",
   "desktopWindowTrayQuit": "Salir",
   "desktopWindowTraySoftwareRender": "Reiniciar con renderizado por software",
-  "desktopWindowTrayTip": "WenWenAi Pro"
+  "desktopWindowTrayTip": "WenWenAi Pro",
+  "desktopWindowTrayCheckUpdate": "Buscar actualizaciones"
 }

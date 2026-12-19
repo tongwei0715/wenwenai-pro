@@ -2,6 +2,27 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 借用 SlimMode 彻底隐藏“伙伴”和“酒馆”入口
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/hide-companion-tavern`（基线 `d0e94384`）
+- **解决了什么问题**：在完全保留底层上游代码、语音设置共用组件及未来同步上游零冲突的前提下，将“伙伴”和“酒馆”从首屏引导、侧边抽屉、模式切换面板、设置开关、小技巧和深链入口彻底隐藏（保留桌宠、百宝箱、手机操控）。
+- **新发现了什么问题**：① `ModeSheet` 在只剩单个模式时会触发 `SegmentedPill` 的 `segments.length >= 2` 断言（已修复）；② 本机安装 `NotoSansCJK-{Light,Regular,Bold}.ttc` 到 `~/.local/share/fonts/noto-cjk/` 并配合 `DSH_TEST_FONT_DIR` 跑通了本地 Flutter Widget 测试后，顺带暴露出 `local_optional_test.dart` / `parallel_setup_test.dart` / `phone_mode_test.dart` 中原本残留的旧 `"DSH"`/`"dsh-Go"` 品牌文案断言（前两个文件已同步修复，未改无关的 `phone_mode_test.dart`）以及 macOS 与 Linux 黄金截图 `web_mode_test.dart` (`the handle sheet (en)`) 的跨平台像素差异。
+- **解决思路与修改文件**：
+  - 业务代码：`app/lib/state/slim_mode_state.dart`（新增 `retiredFeatures = {companion, tavern}` 与 `visibleFeatures`，使 `shows()` 恒返回 `false`）、`app/lib/ui/onboarding/slim_step.dart` 与 `app/lib/ui/settings/slim_mode_section.dart`（改用 `SlimModeState.visibleFeatures`）、`app/lib/ui/shell/root_gate.dart`（`onTavern: null` 并移除未使用 `_chooseTavern` 与 `app_mode_state.dart` 导入）、`app/lib/ui/modes/mode_switch.dart`（`modes.length >= 2` 时才渲染启动模式分段选择器）、`app/lib/links/page_links.dart`（屏蔽 `companion`/`tavern` 深链）、`app/lib/app.dart`（真机运行期自动关闭旧版遗留的 `companionResidencyProvider`）。
+  - 测试同步：`app/test/modes/slim_mode_test.dart`、`app/test/modes/mode_switch_test.dart`、`app/test/onboarding/local_optional_test.dart`、`app/test/onboarding/parallel_setup_test.dart`、`app/test/links/page_links_test.dart`、`app/test/arch/import_direction_test.dart`。
+- **具体实现与验证结果**：
+  - `(cd app && flutter analyze --no-pub)`：0 issues。
+  - `(cd app && DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk" flutter test test/modes/slim_mode_test.dart test/modes/mode_switch_test.dart test/onboarding/local_optional_test.dart test/onboarding/parallel_setup_test.dart test/links/page_links_test.dart test/links/page_links_markdown_test.dart test/arch/import_direction_test.dart test/access/access_harmony_test.dart)`：130 条全部通过。
+  - `l10n_merge.py --check`、`guide_sync.py --check`、`check_brand_hygiene.py`、`check_docs_hygiene.py` 全部通过。
+- **未检查项与风险**：
+  - 未运行全量 `app/test/` 与 Android 真机实测（包含新装引导、侧边抽屉、设置开关及旧版升级自动关闭“她一直在”常驻的真机验证）；
+  - 补充试跑发现 `phone_mode_test.dart` 存在 1 条历史遗留的旧 `"DSH Go"` 文案断言失败，`web_mode_test.dart` 存在 1 条 macOS/Linux 黄金图（`en_web_handle_sheet_light.png`）跨平台像素差异失败（均非本次改动引起，本轮未改动）；
+  - `app/test/onboarding/parallel_setup_golden_test.dart` 仍引用 `slim-feature-tavern`，本轮未运行该黄金截图集，后续如在 CI Linux 跑黄金测试需同步更新该文件与对应黄金基线图。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：在 Android 真机按验收清单核对新装与旧版升级表现；另有两个独立历史遗留待后续小步处理：① 修正 `phone_mode_test.dart` 旧 `"DSH Go"` 文案断言；② 同步更新 `parallel_setup_golden_test.dart` 并在 CI Linux 环境重刷黄金截图。
+  - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`（普通对话朗读设置依赖它）。
+  - 注意事项：在 macOS 运行 Flutter Widget 测试时需带上 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`。
+
 ## 2026-12-13 · Android 全量 JVM 单测复跑
 
 - **目标**：继续排查 Android 全量 JVM 单测失败，并验证运行时归档校验改动。

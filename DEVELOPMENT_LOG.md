@@ -20,6 +20,23 @@
 
 ---
 
+## 2026-12-20 · v2.1.5 同步上游 dsh-Go v2.1.2（桌面安装器/自动更新、蜂巢轮盘与非 DSH 解耦）
+
+- **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.1.2` → 合入 `main`（基线 `8c1318fc7`）
+- **解决了什么问题**：在隔离工作树完成上游 `ccch1mneyyy/dsh-Go` `v2.1.1` → `v2.1.2`（`RUNTIME_BASE_TAG: v2.1.2`）增量三方合流，同步引入上游 4 步桌面向导与自动更新能力、蜂巢单环轮盘与 120fps 优化、SSH「仅 Agent」模式及 `agent-host` 非 DSH 路径解耦；全量保持问问Ai Pro 二开红线与 6 国语言脱敏，并通过独立只读代码审查清零全部 P0/P1/P2 发现，升级至 **`v2.1.5`** 发布云端 `.p12` 正式版与官网 OTA。
+- **新发现了什么问题**：独立只读发前代码审查检出 1 项 P0 与 5 项 P1/P2：① `apply-merge` 使用 `read-tree` 导致暂存区残留 19 个冲突标记文件与旧版 `dsh-go-guide`（提交前 `git reset` 后逐顶层路径显式 `git add` 彻底清零）；② 上游新增/触及的 5 个单测文件存在旧品牌断言（`windows_update_test.dart`、`desktop_setup_wizard_test.dart`、`windows_native_test.dart`、`ssh_attach_form_test.dart`、`seats_pages_test.dart`），已全部对齐为问问Ai Pro 现役文案；③ `check_brand_hygiene.py` 扩展纳入 `app/lib/desktop/ui/` 防桌面端 UI 品牌回潮。
+- **解决思路与修改文件**：
+  - 冲突解决与版本同步：`app/lib/ui/shell/root_gate.dart`（保留跳过官方渠道、`onTavern: null`、`onboardingInProgressProvider` 与 `askAiAvailableProvider` 锁，合入桌面端 `!isDesktop` 隔离）、`app/lib/ui/remote/ssh_host_form.dart`、`app/lib/ui/update/update_sheet.dart`、`app/lib/update/release.dart`、`app/lib/state/app_info.dart`、`app/pubspec.yaml`、`app/lib/l10n/parts/{desktop_window,remote}_{en,es,ja,ko,ru,zh}.arb`（及 6 语脱敏与 `l10n_merge.py` 生成产物）、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 产物）、`.github/workflows/build-apk.yml`、`README*.md`、`AI_DEV_HANDOFF.md`。
+  - 上游同步内容：`packages/dsh_client/`、`runtime/agent-host/`、`runtime/bridge/`、`app/lib/desktop/`、`app/lib/remote/`、`app/lib/state/`、`app/lib/ui/hive/`、`app/lib/ui/remote/`、`app/lib/ui/features/`、`app/windows/`、`tooling/`、`docs/`。
+  - 审查修复与门禁：`tooling/check_brand_hygiene.py`（纳管 `app/lib/desktop/ui/`）、`app/test/{update/windows_update_test,desktop/desktop_setup_wizard_test,desktop/windows_native_test,remote/ssh_attach_form_test,plugins/seats/seats_pages_test}.dart`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条）。
+- **具体实现与验证结果**：
+  - 全套 9 项门禁与脚本单测：`l10n_merge.py --check`（111 parts, 11594 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`（含 `app/lib/desktop/ui`）、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py`（6/6 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（40 ran, 1 skipped, OK）全部通过。
+  - Flutter 终验：`(cd app && flutter analyze --no-pub)`（0 issues）；11 组标准核心回归套件（133/133 通过）与含本轮 6 个审查对齐文件的 17 组非 golden 回归套件（192/192 通过，零 `failures/` 残留）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：云端 `CI`、`Build WenWenAi Pro APK`（`2.1.5`）与 `pages-build-deployment` 通过后，真机可在 App 内通过 OTA 升级至 `v2.1.5`。
+  - 严禁触碰的逻辑：保持 `SlimModeState.retiredFeatures`、`hiddenNewChatPresets`、`UsageBuild.active = false`、`updateRepo = tongwei0715/wenwenai-pro`、`composer.dart` 空框粘贴保护、`/dsh-go/v1/*`、`# dsh-go:managed`、Android `namespace` 及 iOS `.strings` LHS 键一致；提交前务必 `git reset` 防 `read-tree` 脏索引。
+  - 注意事项：若未来开启 Windows 桌面端正式发版，需一并对 `tooling/desktop/installer.iss` 与 `app/windows/runner/` 做品牌重塑。
+
 ## 2026-12-19 · v2.1.4 修复聊天空输入框长按被语音转写截胡、恢复原生「粘贴」菜单
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/composer-longpress-paste-v214` → 合入 `main`（基线 `d080d0a36`）
@@ -179,24 +196,3 @@
   - 未完成事项：在 Android 真机验收本地编出的 `1.8.3` Debug APK（版本号、运行环境、无伙伴/酒馆、旧版常驻自动关闭、更新检查）；验收通过并经用户确认后触发 `.github/workflows/build-apk.yml` 发布 `v1.8.3` 正式版并同步 `wenwenai.cn`。
   - 严禁触碰的逻辑：不要改动 `.github/workflows/build-apk.yml` 的 `RUNTIME_BASE_TAG: v1.8.2`（上游无 `v1.8.3`）；不要在 macOS 跑 `--update-goldens`；不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`。
   - 注意事项：本地编译包为 `Android Debug` 签名，安装测试前如手机上是云端正式 `.p12` 签名版需先卸载。
-
-## 2026-12-13 · 借用 SlimMode 彻底隐藏“伙伴”和“酒馆”入口
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/hide-companion-tavern`（基线 `d0e94384`）
-- **解决了什么问题**：在完全保留底层上游代码、语音设置共用组件及未来同步上游零冲突的前提下，将“伙伴”和“酒馆”从首屏引导、侧边抽屉、模式切换面板、设置开关、小技巧和深链入口彻底隐藏（保留桌宠、百宝箱、手机操控）。
-- **新发现了什么问题**：① `ModeSheet` 在只剩单个模式时会触发 `SegmentedPill` 的 `segments.length >= 2` 断言（已修复）；② 本机安装 `NotoSansCJK-{Light,Regular,Bold}.ttc` 到 `~/.local/share/fonts/noto-cjk/` 并配合 `DSH_TEST_FONT_DIR` 跑通了本地 Flutter Widget 测试后，顺带暴露出 `local_optional_test.dart` / `parallel_setup_test.dart` / `phone_mode_test.dart` 中原本残留的旧 `"DSH"`/`"dsh-Go"` 品牌文案断言（前两个文件已同步修复，未改无关的 `phone_mode_test.dart`）以及 macOS 与 Linux 黄金截图 `web_mode_test.dart` (`the handle sheet (en)`) 的跨平台像素差异。
-- **解决思路与修改文件**：
-  - 业务代码：`app/lib/state/slim_mode_state.dart`（新增 `retiredFeatures = {companion, tavern}` 与 `visibleFeatures`，使 `shows()` 恒返回 `false`）、`app/lib/ui/onboarding/slim_step.dart` 与 `app/lib/ui/settings/slim_mode_section.dart`（改用 `SlimModeState.visibleFeatures`）、`app/lib/ui/shell/root_gate.dart`（`onTavern: null` 并移除未使用 `_chooseTavern` 与 `app_mode_state.dart` 导入）、`app/lib/ui/modes/mode_switch.dart`（`modes.length >= 2` 时才渲染启动模式分段选择器）、`app/lib/links/page_links.dart`（屏蔽 `companion`/`tavern` 深链）、`app/lib/app.dart`（真机运行期自动关闭旧版遗留的 `companionResidencyProvider`）。
-  - 测试同步：`app/test/modes/slim_mode_test.dart`、`app/test/modes/mode_switch_test.dart`、`app/test/onboarding/local_optional_test.dart`、`app/test/onboarding/parallel_setup_test.dart`、`app/test/links/page_links_test.dart`、`app/test/arch/import_direction_test.dart`。
-- **具体实现与验证结果**：
-  - `(cd app && flutter analyze --no-pub)`：0 issues。
-  - `(cd app && DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk" flutter test test/modes/slim_mode_test.dart test/modes/mode_switch_test.dart test/onboarding/local_optional_test.dart test/onboarding/parallel_setup_test.dart test/links/page_links_test.dart test/links/page_links_markdown_test.dart test/arch/import_direction_test.dart test/access/access_harmony_test.dart)`：130 条全部通过。
-  - `l10n_merge.py --check`、`guide_sync.py --check`、`check_brand_hygiene.py`、`check_docs_hygiene.py` 全部通过。
-- **未检查项与风险**：
-  - 未运行全量 `app/test/` 与 Android 真机实测（包含新装引导、侧边抽屉、设置开关及旧版升级自动关闭“她一直在”常驻的真机验证）；
-  - 补充试跑发现 `phone_mode_test.dart` 存在 1 条历史遗留的旧 `"DSH Go"` 文案断言失败，`web_mode_test.dart` 存在 1 条 macOS/Linux 黄金图（`en_web_handle_sheet_light.png`）跨平台像素差异失败（均非本次改动引起，本轮未改动）；
-  - `app/test/onboarding/parallel_setup_golden_test.dart` 仍引用 `slim-feature-tavern`，本轮未运行该黄金截图集，后续如在 CI Linux 跑黄金测试需同步更新该文件与对应黄金基线图。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：在 Android 真机按验收清单核对新装与旧版升级表现；另有两个独立历史遗留待后续小步处理：① 修正 `phone_mode_test.dart` 旧 `"DSH Go"` 文案断言；② 同步更新 `parallel_setup_golden_test.dart` 并在 CI Linux 环境重刷黄金截图。
-  - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`（普通对话朗读设置依赖它）。
-  - 注意事项：在 macOS 运行 Flutter Widget 测试时需带上 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`。

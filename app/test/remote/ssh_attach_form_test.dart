@@ -41,11 +41,11 @@ void main() {
     final config = sampleSsh.copyWith(dshMode: SshDshMode.attachOnly, remotePort: 4080);
     final container = await pump(tester, config, server);
     expect(find.text('启动命令'), findsNothing);
-    expect(find.text('重启托管 DSH'), findsNothing);
+    expect(find.text('重启托管 问问Ai'), findsNothing);
     await tester.tap(find.widgetWithText(FilledButton, '测试连接'));
     await tester.pumpAndSettle();
     expect(server.connects, isEmpty);
-    expect(find.text('请填写有效的远端 DSH 端口和登录令牌'), findsOneWidget);
+    expect(find.text('请填写有效的远端 问问Ai 端口和登录令牌'), findsOneWidget);
     final token = find.byWidgetPredicate(
       (widget) => widget is TextField && widget.obscureText && widget.keyboardType != TextInputType.visiblePassword,
     );
@@ -69,7 +69,7 @@ void main() {
     final server = FakeSshServer();
     server.remote.dshInstalled = false;
     await pump(tester, sampleSsh, server);
-    final restart = find.widgetWithText(TextButton, '重启托管 DSH');
+    final restart = find.widgetWithText(TextButton, '重启托管 问问Ai');
     await tester.ensureVisible(restart);
     await tester.pumpAndSettle();
     await tester.tap(restart);
@@ -99,9 +99,40 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(restart);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, '重启托管 DSH'));
+    await tester.tap(find.widgetWithText(FilledButton, '重启托管 问问Ai'));
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
     expect(server.last.scripts.single, contains(r'kill "$P"'));
+  });
+
+  testWidgets('agents-only mode hides DSH fields, tests SSH without scripts, and saves', (tester) async {
+    final server = FakeSshServer();
+    server.remote.dshInstalled = false;
+    final config = sampleSsh.copyWith(dshMode: SshDshMode.attachOnly, remotePort: 4080);
+    final container = await pump(tester, config, server);
+    final modePill = find.text('仅 Agent');
+    await tester.ensureVisible(modePill);
+    await tester.pumpAndSettle();
+    await tester.tap(modePill);
+    await tester.pumpAndSettle();
+    expect(find.text('启动命令'), findsNothing);
+    expect(find.text('重启托管 问问Ai'), findsNothing);
+    expect(find.text('远端 问问Ai 端口'), findsNothing);
+    expect(find.text('问问Ai 登录令牌'), findsNothing);
+    expect(find.textContaining('npm i -g @deepseek-ai/dsh'), findsNothing);
+
+    await tester.tap(find.widgetWithText(FilledButton, '测试连接'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pumpAndSettle();
+    expect(server.connects, hasLength(1));
+    expect(server.last.scripts, isEmpty);
+    expect(server.last.tunnels, isEmpty);
+    expect(tester.widget<LinkProgressCard>(find.byType(LinkProgressCard)).status.phase, HostLinkPhase.connected);
+
+    await tester.tap(find.widgetWithText(FilledButton, '保存'));
+    await tester.pumpAndSettle();
+    final saved = container.read(hostsProvider).ssh.single;
+    expect(saved.dshMode, SshDshMode.none);
   });
 }
