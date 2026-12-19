@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.1.4+12192201",
-  "tag": "v2.1.4",
-  "title": "问问Ai Pro 2.1.4",
-  "publishedAt": "2026-12-19T14:15:43Z",
-  "notes": "### 中文\n\n- **修复空输入框长按粘贴被语音转写拦截**：在 `v2.1.4` 中移除聊天输入框外层透明长按拦截罩，空框与有字状态下长按均直接弹出系统原生「粘贴 / 选字」菜单；语音输入完整保留在右侧麦克风圆钮（点按或长按说话）。\n- **同步最新底座与雾蓝毛玻璃 OTA 体验**：基于运行时基线 `v2.1.1`，保留 6 国界面语言、百宝箱场景工坊、自我进化核心与零遥测永久 `.p12` 签名，屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Fixed Empty Composer Long-Press Paste**: `v2.1.4` removes the translucent hold-to-talk overlay from the chat text field so long-pressing an empty or focused composer always opens the native Paste / Selection toolbar, while tap & hold-to-talk remain on the right microphone button.\n- **Clean Pro Experience & Direct OTA**: Built on runtime base `v2.1.1` with 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
+  "version": "2.1.5+12200018",
+  "tag": "v2.1.5",
+  "title": "问问Ai Pro 2.1.5",
+  "publishedAt": "2026-12-19T16:31:52Z",
+  "notes": "### 中文\n\n- **修复空输入框长按粘贴被语音转写拦截**：在 `v2.1.5` 中移除聊天输入框外层透明长按拦截罩，空框与有字状态下长按均直接弹出系统原生「粘贴 / 选字」菜单；语音输入完整保留在右侧麦克风圆钮（点按或长按说话）。\n- **同步最新底座与雾蓝毛玻璃 OTA 体验**：基于运行时基线 `v2.1.2`，保留 6 国界面语言、百宝箱场景工坊、自我进化核心与零遥测永久 `.p12` 签名，屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Fixed Empty Composer Long-Press Paste**: `v2.1.5` removes the translucent hold-to-talk overlay from the chat text field so long-pressing an empty or focused composer always opens the native Paste / Selection toolbar, while tap & hold-to-talk remain on the right microphone button.\n- **Clean Pro Experience & Direct OTA**: Built on runtime base `v2.1.2` with 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.1.4-arm64.apk",
-      "size": 286416055,
-      "sha256": "ad7ae730ae5cfab6618e7b31a50759b26c0b12b7f51c8bdf2838566f277eb50d",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.4/dsh-go-2.1.4-arm64.apk"
+      "name": "dsh-go-2.1.5-arm64.apk",
+      "size": 286428942,
+      "sha256": "3b0e70efb46ec9c896d460c703b8d0227d8e96d02a69bdc19b7f089375c7a2ac",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.5/dsh-go-2.1.5-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.4"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.5"
 }
