@@ -123,13 +123,13 @@ jobs:
           cat <<EOF > /tmp/pro-release-notes.md
           ### 中文
 
-          - **同步升级至最新 \`${TAG}\` 核心底座（运行时基线 \`${RUNTIME_BASE_TAG}\`）**：集成上游最新稳定修复与改进，完整保留「问问Ai Pro」6 国界面语言、百宝箱场景工坊与自我进化核心能力。
-          - **雾蓝毛玻璃弹窗直推升级与纯净精简体验**：支持冷启动与切换前台 15 分钟静默 OTA 检测（居中毛玻璃弹窗一键覆盖升级），屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」，保持 \`cn.wenwenai.pro\` 零遥测隐私基线与永久 \`.p12\` 证书签名。
+          - **修复空输入框长按粘贴被语音转写拦截**：在 \`${TAG}\` 中移除聊天输入框外层透明长按拦截罩，空框与有字状态下长按均直接弹出系统原生「粘贴 / 选字」菜单；语音输入完整保留在右侧麦克风圆钮（点按或长按说话）。
+          - **同步最新底座与雾蓝毛玻璃 OTA 体验**：基于运行时基线 \`${RUNTIME_BASE_TAG}\`，保留 6 国界面语言、百宝箱场景工坊、自我进化核心与零遥测永久 \`.p12\` 签名，屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
 
           ### English
 
-          - **Core Sync to \`${TAG}\` (Runtime Base \`${RUNTIME_BASE_TAG}\`)**: Integrates the latest upstream fixes and multi-locale improvements alongside WenWenAi Pro Studio workflows and self-evolution capabilities.
-          - **Frosted-Glass OTA & Clean Pro Experience**: Quietly checks updates on launch and after 15 minutes in background with direct in-place upgrades under the permanent \`cn.wenwenai.pro\` \`.p12\` signature, keeping companion/tavern/whale-island presets retired with zero telemetry.
+          - **Fixed Empty Composer Long-Press Paste**: \`${TAG}\` removes the translucent hold-to-talk overlay from the chat text field so long-pressing an empty or focused composer always opens the native Paste / Selection toolbar, while tap & hold-to-talk remain on the right microphone button.
+          - **Clean Pro Experience & Direct OTA**: Built on runtime base \`${RUNTIME_BASE_TAG}\` with 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
           EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist

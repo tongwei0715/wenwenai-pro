@@ -204,6 +204,15 @@ def _check_identity_and_redlines(root: Path, errors: list[str]) -> None:
         ("hiddenNewChatPresets.contains(",),
         errors,
     )
+    composer = root / "app/lib/ui/chat/composer.dart"
+    if composer.is_file():
+        body = _strip_dart_comments(composer.read_text(encoding="utf-8"))
+        field_match = re.search(r"\bfinal field\s*=.*?\bif \(fullscreen\)", body, re.DOTALL)
+        wrapped_field = bool(field_match and "VoicePressTarget(" in field_match.group(0))
+        if re.search(r"\bholdTarget\b", body) or body.count("VoicePressTarget(") > 1 or wrapped_field:
+            errors.append(
+                "app/lib/ui/chat/composer.dart: VoicePressTarget must not wrap TextField (blocks long-press paste)"
+            )
 
 
 def _check_arb(root: Path, errors: list[str]) -> None:

@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.1.3`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.1`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.1.4`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.1`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -84,6 +84,7 @@
 | 侧边抽屉 | `app/lib/ui/shell/sessions_drawer.dart` | 顶部插入 `WenWenDrawerGems(...)` |
 | 分享长图 | `app/lib/ui/share/share_card.dart` | `ShareTemplate.wenwen` 问问签章版模板与纯文本域名落款 |
 | 桌宠选择器 | `app/lib/ui/pets/pet_picker.dart` | `_wenwenBuiltInPets` 仅展示「问问」（`wenwen-muse`），`_retiredBuiltInPets` 隐藏机甲与 Mark-W |
+| 聊天输入框手势 | `app/lib/ui/chat/composer.dart` | 移除空 `TextField` 外层 `VoicePressTarget` 长按抢语音拦截，恢复空框长按粘贴，仅保留右侧麦克风点按/长按说话 |
 | 精简与去噪挂载 | `slim_mode_state.dart`、`ask_ai.dart`、`root_gate.dart`、`pet_settings_page.dart`、`overlay_settings_tile.dart`、`workshop_browse.dart`、`workshop_catalog_state.dart`、`workshop_publish_form.dart` | 退役 `whaleIsland`、向导完成前锁定「问 AI」、跳过官方下载渠道页、隐藏宠物伴侣落款/悬浮伴侣项及工坊「伙伴」 |
 | 品牌基础件 | `app/lib/ui/shell/brand_mark.dart` | 原创双气泡问答 Logo（`BrandMark` / `BrandLockup`） |
 | 启动动画 | `app/lib/ui/launch/whale_painter.dart` | `// WENWEN_LAUNCH_LOGO_ANIMATION` 双气泡开屏动效 |
@@ -228,6 +229,8 @@
    - 完成 `v1.8.2` → `v2.1.0` 三方合流，全量脱敏新增 ARB 词条、4 套使用指南与新建 UI 文件；`v2.1.1` 在数据源头彻底清除 `Agent 预设` / 插件清单 / 分享配置「伙伴」残留并固化防回潮门禁；`v2.1.2` 在 Layer 1 隔离层新增雾蓝毛玻璃居中更新弹窗、15 分钟前台 OTA 静默检测（24h 同版本冷却）及侧边栏设置小蓝点，上线 GitHub Release 与 `wenwenai.cn`。
 9. **`v2.1.3` 上游 `v2.1.1` 首轮全量同步、4 小时 Orca 自动同步流水线与发前强制审查门禁**：
    - 建立 `tooling/upstream_sync_helper.py`、扩展 6 语言 ARB 与 iOS `.strings` 品牌门禁，将上游 `v2.1.1`（含新增日/俄/西/韩 4 国语言界面与渠道筛选升级）同步为 **问问Ai Pro `v2.1.3`**，接入 Orca 每 4 小时自动同步发版任务并将“每次发版前必须完成独立代码审查与修复复验”固化进 `AGENTS.md` 与流水线。
+10. **`v2.1.4` 修复聊天空输入框长按粘贴被语音转写截胡**：
+    - 移除 `app/lib/ui/chat/composer.dart` 中 `TextField` 外层透明长按拦截罩 `VoicePressTarget`，恢复空框与聚焦态长按原生「粘贴 / 选字」（保留右侧麦克风圆钮点按/长按说话），同步 4 套使用指南、CI 回归单测与 `check_brand_hygiene.py` 防回潮断言。
 
 ---
 

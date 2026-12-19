@@ -20,6 +20,24 @@
 
 ---
 
+## 2026-12-19 · v2.1.4 修复聊天空输入框长按被语音转写截胡、恢复原生「粘贴」菜单
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/composer-longpress-paste-v214` → 合入 `main`（基线 `d080d0a36`）
+- **解决了什么问题**：移除聊天输入框 `TextField` 外层透明长按拦截罩 `VoicePressTarget`，解决空输入框（含已聚焦弹出键盘后）长按误触发「正在转写…」导致无法弹出系统「粘贴」气泡的问题；完整保留右侧麦克风圆钮的点按与长按说话能力，并同步 4 套内置使用指南、防回潮品牌门禁断言与回归单测，升至 **`v2.1.4`** 发布云端 `.p12` 正式版 OTA。
+- **新发现了什么问题**：无（上游原设计在空框状态下用透明 `VoicePressTarget` 优先截获触摸长按，与移动端高频「空框长按粘贴」冲突；同步在 `check_brand_hygiene.py` 锁死防回潮，避免后续每 4 小时自动同步上游时误恢复）。
+- **解决思路与修改文件**：
+  - 源码与门禁：`app/lib/ui/chat/composer.dart`（移除 `holdTarget` 及 `TextField` 外层 `VoicePressTarget`、修正注释与缩进，保留麦克风圆钮 `VoicePressTarget`）、`app/lib/ui/chat/voice/voice_widgets.dart`（更新注释）、`tooling/check_brand_hygiene.py`（剔除注释并强校验 `final field` 块无 `VoicePressTarget(`）、`tooling/test_check_brand_hygiene.py`。
+  - 指南与版本：`docs/guide/{,harmony/}{zh,en}/01-chat.md`（及 `guide_sync.py` 产物）、`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`、`README.md`、`README.en.md`、`.github/workflows/build-apk.yml`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条）。
+  - 测试：`app/test/chat/composer_voice_test.dart`（新增空框/聚焦态长按粘贴测试，将按住说话与 `running`/`busy` 禁用用例切到右侧动作键）、新增 `app/test/ui/wenwen/wenwen_composer_paste_test.dart`（覆盖未聚焦/聚焦空框长按粘贴并纳入 CI `test/ui/wenwen/` 常驻守护）。
+- **具体实现与验证结果**：
+  - 独立只读发前代码审查（`/互审`，`research` 子代理）：检出 0 P0、3 P1（`running`/`busy` 断言、`check_brand_hygiene.py` 注释与单包裹漏检、日志占位）、5 P2（过时注释、2 空格缩进、重复用例与聚焦空框 CI 覆盖、单测夹具、`AI_DEV_HANDOFF.md` 拆条），已全部修清。
+  - 门禁与单测：`l10n_merge.py --check`（111 parts, 11551 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py`（6/6 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（40 ran, 1 skipped, OK）、YAML 解析与 `git diff --check` 全部通过。
+  - Flutter 验证：`(cd app && flutter analyze --no-pub)`（0 issues）；13 组定向回归套件（非 golden `composer_voice_test` + `wenwen_composer_paste_test` 26/26 复验通过，全量 13 组共计 **178/178 通过**、零 `failures/` 截图残留）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：推送 `v2.1.4` 触发云端构建与 `wenwenai.cn` OTA 后，等待今晚 `00:00` 自动任务 `5b5a9ed9-1480-481a-90fc-14dd21a8ce6e` 同步上游 `v2.1.2` → `2.1.5`。
+  - 严禁触碰的逻辑：不要在 `app/lib/ui/chat/composer.dart` 的 `TextField` 外重新套回 `VoicePressTarget`（`check_brand_hygiene.py` 会拦截）；保留右侧麦克风圆钮的点按与长按语音功能。
+  - 注意事项：版本递增保持 `RUNTIME_BASE_TAG: v2.1.1` 不变（本轮仅修输入框手势，不夹带上游 `v2.1.2` 合并）。
+
 ## 2026-12-19 · v2.1.3 建立每 4 小时全自动上游同步与发前必审机制、并完成 dsh-Go v2.1.1 → 问问Ai Pro v2.1.3 首轮同步
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `sync/upstream-v2.1.1` → 合入 `main`（基线 `7f6df4929`）
@@ -182,15 +200,3 @@
   - 未完成事项：在 Android 真机按验收清单核对新装与旧版升级表现；另有两个独立历史遗留待后续小步处理：① 修正 `phone_mode_test.dart` 旧 `"DSH Go"` 文案断言；② 同步更新 `parallel_setup_golden_test.dart` 并在 CI Linux 环境重刷黄金截图。
   - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`（普通对话朗读设置依赖它）。
   - 注意事项：在 macOS 运行 Flutter Widget 测试时需带上 `DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk"`。
-
-## 2026-12-13 · 建立标准化二开 SOP、多 Agent 分工与凭据防护体系
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/runtime-verify-pread`（基线 `b06c6a5b`）
-- **解决了什么问题**：建立了适合小白协作的全仓 SOP、冷启动口令、多 Agent 派单模板（Sub-Task Ticket）、分级检查流程、Git 只进不退防线与 10 条滚动日志模板，并完成“伙伴/酒馆”裁减架构评估。
-- **新发现了什么问题**：`.gitignore` 原先缺少 `.env` 与 `key.properties` / `*.jks` / `*.p12` 屏蔽项（本次已补全）；同时源码核查确认上游 1.8.2 已自带 `SlimMode`（`app/lib/state/slim_mode_state.dart`），可零冲突彻底隐藏“伙伴”和“酒馆”，无需物理删文件。
-- **解决思路与修改文件**：按“规则统一进 `AGENTS.md` + `CLAUDE.md` 软链共享 + `AI_DEV_HANDOFF.md` 存架构地图与上游同步规范”落盘，改动 `.gitignore`、`AGENTS.md`、`DEVELOPMENT_LOG.md`、`AI_DEV_HANDOFF.md`。
-- **具体实现与验证结果**：已完成第 1 步（纯文档与 `.gitignore` 防护），通过 `python3 tooling/check_docs_hygiene.py`、`python3 tooling/check_brand_hygiene.py`、`python3 -m unittest tooling/test_check_brand_hygiene.py` 与 `git diff --check`；未改任何业务代码或测试逻辑。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：① 确认并提交 `fix/runtime-verify-pread` 上现有 13 个测试修复文件与本次 4 个规范文件；② 另开小步在 `app/lib/state/slim_mode_state.dart`、`app/lib/ui/onboarding/slim_step.dart`、`app/lib/ui/settings/slim_mode_section.dart` 彻底隐藏“伙伴”和“酒馆”（保留桌宠/百宝箱/手机操控）。
-  - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或底层 `/dsh-go/v1/*` 协议；不要手改 `app/lib/l10n/gen/` 等生成产物。
-  - 注意事项：`DEVELOPMENT_LOG.md` 当前已有 10 条记录，下一次新增日志时请把最旧的一条移入 `DEVELOPMENT_LOG_ARCHIVE.md`。

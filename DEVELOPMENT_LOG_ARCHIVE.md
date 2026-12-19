@@ -55,3 +55,15 @@
 - **结果**：维护者确认，最近重新制作的 1.8.2 版本已解决 App 启动后运行环境无法运行的问题。
 - **验证范围**：这是版本使用反馈；本地没有新增设备型号、Android 版本或复现步骤数据。不要将它等同于全机型实测覆盖。
 - **接续**：如后续回归，记录具体设备型号、Android 版本、安装包来源及启动日志，再沿 `RuntimeInstaller` 安装与恢复流程排查。
+
+## 2026-12-13 · 建立标准化二开 SOP、多 Agent 分工与凭据防护体系
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/runtime-verify-pread`（基线 `b06c6a5b`）
+- **解决了什么问题**：建立了适合小白协作的全仓 SOP、冷启动口令、多 Agent 派单模板（Sub-Task Ticket）、分级检查流程、Git 只进不退防线与 10 条滚动日志模板，并完成“伙伴/酒馆”裁减架构评估。
+- **新发现了什么问题**：`.gitignore` 原先缺少 `.env` 与 `key.properties` / `*.jks` / `*.p12` 屏蔽项（本次已补全）；同时源码核查确认上游 1.8.2 已自带 `SlimMode`（`app/lib/state/slim_mode_state.dart`），可零冲突彻底隐藏“伙伴”和“酒馆”，无需物理删文件。
+- **解决思路与修改文件**：按“规则统一进 `AGENTS.md` + `CLAUDE.md` 软链共享 + `AI_DEV_HANDOFF.md` 存架构地图与上游同步规范”落盘，改动 `.gitignore`、`AGENTS.md`、`DEVELOPMENT_LOG.md`、`AI_DEV_HANDOFF.md`。
+- **具体实现与验证结果**：已完成第 1 步（纯文档与 `.gitignore` 防护），通过 `python3 tooling/check_docs_hygiene.py`、`python3 tooling/check_brand_hygiene.py`、`python3 -m unittest tooling/test_check_brand_hygiene.py` 与 `git diff --check`；未改任何业务代码或测试逻辑。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：① 确认并提交 `fix/runtime-verify-pread` 上现有 13 个测试修复文件与本次 4 个规范文件；② 另开小步在 `app/lib/state/slim_mode_state.dart`、`app/lib/ui/onboarding/slim_step.dart`、`app/lib/ui/settings/slim_mode_section.dart` 彻底隐藏“伙伴”和“酒馆”（保留桌宠/百宝箱/手机操控）。
+  - 严禁触碰的逻辑：不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或底层 `/dsh-go/v1/*` 协议；不要手改 `app/lib/l10n/gen/` 等生成产物。
+  - 注意事项：`DEVELOPMENT_LOG.md` 当前已有 10 条记录，下一次新增日志时请把最旧的一条移入 `DEVELOPMENT_LOG_ARCHIVE.md`。

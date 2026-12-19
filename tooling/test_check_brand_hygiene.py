@@ -105,6 +105,11 @@ class BrandHygieneTest(unittest.TestCase):
             _write(root, "app/ios/Runner/ko.lproj/InfoPlist.strings", '"NSCameraUsageDescription" = "DSH에 보내기";\n')
             _write(root, "app/ohos/entry/src/main/resources/ja_JP/element/string.json", '{"string":[{"name":"EntryAbility_label","value":"DSH Go"}]}\n')
             _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
+            _write(
+                root,
+                "app/lib/ui/chat/composer.dart",
+                "final holdTarget = true;\nWidget a = VoicePressTarget();\nWidget b = VoicePressTarget();\n",
+            )
 
             errors = hygiene.check_repo(root)
             joined = "\n".join(errors)
@@ -119,6 +124,30 @@ class BrandHygieneTest(unittest.TestCase):
             self.assertIn("ko.lproj/InfoPlist.strings [NSCameraUsageDescription]", joined)
             self.assertIn("ja_JP/element/string.json [EntryAbility_label]", joined)
             self.assertIn("bad_widget.dart", joined)
+            self.assertIn("composer.dart", joined)
+
+    def test_composer_guard_checks_field_block_and_ignores_comments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            _seed_minimal_clean_repo(root)
+            _write(
+                root,
+                "app/lib/ui/chat/composer.dart",
+                "// removed holdTarget and VoicePressTarget( around TextField\n"
+                "final thresholdTarget = true;\n"
+                "final field = TextField();\n"
+                "if (fullscreen) {}\n"
+                "final mic = VoicePressTarget();\n",
+            )
+            self.assertEqual(hygiene.check_repo(root), [])
+
+            _write(
+                root,
+                "app/lib/ui/chat/composer.dart",
+                "final field = VoicePressTarget(child: TextField());\n"
+                "if (fullscreen) {}\n",
+            )
+            self.assertIn("composer.dart", "\n".join(hygiene.check_repo(root)))
 
 
 if __name__ == "__main__":

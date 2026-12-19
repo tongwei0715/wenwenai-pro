@@ -40,7 +40,7 @@ const _lineHeight = 1.45;
 /// 圆角 28 = 键半径 20 + 8,圆键与胶囊两端同心;文字在 40 高里居中。
 /// 一行放不下时文字独占上面的整宽,键在下面自成一排,底边和侧边仍是 8。
 ///
-/// 语音([voice]):空输入框或麦克风按住说、松手停;麦克风、发送、停止共用右边
+/// 语音([voice]):按住右侧麦克风说、松手停(长按输入框本身保留原生粘贴/选字);麦克风、发送、停止共用右边
 /// 这一颗键,有草稿时长按它([onSendOptions])接着说。
 /// 听写时 ＋ 换成 ✕(取消)、发送键换成主色的停止键,中间文字处显示
 /// 识别结果,停止键左边是音量条。
@@ -618,8 +618,6 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
                 (showStop && widget.stopping) ||
                 phase == VoicePhase.transcribing ||
                 phase == VoicePhase.starting;
-            // Keep the same recognizer until release, even after partial text arrives.
-            final holdTarget = voice?.holding == true || (_draftEmpty.value && micAvailable && !keyBusy);
 
             final leadingKey = leading == null
                 ? null
@@ -643,58 +641,54 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
                 canRequestFocus: false,
                 skipTraversal: true,
                 onKeyEvent: fullscreen ? null : widget.onKeyEvent,
-                child: VoicePressTarget(
-                  onStart: holdTarget && !fullscreen ? () => _startVoice(hold: true) : null,
-                  onEnd: (interrupted) => voice?.releaseHold(interrupted: interrupted),
-                  child: TextField(
-                    groupId: widget.groupId,
-                    controller: widget.controller,
-                    focusNode: widget.focusNode,
-                    contentInsertionConfiguration: switch (widget.onContentInserted) {
-                      final onInserted? => ContentInsertionConfiguration(
-                        onContentInserted: onInserted,
-                        allowedMimeTypes: const ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
-                      ),
-                      null => null,
-                    },
-                    contextMenuBuilder: (context, editableTextState) {
-                      final onDesktopPaste = widget.onDesktopPaste;
-                      if (isDesktop && onDesktopPaste != null && !dictating && phase != VoicePhase.starting) {
-                        return buildDesktopPasteContextMenu(
-                          context,
-                          editableTextState,
-                          onPasteAttachment: onDesktopPaste,
-                          hasAttachment: widget.hasDesktopClipboardAttachment,
-                        );
-                      }
-                      return AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState);
-                    },
-                    readOnly: dictating || phase == VoicePhase.starting,
-                    expands: fullscreen,
-                    minLines: fullscreen ? null : 1,
-                    maxLines: fullscreen ? null : widget.maxLines,
-                    textAlignVertical: fullscreen ? TextAlignVertical.top : null,
-                    keyboardType: TextInputType.multiline,
-                    textInputAction: TextInputAction.newline,
-                    textCapitalization: TextCapitalization.sentences,
-                    style: textStyle,
-                    cursorColor: theme.colorScheme.primary,
-                    decoration: InputDecoration(
-                      hintText: fullscreen ? l10n.chatComposerHint : hint,
-                      hintMaxLines: 1,
-                      hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: _fontSize,
-                        color: dsh.textTertiary,
-                        height: 1.45,
-                      ),
-                      filled: false,
-                      isDense: true,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: textPad),
+                child: TextField(
+                  groupId: widget.groupId,
+                  controller: widget.controller,
+                  focusNode: widget.focusNode,
+                  contentInsertionConfiguration: switch (widget.onContentInserted) {
+                    final onInserted? => ContentInsertionConfiguration(
+                      onContentInserted: onInserted,
+                      allowedMimeTypes: const ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
                     ),
+                    null => null,
+                  },
+                  contextMenuBuilder: (context, editableTextState) {
+                    final onDesktopPaste = widget.onDesktopPaste;
+                    if (isDesktop && onDesktopPaste != null && !dictating && phase != VoicePhase.starting) {
+                      return buildDesktopPasteContextMenu(
+                        context,
+                        editableTextState,
+                        onPasteAttachment: onDesktopPaste,
+                        hasAttachment: widget.hasDesktopClipboardAttachment,
+                      );
+                    }
+                    return AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState);
+                  },
+                  readOnly: dictating || phase == VoicePhase.starting,
+                  expands: fullscreen,
+                  minLines: fullscreen ? null : 1,
+                  maxLines: fullscreen ? null : widget.maxLines,
+                  textAlignVertical: fullscreen ? TextAlignVertical.top : null,
+                  keyboardType: TextInputType.multiline,
+                  textInputAction: TextInputAction.newline,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: textStyle,
+                  cursorColor: theme.colorScheme.primary,
+                  decoration: InputDecoration(
+                    hintText: fullscreen ? l10n.chatComposerHint : hint,
+                    hintMaxLines: 1,
+                    hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: _fontSize,
+                      color: dsh.textTertiary,
+                      height: 1.45,
+                    ),
+                    filled: false,
+                    isDense: true,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    contentPadding: EdgeInsets.symmetric(vertical: textPad),
                   ),
                 ),
               ),
@@ -755,7 +749,7 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
             );
             final actions = <Widget>[
               accessorySlot,
-              // Holding the mic talks, as holding the empty field does.
+              // Holding the mic talks until release; the TextField keeps native long-press paste/select.
               VoicePressTarget(
                 onStart: voice?.holding == true || (mode == _KeyMode.mic && !keyBusy)
                     ? () => _startVoice(hold: true)

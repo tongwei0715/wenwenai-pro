@@ -11,7 +11,7 @@ import '../../common/pressable.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 
-/// A childless translucent target lets taps and drags reach the TextField below.
+/// A childless translucent target lets taps and drags reach the button below.
 class VoicePressTarget extends StatelessWidget {
   const VoicePressTarget({super.key, required this.onStart, required this.onEnd, required this.child});
 
