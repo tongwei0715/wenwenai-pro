@@ -22,8 +22,8 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v2.1.2
-  RUNTIME_BASE_SHA256: '34af068cfd002d331047fbce7b9b8ff5cb54a04a39e80580a40e750edc9d54e4'
+  RUNTIME_BASE_TAG: v2.2.0
+  RUNTIME_BASE_SHA256: '361ebd0249c2aecfafa73e65a093e602671bfc642739cb9f9214083ea13e620b'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
 
@@ -68,7 +68,7 @@ jobs:
         run: |
           RT_TAG="${RUNTIME_BASE_TAG}"
           RT_VER="${RT_TAG#v}"
-          mkdir -p /tmp/upstream_apk runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a runtime/out-tawcroot/jniLibs/arm64-v8a
+          mkdir -p /tmp/upstream_apk runtime/out/arm64-v8a/assets runtime/out/arm64-v8a/jniLibs/arm64-v8a runtime/out-tawcroot/jniLibs/arm64-v8a runtime/out-root-pty/jniLibs/arm64-v8a
           curl -fSL --retry 3 -o /tmp/upstream_apk/upstream.apk \
             "https://github.com/ccch1mneyyy/dsh-Go/releases/download/${RT_TAG}/dsh-go-${RT_VER}-arm64.apk"
           echo "${RUNTIME_BASE_SHA256}  /tmp/upstream_apk/upstream.apk" | sha256sum -c -
@@ -84,6 +84,11 @@ jobs:
             -d runtime/out-tawcroot/jniLibs/arm64-v8a/
           test -s runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so
           echo '{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}' > runtime/out-tawcroot/manifest.json
+          unzip -o -j -q /tmp/upstream_apk/upstream.apk \
+            "lib/arm64-v8a/libdsh-pty.so" \
+            -d runtime/out-root-pty/jniLibs/arm64-v8a/
+          test -s runtime/out-root-pty/jniLibs/arm64-v8a/libdsh-pty.so
+          echo '{"schema":1,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libdsh-pty.so"}]}' > runtime/out-root-pty/manifest.json
           rm -rf /tmp/upstream_apk
           python3 -I tooling/check_runtime_bundle.py arm64
 
@@ -123,13 +128,15 @@ jobs:
           cat <<EOF > /tmp/pro-release-notes.md
           ### 中文
 
-          - **修复空输入框长按粘贴被语音转写拦截**：在 \`${TAG}\` 中移除聊天输入框外层透明长按拦截罩，空框与有字状态下长按均直接弹出系统原生「粘贴 / 选字」菜单；语音输入完整保留在右侧麦克风圆钮（点按或长按说话）。
-          - **同步最新底座与雾蓝毛玻璃 OTA 体验**：基于运行时基线 \`${RUNTIME_BASE_TAG}\`，保留 6 国界面语言、百宝箱场景工坊、自我进化核心与零遥测永久 \`.p12\` 签名，屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
+          - **跨网自建盲中继、WebRTC P2P 直连与 SSH 蜂巢升级**：同步 \`${RUNTIME_BASE_TAG}\` 跨网协同能力，支持免登录加密盲中继与自动 P2P 直连升级、同公钥多路径智能回退、单码统一扫描以及 SSH「仅 Agent」蜂巢接入。
+          - **原生插件 NA v1.5 全接缝插槽与外部 Agent 平权**：开放设置中心、对话顶栏、空态起始卡、快捷面板、侧边抽屉与离线沙箱画布插槽，外部 Agent 对话页同等享受原生插件与手机操控 MCP 共享。
+          - **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 \`.p12\` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
 
           ### English
 
-          - **Fixed Empty Composer Long-Press Paste**: \`${TAG}\` removes the translucent hold-to-talk overlay from the chat text field so long-pressing an empty or focused composer always opens the native Paste / Selection toolbar, while tap & hold-to-talk remain on the right microphone button.
-          - **Clean Pro Experience & Direct OTA**: Built on runtime base \`${RUNTIME_BASE_TAG}\` with 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
+          - **Self-Hosted Blind Relay, WebRTC P2P & SSH Hive**: Syncs \`${RUNTIME_BASE_TAG}\` cross-network collaboration with account-free encrypted relays, automatic P2P direct upgrade, unified public-key routing & QR scan, and SSH Agents-only Hive support.
+          - **Native Plugin NA v1.5 Seams & Multi-Backend MCP**: Brings full native UI seams, external-agent UI parity, declarative theme packs, offline sandbox canvases, and shared phone-control/plugin MCP across backends.
+          - **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
           EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist

@@ -79,11 +79,11 @@ class WenWenEmptyDeck extends StatelessWidget {
             label: l10n.viewEmptyReconnect,
             onTap: retry,
           )
-        : idleAction != null
+        : idleAction != null && idleAction.label != null && idleAction.onTap != null
         ? EmptyPrimaryPill(
             key: ValueKey(idleAction.label),
-            label: idleAction.label,
-            onTap: idleAction.onTap,
+            label: idleAction.label!,
+            onTap: idleAction.onTap!,
           )
         : null;
 
@@ -150,7 +150,7 @@ class WenWenEmptyDeck extends StatelessWidget {
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        for (final s in suggestions.take(4))
+                        for (final s in suggestions)
                           _GeminiSuggestionChip(
                             icon: s.icon,
                             label: s.label,
@@ -158,7 +158,11 @@ class WenWenEmptyDeck extends StatelessWidget {
                             enabled: connected,
                             onTap: () {
                               HapticFeedback.selectionClick();
-                              onSuggestion(s);
+                              if (s.onTap != null) {
+                                s.onTap!();
+                              } else {
+                                onSuggestion(s);
+                              }
                             },
                           ),
                         _GeminiSuggestionChip(

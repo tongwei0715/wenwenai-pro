@@ -1,11 +1,10 @@
 {
   "remoteDshMode": "Instance management",
-  "remoteManaged": "Managed",
-  "remoteAttachOnly": "Attach only",
+  "remoteManaged": "Managed WenWenAi",
+  "remoteAttachOnly": "Existing WenWenAi",
   "remoteAgentsOnly": "Agents only",
-  "remoteManagedHelp": "Starts or reuses app-managed Wenwen.ai. Never auto-replaces a live instance that can’t be reused.",
-  "remoteAttachOnlyHelp": "Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts Wenwen.ai.",
-  "remoteAgentsOnlyHelp": "Skip Wenwen.ai and use the remote agent host only (Antigravity, Codex, Claude, Hive, etc.). Requires Node 22+.",
+  "remoteManagedHelp": "Starts or reuses app-managed WenWenAi. Never auto-replaces a live instance that can’t be reused.",
+  "remoteAttachOnlyHelp": "Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts WenWenAi.",
   "remoteAgentsOnlyConnected": "Connected over SSH (agents only)",
   "remoteDshPort": "Remote Wenwen.ai port",
   "remoteDshToken": "Wenwen.ai launch token",
@@ -237,7 +236,6 @@
   "remoteThisPhoneDsh": "Wenwen.ai on this phone",
   "remoteRemoteLabel": "Remote",
   "remoteRemotePlatform": "Remote · {platform}",
-  "remoteRelaySwitchWarning": "Wenwen.ai Remote connects to one host at a time. Switching disconnects the previous host.",
   "remoteConnectComputer": "Connect a computer or server",
   "remoteManageHosts": "Manage remote hosts",
   "remoteConnectionMethods": "Via SSH or Wenwen.ai Remote",
@@ -253,7 +251,7 @@
   "remoteConsole": "Remote console",
   "remoteHostsIntro": "Keep using Wenwen.ai from your computer or server on your phone",
   "remoteSshHosts": "SSH hosts",
-  "remoteSshRequirements": "Host needs SSH enabled and Wenwen.ai installed",
+  "remoteSshRequirements": "Requires SSH on the host — supports Agent-only (no WenWenAi) or full WenWenAi",
   "remoteAddSshHost": "Add SSH host",
   "remoteSshDirect": "No third-party server",
   "remoteWebConsole": "Web remote console",
@@ -279,8 +277,7 @@
   "remotePathRelay": "Relay",
   "remoteConnectedSsh": "Connected · SSH {address}",
   "remoteErrRefreshHosts": "Couldn’t refresh host list",
-  "remoteSwitchWarning": "Connects to one host at a time. Switching disconnects the previous host.",
-  "remoteHostOfflineHint": "“{name}” is offline. Start Wenwen.ai on that computer and try again.",
+  "remoteHostOfflineHint": "“{name}” is offline. Start WenWenAi on that computer and try again.",
   "@remoteHostOfflineHint": {
     "placeholders": {
       "name": {
@@ -292,11 +289,11 @@
   "remoteSignOut": "Sign out",
   "remoteErrHostsRetry": "Couldn’t load hosts · Tap to retry",
   "remoteNoHosts": "No hosts yet",
-  "remoteRelaySetupHelp": "Install the remote plugin in the host’s Wenwen.ai and sign in",
-  "remoteRelaySignOutTitle": "Sign out of Wenwen.ai Remote?",
-  "remoteRelaySignOutBody": "Removes this phone from your account. Wenwen.ai and chats on your hosts stay intact, and you can sign in again anytime.",
-  "remoteRelaySignInTitle": "Sign in to Wenwen.ai Remote",
-  "remoteRelaySignInHelp": "No network setup. End-to-end encrypted connection.",
+  "remoteRelaySetupHelp": "Install the remote plugin in the host’s WenWenAi and sign in",
+  "remoteRelaySignOutTitle": "Sign out of WenWen Remote?",
+  "remoteRelaySignOutBody": "Removes this phone from your account. WenWenAi and chats on your hosts stay intact, and you can sign in again anytime.",
+  "remoteRelaySignInTitle": "Sign in to WenWen Remote",
+  "remoteRelaySignInHelp": "Sync multiple computers across networks with a WenWen Remote account (optional)",
   "remoteBrowserSignIn": "Sign in in browser",
   "remoteSignInWithProvider": "Continue with {provider}",
   "@remoteSignInWithProvider": {
@@ -422,6 +419,7 @@
   "remoteDirectoryErrUnreadable": "Couldn’t open this folder",
   "remoteDirectoryErrExists": "A folder with this name already exists",
   "remoteDirectoryErrUnavailable": "This host can’t browse folders here",
+  "remoteDirectorySystemPicker": "Choose in a system window",
   "remoteWorkspaceErrUnsupported": "This host doesn’t support this action",
   "remoteWorkspaceAllChats": "All chats",
   "remoteWorkspaceSwitcherSemantics": "Workspace: {name}. Switch workspace",
@@ -669,5 +667,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "remoteSshConnectionMode": "Connection mode",
+  "remoteSshModeAgentHostHelp": "No WenWenAi needed — requires Node 22+ on the host; manages agents automatically and can join Hive",
+  "remoteSshAgentHostFooter": "Only requires Node 22+ on the host — installs the lightweight agent host on first connect.",
+  "remoteSshJoinHive": "Join Hive automatically",
+  "remoteSshJoinHiveHelp": "Schedule this host’s agents in Hive directly without switching hosts",
+  "remoteRemoveHost": "Remove host",
+  "remoteRemoveHostTitle": "Remove “{name}”?",
+  "@remoteRemoveHostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRemoveHostBody": "This revokes authorization between this device and the host without affecting other devices on your account. You can re-pair or sign in again later.",
+  "remoteHostRemoved": "Removed “{name}”",
+  "@remoteHostRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRemoveHostUnsupported": "This server does not support removing hosts directly yet. Manage it in the web console.",
+  "remoteOpenConsoleShort": "Web console"
 }

@@ -104,7 +104,7 @@ class BrandHygieneTest(unittest.TestCase):
             _write(root, "app/android/app/src/main/res/values-ko/plurals.xml", '<resources><plurals name="p"><item quantity="other">DSH에 물어보기</item></plurals></resources>\n')
             _write(root, "app/ios/Runner/ko.lproj/InfoPlist.strings", '"NSCameraUsageDescription" = "DSH에 보내기";\n')
             _write(root, "app/ohos/entry/src/main/resources/ja_JP/element/string.json", '{"string":[{"name":"EntryAbility_label","value":"DSH Go"}]}\n')
-            _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\n")
+            _write(root, "app/lib/ui/bad_widget.dart", "const label = 'DSH Go';\nconst url = 'dsh.r2049.cn';\n")
             _write(
                 root,
                 "app/lib/ui/chat/composer.dart",
@@ -124,6 +124,7 @@ class BrandHygieneTest(unittest.TestCase):
             self.assertIn("ko.lproj/InfoPlist.strings [NSCameraUsageDescription]", joined)
             self.assertIn("ja_JP/element/string.json [EntryAbility_label]", joined)
             self.assertIn("bad_widget.dart", joined)
+            self.assertIn("dsh.r2049.cn", joined)
             self.assertIn("composer.dart", joined)
 
     def test_composer_guard_checks_field_block_and_ignores_comments(self) -> None:

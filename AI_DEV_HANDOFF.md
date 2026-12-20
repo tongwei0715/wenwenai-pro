@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.1.5`（上游容器底包 `RUNTIME_BASE_TAG: v2.1.2`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.2.0`（上游容器底包 `RUNTIME_BASE_TAG: v2.2.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -233,6 +233,8 @@
     - 移除 `app/lib/ui/chat/composer.dart` 中 `TextField` 外层透明长按拦截罩 `VoicePressTarget`，恢复空框与聚焦态长按原生「粘贴 / 选字」（保留右侧麦克风圆钮点按/长按说话），同步 4 套使用指南、CI 回归单测与 `check_brand_hygiene.py` 防回潮断言。
 11. **`v2.1.5` 同步上游 `dsh-Go v2.1.2`（自动同步 + 发前审查闭环）**：
     - 在隔离工作树完成 `v2.1.1` → `v2.1.2` 增量合流（`RUNTIME_BASE_TAG: v2.1.2`，同步桌面向导/自动更新、蜂巢单环轮盘优化、SSH 仅 Agent 模式及 `agent-host` 非 DSH 解耦），完成 6 国语言脱敏、将 `app/lib/desktop/ui` 纳入 `check_brand_hygiene.py` 并通过独立只读审查清零全部 P0/P1/P2 发现后发布云端 `.p12` 正式版与官网 OTA。
+12. **`v2.2.0` 同步上游 `dsh-Go v2.2.0`（跨网盲中继/P2P、NA v1.5 插件插槽与多后端 MCP）**：
+    - 在隔离工作树完成 `v2.1.2` → `v2.2.0` 增量合流（`RUNTIME_BASE_TAG: v2.2.0`，同步免登录盲中继与 P2P 升级、桌面内置远控、SSH 蜂巢、NA v1.5 全接缝插槽与多后端 MCP 共享）；发前独立只读审查检出并修清 2 P0 / 2 P1 / 2 P2（补齐 `build-apk.yml`/`build-apk.sh` 对 `libdsh-pty.so` 的预解压复用、修复 `WenWenEmptyDeck` 完整支持插件 starter 与 `onTap`、隐藏桌面端默认 `dsh.r2049.cn` 并将上游域名纳入 `UI_LEAK_RE` 防回潮、对齐 5 组单测与发版说明）后发布云端 `.p12` 正式版与官网 OTA。
 
 ---
 

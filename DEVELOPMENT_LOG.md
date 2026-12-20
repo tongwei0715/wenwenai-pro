@@ -20,6 +20,23 @@
 
 ---
 
+## 2026-12-21 · v2.2.0 同步上游 dsh-Go v2.2.0（跨网盲中继/P2P、NA v1.5 插件插槽与多后端 MCP）
+
+- **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.2.0` → 合入 `main`（基线 `360a38a3c`）
+- **解决了什么问题**：在隔离子工作树完成上游 `ccch1mneyyy/dsh-Go` `v2.1.2` → `v2.2.0`（`RUNTIME_BASE_TAG: v2.2.0`）增量三方合流，同步引入跨网自建盲中继（`services/gateway-relay`）与 WebRTC P2P 直连升级、桌面内置远控接入（免装核心引擎）、同公钥多路径智能路由与单码统一扫描、桌面与移动端 SSH「仅 Agent」蜂巢接入、原生插件 NA v1.5 全接缝 UI 插槽与外部 Agent 平权、多后端 MCP 共享及插件门控 Root 底层基建；全量保持问问Ai Pro 二开红线与 6 国语言脱敏，经独立只读发前代码审查修清全部 P0/P1/P2 缺陷后升级至 **`v2.2.0`** 发布云端 `.p12` 正式版与官网 OTA。
+- **新发现了什么问题**：独立只读发前代码审查精准检出 2 项 P0、2 项 P1、2 项 P2（已全部修清）：① 上游新增 UID 0 终端原生库 `libdsh-pty.so` 并在 `tooling/build-apk.sh` 强制 `--release` 编译，若不从上游 APK 预解压并复用会炸无 NDK 28 的本地/云端构建（已比照 `libtawcroot.so` 补齐 `build-apk.yml` 解压校验与 `build-apk.sh` 复用分支）；② `WenWenEmptyDeck` 原 `.take(4)` 截断且忽略 `ChatSuggestion.onTap` 会令 `v2.2.0` 插件 `emptyState.starters` 与 `ui.json` 建议在默认/问问主题失效（已移除截断并优先执行 `s.onTap`）；③ 桌面端新增 `RemoteAccountCard` 暴露默认上游域名 `dsh.r2049.cn`（已抽 `defaultRelayHost` 并在桌面/移动端 UI 隐藏默认域名，同时把 `dsh.r2049.cn|chimneys.ai` 写入 `check_brand_hygiene.py` `UI_LEAK_RE` 防回潮）；④ 修复 `pairing_page.dart` 与 `ssh_hosts_card.dart` 2 处 UI 品牌泄漏，同步对齐 5 个受影响单测并更新 `build-apk.yml` Release Notes 模板。
+- **解决思路与修改文件**：
+  - 冲突解决与版本同步：`app/lib/app.dart`、`app/lib/state/{app_info,hosts_state}.dart`、`app/pubspec.yaml`、`app/lib/ui/chat/{chat_header,empty_state,widgets/plus_panel}.dart`、`app/lib/ui/wenwen/wenwen_empty_deck.dart`、`app/lib/ui/remote/{remote_screen,ssh_host_form,pairing_page}.dart`、`app/lib/desktop/ui/{ssh_hosts_card,remote_account_card}.dart`、`app/lib/ui/settings/appearance/theme_packs_section.dart`、`app/lib/ui/shell/sessions_drawer.dart`、`app/lib/l10n/parts/{computer,remote}_{en,es,ja,ko,ru,zh}.arb`（含 24 个 ARB / 6 个 Android XML 脱敏及 `l10n_merge.py` 生成物）、`docs/guide/{,harmony/}{README,zh/03-engine-hosts,en/03-engine-hosts}.md`（及 `guide_sync.py` 产物）、`.github/workflows/build-apk.yml`、`tooling/build-apk.sh`、`README*.md`、`AI_DEV_HANDOFF.md`。
+  - 上游同步内容：`packages/{dsh_client,dsh_remote}/`、`runtime/{agent-host,bridge,root-pty}/`、`services/gateway-relay/`、`sdk/plugin-kit/`、`market/`、`app/android/`（含 `root/` 与 `root_strings.xml`）、`app/lib/{desktop,plugins,remote,state,ui}/`、`docs/`、`tooling/`。
+  - 门禁与测试：`tooling/check_brand_hygiene.py`、`tooling/test_check_brand_hygiene.py`、`app/test/{desktop/devices_remote_account_test,desktop/devices_ssh_and_relay_test,remote/mobile_ssh_and_relay_edit_test,remote/remote_widgets_test,remote/relay_credit_test}.dart`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持最近 10 条）。
+- **具体实现与验证结果**：
+  - 全套 9 项门禁与脚本单测：`l10n_merge.py --check`（113 parts, 11802 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`（含 `dsh.r2049.cn|chimneys.ai` UI 拦截）、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py`（6/6 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（40 ran, 1 skipped, OK）全部通过。
+  - Flutter 终验：`(cd app && flutter analyze --no-pub)`（0 issues）；11 组标准核心回归与 5 组本轮新增/审查对齐套件（含 `native_v15_chat_seams_test`、`devices_remote_account_test`、`devices_ssh_and_relay_test`、`mobile_ssh_and_relay_edit_test`、`remote_widgets_test`）共 16 组全部通过（零 `failures/` 残留；`relay_credit_test.dart` 因 Pro 刻意隐藏 `RelayCredit` 未纳入现役回归）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：云端 `CI`、`Build WenWenAi Pro APK`（`2.2.0`）与 `pages-build-deployment` 通过后，真机可在 App 内通过 OTA 升级至 `v2.2.0`。
+  - 严禁触碰的逻辑：保持 `SlimModeState.retiredFeatures`、`hiddenNewChatPresets`、`UsageBuild.active = false`、`updateRepo = tongwei0715/wenwenai-pro`、`composer.dart` 空框粘贴保护、`build-apk.yml`/`build-apk.sh` 对 `libtawcroot.so` 与 `libdsh-pty.so` 的预编译复用、`/dsh-go/v1/*`、`# dsh-go:managed`、Android `namespace` 及 iOS `.strings` LHS 键一致。
+  - 注意事项：若未来上游新增更多预编译 `.so`（如 `runtime/out-*`），需比照 `libtawcroot.so` / `libdsh-pty.so` 同步补齐 `build-apk.yml` 解压与 `build-apk.sh` 复用。
+
 ## 2026-12-20 · v2.1.5 同步上游 dsh-Go v2.1.2（桌面安装器/自动更新、蜂巢轮盘与非 DSH 解耦）
 
 - **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.1.2` → 合入 `main`（基线 `8c1318fc7`）
@@ -177,22 +194,3 @@
   - 未完成事项：下一棒先按本地 `高配排查.md` 第 1 波次优先修清 5 项 P0（安全/百宝箱/Deep Link 与 MIME/CI/版权合规），按需顺带处理 P1 关键项，再补跑 Android JVM 全量单测、本地编 `1.8.302` 复验后合入 `main` 并触发云端正式版发版；同时确认是否将 `高配排查.md` 加入 `.gitignore`。
   - 严禁触碰的逻辑：保持 `.github/workflows/build-apk.yml` 的 `RUNTIME_BASE_TAG: v1.8.2` 不变；不要重命名内部宠物目录/ID `wenwen-muse`（界面已不可见，改 ID 会破坏老配置）；不要物理删除上游 `companion/`、`tavern/`、`whale_island/`、`official_channels_page.dart` 或手改 `app/lib/l10n/gen/` 生成物。
   - 注意事项：后续任何本地测试发包都沿用三位尾号递增（下次为 `1.8.302`），严禁同名覆盖旧测试包。
-
-## 2026-12-13 · 1.8.3 版本收口：修复旧测试、同步规范并与上游底包对齐
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/handoff-test-cleanup`（基线 `fa7b1464`）
-- **解决了什么问题**：完成 1.8.2 后的收口工作并将应用版本名升至 `1.8.3`（保留上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`），补齐 `AGENTS.md` 铁律与 macOS 字体说明、修复遗留品牌测试断言、同步黄金测试入口并屏蔽本地提示词草稿防误提交。
-- **新发现了什么问题**：无（核查确认线上 `v1.8.2` Release 尚缺少合入 `main` 的 `pread` 运行时校验修复与隐藏“伙伴/酒馆”改动，规划先打本地 `1.8.3` Debug 包真机验收再触发云端正式发版）。
-- **解决思路与修改文件**：
-  - 规范与防错：`AGENTS.md`（补全“协作六条铁律”第 6 条）、`AI_DEV_HANDOFF.md`（更新版本号至 `1.8.3`、补充 macOS `DSH_TEST_FONT_DIR` 用法与收尾结论/待办）、`.gitignore`（屏蔽本地提示词草稿 `wenwenpro开发要求.md`、`开工文档.md`、`完工文档.md`）。
-  - 测试对齐：`app/test/access/phone_mode_test.dart`（第 99 行旧 `"DSH Go"` 文案断言改为 `"问问Ai"`，对齐 `phoneauto_zh.arb`）、`app/test/onboarding/parallel_setup_golden_test.dart`（`_pickSlim` 由 `'tavern'` 改为 `'pets'`；不在 macOS 重刷 PNG，统一与 `web_mode_test.dart` 以 CI Linux 为唯一黄金图基线）。
-  - 版本升级：`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/README.md`、`docs/guide/harmony/README.md` 升至 `1.8.3`（`+1`），并由 `guide_sync.py` 同步生成 `app/assets/skills/dsh-go-guide/README.md` 与 `harmony-README.md`。
-- **具体实现与验证结果**：
-  - `python3 app/tool/l10n_merge.py --check`（86 parts / 9762 keys）、`python3 app/tool/guide_sync.py --check`（40 files）、`python3 tooling/check_docs_hygiene.py`、`python3 tooling/check_brand_hygiene.py`、`python3 -m unittest tooling/test_check_brand_hygiene.py`（2 tests）全部通过。
-  - `(cd app && flutter analyze --no-pub)`：0 issues。
-  - `(cd app && DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk" flutter test test/access/phone_mode_test.dart test/modes/slim_mode_test.dart test/modes/mode_switch_test.dart test/onboarding/parallel_setup_test.dart)`：58 条全部通过。
-  - `env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home ./app/android/gradlew -p app/android :app:testArm64DebugUnitTest --rerun --continue`：通过（XML 汇总 479 suites / 4,991 条，0 失败、0 错误、20 跳过；仍未跑全量 `app/test/` 与 Android 真机实测）。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：在 Android 真机验收本地编出的 `1.8.3` Debug APK（版本号、运行环境、无伙伴/酒馆、旧版常驻自动关闭、更新检查）；验收通过并经用户确认后触发 `.github/workflows/build-apk.yml` 发布 `v1.8.3` 正式版并同步 `wenwenai.cn`。
-  - 严禁触碰的逻辑：不要改动 `.github/workflows/build-apk.yml` 的 `RUNTIME_BASE_TAG: v1.8.2`（上游无 `v1.8.3`）；不要在 macOS 跑 `--update-goldens`；不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`。
-  - 注意事项：本地编译包为 `Android Debug` 签名，安装测试前如手机上是云端正式 `.p12` 签名版需先卸载。

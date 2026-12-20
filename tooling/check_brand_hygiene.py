@@ -64,7 +64,7 @@ GUIDE_LEAK_RE = re.compile(
 )
 UI_LEAK_RE = re.compile(
     r"\bDSH Go\b|\bDSH Remote\b|\bDSH Run\b|(?<![A-Za-z0-9_])DSH(?![A-Za-z0-9_])|"
-    r"dsh_whale_island_|dshfind|ccch1mneyyy|liguobao"
+    r"dsh_whale_island_|dshfind|dsh\.r2049\.cn|chimneys\.ai|ccch1mneyyy|liguobao"
 )
 
 UI_ALLOWED_EXACT = {

@@ -2,6 +2,25 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-13 · 1.8.3 版本收口：修复旧测试、同步规范并与上游底包对齐
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/handoff-test-cleanup`（基线 `fa7b1464`）
+- **解决了什么问题**：完成 1.8.2 后的收口工作并将应用版本名升至 `1.8.3`（保留上游容器底包 `RUNTIME_BASE_TAG: v1.8.2`），补齐 `AGENTS.md` 铁律与 macOS 字体说明、修复遗留品牌测试断言、同步黄金测试入口并屏蔽本地提示词草稿防误提交。
+- **新发现了什么问题**：无（核查确认线上 `v1.8.2` Release 尚缺少合入 `main` 的 `pread` 运行时校验修复与隐藏“伙伴/酒馆”改动，规划先打本地 `1.8.3` Debug 包真机验收再触发云端正式发版）。
+- **解决思路与修改文件**：
+  - 规范与防错：`AGENTS.md`（补全“协作六条铁律”第 6 条）、`AI_DEV_HANDOFF.md`（更新版本号至 `1.8.3`、补充 macOS `DSH_TEST_FONT_DIR` 用法与收尾结论/待办）、`.gitignore`（屏蔽本地提示词草稿 `wenwenpro开发要求.md`、`开工文档.md`、`完工文档.md`）。
+  - 测试对齐：`app/test/access/phone_mode_test.dart`（第 99 行旧 `"DSH Go"` 文案断言改为 `"问问Ai"`，对齐 `phoneauto_zh.arb`）、`app/test/onboarding/parallel_setup_golden_test.dart`（`_pickSlim` 由 `'tavern'` 改为 `'pets'`；不在 macOS 重刷 PNG，统一与 `web_mode_test.dart` 以 CI Linux 为唯一黄金图基线）。
+  - 版本升级：`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/README.md`、`docs/guide/harmony/README.md` 升至 `1.8.3`（`+1`），并由 `guide_sync.py` 同步生成 `app/assets/skills/dsh-go-guide/README.md` 与 `harmony-README.md`。
+- **具体实现与验证结果**：
+  - `python3 app/tool/l10n_merge.py --check`（86 parts / 9762 keys）、`python3 app/tool/guide_sync.py --check`（40 files）、`python3 tooling/check_docs_hygiene.py`、`python3 tooling/check_brand_hygiene.py`、`python3 -m unittest tooling/test_check_brand_hygiene.py`（2 tests）全部通过。
+  - `(cd app && flutter analyze --no-pub)`：0 issues。
+  - `(cd app && DSH_TEST_FONT_DIR="$HOME/.local/share/fonts/noto-cjk" flutter test test/access/phone_mode_test.dart test/modes/slim_mode_test.dart test/modes/mode_switch_test.dart test/onboarding/parallel_setup_test.dart)`：58 条全部通过。
+  - `env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home ./app/android/gradlew -p app/android :app:testArm64DebugUnitTest --rerun --continue`：通过（XML 汇总 479 suites / 4,991 条，0 失败、0 错误、20 跳过；仍未跑全量 `app/test/` 与 Android 真机实测）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：在 Android 真机验收本地编出的 `1.8.3` Debug APK（版本号、运行环境、无伙伴/酒馆、旧版常驻自动关闭、更新检查）；验收通过并经用户确认后触发 `.github/workflows/build-apk.yml` 发布 `v1.8.3` 正式版并同步 `wenwenai.cn`。
+  - 严禁触碰的逻辑：不要改动 `.github/workflows/build-apk.yml` 的 `RUNTIME_BASE_TAG: v1.8.2`（上游无 `v1.8.3`）；不要在 macOS 跑 `--update-goldens`；不要物理删除 `app/lib/companion/`、`packages/dsh_tavern/` 或 `CompanionVoicePage(shared: true)`。
+  - 注意事项：本地编译包为 `Android Debug` 签名，安装测试前如手机上是云端正式 `.p12` 签名版需先卸载。
+
 ## 2026-12-13 · 借用 SlimMode 彻底隐藏“伙伴”和“酒馆”入口
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/hide-companion-tavern`（基线 `d0e94384`）
