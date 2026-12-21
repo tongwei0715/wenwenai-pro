@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.1.5+12200018",
-  "tag": "v2.1.5",
-  "title": "问问Ai Pro 2.1.5",
-  "publishedAt": "2026-12-19T16:31:52Z",
-  "notes": "### 中文\n\n- **修复空输入框长按粘贴被语音转写拦截**：在 `v2.1.5` 中移除聊天输入框外层透明长按拦截罩，空框与有字状态下长按均直接弹出系统原生「粘贴 / 选字」菜单；语音输入完整保留在右侧麦克风圆钮（点按或长按说话）。\n- **同步最新底座与雾蓝毛玻璃 OTA 体验**：基于运行时基线 `v2.1.2`，保留 6 国界面语言、百宝箱场景工坊、自我进化核心与零遥测永久 `.p12` 签名，屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Fixed Empty Composer Long-Press Paste**: `v2.1.5` removes the translucent hold-to-talk overlay from the chat text field so long-pressing an empty or focused composer always opens the native Paste / Selection toolbar, while tap & hold-to-talk remain on the right microphone button.\n- **Clean Pro Experience & Direct OTA**: Built on runtime base `v2.1.2` with 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
+  "version": "2.2.0+12220244",
+  "tag": "v2.2.0",
+  "title": "问问Ai Pro 2.2.0",
+  "publishedAt": "2026-12-21T18:55:27Z",
+  "notes": "### 中文\n\n- **跨网自建盲中继、WebRTC P2P 直连与 SSH 蜂巢升级**：同步 `v2.2.0` 跨网协同能力，支持免登录加密盲中继与自动 P2P 直连升级、同公钥多路径智能回退、单码统一扫描以及 SSH「仅 Agent」蜂巢接入。\n- **原生插件 NA v1.5 全接缝插槽与外部 Agent 平权**：开放设置中心、对话顶栏、空态起始卡、快捷面板、侧边抽屉与离线沙箱画布插槽，外部 Agent 对话页同等享受原生插件与手机操控 MCP 共享。\n- **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 `.p12` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Self-Hosted Blind Relay, WebRTC P2P & SSH Hive**: Syncs `v2.2.0` cross-network collaboration with account-free encrypted relays, automatic P2P direct upgrade, unified public-key routing & QR scan, and SSH Agents-only Hive support.\n- **Native Plugin NA v1.5 Seams & Multi-Backend MCP**: Brings full native UI seams, external-agent UI parity, declarative theme packs, offline sandbox canvases, and shared phone-control/plugin MCP across backends.\n- **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.1.5-arm64.apk",
-      "size": 286428942,
-      "sha256": "3b0e70efb46ec9c896d460c703b8d0227d8e96d02a69bdc19b7f089375c7a2ac",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.1.5/dsh-go-2.1.5-arm64.apk"
+      "name": "dsh-go-2.2.0-arm64.apk",
+      "size": 287323682,
+      "sha256": "e74a14c771caece73751cb2732c18451104f5b5722d29e93bf3893f84d4c4a64",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.1.5"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.2.0"
 }
