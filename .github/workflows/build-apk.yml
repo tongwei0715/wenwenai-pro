@@ -26,6 +26,7 @@ env:
   RUNTIME_BASE_SHA256: '361ebd0249c2aecfafa73e65a093e602671bfc642739cb9f9214083ea13e620b'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
+  GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2 -Dorg.gradle.logging.stacktrace=all
 
 jobs:
   build-arm64:
@@ -123,6 +124,15 @@ jobs:
           VER="${{ steps.ver.outputs.ver }}"
           TAG="${{ steps.ver.outputs.tag }}"
           (cd app && flutter pub get && flutter gen-l10n)
+          mkdir -p "$HOME/.gradle"
+          cat <<'EOF' > "$HOME/.gradle/gradle.properties"
+          org.gradle.jvmargs=-Xmx6144m -XX:MaxMetaspaceSize=1024m -XX:ReservedCodeCacheSize=256m
+          kotlin.daemon.jvmargs=-Xmx2048m
+          org.gradle.daemon=false
+          org.gradle.vfs.watch=false
+          org.gradle.workers.max=2
+          org.gradle.logging.stacktrace=all
+          EOF
           bash tooling/build-apk.sh -f arm64 --build-name "${VER}" --keep-daemon --no-companion --no-star -- --dart-define=DSH_UPDATE_MIRROR= --dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json
           rm -f app/android/wenwen-pro-release.p12 app/android/key.properties
           cat <<EOF > /tmp/pro-release-notes.md
