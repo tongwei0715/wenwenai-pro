@@ -20,6 +20,23 @@
 
 ---
 
+## 2026-12-23 · v2.3.0 同步上游 dsh-Go v2.3.0（Android Skydive 实验室、蜂巢多实例与多渠道生图拓展）
+
+- **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.3.0` → 合入 `main`（基线 `cdb5d3cdd`）
+- **解决了什么问题**：在隔离子工作树完成上游 `ccch1mneyyy/dsh-Go` `v2.2.0` → `v2.3.0`（`RUNTIME_BASE_TAG: v2.3.0`）增量三方合流，同步引入 Android Skydive 实时看屏/语音对话/画屏批注/控屏实验室与全新居中展开灵动悬浮岛、蜂巢同后端多实例成员/逐席位精细配置/群聊双排版与网页工作台互通、macOS & Linux x64 桌面端基建以及千问/智谱/MiniMax/xAI 媒体渠道拓展；保持问问Ai Pro 二开红线与 6 国语言全量脱敏，经独立只读发前代码审查清零全部 P0/P1/P2 缺陷后升级至 **`v2.3.0`** 发布云端 `.p12` 正式版与官网 OTA。
+- **新发现了什么问题**：① 上游 `v2.3.0` 新增了会在 `push main` 自动触发并上传大体积产物的 `.github/workflows/desktop-{linux,macos}.yml`（易撞 GitHub 免费账号 500 MB Actions 产物配额并空耗 macOS Runner），已删除并清理文档引用；② 独立只读发前审查精准检出 1 项 P0、2 项 P1、3 项 P2（已全部修清）：清空 `apply-merge` `read-tree` 遗留的 6 处暂存区冲突脏索引、修复 Android Skydive 原生 Kotlin 2 处品牌与错误无障碍服务名引导（`SkydiveController.kt:925`、`SkydiveSafetyGuard.kt:54`）、清理 `.github/workflows/build-apk.yml` 发版说明中的 `WebDSH`、对齐 `docs/architecture.md` 与 `docs/design/desktop.md` 桌面工作流说明，并将 `app/lib/desktop/macos_menu.dart` 与 `app/lib/desktop/window.dart` 的 `'DSH Go'` 统一为 `'问问Ai Pro'`（同步单测）。
+- **解决思路与修改文件**：
+  - 冲突解决、审查修复与版本同步：`app/lib/desktop/native/files_channel.dart`、`app/lib/desktop/{macos_menu,window}.dart`、`app/test/desktop/{linux,macos}_desktop_test.dart`、`app/lib/update/release.dart`、`app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/skydive/{SkydiveController,SkydiveSafetyGuard}.kt`、`docs/architecture.md`、`docs/design/desktop.md`、`docs/guide/{,harmony/}README.md`、`CONTRIBUTING.md`、`CONTRIBUTING.en.md`、移除 `.github/workflows/desktop-{linux,macos}.yml`、`.github/workflows/build-apk.yml`（更新 `RUNTIME_BASE_TAG: v2.3.0`、`RUNTIME_BASE_SHA256` 与 `v2.3.0` 发版亮点）、`README.md`、`README.en.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持最近 10 条）。
+  - 上游同步与 6 国脱敏：`app/android/`（含 `phone/skydive/`、WebRTC Android 依赖与 `skydive_hud_strings.xml`）、`app/lib/{desktop,phone,state,ui/hive,ui/phone/skydive}/`、`app/lib/l10n/parts/*`（12 份 ARB 脱敏及 `l10n_merge.py` 生成产物）、`app/assets/skills/dsh-go-guide/`、`packages/`、`runtime/`、`tooling/`、`docs/`。
+- **具体实现与验证结果**：
+  - 发前独立只读代码审查（`research` 子代理，对照 `.agents/skills/review/SKILL.md` 五轴与 `AGENTS.md` 红线）：检出 1 P0 / 2 P1 / 3 P2，全部修清后重跑复验通过。
+  - 9 项静态门禁与脚本单测：`l10n_merge.py --check`（115 parts, 12065 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py test_build_apk_runtime.py`（27/27 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（40 ran, 1 skipped, OK）全部通过。
+  - Flutter 终验：`(cd app && flutter analyze --no-pub)`（0 issues）；17 组扩展回归测试（11 组标准核心套件 + `release_test`、`macos_update_test`、`linux_desktop_test`、`macos_desktop_test`、`skydive_channel_test`、`skydive_lab_page_test`）共 **220/220 全部通过**。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：云端 `CI`、`Build WenWenAi Pro APK`（`2.3.0`）与 `pages-build-deployment` 全部通过后，真机可在 App 内通过 OTA 升级至 `v2.3.0`。
+  - 严禁触碰的逻辑：保持 `SlimModeState.retiredFeatures`、`hiddenNewChatPresets`、`UsageBuild.active = false`、`updateRepo = tongwei0715/wenwenai-pro`、`composer.dart` 空框粘贴保护、`build-apk.yml`/`build-apk.sh` 对 `libtawcroot.so` 与 `libdsh-pty.so` 的预编译复用、`/dsh-go/v1/*`、`# dsh-go:managed`、Android `namespace` 及 iOS `.strings` LHS 键一致。
+  - 注意事项：后续同步上游时留意不要误引入会自动在 `push main` 上传大体积产物的上游桌面/平台 workflow。
+
 ## 2026-12-22 · 修复 v2.2.0 云端 APK 打包 Gradle 内存/VFS 配置并完成正式版与官网 OTA 发布
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/apk-build-v220` → 合入 `main`（基线 `8d2f7a555`）
@@ -171,22 +188,3 @@
   - 未完成事项：如 `build-apk.yml` 成功发版后，留意手机上旧本地 Debug 测试包（`1.8.301~1.8.304`）需卸载一次再装正式签名包，旧 `v1.8.2` 正式版可直接在 App 内「设置 › 关于 › 检查更新」覆盖升级；全仓全量 Android JVM 4,991+ 用例与新机器架构真机覆盖仍待后续抽检。
   - 严禁触碰的逻辑：不要替换 `'dsh'` / `'acp:dsh'` / `/dsh-go/v1/*` / `# dsh-go:managed` / `wenwen-muse` / Android `namespace` 等内部协议 ID；不要手动修改 `app/lib/l10n/gen/` 生成物。
   - 注意事项：`RUNTIME_BASE_TAG` 已同步为 `v2.1.0`（对应 `dsh-go-2.1.0-arm64.apk` SHA-256 固定校验）。
-
-## 2026-12-17 · 1.8.302~1.8.304 安全合规加固、代码审查与「问问自我进化中心」收工存档
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/pro-p0-hardening`（基线 `4e0e2f13`，已在本分支拆分为 2 个 Commit 完成本地存档，暂未合入 `main` / `git push`）
-- **解决了什么问题**：① 完成 `1.8.302~1.8.303` P0/P1 安全合规与界面精简（`LinksPlugin.kt` 私有路径拦截与 `LinksSecurityTest.kt`、`AndroidManifest.xml` 深链与 MIME、`build-apk.yml` 脚本注入防护与上游底包 SHA-256 校验、移除侵权风险贴纸 `star_month1.webp` 并补齐 `THIRD_PARTY_NOTICES.md` / `contract-review-pro/LICENSE`、清理残余 `Muse` / 伙伴入口 / 新对话「伙伴」预设 / 首页重复大 Logo）；② 完成 `1.8.304` 全仓深度代码审查并批量修复多类隐患与失效门禁（补齐 Android/iOS/OHOS 四端内置技能白名单并纳入 `check_brand_hygiene.py` 自动化防漏检、修正 macOS Bash 3.2 `build-apk.sh` 与 Python 3.9 测试脚本兼容、`SlimModeState` 可测试性注入、收窄网页工作台 JS 替换范围避免误改表单输入、消除引导期首帧“问 AI”闪烁与多处硬编码中文、对齐 Pro 重塑后失效的 15 份非截图单测并加固 `.github/workflows/ci.yml`）；③ 在 Layer 1 零冲突隔离层落地「问问自我进化闭环」（内置元技能 `wenwen-self-evolve` + `WenWenEvolutionController` 状态记忆层 + `WenWenEvolutionPage` 进化中枢 + 首页首屏动态智能常驻胶囊 + 百宝箱离线防锁死与搜索/常用置顶/新建微应用，升级测试包至 `1.8.304` 并同步 `.gitignore` / `AI_DEV_HANDOFF.md` 规范自我迭代）。
-- **新发现了什么问题**：① macOS 本机无 Linux `OHOS_TEST_ZLIB_ADDON` C++ 原生库，无法单独执行 `tooling/ohos/tests/managed-skill.test.mjs`，已由 `check_brand_hygiene.py` 静态校验保护四端白名单；② 4 份带 `golden` 截图比对的 Flutter 测试文件（`diagnostics_export_ui_test`、`community_page_test`、`share_panel_test`、`app_icon_picker_test`）在 macOS 与 CI Linux 间存在字体栅格化像素差异（其中「赤金甲」图标前景色单测已按真实金甲渐变区间修正），本地验证通过 `--name` 过滤排除黄金图用例、保留非截图行为测试全跑。
-- **解决思路与修改文件**：
-  - 安全合规与精简（Commit 1）：`.gitignore`、`.github/workflows/build-apk.yml`、`AGENTS.md`、中英合规文档与 `THIRD_PARTY_NOTICES.md`、`app/android/app/src/main/AndroidManifest.xml`、`LinksPlugin.kt`、`LinksSecurityTest.kt`、`contract-review-pro/LICENSE`、移除 `app/assets/star/star_month1.webp`、三端残余 `Muse`/伙伴清理与新对话预设隐藏（`new_chat_modes.dart`、`wenwen_brand_hooks.dart` 等）。
-  - 跨端技能白名单、审查修复、自我进化闭环与文档交接（Commit 2）：`app/ios/Runner/EngineSkills.swift`、`app/ohos/entry/src/main/ets/runtime/ManagedSkillCore.ets`、`ManagedSkillInstaller.kt`、`ManagedSkillInstallerTest.kt`、`tooling/check_brand_hygiene.py`、`tooling/test_check_brand_hygiene.py`、`tooling/ohos/tests/managed-skill.test.mjs`、`tooling/build-apk.sh`、`tooling/test_*.py`、`app/assets/skills/wenwen-self-evolve/*`、`app/lib/state/wenwen_evolution_state.dart`、`app/lib/ui/wenwen/wenwen_evolution_page.dart`、`app/lib/ui/wenwen/{wenwen_treasure_box.dart,wenwen_empty_deck.dart,wenwen_tab_state.dart,wenwen_skin_switcher.dart,wenwen_provider_guide_card.dart}`、`app/lib/ui/chat/widgets/plus_panel.dart`、`app/lib/l10n/parts/wenwen_{zh,en}.arb`（及生成产物）、`slim_mode_state.dart`、`root_gate.dart`、`dsh_web_{sidebar,phone}.js`、`app_info.dart`、`docs/guide/{,harmony/}README.md`、`.github/workflows/ci.yml`、15 份测试对齐与新测、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`、`AI_DEV_HANDOFF.md`。
-- **具体实现与验证结果**：
-  - 12 项门禁/脚本/SDK 检查：`l10n_merge.py --check`（86 parts / 9828 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py`（2 条）、`PYTHONPATH=tooling unittest`（66 条）、`test_patch_dsh.py`（33 条通过，1 条跳过）、`ios/test-channel-contract.py`（5 条）、`sdk/plugin-kit npm test`（114 条通过，1 条跳过）、`git diff --check` 全部通过。
-  - `(cd app && flutter analyze --no-pub)`：0 issues（5.5s）。
-  - 25 组非 golden Flutter 回归测试（`flutter test --no-pub -j 4 --name '^(?!.*golden|.*diagnostics_export_|.*app_icon_picker \()'`）：**333/333 通过**；Android 定向 5 类 JVM 单测（`ManagedSkillInstallerTest` 29、`LinksSecurityTest` 2、`ShareNamesTest` 12、`LauncherManifestTest` 3、`PictureShortcutsTest` 3）：**49/49 通过**（0 失败 / 0 跳过）。
-  - `check_runtime_bundle.py arm64` 通过（5 files），成功编出本地测试包 `dist/wenwen-ai-pro-1.8.304-arm64.apk`（`versionName='1.8.304'`、`versionCode='12160431'`、`235,407,196` 字节、SHA-256 `712b0d3d11cfae1b6c033279fa44a318594f2024954ce19e0805ac2cf76aa49a`，保留 `1.8.303` 未覆盖）。
-  - 未运行项：Android 全量 `:app:testArm64DebugUnitTest`（合入 `main` 前补跑）、Linux OHOS `managed-skill.test.mjs`、`app/test/` 含 Linux golden 图用例及 Android/iOS/OHOS 真机实测。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：本次工作已拆分为 2 个 Commit 存在 `fix/pro-p0-hardening` 分支，待用户手机安装 `dist/wenwen-ai-pro-1.8.304-arm64.apk` 验收通过并明确确认后，补跑全量 Android JVM 单测，再合入 `main`、`git push` 并按需触发正式版构建。
-  - 严禁触碰的逻辑：不要修改 `$DSH_HOME/AGENTS.md` 中的用户内容（自进化技能只读写 `<!-- wenwen:self-evolve:start/end -->` 标记块）；不要删除 Layer 1 `user-*` 保护（无 `# dsh-go:managed` 标记的用户自造技能永不被更新覆盖）；保留 `packages/` 与 `runtime/` 协议标识原样。
-  - 注意事项：已同步更新 `.github/workflows/ci.yml`，合入 `main` 后云端 `CI OK` 将自动覆盖 Flutter Pro 回归与 iOS/补丁门禁。

@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.2.0`（上游容器底包 `RUNTIME_BASE_TAG: v2.2.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.3.0`（上游容器底包 `RUNTIME_BASE_TAG: v2.3.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -235,6 +235,8 @@
     - 在隔离工作树完成 `v2.1.1` → `v2.1.2` 增量合流（`RUNTIME_BASE_TAG: v2.1.2`，同步桌面向导/自动更新、蜂巢单环轮盘优化、SSH 仅 Agent 模式及 `agent-host` 非 DSH 解耦），完成 6 国语言脱敏、将 `app/lib/desktop/ui` 纳入 `check_brand_hygiene.py` 并通过独立只读审查清零全部 P0/P1/P2 发现后发布云端 `.p12` 正式版与官网 OTA。
 12. **`v2.2.0` 同步上游 `dsh-Go v2.2.0`（跨网盲中继/P2P、NA v1.5 插件插槽与多后端 MCP）**：
     - 在隔离工作树完成 `v2.1.2` → `v2.2.0` 增量合流（`RUNTIME_BASE_TAG: v2.2.0`，同步免登录盲中继与 P2P 升级、桌面内置远控、SSH 蜂巢、NA v1.5 全接缝插槽与多后端 MCP 共享）；发前独立只读审查检出并修清 2 P0 / 2 P1 / 2 P2（补齐 `build-apk.yml`/`build-apk.sh` 对 `libdsh-pty.so` 的预解压复用、修复 `WenWenEmptyDeck` 完整支持插件 starter 与 `onTap`、隐藏桌面端默认 `dsh.r2049.cn` 并将上游域名纳入 `UI_LEAK_RE` 防回潮、对齐 5 组单测与发版说明）后发布云端 `.p12` 正式版与官网 OTA。
+13. **`v2.3.0` 同步上游 `dsh-Go v2.3.0`（Android Skydive 实验室、蜂巢多实例与桌面三端齐发）**：
+    - 在隔离工作树完成 `v2.2.0` → `v2.3.0` 增量合流（`RUNTIME_BASE_TAG: v2.3.0`，同步 Android Skydive 实时看屏/语音/批注/控屏实验室、macOS & Linux x64 桌面端源码、蜂巢同后端多实例/逐席位配置/群聊双排版以及千问/智谱/MiniMax/xAI 媒体渠道），移除上游新增自动触发的 `desktop-{linux,macos}.yml` 工作流防撞 Actions 500MB 配额并保持 `WenWenAi` 桌面下载目录、`(?:wenwen-ai-pro|dsh-go)` 双前缀资产匹配及 6 国语言全量脱敏，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
 
 ---
 
