@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.2.0+12220244",
-  "tag": "v2.2.0",
-  "title": "问问Ai Pro 2.2.0",
-  "publishedAt": "2026-12-21T18:55:27Z",
-  "notes": "### 中文\n\n- **跨网自建盲中继、WebRTC P2P 直连与 SSH 蜂巢升级**：同步 `v2.2.0` 跨网协同能力，支持免登录加密盲中继与自动 P2P 直连升级、同公钥多路径智能回退、单码统一扫描以及 SSH「仅 Agent」蜂巢接入。\n- **原生插件 NA v1.5 全接缝插槽与外部 Agent 平权**：开放设置中心、对话顶栏、空态起始卡、快捷面板、侧边抽屉与离线沙箱画布插槽，外部 Agent 对话页同等享受原生插件与手机操控 MCP 共享。\n- **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 `.p12` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Self-Hosted Blind Relay, WebRTC P2P & SSH Hive**: Syncs `v2.2.0` cross-network collaboration with account-free encrypted relays, automatic P2P direct upgrade, unified public-key routing & QR scan, and SSH Agents-only Hive support.\n- **Native Plugin NA v1.5 Seams & Multi-Backend MCP**: Brings full native UI seams, external-agent UI parity, declarative theme packs, offline sandbox canvases, and shared phone-control/plugin MCP across backends.\n- **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
+  "version": "2.3.0+12230418",
+  "tag": "v2.3.0",
+  "title": "问问Ai Pro 2.3.0",
+  "publishedAt": "2026-12-22T20:32:24Z",
+  "notes": "### 中文\n\n- **Android Skydive 实验室合入主线**：同步 `v2.3.0` 实时看屏、语音对话、无限画屏批注与双模式可视光标控屏（支持后台屏 / 主屏 / 主屏无障碍三种模式），共用全新无抖动居中展开灵动悬浮岛并继承严格安全护栏。\n- **蜂巢多实例与多渠道拓展**：支持同后端多实例成员、逐席位独立配置模型/思考深度/工作区、群聊气泡/纯文字双排版与网页工作台/桌面端互通，并拓展千问、智谱、MiniMax、xAI 媒体与模型渠道。\n- **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 `.p12` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Android Skydive Lab on Main**: Syncs `v2.3.0` live screen sharing, voice dialogue, unlimited on-screen annotations, and dual-mode visual cursor control (Background display / Main screen / Accessibility) with the refined center-expanding floating island and Phone Control safety guardrails.\n- **Agent Hive Multi-Instance & Expanded Channels**: Adds multi-instance Hive backends, per-seat model/reasoning/workspace config, switchable Bubble/Plain-text room chat, WenWenAi Web / Desktop interop, plus Qwen, Zhipu, MiniMax, and xAI media/model channels.\n- **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.2.0-arm64.apk",
-      "size": 287323682,
-      "sha256": "e74a14c771caece73751cb2732c18451104f5b5722d29e93bf3893f84d4c4a64",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk"
+      "name": "dsh-go-2.3.0-arm64.apk",
+      "size": 288202118,
+      "sha256": "454cd86fb52e6f7b28cca2b621d1fc0525fc36407e9be2782f4af80173d2c422",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.2.0"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.3.0"
 }
