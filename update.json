@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "2.3.0+12230418",
-  "tag": "v2.3.0",
-  "title": "问问Ai Pro 2.3.0",
-  "publishedAt": "2026-12-22T20:32:24Z",
-  "notes": "### 中文\n\n- **Android Skydive 实验室合入主线**：同步 `v2.3.0` 实时看屏、语音对话、无限画屏批注与双模式可视光标控屏（支持后台屏 / 主屏 / 主屏无障碍三种模式），共用全新无抖动居中展开灵动悬浮岛并继承严格安全护栏。\n- **蜂巢多实例与多渠道拓展**：支持同后端多实例成员、逐席位独立配置模型/思考深度/工作区、群聊气泡/纯文字双排版与网页工作台/桌面端互通，并拓展千问、智谱、MiniMax、xAI 媒体与模型渠道。\n- **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 `.p12` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Android Skydive Lab on Main**: Syncs `v2.3.0` live screen sharing, voice dialogue, unlimited on-screen annotations, and dual-mode visual cursor control (Background display / Main screen / Accessibility) with the refined center-expanding floating island and Phone Control safety guardrails.\n- **Agent Hive Multi-Instance & Expanded Channels**: Adds multi-instance Hive backends, per-seat model/reasoning/workspace config, switchable Bubble/Plain-text room chat, WenWenAi Web / Desktop interop, plus Qwen, Zhipu, MiniMax, and xAI media/model channels.\n- **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
+  "version": "2.3.2+12231220",
+  "tag": "v2.3.2",
+  "title": "问问Ai Pro 2.3.2",
+  "publishedAt": "2026-12-23T04:35:11Z",
+  "notes": "### 中文\n\n- **Skydive 实验室修复**：同步 `v2.3.2` 修复部分 Android 设备使用 Shizuku 或自连 ADB 时，因系统校验调用包名与 UID 2000 不匹配导致「后台屏」无法启动的问题（已配对设备无需重新配对）。\n- **APK 启动健壮性加固**：引入上游 `GeneratedPluginRegistrant` 打包门禁检查，确保正式包完整包含 Flutter 插件注册与 ONNX JNI 定义，防止升级后启动闪退。\n- **问问Ai Pro 纯净体验与永久正式签名**：完整延续 Skydive 实时看屏/控屏、蜂巢多实例、6 国语言、问问百宝箱、自我进化中枢与零遥测永久 `.p12` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。\n\n### English\n\n- **Skydive Lab Fix**: Syncs `v2.3.2` to fix a startup failure on some Android devices where Shizuku or wireless ADB triggered a UID 2000 package name mismatch when launching the background display (existing ADB pairings remain valid).\n- **APK Startup Guard**: Adds upstream `GeneratedPluginRegistrant` verification alongside ONNX JNI checks in release builds to prevent launch crashes from missing Flutter plugin registration.\n- **Clean WenWenAi Pro Experience & Direct OTA**: Continues Skydive Lab, multi-instance Hive, 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent `cn.wenwenai.pro` `.p12` signing.",
   "assets": {
     "arm64": {
-      "name": "dsh-go-2.3.0-arm64.apk",
-      "size": 288202118,
-      "sha256": "454cd86fb52e6f7b28cca2b621d1fc0525fc36407e9be2782f4af80173d2c422",
-      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk"
+      "name": "dsh-go-2.3.2-arm64.apk",
+      "size": 288203374,
+      "sha256": "20becc7533c60b7c8a6244f12f20df9e93b8fcb1e5a4cc9766a976d6018ce535",
+      "url": "https://github.com/tongwei0715/wenwenai-pro/releases/download/v2.3.2/dsh-go-2.3.2-arm64.apk"
     }
   },
-  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.3.0"
+  "page": "https://github.com/tongwei0715/wenwenai-pro/releases/tag/v2.3.2"
 }
