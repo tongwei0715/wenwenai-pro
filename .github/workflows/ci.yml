@@ -40,7 +40,7 @@ jobs:
           node sdk/plugin-kit/scripts/sync-skill.mjs --check
           python3 tooling/check_docs_hygiene.py
           python3 tooling/check_brand_hygiene.py
-          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py
+          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py tooling/test_check_apk_jni.py tooling/test_build_apk_runtime.py
           python3 -B tooling/ios/test-channel-contract.py
           python3 -I runtime/tests/test_patch_dsh.py
 

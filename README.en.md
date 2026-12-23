@@ -4,7 +4,7 @@
 
 # WenWenAi Pro (`tongwei0715/wenwenai-pro`)
 
-**WenWenAi Pro** is the sole actively maintained repository after consolidating from the earlier `wenwenai-plus` pipeline. Continuously synced with the latest upstream `dsh-Go` core (updated through `v2.1.1` across `packages/` and `runtime/`), it uses a **three-layer isolation architecture** (isolated brand assets + thin hooks + automated 6-locale hygiene gates) to preserve full functional parity with upstream while maintaining exclusive brand identity and automated 4-hour upstream syncs.
+**WenWenAi Pro** is the sole actively maintained repository after consolidating from the earlier `wenwenai-plus` pipeline. Continuously synced with the latest upstream `dsh-Go` core (`packages/` and `runtime/`), it uses a **three-layer isolation architecture** (isolated brand assets + thin hooks + automated 6-locale hygiene gates) to preserve full functional parity with upstream while maintaining exclusive brand identity and automated 4-hour upstream syncs.
 
 ## Identity & Baseline
 
@@ -15,7 +15,7 @@
 | **Android `applicationId`** | `cn.wenwenai.pro` |
 | **Deep Link Scheme** | `wenwenpro://` (backward-compatible with `wenwen://` and `dshgo://`) |
 | **Share File Extension** | `.wenwen` |
-| **Upstream Baseline** | `2.3.0` (`RUNTIME_BASE_TAG: v2.3.0`) |
+| **Upstream Baseline** | `2.3.2` (`RUNTIME_BASE_TAG: v2.3.2`) |
 | **Telemetry** | Disabled by default (`UsageBuild.active = false`) |
 | **License** | [AGPL-3.0](./LICENSE) · See [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 

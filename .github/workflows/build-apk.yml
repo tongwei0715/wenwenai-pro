@@ -22,8 +22,8 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v2.3.0
-  RUNTIME_BASE_SHA256: 'b55547ec3db806b7e623a803ff11ecfd8720fc1e39680fe3c866b542638cb96e'
+  RUNTIME_BASE_TAG: v2.3.2
+  RUNTIME_BASE_SHA256: '1e2e33af3c1fe11ddcce8327bf39f9d8646aa34b431e1ae3529d887b9567ae09'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2 -Dorg.gradle.logging.stacktrace=all
@@ -113,7 +113,7 @@ jobs:
           python3 app/tool/guide_sync.py
           python3 tooling/check_brand_hygiene.py
           python3 tooling/check_docs_hygiene.py
-          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py
+          python3 -m unittest tooling/test_check_brand_hygiene.py tooling/test_upstream_sync_helper.py tooling/test_check_apk_jni.py tooling/test_build_apk_runtime.py
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/android/wenwen-pro-release.p12
           cat <<EOF > app/android/key.properties
           storePassword=${{ secrets.KEYSTORE_PASSWORD }}
@@ -138,15 +138,15 @@ jobs:
           cat <<EOF > /tmp/pro-release-notes.md
           ### 中文
 
-          - **Android Skydive 实验室合入主线**：同步 \`${RUNTIME_BASE_TAG}\` 实时看屏、语音对话、无限画屏批注与双模式可视光标控屏（支持后台屏 / 主屏 / 主屏无障碍三种模式），共用全新无抖动居中展开灵动悬浮岛并继承严格安全护栏。
-          - **蜂巢多实例与多渠道拓展**：支持同后端多实例成员、逐席位独立配置模型/思考深度/工作区、群聊气泡/纯文字双排版与网页工作台/桌面端互通，并拓展千问、智谱、MiniMax、xAI 媒体与模型渠道。
-          - **问问Ai Pro 纯净体验与永久正式签名**：完整保留 6 国语言、问问百宝箱、自我进化中枢、空框长按粘贴修复与零遥测永久 \`.p12\` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
+          - **Skydive 实验室修复**：同步 \`${RUNTIME_BASE_TAG}\` 修复部分 Android 设备使用 Shizuku 或自连 ADB 时，因系统校验调用包名与 UID 2000 不匹配导致「后台屏」无法启动的问题（已配对设备无需重新配对）。
+          - **APK 启动健壮性加固**：引入上游 \`GeneratedPluginRegistrant\` 打包门禁检查，确保正式包完整包含 Flutter 插件注册与 ONNX JNI 定义，防止升级后启动闪退。
+          - **问问Ai Pro 纯净体验与永久正式签名**：完整延续 Skydive 实时看屏/控屏、蜂巢多实例、6 国语言、问问百宝箱、自我进化中枢与零遥测永久 \`.p12\` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
 
           ### English
 
-          - **Android Skydive Lab on Main**: Syncs \`${RUNTIME_BASE_TAG}\` live screen sharing, voice dialogue, unlimited on-screen annotations, and dual-mode visual cursor control (Background display / Main screen / Accessibility) with the refined center-expanding floating island and Phone Control safety guardrails.
-          - **Agent Hive Multi-Instance & Expanded Channels**: Adds multi-instance Hive backends, per-seat model/reasoning/workspace config, switchable Bubble/Plain-text room chat, WenWenAi Web / Desktop interop, plus Qwen, Zhipu, MiniMax, and xAI media/model channels.
-          - **Clean WenWenAi Pro Experience & Direct OTA**: Preserves 6-locale UI, WenWen Studio workflows, self-evolution hub, composer long-press paste fix, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
+          - **Skydive Lab Fix**: Syncs \`${RUNTIME_BASE_TAG}\` to fix a startup failure on some Android devices where Shizuku or wireless ADB triggered a UID 2000 package name mismatch when launching the background display (existing ADB pairings remain valid).
+          - **APK Startup Guard**: Adds upstream \`GeneratedPluginRegistrant\` verification alongside ONNX JNI checks in release builds to prevent launch crashes from missing Flutter plugin registration.
+          - **Clean WenWenAi Pro Experience & Direct OTA**: Continues Skydive Lab, multi-instance Hive, 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
           EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist

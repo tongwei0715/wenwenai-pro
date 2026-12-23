@@ -20,6 +20,24 @@
 
 ---
 
+## 2026-12-23 · v2.3.2 同步上游 dsh-Go v2.3.2（Skydive UID 2000 后台屏修复与 APK 插件注册门禁）
+
+- **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.3.2` → 合入 `main`（基线 `ff0ed084f`）
+- **解决了什么问题**：在隔离子工作树完成上游 `ccch1mneyyy/dsh-Go` `v2.3.0` → `v2.3.2`（`RUNTIME_BASE_TAG: v2.3.2`）增量三方合流，同步引入 Android Skydive 实验室修复（`SkydiveShellSettings.kt` 与 `SkydiveStreamSession.kt`，解决部分设备在 Shizuku 或自连 ADB 下 UID 2000 调用包名不匹配导致「后台屏」无法启动）以及 `tooling/check_apk_jni.py` 新增 `Lio/flutter/plugins/GeneratedPluginRegistrant;` 强校验（防止正式包缺少 Flutter 插件注册导致启动闪退）；保持全部问问Ai Pro 二开红线与 6 国语言一致，经独立只读发前代码审查清零后升级至 **`v2.3.2`** 发布云端 `.p12` 正式版与官网 OTA。
+- **新发现了什么问题**：独立只读发前代码审查结论 `GO`（0 P0 / 0 P1 / 2 P2，均已修清）：① 将 `tooling/test_check_apk_jni.py` 与 `tooling/test_build_apk_runtime.py` 纳入 `.github/workflows/{ci,build-apk}.yml` 常驻门禁，并清理 `README.md`/`README.en.md` 首段残留的旧 `v2.1.1` 文案漂移；② 明确注明本机隔离工作树无 `gradlew`、未运行 Android JVM 单测与真机 Skydive 实测。另外 `apply-merge` 仅在 `docs/guide/{,harmony/}README.md` 产生版本号冲突，无新增 ARB 词条，已执行 `git reset` 清空暂存区再逐顶层路径显式暂存。
+- **解决思路与修改文件**：
+  - 上游同步与冲突解决：`app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/background/{SkydiveShellSettings,SkydiveStreamSession}.kt`、`app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/phone/background/SkydiveStreamSessionTest.kt`、`tooling/{build-apk.sh,check_apk_jni.py,test_check_apk_jni.py}`、`docs/changelog.md`、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 产物 `app/assets/skills/dsh-go-guide/{,harmony-}README.md`）。
+  - 版本、CI 门禁与发版同步：`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`.github/workflows/ci.yml`（补挂 `test_check_apk_jni.py` 与 `test_build_apk_runtime.py`）、`.github/workflows/build-apk.yml`（更新 `RUNTIME_BASE_TAG: v2.3.2`、`RUNTIME_BASE_SHA256`、`v2.3.2` 发版亮点与工具单测门禁）、`README.md`、`README.en.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持最近 10 条）。
+- **具体实现与验证结果**：
+  - 发前独立只读代码审查（`research` 子代理，对照 `.agents/skills/review/SKILL.md` 五轴与 `AGENTS.md` 红线）：`GO`（0 P0 / 0 P1 / 2 P2），全部修清后重跑以下全套门禁与测试复验通过。
+  - 10 项静态门禁与脚本单测：`l10n_merge.py --check`（115 parts, 12065 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py test_check_apk_jni.py test_build_apk_runtime.py`（34/34 OK）、`ios/test-channel-contract.py`（12/12 OK）、`test_patch_dsh.py`（40 ran, 1 skipped, OK）、YAML 解析（`ci.yml` & `build-apk.yml`）与 `git diff --check` 全部通过。
+  - Flutter 终验：`(cd app && flutter analyze --no-pub)`（0 issues）；11 组标准核心回归套件共 **133/133 全部通过**。
+  - 未运行项：Android JVM 单测 `SkydiveStreamSessionTest`（隔离工作树未内置 `gradlew` 且本机无全局 `gradle`）、Android 真机 Skydive 后台屏实测（待云端正式包发布后 OTA 验收）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：云端 `CI`、`Build WenWenAi Pro APK`（`2.3.2`）与 `pages-build-deployment` 全部通过后，真机可在 App 内通过 OTA 升级至 `v2.3.2`。
+  - 严禁触碰的逻辑：保持 `SlimModeState.retiredFeatures`、`hiddenNewChatPresets`、`UsageBuild.active = false`、`updateRepo = tongwei0715/wenwenai-pro`、`composer.dart` 空框粘贴保护、`build-apk.yml`/`build-apk.sh` 对 `libtawcroot.so` 与 `libdsh-pty.so` 的预编译复用、`/dsh-go/v1/*`、`# dsh-go:managed`、Android `namespace` 及 iOS `.strings` LHS 键一致。
+  - 注意事项：`check_apk_jni.py` 现已同时强校验 `GeneratedPluginRegistrant` 与 ONNX JNI 类，本地或云端发布 `arm64` 正式包前需先跑 `flutter pub get`。
+
 ## 2026-12-23 · v2.3.0 同步上游 dsh-Go v2.3.0（Android Skydive 实验室、蜂巢多实例与多渠道生图拓展）
 
 - **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.3.0` → 合入 `main`（基线 `cdb5d3cdd`）
@@ -172,19 +190,3 @@
   - 未完成事项：待维护者手机全新安装 `v2.1.0` 正式版使用确认；后续如有 UI/原生改动需要手机预览，一律加 `--side` 编译免覆盖正式版。
   - 严禁触碰的逻辑：不要修改 `gh-pages` 上 `assets/icons/04-tavern-studio.png` 文件名引用以免在后续增量发版中破坏未更新资源；不要提交 `.p12` 或 `key.properties`。
   - 注意事项：`sync-v210` 临时子工作树已清理，后续新开功能分支统一从干净的 `main` 拉起。
-
-## 2026-12-17 · 同步上游 v2.1.0（跨 5 版本升级）、全量品牌脱敏与 v2.1.0 发版准备
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `sync/upstream-v2.1.0` → 合入 `main`（基线 `1ca64a4d`）
-- **解决了什么问题**：在独立工作树完成 `dsh-Go v1.8.2` → `v2.1.0`（跨越 `v1.9.0~v2.1.0`）三方合并、新增上游界面/ARB/指南全量品牌脱敏与 `acp:dsh` 显示本地化（`agents_page.dart`、`peer_message.dart`、`second_look_sheet.dart`、`model_channel*_page.dart`）、合流四端托管技能白名单（4 项 Pro 技能 + 新增 `dsh-go-visual`）、修复 `build-apk.yml` 对 W31 版官网 `wenwenai.cn` 的同步规则及顶栏旧“酒馆”文案，并统一版本号为标准 `2.1.0` 提交推送 `main` 以触发云端 `.p12` 正式签名发版与 OTA 同步。
-- **新发现了什么问题**：① `wenwenai-pro` 为单提交根历史、与 `upstream` 无共同 Git 祖先，采用 `git merge-tree --write-tree --merge-base=v1.8.2-run.1` 完成基线对齐合并；② 本地 `2.1.001` 编包检查发现 `AppVersion` 会将 `2.1.001` 解析成 `2.1.1`，故正式上线版定为标准 `2.1.0` 以保障后续 OTA 版本号严格递增；③ 官网已升至 W31 版本，`build-apk.yml` 旧正则匹配不到新标签与标题结构，已一并升级适配并去除已下线“酒馆玩法”提示。
-- **解决思路与修改文件**：
-  - 合并与基线：上游 `packages/`、`runtime/`、`agent-host`、`site/`、`sdk/` 及新增 UI（蜂巢 `hive`、模型渠道 `model_channel*`、电脑配对、轨迹折叠、`dsh-go-visual` 等），保留 Pro Layer 1 零冲突百宝箱/自我进化/皮肤与 Layer 2 挂载（含 `WenWenEmptyDeck`、防“问 AI”首帧回跳、隐藏伙伴/酒馆/鲸屿、`acp:dsh` 统一展示为 `l10n.agentBackendDsh`）。
-  - 品牌与脚本：`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`、`app/lib/l10n/parts/*.arb`（含生成产物 `l10n_merge` / `guide_sync`）、`app/lib/ui/{chat/widgets/peer_message.dart,hive/second_look_sheet.dart,remote/{agents_page,model_channel_page,model_channels_page}.dart,chat/empty_state.dart,workshop/workshop_browse.dart,shell/root_gate.dart}`、`.github/workflows/build-apk.yml`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`、`AI_DEV_HANDOFF.md`。
-- **具体实现与验证结果**：
-  - 本地验证：全套 10 项门禁/SDK 检查（含 `l10n_merge` 110 parts / 11376 keys、`guide_sync` 40 files、`check_brand_hygiene`、`check_docs_hygiene`、`test_patch_dsh.py` 39 通过 1 跳过、`sdk/plugin-kit` 135 通过 12 跳过）、`flutter analyze --no-pub`（0 issues）、19 组 Flutter 回归（225 通过 / 4 可选 PNG 跳过）、Android 5 组 JVM 单测（49/49 通过）与 `check_runtime_bundle.py arm64`（`v2.1.0` schema 1 / 5 files）通过；合入前复跑 `ci.yml` 全套门禁与架构/Pro 测试。
-  - 待真机与云端完成项：推送 `main` 后执行云端 `ci.yml`（`CI OK`）与 `build-apk.yml`（`v2.1.0` `.p12` 正式签名 APK + GitHub Release + `gh-pages` 官网/`update.json` OTA），随后在真机完成 `1.8.2` → `2.1.0` 在线覆盖安装与 PRoot 运行时迁移实测。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：如 `build-apk.yml` 成功发版后，留意手机上旧本地 Debug 测试包（`1.8.301~1.8.304`）需卸载一次再装正式签名包，旧 `v1.8.2` 正式版可直接在 App 内「设置 › 关于 › 检查更新」覆盖升级；全仓全量 Android JVM 4,991+ 用例与新机器架构真机覆盖仍待后续抽检。
-  - 严禁触碰的逻辑：不要替换 `'dsh'` / `'acp:dsh'` / `/dsh-go/v1/*` / `# dsh-go:managed` / `wenwen-muse` / Android `namespace` 等内部协议 ID；不要手动修改 `app/lib/l10n/gen/` 生成物。
-  - 注意事项：`RUNTIME_BASE_TAG` 已同步为 `v2.1.0`（对应 `dsh-go-2.1.0-arm64.apk` SHA-256 固定校验）。

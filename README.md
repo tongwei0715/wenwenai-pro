@@ -4,7 +4,7 @@
 
 # 问问Ai Pro（`tongwei0715/wenwenai-pro`）
 
-**问问Ai Pro** 已合仓为唯一长期维护的主仓库（原独立同步仓 `wenwenai-plus` 停止功能演进）。持续增量同步上游 `dsh-Go` 最新底座（已合入 `v2.1.1` 及 `packages/` / `runtime/`），采用**独立增量资产 + 极薄单行挂载点 + 自动化品牌与协议门禁**三层架构：在保持底层引擎与 6 国语言全端能力 100% 与上游对齐的同时，实现全界面「问问Ai」专属品牌化并支持每 4 小时自动追踪同步。
+**问问Ai Pro** 已合仓为唯一长期维护的主仓库（原独立同步仓 `wenwenai-plus` 停止功能演进）。持续增量同步上游 `dsh-Go` 最新底座与 `packages/` / `runtime/`，采用**独立增量资产 + 极薄单行挂载点 + 自动化品牌与协议门禁**三层架构：在保持底层引擎与 6 国语言全端能力 100% 与上游对齐的同时，实现全界面「问问Ai」专属品牌化并支持每 4 小时自动追踪同步。
 
 ## 产品身份与核心配置
 
@@ -15,7 +15,7 @@
 | **Android 包名 (`applicationId`)** | `cn.wenwenai.pro` |
 | **唤醒协议 (`scheme`)** | `wenwenpro://`（同时兼容 `wenwen://` 与 `dshgo://`） |
 | **分享文件扩展名** | `.wenwen` |
-| **当前基线版本** | `2.3.0`（`RUNTIME_BASE_TAG: v2.3.0`） |
+| **当前基线版本** | `2.3.2`（`RUNTIME_BASE_TAG: v2.3.2`） |
 | **遥测上报** | 默认彻底关闭（`UsageBuild.active = false`） |
 | **开源许可** | [AGPL-3.0](./LICENSE) · 衍生说明见 [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
