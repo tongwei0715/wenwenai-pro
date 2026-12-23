@@ -15,7 +15,7 @@
 | **Android 包名 (`applicationId`)** | `cn.wenwenai.pro` |
 | **唤醒协议 (`scheme`)** | `wenwenpro://`（同时兼容 `wenwen://` 与 `dshgo://`） |
 | **分享文件扩展名** | `.wenwen` |
-| **当前基线版本** | `2.3.2`（`RUNTIME_BASE_TAG: v2.3.2`） |
+| **当前基线版本** | `2.3.3`（`RUNTIME_BASE_TAG: v2.3.3`） |
 | **遥测上报** | 默认彻底关闭（`UsageBuild.active = false`） |
 | **开源许可** | [AGPL-3.0](./LICENSE) · 衍生说明见 [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 

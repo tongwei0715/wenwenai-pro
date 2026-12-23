@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.3.2`（上游容器底包 `RUNTIME_BASE_TAG: v2.3.2`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.3.3`（上游容器底包 `RUNTIME_BASE_TAG: v2.3.3`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -242,6 +242,8 @@
     - 在隔离工作树完成 `v2.2.0` → `v2.3.0` 增量合流（`RUNTIME_BASE_TAG: v2.3.0`，同步 Android Skydive 实时看屏/语音/批注/控屏实验室、macOS & Linux x64 桌面端源码、蜂巢同后端多实例/逐席位配置/群聊双排版以及千问/智谱/MiniMax/xAI 媒体渠道），移除上游新增自动触发的 `desktop-{linux,macos}.yml` 工作流防撞 Actions 500MB 配额并保持 `WenWenAi` 桌面下载目录、`(?:wenwen-ai-pro|dsh-go)` 双前缀资产匹配及 6 国语言全量脱敏，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
 14. **`v2.3.2` 同步上游 `dsh-Go v2.3.2`（Android Skydive UID 2000 后台屏修复与 APK 插件注册门禁）**：
     - 在隔离工作树完成 `v2.3.0` → `v2.3.2` 增量合流（`RUNTIME_BASE_TAG: v2.3.2`，同步 `SkydiveShellSettings.kt` 与 `SkydiveStreamSession.kt` 修复部分设备在 Shizuku / 自连 ADB 下 UID 2000 调用包名不匹配导致的「后台屏」启动失败，并同步 `tooling/check_apk_jni.py` 新增 `GeneratedPluginRegistrant` 校验防正式包启动闪退），保持全部二开红线与 6 国语言一致，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
+15. **`v2.3.3` 同步上游 `dsh-Go v2.3.3`（Skydive 后台屏实时悬浮/页内预览、五项操控权限与连接状态优化）**：
+    - 在隔离工作树完成 `v2.3.2` → `v2.3.3` 增量合流（`RUNTIME_BASE_TAG: v2.3.3`，同步 Skydive 后台屏应用搜索选择与悬浮窗/页内实时预览、首页五项操控权限统一管理与自动持久化、默认主屏+语音体验、无障碍/Shizuku 连接状态实时刷新及移除硬编码版本请求头/细化 403 提示），完成 `SkydiveSafetyGuard.kt` 与 6 国语言全量脱敏，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
 
 ---
 

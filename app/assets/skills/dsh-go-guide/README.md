@@ -1,6 +1,6 @@
 # 问问Ai 使用说明 · User guide
 
-> Wenwen.ai 2.3.2
+> Wenwen.ai 2.3.3
 
 ## 中文
 

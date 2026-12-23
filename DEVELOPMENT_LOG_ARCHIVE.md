@@ -2,6 +2,24 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-18 · v2.1.1 彻底清除 Agent 预设/插件清单/分享配置「伙伴」残留、清洗提示文案并加固防呆门禁
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/remove-companion-presets-v211` → 合入 `main`（基线 `7a18ee551`）
+- **解决了什么问题**：① 在数据源头过滤隐藏预设（`dsh-go-companion` / `dsh-go-companion-full` / `dsh-go-diagnostics`），彻底移除 `设置 › 个性化 › Agent 预设`、新建预设基准、插件清单「Agent 预设」页签与全局“由预设提供”标签、以及「分享配置」中的「伙伴 / 伙伴·完整」和退役伙伴类工坊条目；② 清洗语音通话背景说明、宠物空闲变淡说明及创意工坊空状态提示语中的 4 处残留“伙伴”字样（共 8 份双语 ARB 分片）；③ 在 `tooling/check_brand_hygiene.py` 写入预设过滤与非伙伴词条防回潮断言，并升级版本号至 `2.1.1` 发布云端 `.p12` 正式版 OTA。
+- **新发现了什么问题**：`test/engine_settings/engine_settings_state_test.dart` 第 272 行仍留有上游旧品牌断言 `'DSH 内置'`（Pro 词库已脱敏为 `'问问Ai 内置'`），已同步修正并通过测试。
+- **解决思路与修改文件**：
+  - 源码过滤：`app/lib/state/features_state.dart`（`agentPresetsProvider` 经 `newChatPresets` 过滤且保留原 `isDefault` 以维持新建对话回退逻辑）、`app/lib/ui/features/preset_editor/preset_editor_page.dart`（保留 `hiddenNewChatPresets` 占用校验）、`app/lib/state/engine_settings_state.dart`（`inventoryItems` 与 `pluginInventoryProvider` 过滤 `hiddenNewChatPresets`）、`app/lib/share_code/profile_export.dart`（剔除隐藏预设与退役伙伴类工坊条目）。
+  - 词库与指南：`app/lib/l10n/parts/{speech,bots,workshop_installed,workshop_mine}_{zh,en}.arb`（及生成产物 `app_{zh,en}.arb`、`gen/`）、`app/pubspec.yaml`、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 生成产物）。
+  - 门禁、测试与发版：`tooling/check_brand_hygiene.py`、`tooling/test_check_brand_hygiene.py`、`app/test/chat/new_chat_options_test.dart`、`app/test/engine_settings/engine_settings_state_test.dart`、`.github/workflows/build-apk.yml`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动保持 10 条）。
+- **具体实现与验证结果**：
+  - 本地门禁：`l10n_merge.py --check`、`guide_sync.py --check`、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py`（2 通过）、`ios/test-channel-contract.py` + `test_patch_dsh.py`（40 通过 / 1 跳过）、YAML 语法解析与 `git diff --check` 全部通过。
+  - Flutter 验证：`(cd app && flutter pub get && flutter analyze --no-pub)`（0 issues）；10 组定向非 golden 回归套件（含 `arch/`、`ui_config/`、`ui/wenwen/`、`slim_mode_test`、`new_chat_options_test`、`engine_settings_state_test`、`features/` 与新增预设过滤单测）**109/109 全部通过**。
+  - 待推送与云端发版：提交合入 `main` 并触发 `build-apk.yml` 生成 `.p12` 签名 `v2.1.1` APK、GitHub Release 及 `wenwenai.cn` OTA 清单。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：待用户手机现有 `v2.1.0` 正式版通过「设置 › 关于 › 检查更新」完成 `v2.1.1` OTA 实测验收。
+  - 严禁触碰的逻辑：保持 `RUNTIME_BASE_TAG: v2.1.0` 与内部协议 ID（`dsh-go-companion` 常量定义及 `newChatPresetToApply` 的默认回退契约）不变；禁止手改 `app/lib/l10n/gen/`。
+  - 注意事项：任何对 `agentPresetsProvider`、`inventoryItems` 或 `profile_export.dart` 的重构都必须保留 `hiddenNewChatPresets` 过滤，否则 `check_brand_hygiene.py` 将直接拦截。
+
 ## 2026-12-17 · 修复云端 CI 中文字体门禁、清理官网残余酒馆卡片并固化 --side 双开测试规范
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/post-v210-ci-site-hygiene` → 合入 `main`（基线 `6de1fcb8`）
