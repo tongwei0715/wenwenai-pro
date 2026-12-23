@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import pathlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -111,6 +114,86 @@ class UpstreamSyncHelperTest(unittest.TestCase):
             ohos_data = json.loads((ohos_ko / "string.json").read_text(encoding="utf-8"))
             self.assertEqual(ohos_data["string"][0]["value"], "Wenwen.ai")
             self.assertEqual(ohos_data["string"][1]["value"], "WenWen")
+
+    def test_apply_merge_resets_index_and_strips_upstream_only_files(self) -> None:
+        def _run_git(repo: pathlib.Path, *args: str) -> None:
+            subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = pathlib.Path(tmp)
+            up = base / "up"
+            pro = base / "pro"
+            up.mkdir()
+            pro.mkdir()
+
+            for repo in (up, pro):
+                _run_git(repo, "init", "-b", "main")
+                _run_git(repo, "config", "user.name", "Test User")
+                _run_git(repo, "config", "user.email", "test@example.com")
+
+            # Upstream v1.0.0 base
+            (up / "shared.txt").write_text("line1\n", encoding="utf-8")
+            (up / "README.md").write_text("Upstream v1.0.0 README\n", encoding="utf-8")
+            (up / "CONTRIBUTING.md").write_text("See [README](README.zh.md)\n", encoding="utf-8")
+            (up / "CONTRIBUTING.en.md").write_text("See [README](README.zh.md)\n", encoding="utf-8")
+            _run_git(up, "add", ".")
+            _run_git(up, "commit", "-m", "v1.0.0")
+            _run_git(up, "tag", "v1.0.0")
+
+            # Upstream v1.1.0 with conflicting edits, new file, and upstream-only README/workflows
+            (up / "shared.txt").write_text("upstream-v1.1.0\n", encoding="utf-8")
+            (up / "README.md").write_text("Upstream v1.1.0 README\n", encoding="utf-8")
+            (up / "new_from_upstream.txt").write_text("hello\n", encoding="utf-8")
+            (up / "README.ja.md").write_text("jp\n", encoding="utf-8")
+            wf = up / ".github/workflows"
+            wf.mkdir(parents=True)
+            (wf / "desktop-linux.yml").write_text("name: linux\n", encoding="utf-8")
+            (wf / "desktop-macos.yml").write_text("name: macos\n", encoding="utf-8")
+            _run_git(up, "add", ".")
+            _run_git(up, "commit", "-m", "v1.1.0")
+            _run_git(up, "tag", "v1.1.0")
+
+            # Pro repo diverging on shared.txt and owning README.md (plus pre-existing tracked workflow)
+            (pro / "shared.txt").write_text("pro-custom\n", encoding="utf-8")
+            (pro / "README.md").write_text("Pro README\n", encoding="utf-8")
+            (pro / "CONTRIBUTING.md").write_text("See [README](README.zh.md)\n", encoding="utf-8")
+            (pro / "CONTRIBUTING.en.md").write_text("See [README](README.zh.md)\n", encoding="utf-8")
+            pro_wf = pro / ".github/workflows"
+            pro_wf.mkdir(parents=True)
+            (pro_wf / "desktop-linux.yml").write_text("old linux\n", encoding="utf-8")
+            _run_git(pro, "add", ".")
+            _run_git(pro, "commit", "-m", "pro head")
+            _run_git(pro, "remote", "add", "upstream", str(up))
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = helper.apply_merge(pro, "v1.0.0", "v1.1.0")
+
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertIn("shared.txt", payload["remaining_conflict_markers"])
+            self.assertIn("<<<<<<<", (pro / "shared.txt").read_text(encoding="utf-8"))
+            cached = subprocess.run(
+                ["git", "-C", str(pro), "diff", "--cached", "--name-only"],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            self.assertEqual(cached, "")
+            unmerged = subprocess.run(
+                ["git", "-C", str(pro), "ls-files", "-u"],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            self.assertEqual(unmerged, "")
+            self.assertTrue((pro / "new_from_upstream.txt").is_file())
+            self.assertEqual((pro / "README.md").read_text(encoding="utf-8"), "Pro README\n")
+            self.assertFalse((pro / "README.ja.md").exists())
+            self.assertFalse((pro / ".github/workflows/desktop-linux.yml").exists())
+            self.assertFalse((pro / ".github/workflows/desktop-macos.yml").exists())
+            self.assertIn("(README.md)", (pro / "CONTRIBUTING.md").read_text(encoding="utf-8"))
+            self.assertIn("(README.en.md)", (pro / "CONTRIBUTING.en.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

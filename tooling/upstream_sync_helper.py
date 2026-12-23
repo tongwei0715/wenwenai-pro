@@ -44,6 +44,10 @@ UPSTREAM_ONLY_ROOT_READMES = (
     "README.ru.md",
     "README.zh.md",
 )
+UPSTREAM_ONLY_WORKFLOWS = (
+    ".github/workflows/desktop-linux.yml",
+    ".github/workflows/desktop-macos.yml",
+)
 GENERATED_RESET_PATHS = (
     "app/lib/l10n/app_zh.arb",
     "app/lib/l10n/app_en.arb",
@@ -366,8 +370,12 @@ def apply_merge(repo_root: Path, base_tag: str, target_tag: str) -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
 
-    # Remove upstream multi-language root READMEs and keep CONTRIBUTING links aligned with README.md / README.en.md.
-    _git(repo_root, ["rm", "-f", "--ignore-unmatch", *UPSTREAM_ONLY_ROOT_READMES], check=False)
+    # Remove upstream multi-language root READMEs and auto-triggered heavy-artifact workflows.
+    _git(
+        repo_root,
+        ["rm", "-f", "--ignore-unmatch", *UPSTREAM_ONLY_ROOT_READMES, *UPSTREAM_ONLY_WORKFLOWS],
+        check=False,
+    )
     _sub_once(repo_root / "CONTRIBUTING.md", r"\(README\.zh\.md\)", "(README.md)")
     _sub_once(repo_root / "CONTRIBUTING.en.md", r"\(README\.(?:md|zh\.md)\)", "(README.en.md)")
     for rel in GENERATED_RESET_PATHS:
@@ -379,6 +387,13 @@ def apply_merge(repo_root: Path, base_tag: str, target_tag: str) -> int:
     grep = _git(repo_root, ["grep", "-l", "^<<<<<<<"], check=False)
     if grep.returncode == 0:
         unresolved = [line.strip() for line in grep.stdout.splitlines() if line.strip()]
+    elif grep.returncode not in (0, 1):
+        print(grep.stderr, file=sys.stderr)
+        return grep.returncode
+
+    # Mixed-reset index to HEAD so conflict-markered blobs from read-tree are never left pre-staged.
+    # Callers must stage explicit paths (including untracked upstream additions and unstaged deletions).
+    _git(repo_root, ["reset", "HEAD"])
 
     print(json.dumps({
         "tree_oid": tree_oid,

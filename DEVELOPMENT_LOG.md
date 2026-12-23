@@ -20,6 +20,22 @@
 
 ---
 
+## 2026-12-23 · 复盘固化 v2.1.3~v2.3.2 同步经验并根治 apply-merge 暂存区脏索引与桌面 workflow 回潮
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `chore/sync-retrospective-hardening` → 合入 `main`（基线 `9f103c634`）
+- **解决了什么问题**：复盘 `v2.1.3~v2.3.2` 六轮同步踩坑，在 `tooling/upstream_sync_helper.py` 的 `apply_merge()` 中增加 `git reset HEAD`（彻底根治 `read-tree` 预暂存冲突标记脏索引问题）及自动剔除 `.github/workflows/desktop-{linux,macos}.yml`（防撞 500MB 配额），补充端到端单测，并在 `AI_DEV_HANDOFF.md` §5.1–§5.3 补齐 `libdsh-pty.so` 与 3 条实战坑点；同步在宿主机升级跨项目口令 `sync-upstream/SKILL.md`（修正旧 `--tags` 与 `git merge` 描述）、`stark/SOUL.md`、`evolution-log.md` 与 4 小时自动同步任务提示词。本次不涉及 Dart/原生运行时改动，不重发 APK。
+- **新发现了什么问题**：`v2.1.3` / `v2.1.5` / `v2.3.0` 连续 3 次出现的暂存区脏索引均源于 `apply_merge()` 未在 `read-tree --reset -u` 后执行混合 reset；另经发前只读审查发现 `sync-upstream/SKILL.md` 原 §1 仍残留旧 `git fetch upstream --tags` 与 `git merge` 描述，以及 `AI_DEV_HANDOFF.md` §5.2 漏写 `libdsh-pty.so` 预解压步骤（均已同步修清）。
+- **解决思路与修改文件**：
+  - 脚本与单测：`tooling/upstream_sync_helper.py`（新增 `UPSTREAM_ONLY_WORKFLOWS`，`git rm` 同步移除，显式检查 `git grep` 错误码，并在检测冲突后执行 `git reset HEAD`）、`tooling/test_upstream_sync_helper.py`（新增 `test_apply_merge_resets_index_and_strips_upstream_only_files`，覆盖冲突下 `PRO_OWNED_PATHS` 保留、已跟踪工作流移除与 `ls-files -u` 归零）。
+  - 文档与日志：`AI_DEV_HANDOFF.md`（§5.1/§5.2 补齐 `libdsh-pty.so`、§5.3 扩充为 10 条技术坑点）、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（移出 `2026-12-17` CI 字体与官网酒馆卡条目，维持 10 条上限）。
+- **具体实现与验证结果**：
+  - 本地全套门禁与单测（终改后复跑全绿）：`l10n_merge.py --check`（115 parts, 12065 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`（up to date）、`sync-skill.mjs --check`、`check_docs_hygiene.py`（OK）、`check_brand_hygiene.py`（OK）、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py test_check_apk_jni.py test_build_apk_runtime.py`（35/35 OK）、`git diff --check` 与 `DEVELOPMENT_LOG.md` 条数 = 10。
+  - 发前独立只读代码审查（`research` 子代理，对照 `.agents/skills/review/SKILL.md`）：检出 0 P0 / 1 P1（`sync-upstream/SKILL.md` 原 §1.1–1.2 残留旧 `--tags`/`git merge` 自相矛盾）/ 5 P2（日志 §1 措辞、§5.2 漏写 `libdsh-pty.so`、`git grep` 错误码检查与显式暂存提醒、单测加强冲突覆盖、台账回滚说明），已全部修清并重跑全套门禁。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：合入推送 `main` 后观察下次 4 小时自动同步任务 `5b5a9ed9-1480-481a-90fc-14dd21a8ce6e` 生效情况（无需重发 `v2.3.2` APK）。
+  - 严禁触碰的逻辑：不要移除 `apply_merge()` 中的 `git reset HEAD` 或把 `git fetch upstream --tags` 改回来；不要把 `-Xmx6144m` 写入 `GRADLE_OPTS`。
+  - 注意事项：后续同步上游时仍需留意是否新增其它自动传大包的 workflow、新的 `runtime/out-*` 预编译 `.so` 或新原生/桌面模块品牌词。
+
 ## 2026-12-23 · v2.3.2 同步上游 dsh-Go v2.3.2（Skydive UID 2000 后台屏修复与 APK 插件注册门禁）
 
 - **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.3.2` → 合入 `main`（基线 `ff0ed084f`）
@@ -173,20 +189,3 @@
   - 未完成事项：待用户手机现有 `v2.1.0` 正式版通过「设置 › 关于 › 检查更新」完成 `v2.1.1` OTA 实测验收。
   - 严禁触碰的逻辑：保持 `RUNTIME_BASE_TAG: v2.1.0` 与内部协议 ID（`dsh-go-companion` 常量定义及 `newChatPresetToApply` 的默认回退契约）不变；禁止手改 `app/lib/l10n/gen/`。
   - 注意事项：任何对 `agentPresetsProvider`、`inventoryItems` 或 `profile_export.dart` 的重构都必须保留 `hiddenNewChatPresets` 过滤，否则 `check_brand_hygiene.py` 将直接拦截。
-
-## 2026-12-17 · 修复云端 CI 中文字体门禁、清理官网残余酒馆卡片并固化 --side 双开测试规范
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/post-v210-ci-site-hygiene` → 合入 `main`（基线 `6de1fcb8`）
-- **解决了什么问题**：① 定位云端 `v1.8.2` 与 `v2.1.0` 正式包实为同一枚永久 `.p12` 证书签名，真机提示“签名不一致”是因为手机此前装有本机 Debug 测试包（需卸载旧测试包后从官网全新安装一次即可开启永久 OTA）；② 修复 `.github/workflows/ci.yml` 在 Ubuntu 24.04 缺少 Noto Sans CJK 测试字体导致的 `CI OK` 失败；③ 清理 `wenwenai.cn`（`gh-pages`）中部功能卡残留的「酒馆玩法包与 AI 做卡工具」及“三套专业技能”旧文案，并同步固化进 `.github/workflows/build-apk.yml`；④ 在 `AGENTS.md`、`AI_DEV_HANDOFF.md` 固化 `--side` 独立测试包双开规范，并清理已合入的 `sync-v210` 临时子工作树。
-- **新发现了什么问题**：`test_fonts.dart` 在 Ubuntu 24.04 需要 `fonts-noto-cjk` 与 `fonts-noto-cjk-extra` 中的 `NotoSansCJK-{Light,Regular,Bold}.ttc` 才能运行含 `test/arch/` 在内的 Flutter 门禁，直接靠系统默认字体路径会因缺 `Light` 字重报 `StateError`。
-- **解决思路与修改文件**：
-  - `.github/workflows/ci.yml`：使用 `actions/cache@v4` 缓存并在缺失时提取 `NotoSansCJK-{Light,Regular,Bold}.ttc` 到 `~/test-fonts`，传入 `DSH_TEST_FONT_DIR="$HOME/test-fonts"`。
-  - `.github/workflows/build-apk.yml` & `gh-pages` `index.html`：将中部卡片 `s3.f4`、`s3.f5` 中英双语升级为「多 Agent 蜂巢协作与电脑配对」与「问问百宝箱、5 套内置技能与定时任务」，已同步推送上线 `gh-pages`（`05137bdf`）。
-  - 规范与日志：`AGENTS.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条滚动上限，移出最旧一条至归档）。
-- **具体实现与验证结果**：
-  - 本地门禁：`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py`、`l10n_merge.py --check`、`guide_sync.py --check`、YAML 语法解析及 `git diff --check` 全部通过；通过 `apksigner` 与远端范围读取实测确认云端 `v1.8.2` 与 `v2.1.0` 签名 SHA-256 指纹一致（`20:DD:E5:53...`）。
-  - 云端验证：已先推送 `gh-pages`（`05137bdf`）更新官网功能卡片，推送 `main` 后即时跟进检查云端 `CI OK` 与官网页面渲染结果。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：待维护者手机全新安装 `v2.1.0` 正式版使用确认；后续如有 UI/原生改动需要手机预览，一律加 `--side` 编译免覆盖正式版。
-  - 严禁触碰的逻辑：不要修改 `gh-pages` 上 `assets/icons/04-tavern-studio.png` 文件名引用以免在后续增量发版中破坏未更新资源；不要提交 `.p12` 或 `key.properties`。
-  - 注意事项：`sync-v210` 临时子工作树已清理，后续新开功能分支统一从干净的 `main` 拉起。

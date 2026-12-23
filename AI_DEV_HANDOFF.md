@@ -167,7 +167,7 @@
 - **[.github/workflows/ci.yml](./.github/workflows/ci.yml)**（Push/PR 自动运行，`CI OK`）：
   - 执行 `l10n_merge.py --check`、`guide_sync.py --check`、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py`、`ios/test-channel-contract.py`、`test_patch_dsh.py`、`(cd app && flutter analyze --no-pub)` 与 Flutter Pro & 架构回归测试。
 - **[.github/workflows/build-apk.yml](./.github/workflows/build-apk.yml)**（手动 `workflow_dispatch` 或推送 `v*` Tag 触发）：
-  - 自动从上游 `ccch1mneyyy/dsh-Go` Release `RUNTIME_BASE_TAG` 下载 `dsh-go-<VER>-arm64.apk`，提取 `assets/runtime/*` 与 PRoot / `libtawcroot.so` 原生库（跳过耗时 NDK 编译）；
+  - 自动从上游 `ccch1mneyyy/dsh-Go` Release `RUNTIME_BASE_TAG` 下载 `dsh-go-<VER>-arm64.apk`，提取 `assets/runtime/*` 与 PRoot / `libtawcroot.so` / `libdsh-pty.so` 原生库（跳过耗时 NDK 编译）；
   - 跑完本地化、指南、文档与品牌门禁后，使用仓库 Secrets（`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_PASSWORD`、`KEY_ALIAS`）正式签名编译 `arm64` APK；
   - 通过 `tooling/release_assets.py --delta-from 0` 生成 `dsh-go-<VER>-arm64.apk`、`wenwen-ai-pro-<VER>-arm64.apk`、`update.json` 与 `SHA256SUMS`，直接创建/更新 GitHub Release 并自动同步 `gh-pages` 分支官网与 `wenwenai.cn/dsh-go/update.json`。
   - **注意**：`build-apk.yml` 已刻意移除 `actions/upload-artifact@v4`，原因是 270MB APK 极易撞上 GitHub 免费账号 500MB Actions Artifact 存储上限导致发 Release 步骤被中断。
@@ -176,7 +176,7 @@
 
 本地宿主机无 Android NDK，也未存放正式签名私钥（仅在 GitHub Secrets），本地编译只能打出 `CN=Android Debug` 签名包。**日常真机验收请默认加 `--side` 参数**，会生成独立包名 `cn.wenwenai.pro.test`（桌面名称「问问Ai Pro 测试」），可直接与手机上云端 `.p12` 正式版 `cn.wenwenai.pro`（「问问Ai Pro」）**双开并存**、免卸载也不影响正式版 OTA 签名（仅当刻意测试主包名覆盖或冷安装时才省略 `--side` 并先卸载正式版）：
 
-1. 从上游 `ccch1mneyyy/dsh-Go` 对应 Release 下载同版本 `dsh-go-<VER>-arm64.apk`，解压 `assets/runtime/*`、`lib/arm64-v8a/libproot*.so`、`libtalloc.so`、`libandroid-shmem.so` 到 `runtime/out/arm64-v8a/`，以及 `libtawcroot.so` 到 `runtime/out-tawcroot/jniLibs/arm64-v8a/` 并写入 `runtime/out-tawcroot/manifest.json`（`{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}`），随后跑 `python3 -I tooling/check_runtime_bundle.py arm64` 校验。
+1. 从上游 `ccch1mneyyy/dsh-Go` 对应 Release 下载同版本 `dsh-go-<VER>-arm64.apk`，解压 `assets/runtime/*`、`lib/arm64-v8a/libproot*.so`、`libtalloc.so`、`libandroid-shmem.so` 到 `runtime/out/arm64-v8a/`，解压 `libtawcroot.so` 到 `runtime/out-tawcroot/jniLibs/arm64-v8a/` 并写入 `runtime/out-tawcroot/manifest.json`（`{"schema":2,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libtawcroot.so"}]}`），解压 `libdsh-pty.so` 到 `runtime/out-root-pty/jniLibs/arm64-v8a/` 并写入 `runtime/out-root-pty/manifest.json`（`{"schema":1,"artifacts":[{"abi":"arm64-v8a","path":"jniLibs/arm64-v8a/libdsh-pty.so"}]}`），随后跑 `python3 -I tooling/check_runtime_bundle.py arm64` 校验。
 2. 构建命令（按当前维护机 JDK 17 路径调整 `JAVA_HOME`）：
    ```bash
    env JAVA_HOME=/Users/stark-tw/dev/jdk-17/Contents/Home DSH_MAVEN_MIRRORS=0 \
@@ -185,7 +185,7 @@
    ```
    （本地 Gradle 9.3.1 压缩包如从官方源已缓存于 `~/.gradle/wrapper/dists/gradle-9.3.1-all/`，关闭代理镜像环境变量 `DSH_MAVEN_MIRRORS=0` 可避开截断或超时。）
 
-### 5.3 已踩实并固化的 7 个技术坑点
+### 5.3 已踩实并固化的 10 个技术坑点
 
 1. **禁止在仓库根目录执行 `flutter analyze`**：根目录扫描会误撞 `tooling/ohos/tests/fixtures/framework/text_selection.dart`（上游刻意制造语法错误的鸿蒙固件测试夹具）并报 79,000+ 假错；必须只在 `app/` 下执行 `flutter analyze --no-pub`。
 2. **macOS 默认 Python 为 `3.9.6`**：任何在本地执行的 `tooling/*.py` 脚本顶部必须保留 `from __future__ import annotations`，否则会因 `str | None` 联合类型语法报错（`tooling/build_number.py`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 均已补齐）。
@@ -194,6 +194,9 @@
 5. **内置 Skill 仅允许纯文本 + 必须注册目录**：`app/lib/ui_config/ui_skill.dart` 通过 `rootBundle.loadString` 加载 `manifest.json` 列出的所有文件，禁止打入图片/Word 等二进制文件；`SKILL.md` Frontmatter 必须包含 `# dsh-go:managed`，且每个有文件的子目录都要列在 `app/pubspec.yaml`。
 6. **`build.gradle.kts` `VariantResources` 硬断言包名**：构建任务要求 `app/android/app/src/main/res/xml/shortcuts.xml` 中的 `android:targetPackage` 必须等于 `"cn.wenwenai.pro"`；若改动包名，须同步修改 `build.gradle.kts`、`shortcuts.xml`、`tooling/release_assets.py`、`tooling/check_brand_hygiene.py` 与 `AndroidManifest.xml`。
 7. **禁止并发执行多个 `flutter` 命令**：同时运行 `flutter analyze` 与 `flutter test`（或多个并发 `flutter test` 进程）会触发 `app/build/native_assets/macos/libsqlite3.dylib` 锁竞争假报错；macOS 多套件联跑应合并为单条命令并加 `-j 4` 防动画超时，同时用 `--name '^(?!.*golden|.*diagnostics_export_|.*app_icon_picker \()'` 跳过 Linux 字体黄金图对比（避免在 `app/test/**/failures/` 留下失败截图）。
+8. **云端 Gradle 堆内存与参数覆写须走 `$HOME/.gradle/gradle.properties`**：280MB+ APK 混淆压缩签名需大内存，但不要修改上游高频共享的 `app/android/gradle.properties`（防合并冲突），也不要把 `-Xmx6144m` 放进 `GRADLE_OPTS`（`gradlew` 会将其同时传给 wrapper 客户端 JVM 造成双倍占内存）；统一在 `.github/workflows/build-apk.yml` 构建前写入 `$HOME/.gradle/gradle.properties`（优先级高于项目级 properties，Public 16GB Runner 配 `-Xmx6144m`、关 daemon 与 `vfs.watch`、限 `workers.max=2`、开 `stacktrace=all`；若仓库切 Private 7GB Runner 则下调至 `-Xmx4096m`）。
+9. **上游新增预编译 `.so`、新目录品牌词与桌面大产物 Workflow 拦截**：本机与云端发版不跑 NDK 28 全量编译，凡上游新增 `runtime/out-*` 原生库（如 `libtawcroot.so`、`libdsh-pty.so`），必须同步在 `build-apk.yml` 从上游底包预解压并在 `tooling/build-apk.sh` 走预编译复用分支；上游新增的 Android Kotlin 模块（如 `phone/skydive/`）与 `app/lib/desktop/` 须同步检查硬编码品牌词/默认域名；自动触发且上传大产物的 `.github/workflows/desktop-{linux,macos}.yml` 由 `upstream_sync_helper.py apply-merge` 自动剔除（如上游文档引用导致 `check_docs_hygiene.py` 告警，同步对齐文档说明即可）。
+10. **macOS (BSD) 与 Ubuntu CI (GNU) 双端 Shell 参数兼容**：`tooling/*.sh` 双端共用脚本读取文件权限或属性时，注意 BSD 与 GNU 参数含义冲突（例如 `stat -f %Lp` 在 Linux GNU `stat` 下代表 `--file-system`，会把文件系统信息输出到 stdout 污染变量），必须写成 `stat -c %a "$file" 2>/dev/null || stat -f %Lp "$file"` 先试 GNU 再回退 BSD。
 
 ---
 

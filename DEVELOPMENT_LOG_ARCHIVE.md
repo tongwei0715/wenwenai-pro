@@ -2,6 +2,23 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-17 · 修复云端 CI 中文字体门禁、清理官网残余酒馆卡片并固化 --side 双开测试规范
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/post-v210-ci-site-hygiene` → 合入 `main`（基线 `6de1fcb8`）
+- **解决了什么问题**：① 定位云端 `v1.8.2` 与 `v2.1.0` 正式包实为同一枚永久 `.p12` 证书签名，真机提示“签名不一致”是因为手机此前装有本机 Debug 测试包（需卸载旧测试包后从官网全新安装一次即可开启永久 OTA）；② 修复 `.github/workflows/ci.yml` 在 Ubuntu 24.04 缺少 Noto Sans CJK 测试字体导致的 `CI OK` 失败；③ 清理 `wenwenai.cn`（`gh-pages`）中部功能卡残留的「酒馆玩法包与 AI 做卡工具」及“三套专业技能”旧文案，并同步固化进 `.github/workflows/build-apk.yml`；④ 在 `AGENTS.md`、`AI_DEV_HANDOFF.md` 固化 `--side` 独立测试包双开规范，并清理已合入的 `sync-v210` 临时子工作树。
+- **新发现了什么问题**：`test_fonts.dart` 在 Ubuntu 24.04 需要 `fonts-noto-cjk` 与 `fonts-noto-cjk-extra` 中的 `NotoSansCJK-{Light,Regular,Bold}.ttc` 才能运行含 `test/arch/` 在内的 Flutter 门禁，直接靠系统默认字体路径会因缺 `Light` 字重报 `StateError`。
+- **解决思路与修改文件**：
+  - `.github/workflows/ci.yml`：使用 `actions/cache@v4` 缓存并在缺失时提取 `NotoSansCJK-{Light,Regular,Bold}.ttc` 到 `~/test-fonts`，传入 `DSH_TEST_FONT_DIR="$HOME/test-fonts"`。
+  - `.github/workflows/build-apk.yml` & `gh-pages` `index.html`：将中部卡片 `s3.f4`、`s3.f5` 中英双语升级为「多 Agent 蜂巢协作与电脑配对」与「问问百宝箱、5 套内置技能与定时任务」，已同步推送上线 `gh-pages`（`05137bdf`）。
+  - 规范与日志：`AGENTS.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（维持最近 10 条滚动上限，移出最旧一条至归档）。
+- **具体实现与验证结果**：
+  - 本地门禁：`check_docs_hygiene.py`、`check_brand_hygiene.py`、`test_check_brand_hygiene.py`、`l10n_merge.py --check`、`guide_sync.py --check`、YAML 语法解析及 `git diff --check` 全部通过；通过 `apksigner` 与远端范围读取实测确认云端 `v1.8.2` 与 `v2.1.0` 签名 SHA-256 指纹一致（`20:DD:E5:53...`）。
+  - 云端验证：已先推送 `gh-pages`（`05137bdf`）更新官网功能卡片，推送 `main` 后即时跟进检查云端 `CI OK` 与官网页面渲染结果。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：待维护者手机全新安装 `v2.1.0` 正式版使用确认；后续如有 UI/原生改动需要手机预览，一律加 `--side` 编译免覆盖正式版。
+  - 严禁触碰的逻辑：不要修改 `gh-pages` 上 `assets/icons/04-tavern-studio.png` 文件名引用以免在后续增量发版中破坏未更新资源；不要提交 `.p12` 或 `key.properties`。
+  - 注意事项：`sync-v210` 临时子工作树已清理，后续新开功能分支统一从干净的 `main` 拉起。
+
 ## 2026-12-17 · 同步上游 v2.1.0（跨 5 版本升级）、全量品牌脱敏与 v2.1.0 发版准备
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `sync/upstream-v2.1.0` → 合入 `main`（基线 `1ca64a4d`）
