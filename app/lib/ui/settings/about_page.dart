@@ -54,7 +54,7 @@ class AboutPage extends ConsumerWidget {
               title: l10n.wenwenOfficialWebsite,
               subtitle: 'https://wenwenai.cn',
               trailing: Icon(AppIcons.openExternal, size: 18, color: colors.textTertiary),
-              onTap: () => unawaited(_openOfficialSite(context, ref)),
+              onTap: () => unawaited(_openLink(context, ref, _officialSite)),
             ),
             SettingsTile(
               spot: Spots.licenses,
@@ -65,6 +65,24 @@ class AboutPage extends ConsumerWidget {
                 applicationIcon: const Padding(padding: EdgeInsets.all(12), child: BrandMark(size: 56, tile: true)),
                 applicationLegalese: AppInfo.disclaimer,
               ),
+            ),
+            _link(
+              context,
+              ref,
+              'about-project-license',
+              l10n.hubAboutProjectLicense,
+              l10n.hubAboutProjectLicenseHint,
+              AppInfo.projectLicenseUrl(Localizations.localeOf(context).languageCode),
+              spot: Spots.projectLicense,
+            ),
+            _link(
+              context,
+              ref,
+              'about-contributors',
+              l10n.hubAboutContributors,
+              AppInfo.officialRepoHost,
+              AppInfo.contributorsUrl,
+              spot: Spots.contributors,
             ),
           ],
         ),
@@ -92,21 +110,45 @@ class AboutPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _openOfficialSite(BuildContext context, WidgetRef ref) async {
+  Widget _link(
+    BuildContext context,
+    WidgetRef ref,
+    String key,
+    String title,
+    String subtitle,
+    String url, {
+    SettingSpot? spot,
+    VoidCallback? onVisited,
+  }) => Semantics(
+    link: true,
+    child: SettingsTile(
+      key: ValueKey(key),
+      title: title,
+      spot: spot,
+      subtitle: subtitle,
+      trailing: Icon(AppIcons.openExternal, size: 18, color: DshColors.of(context).textTertiary),
+      onTap: () {
+        onVisited?.call();
+        unawaited(_openLink(context, ref, Uri.parse(url)));
+      },
+    ),
+  );
+
+  Future<void> _openLink(BuildContext context, WidgetRef ref, Uri url) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
-      if (await ref.read(starLinkOpenerProvider)(_officialSite)) return;
+      if (await ref.read(starLinkOpenerProvider)(url)) return;
     } catch (_) {}
     var copied = true;
     try {
-      await Clipboard.setData(ClipboardData(text: _officialSite.toString()));
+      await Clipboard.setData(ClipboardData(text: url.toString()));
     } catch (_) {
       copied = false;
     }
     if (messenger?.mounted ?? false) {
       messenger!.showSnackBar(
-        SnackBar(content: Text(copied ? l10n.shellBrowserUrlCopied : _officialSite.toString())),
+        SnackBar(content: Text(copied ? l10n.shellBrowserUrlCopied : url.toString())),
       );
     }
   }

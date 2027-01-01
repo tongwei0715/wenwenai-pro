@@ -20,6 +20,25 @@
 
 ---
 
+## 2027-01-02 · v2.4.0 同步上游 dsh-Go v2.4.0（毛玻璃弹窗提示条焕新、文件整页预览、文案精简与引擎稳定升级）
+
+- **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.4.0` → 合入 `main`（基线 `83bb98a8a`）
+- **解决了什么问题**：在隔离子工作树完成上游 `ccch1mneyyy/dsh-Go` `v2.3.3` → `v2.4.0`（`RUNTIME_BASE_TAG: v2.4.0`）增量三方合流，同步引入全 App 毛玻璃弹窗/提示条与 Android 圆角原生卡片、弹窗外点按取消与桌面 Esc 逐层返回、提示条悬浮输入框上方防遮挡、宽表格横滑防误触侧栏、对话文件卡片与蜂巢产出整页预览（含网页/大文件/Word/PPT 正文）、全 App 文案精简与更新/诊断页重排、本机引擎防误重启/iOS 内存自适应/自动补连及蜂巢跨设备识别与 Agent 发现；解决全量冲突并完成 6 国语言脱敏、剔除上游新增/回潮的 11 个非 Pro 工作流，保持全部问问Ai Pro 二开红线，经独立只读发前审查清零后升级至 **`v2.4.0`** 发布云端 `.p12` 正式版与官网 OTA。
+- **新发现了什么问题**：① 上游 `v2.4.0` 进行了大范围文案精简与弹窗重构，产生 48 处源码/测试/文档冲突与 339 处多语言/指南冲突，且上游修改重新带入了 11 个非 Pro `.github/workflows/*.yml`（含新增 `desktop-windows.yml`/`linux-box.yml`/`local-mac.yml`），已全部移除并在 `app/{ios,ohos}/README.md` 与 `docs/architecture.md` 同步去除失效路径引用；② 上游新增 `AppMode.bots` 模式（对应 `SlimFeature.botMode`，非 Pro 退役项），已对齐 `slim_mode_test.dart`；③ 修复新增 Kotlin `HomeBackup.kt:31` 备份文件名（`DSH-Go-*.zip` → `WenWenAi-*.zip`）及 `PetOverlayFrameRenderer.swift:160` iOS `.strings` LHS 键对齐，并将 `app_icon_picker.dart` 的 `AppIconArt.paint` 统一切换为问问Ai 4 款专属图标绘制（消除缺失的 `BrandGlyph` 并同步修复固定快捷方式图标）。
+- **解决思路与修改文件**：
+  - 冲突解决、品牌脱敏与红线守护：`app/android/app/build.gradle.kts`、`app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/{phone/PhoneCore.kt,phone/a11y/MainScreenDriver.kt,runtime/RuntimeInstaller.kt,files/saf/HomeBackup.kt}`、`app/ios/Runner/{IOSPhoneCoreActions.swift,PetOverlay/IOSPetOverlay.swift,PetOverlay/PetOverlayFrameRenderer.swift}`、`app/lib/{desktop/ui/remote_account_card.dart,pets/pet_prefs.dart,state/{app_info,artifacts,engine_settings_state,features_state,github_stars_state}.dart,ui/{chat/{chat_header,composer,empty_state,widgets/assistant_message,widgets/plus_panel}.dart,engine/engine_screen.dart,pets/overlay_settings_tile.dart,plugins/islands/island_handle.dart,settings/{about_page,appearance/app_icon_picker,diagnostics_page,index/spots}.dart,share_code/share_out.dart,shell/{root_gate,system_entry_host,drawer/remote_attention}.dart,speech/call/call_backdrop.dart,web/web_view_page.dart}}`、`tooling/build-apk.sh`（合并 `--remote-only` 与 `libtawcroot.so`/`libdsh-pty.so` 预编译复用）、`tooling/test_release_assets.py`。
+  - 多语言、指南与文档：`app/lib/l10n/parts/*`（265 份 ARB 键级三方合流并保留全部 Pro 定制键与 6 国脱敏，及 `l10n_merge.py` 生成产物）、`app/android/app/src/main/res/values*/*.xml`、`app/ios/Runner/*.lproj/*.strings`、`docs/guide/`（及 `guide_sync.py` 生成产物）、`docs/architecture.md`、`app/{ios,ohos}/README.md`、`.github/workflows/build-apk.yml`（更新 `RUNTIME_BASE_TAG: v2.4.0`、`RUNTIME_BASE_SHA256` 与 `v2.4.0` 中英发版亮点）、`README.md`、`README.en.md`、`AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持最近 10 条）。
+  - 测试对齐：`app/android/app/src/test/.../GuestAgentsModeTest.kt`、`app/test/{access/phone_mode_test,chat/composer_voice_test,desktop/devices_ssh_and_relay_test,modes/slim_mode_test,onboarding/{local_optional_test,official_channels_test,parallel_setup_test},pets/{overlay/overlay_settings_tile_test,pet_import_test},remote/{mobile_ssh_and_relay_edit_test,ssh_attach_form_test},settings/{about_page_test,index/index_sync_test},speech/voice_call_page_test,state/github_stars_state_test,ui/workshop/workshop_publish_test,update/{mirror_config_test,update_state_test},usage/usage_stats_test}.dart`。
+- **具体实现与验证结果**：
+  - 静态门禁与脚本单测（终改后复跑全绿）：`l10n_merge.py --check`（115 parts, 12724 keys）、`guide_sync.py --check`（40 files）、`make_replay_viewer.py --check`、`sync-skill.mjs --check`、`check_docs_hygiene.py`、`check_brand_hygiene.py`、`unittest test_check_brand_hygiene.py test_upstream_sync_helper.py test_check_apk_jni.py test_build_apk_runtime.py test_release_assets.py`（66/66 OK）、`ios/test-channel-contract.py`（21/21 OK）、`test_patch_dsh.py`（隔离 git config 下 40 ran / 1 skipped OK；宿主机全局 `core.autocrlf=input` 影响其 CRLF 子用例，CI 无此配置）。
+  - Flutter 验证（终改后复跑全绿）：`(cd app && flutter analyze --no-pub)`（0 issues）；11 组发版必跑核心回归套件 **174/174 全部通过**（含 `.github/workflows/ci.yml` 10 路径 157/157），另 14 组本轮合流涉及的非 golden 套件 **300/300 全部通过**。
+  - 发前独立只读代码审查（`research` 子代理，对照 `.agents/skills/review/SKILL.md` 五轴与 `AGENTS.md` 红线）：检出 1 P0（`git checkout` 暂存区残留 76 个原始上游 blob，已 `git reset HEAD` 清净后显式重暂存） / 2 P1（`tooling/test_release_assets.py:94` 校验包名改 `cn.wenwenai.pro`、`MainScreenDriver.kt:185/187` 引导名改 `问问Ai 手机操控`） / 2 P2（清理 4 份 Android XML 尾随空格、对齐日志与 `AI_DEV_HANDOFF.md` `Dart ^3.13.3`），全部修清并重跑全套门禁、`flutter analyze` 与回归测试复验通过。
+  - 未运行项：Android JVM 单测（隔离工作树未内置 `gradlew` 且本机无全局 `gradle`）、Android 真机实测（待云端正式包发布后 OTA 验收）。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：云端 `CI`、`Build WenWenAi Pro APK`（`2.4.0`）与 `pages-build-deployment` 全部通过后，真机可在 App 内通过 OTA 升级至 `v2.4.0`。
+  - 严禁触碰的逻辑：保持 `SlimModeState.retiredFeatures`、`hiddenNewChatPresets`、`UsageBuild.active = false`、`updateRepo = tongwei0715/wenwenai-pro`、`composer.dart` 空框粘贴保护、`build-apk.yml`/`build-apk.sh` 对 `libtawcroot.so` 与 `libdsh-pty.so` 的预编译复用、`/dsh-go/v1/*`、`# dsh-go:managed`、Android `namespace` 及 iOS `.strings` LHS 键一致。
+  - 注意事项：维持 `DEVELOPMENT_LOG.md` 最近 10 条滚动上限；云端正式包发布前必须完成独立只读代码审查清零。
+
 ## 2026-12-24 · v2.3.3 同步上游 dsh-Go v2.3.3（Skydive 后台屏悬浮/页内预览、五项操控权限与连接状态升级）
 
 - **执行 Agent / 分支与节点**：Antigravity（主力自动化同步专员） · 分支 `sync/upstream-v2.3.3` → 合入 `main`（基线 `5b8d1cead`）
@@ -174,19 +193,3 @@
   - 未完成事项：由本轮流水线合并 `main`、挂载 4 小时 Orca 自动任务、触发 `build-apk.yml`（`2.1.3`）并校验 `v2.1.3` Release 与 `wenwenai.cn/dsh-go/update.json` 上线。
   - 严禁触碰的逻辑：禁止使用 `git fetch upstream --tags` 污染本仓 Tag；禁止物理删 `app/lib/companion/`、`packages/dsh_tavern/`；保持 iOS `.strings` LHS 键与 Swift `AppLocalizer.string` 完全一致。
   - 注意事项：每次手动或自动同步发布新版本，**必须先执行独立只读代码审查并清零所有 P0/P1/P2 问题**再合入推送。
-
-## 2026-12-18 · v2.1.2 新增雾蓝毛玻璃新版本精致弹窗、15 分钟静默快检与侧边栏轻提醒
-
-- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/update-popup-v212`（基线 `9a1f57608`）
-- **解决了什么问题**：① 在 Layer 1 隔离层新增雾蓝毛玻璃居中新版本弹窗 [wenwen_update_dialog.dart](app/lib/ui/wenwen/wenwen_update_dialog.dart)（含双气泡 Logo、四芒星✦流光、单枚金属质感版本胶囊、Markdown 自动提取 3 条精简亮点、「稍后 / 立即升级」及查看完整安装选项）；② 将 Android 端自动检测周期从 24 小时提速为「冷启动 6 秒后 + 切回前台满 15 分钟静默快检」，同时对同一版本点「稍后」保留 24 小时弹窗冷却（出现更新版本立即提示、输入或处于二级页时延迟补弹，鸿蒙保留原 24h 契约）；③ 在侧边栏左下角「设置」圆钮叠加强调整体尺寸零改动的克制小蓝点（`identity-settings-update-dot`），并在「设置 › 关于 问问Ai Pro」加入「预览新版本弹窗」入口。
-- **新发现了什么问题**：无（测试排查确认 `WenWenSparkle(spinning: true)` 与 `MetalBadge` 的循环帧受 `AppMotion.reduced` 门控，开启系统减少动画或使用默认 `goldenApp` 时自动定格静止帧，不会阻塞 `pumpAndSettle`）。
-- **解决思路与修改文件**：
-  - 弹窗与状态：`app/lib/ui/wenwen/wenwen_update_dialog.dart`、`app/lib/ui/update/update_launch_check.dart`、`app/lib/state/update_state.dart`（新增 `foregroundCheckInterval` / `failureRetryInterval` 15 分钟与 `sameVersionPromptCooldown` 24 小时、`deferLatestPrompt`）、`app/lib/ui/shell/sessions_drawer.dart`、`app/lib/ui/settings/about_page.dart`。
-  - 词库与版本：`app/lib/l10n/parts/{wenwen,update}_{zh,en}.arb`（及合并产物 `app_{zh,en}.arb`、`gen/`）、`app/pubspec.yaml`（`2.1.2+1`）、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 产物）。
-  - 测试与发布：新增 `app/test/ui/wenwen/wenwen_update_dialog_test.dart`，更新 `app/test/update/{update_state_test,update_launch_check_test}.dart` 与 `app/test/settings/index/index_sync_test.dart`，升级 `.github/workflows/{ci,build-apk}.yml` 与 `AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持 10 条）。
-- **具体实现与验证结果**：
-  - 在 Orca 子工作树 `/Users/stark-tw/orca/workspaces/wenwenai-pro/update-popup-v212` 运行全套文档/品牌/生成链门禁、`flutter analyze --no-pub` 与定向 Flutter 回归（含更新状态、启动检测、新弹窗、关于页、抽屉几何及 `arch/` 架构导入检查）后合入 `main` 并触发云端 `.p12` 正式版 `v2.1.2` 发版与官网 OTA 同步。
-- **下一棒 Agent 接力指引**：
-  - 未完成事项：真机从 `v2.1.1` OTA 升级到 `v2.1.2` 后，后续再发 `v2.1.3+` 时会在前台自动体验新弹窗（当前 `v2.1.2` 可直接在「设置 › 关于 问问Ai Pro › 预览新版本弹窗」查看效果）。
-  - 严禁触碰的逻辑：不要改变 `isAutoCheckDue()` 顶层函数默认签名与 `AppUpdateController.autoCheckIfDue()` 零参签名（`ohos_notice_contract_test.dart` 与 `FakeUpdate` 依赖此契约）；保持 `_RoundButton` 外层 `GlassSurface` 44×44 几何尺寸不变。
-  - 注意事项：`WenWenUpdateDialog` 严格限制单页最多 1 枚 `MetalBadge`，颜色与图标全部走 `Theme`/`DshColors`/`AppIcons`。

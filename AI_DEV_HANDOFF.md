@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **唯一主仓** | `https://github.com/tongwei0715/wenwenai-pro`（Public，默认分支 `main`，`gh-pages` 托管 `wenwenai.cn`） | `git remote origin` |
 | **上游追踪源** | `https://github.com/ccch1mneyyy/dsh-Go.git` | `git remote upstream` |
-| **当前基线版本** | `2.3.3`（上游容器底包 `RUNTIME_BASE_TAG: v2.3.3`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
+| **当前基线版本** | `2.4.0`（上游容器底包 `RUNTIME_BASE_TAG: v2.4.0`，`build-apk.yml` 自动同步发布至 `wenwenai.cn`） | `app/pubspec.yaml` · `app/lib/state/app_info.dart` · `.github/workflows/build-apk.yml` |
 | **应用名称 / 词标** | `问问Ai Pro` | `app/lib/state/app_info.dart` · `app/android/app/build.gradle.kts` |
 | **Android `applicationId`** | `cn.wenwenai.pro`（`.run` 变体 `.run`，`.test` 变体 `.test`） | `app/android/app/build.gradle.kts` · `app/android/app/src/main/res/xml/shortcuts.xml` |
 | **Android `namespace`** | `io.github.ccch1mneyyy.dsh_app`（**严禁修改**） | `app/android/app/build.gradle.kts` |
@@ -28,7 +28,7 @@
 | **分享码扩展名 / MIME** | `.wenwen` / `application/vnd.wenwenpro+json`（兼容 `application/vnd.dshgo+json`） | `ShareNames.kt` · `app/lib/share_code/share_codec.dart` · `AndroidManifest.xml` |
 | **应用内更新与官网** | `updateRepo = 'tongwei0715/wenwenai-pro'`；Release 构建通过 `--dart-define=DSH_UPDATE_FEED=https://wenwenai.cn/dsh-go/update.json` 指向官网 OTA | `app/lib/update/update_config.dart` · `.github/workflows/build-apk.yml` |
 | **统计遥测** | `UsageBuild.active = false`（Release 默认彻底关闭） | `app/lib/usage/usage_net.dart` |
-| **工具链基准** | `Flutter 3.47.7` · `Dart ^3.13.4` · `Java 17` · `Gradle 9.3.1` | `.github/workflows/ci.yml` · `.github/workflows/build-apk.yml` |
+| **工具链基准** | `Flutter 3.47.7` · `Dart ^3.13.3` · `Java 17` · `Gradle 9.3.1` | `.github/workflows/ci.yml` · `.github/workflows/build-apk.yml` |
 | **开源协议** | `AGPL-3.0` | [LICENSE](./LICENSE) · [NOTICE_DERIVATIVE.md](./NOTICE_DERIVATIVE.md) |
 
 ---
@@ -244,6 +244,8 @@
     - 在隔离工作树完成 `v2.3.0` → `v2.3.2` 增量合流（`RUNTIME_BASE_TAG: v2.3.2`，同步 `SkydiveShellSettings.kt` 与 `SkydiveStreamSession.kt` 修复部分设备在 Shizuku / 自连 ADB 下 UID 2000 调用包名不匹配导致的「后台屏」启动失败，并同步 `tooling/check_apk_jni.py` 新增 `GeneratedPluginRegistrant` 校验防正式包启动闪退），保持全部二开红线与 6 国语言一致，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
 15. **`v2.3.3` 同步上游 `dsh-Go v2.3.3`（Skydive 后台屏实时悬浮/页内预览、五项操控权限与连接状态优化）**：
     - 在隔离工作树完成 `v2.3.2` → `v2.3.3` 增量合流（`RUNTIME_BASE_TAG: v2.3.3`，同步 Skydive 后台屏应用搜索选择与悬浮窗/页内实时预览、首页五项操控权限统一管理与自动持久化、默认主屏+语音体验、无障碍/Shizuku 连接状态实时刷新及移除硬编码版本请求头/细化 403 提示），完成 `SkydiveSafetyGuard.kt` 与 6 国语言全量脱敏，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
+16. **`v2.4.0` 同步上游 `dsh-Go v2.4.0`（毛玻璃弹窗提示条焕新、文件整页预览、文案精简与引擎稳定升级）**：
+    - 在隔离工作树完成 `v2.3.3` → `v2.4.0` 增量合流（`RUNTIME_BASE_TAG: v2.4.0`，同步毛玻璃弹窗与不挡输入的提示条、Android 原生卡片、宽表格横滑防误触侧栏、对话与蜂巢文件整页预览、全 App 文案精简、引擎防误重启与自动补连、蜂巢跨设备识别与 Agent 发现），剔除上游重新带入的 11 个非 Pro 工作流，完成 6 国语言与 `HomeBackup.kt` 全量脱敏及 `AppIconArt.paint` 问问专属图标统一，经独立只读发前审查清零后发布云端 `.p12` 正式版与官网 OTA。
 
 ---
 

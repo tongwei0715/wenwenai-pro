@@ -213,6 +213,84 @@ class AppIconArt {
   static const start = Offset(7.57, -5.87);
   static const end = Offset(100.43, 113.87);
 
+  /// Both the settings preview and pinned shortcuts use this unmasked 108 dp layer.
+  void paint(Canvas canvas) {
+    canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 108, 108),
+      Paint()..shader = ui.Gradient.linear(AppIconArt.start, AppIconArt.end, [from, to]),
+    );
+    // 绘制 4 款问问Ai专属桌面图标（mono 对应「赤金甲 Mark-W」机甲面甲）
+    if (glyph == AppIconGlyph.mono) {
+      final goldPaint = Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(34, 28),
+          const Offset(74, 80),
+          const [Color(0xFFFDE68A), Color(0xFFD97706)],
+        );
+      final helmPath = Path()
+        ..moveTo(36, 30)
+        ..cubicTo(46, 23, 62, 23, 72, 30)
+        ..lineTo(76, 52)
+        ..lineTo(70, 72)
+        ..lineTo(60, 80)
+        ..lineTo(48, 80)
+        ..lineTo(38, 72)
+        ..lineTo(32, 52)
+        ..close();
+      canvas.drawPath(helmPath, Paint()..color = const Color(0xFF7F1D1D));
+      final facePath = Path()
+        ..moveTo(39, 34)
+        ..lineTo(54, 41)
+        ..lineTo(69, 34)
+        ..lineTo(72, 53)
+        ..lineTo(66, 69)
+        ..lineTo(58, 75)
+        ..lineTo(50, 75)
+        ..lineTo(42, 69)
+        ..lineTo(36, 53)
+        ..close();
+      canvas.drawPath(facePath, goldPaint);
+      final visorBand = Path()
+        ..moveTo(39, 48)
+        ..lineTo(69, 48)
+        ..lineTo(66, 56)
+        ..lineTo(57, 57)
+        ..lineTo(54, 54)
+        ..lineTo(51, 57)
+        ..lineTo(42, 56)
+        ..close();
+      canvas.drawPath(visorBand, Paint()..color = const Color(0xFF1C1917));
+      final eyePaint = Paint()..color = const Color(0xFF7DD3FC);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(42, 50, 9.5, 3.8), const Radius.circular(1.2)), eyePaint);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(56.5, 50, 9.5, 3.8), const Radius.circular(1.2)), eyePaint);
+    } else {
+      final isFrost = glyph == AppIconGlyph.glassLight;
+      canvas
+        ..save()
+        ..translate(54, 54)
+        ..scale(0.738)
+        ..translate(-60, -60);
+      final leftColor = isFrost ? const Color(0xFF2F5BFF) : const Color(0xFFFFCC40);
+      final lineColor = isFrost ? const Color(0xFFFFFFFF) : const Color(0xFF14213D);
+      final rightColor = isFrost ? const Color(0xFFFFCC40) : const Color(0xFFFFFFFF);
+      final qColor = isFrost ? const Color(0xFF14213D) : const Color(0xFF2F5BFF);
+      final pLeft = Paint()..color = leftColor;
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)), pLeft);
+      canvas.drawPath(Path()..moveTo(24, 50)..lineTo(39, 61)..lineTo(25.5, 70)..close(), pLeft);
+      final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeCap = StrokeCap.round;
+      canvas.drawLine(const Offset(36, 39), const Offset(60, 39), lineP);
+      canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), lineP);
+      final pRight = Paint()..color = rightColor;
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(46, 43, 50, 40), const Radius.circular(13)), pRight);
+      canvas.drawPath(Path()..moveTo(74, 82)..lineTo(85, 82)..lineTo(90.5, 92.5)..close(), pRight);
+      final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 5.0..strokeCap = StrokeCap.round;
+      final qPath = Path()..moveTo(64.5, 57.5)..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
+      canvas.drawPath(qPath, qPaint);
+      canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = qColor);
+      canvas.restore();
+    }
+  }
+
   static AppIconArt of(AppIcon icon) => switch (icon) {
     // The default icon; on the phone its glyph is the original art, here the
     // brand master's glass (the same fit).
@@ -261,81 +339,8 @@ class _IconPainter extends CustomPainter {
       ..save()
       // The visible 72 of the 108 grid, as on the launcher.
       ..scale(size.width / 72)
-      ..translate(-18, -18)
-      ..drawRect(
-        const Rect.fromLTWH(0, 0, 108, 108),
-        Paint()..shader = ui.Gradient.linear(AppIconArt.start, AppIconArt.end, [art.from, art.to]),
-      );
-    // 绘制 4 款问问Ai专属桌面图标预览（第 4 款 ink 为「赤金甲 Mark-W」机甲面甲）
-    if (icon == AppIcon.ink) {
-      final goldPaint = Paint()
-        ..shader = ui.Gradient.linear(
-          const Offset(34, 28),
-          const Offset(74, 80),
-          const [Color(0xFFFDE68A), Color(0xFFD97706)],
-        );
-      final helmPath = Path()
-        ..moveTo(36, 30)
-        ..cubicTo(46, 23, 62, 23, 72, 30)
-        ..lineTo(76, 52)
-        ..lineTo(70, 72)
-        ..lineTo(60, 80)
-        ..lineTo(48, 80)
-        ..lineTo(38, 72)
-        ..lineTo(32, 52)
-        ..close();
-      canvas.drawPath(helmPath, Paint()..color = const Color(0xFF7F1D1D));
-      final facePath = Path()
-        ..moveTo(39, 34)
-        ..lineTo(54, 41)
-        ..lineTo(69, 34)
-        ..lineTo(72, 53)
-        ..lineTo(66, 69)
-        ..lineTo(58, 75)
-        ..lineTo(50, 75)
-        ..lineTo(42, 69)
-        ..lineTo(36, 53)
-        ..close();
-      canvas.drawPath(facePath, goldPaint);
-      final visorBand = Path()
-        ..moveTo(39, 48)
-        ..lineTo(69, 48)
-        ..lineTo(66, 56)
-        ..lineTo(57, 57)
-        ..lineTo(54, 54)
-        ..lineTo(51, 57)
-        ..lineTo(42, 56)
-        ..close();
-      canvas.drawPath(visorBand, Paint()..color = const Color(0xFF1C1917));
-      final eyePaint = Paint()..color = const Color(0xFF7DD3FC);
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(42, 50, 9.5, 3.8), const Radius.circular(1.2)), eyePaint);
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(56.5, 50, 9.5, 3.8), const Radius.circular(1.2)), eyePaint);
-    } else {
-      final isFrost = icon == AppIcon.frost;
-      canvas
-        ..save()
-        ..translate(54, 54)
-        ..scale(0.738)
-        ..translate(-60, -60);
-      final leftColor = isFrost ? const Color(0xFF2F5BFF) : const Color(0xFFFFCC40);
-      final lineColor = isFrost ? const Color(0xFFFFFFFF) : const Color(0xFF14213D);
-      final rightColor = isFrost ? const Color(0xFFFFCC40) : const Color(0xFFFFFFFF);
-      final qColor = isFrost ? const Color(0xFF14213D) : const Color(0xFF2F5BFF);
-      final pLeft = Paint()..color = leftColor;
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(24, 24, 50, 38), const Radius.circular(13)), pLeft);
-      canvas.drawPath(Path()..moveTo(24, 50)..lineTo(39, 61)..lineTo(25.5, 70)..close(), pLeft);
-      final lineP = Paint()..color = lineColor..style = PaintingStyle.stroke..strokeWidth = 4.5..strokeCap = StrokeCap.round;
-      canvas.drawLine(const Offset(36, 39), const Offset(60, 39), lineP);
-      canvas.drawLine(const Offset(36, 48.5), const Offset(50, 48.5), lineP);
-      final pRight = Paint()..color = rightColor;
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(46, 43, 50, 40), const Radius.circular(13)), pRight);
-      canvas.drawPath(Path()..moveTo(74, 82)..lineTo(85, 82)..lineTo(90.5, 92.5)..close(), pRight);
-      final qPaint = Paint()..color = qColor..style = PaintingStyle.stroke..strokeWidth = 5.0..strokeCap = StrokeCap.round;
-      final qPath = Path()..moveTo(64.5, 57.5)..cubicTo(64.5, 51.5, 77.5, 51.5, 77.5, 58.5)..cubicTo(77.5, 63.2, 71.0, 63.5, 71.0, 68.5);
-      canvas.drawPath(qPath, qPaint);
-      canvas.drawCircle(const Offset(71.0, 75.8), 3.1, Paint()..color = qColor);
-      canvas.restore();
-    }
+      ..translate(-18, -18);
+    art.paint(canvas);
     canvas
       ..restore()
       // Half of it falls outside the clip: a 1 px line just inside the edge.

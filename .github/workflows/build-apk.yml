@@ -22,8 +22,8 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.7
   JAVA_VERSION: '17'
-  RUNTIME_BASE_TAG: v2.3.3
-  RUNTIME_BASE_SHA256: '247c73755d1a64f140fee799ac086170dee08ac05acbdc6b3dfd4bf190bf97fd'
+  RUNTIME_BASE_TAG: v2.4.0
+  RUNTIME_BASE_SHA256: 'e1178796a061a30c69aba1cb09211007b8a363923f2c7433991903e493215bfc'
   TZ: Asia/Shanghai
   DSH_MAVEN_MIRRORS: '0'
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2 -Dorg.gradle.logging.stacktrace=all
@@ -138,15 +138,15 @@ jobs:
           cat <<EOF > /tmp/pro-release-notes.md
           ### 中文
 
-          - **Skydive 后台屏实时预览与选应用**：同步 \`${RUNTIME_BASE_TAG}\`，支持搜索并选择后台屏要打开的应用，在可拖动、调大小和最小化的悬浮窗（或页内预览）实时查看后台运行画面，应用未能在后台屏打开时给出明确提示。
-          - **Skydive 操控权限与连接体验升级**：在 Skydive 首页统一管理五项操控权限（自动保存并在停止后保留；允许操作问问Ai 自身后助手也可点击「停止」与「确认」）；首次使用默认选择主屏并开启语音；实时跟随无障碍与 Shizuku 状态刷新，移除固定版本请求头并细化 403 连接提示。
-          - **问问Ai Pro 纯净体验与永久正式签名**：完整延续 Skydive 实验室、蜂巢多实例、6 国语言、问问百宝箱、自我进化中枢与零遥测永久 \`.p12\` 签名，持续屏蔽「伙伴 / 酒馆 / 鲸屿 / Agent 伙伴预设」。
+          - **毛玻璃弹窗与提示条焕新**：同步 \`${RUNTIME_BASE_TAG}\`，全 App 对话框、提示条及 Android 原生权限/更新/操控卡片升级为统一毛玻璃圆角样式，点弹窗外即可取消、提示条悬浮不挡输入。
+          - **宽表格、文件预览与文案精简**：横滑表格与代码块不再误触侧栏；对话文件卡片与蜂巢产出支持整页预览（网页、大文件、Word/PPT 正文）；全 App 说明文案精简并重排更新与诊断页。
+          - **引擎稳定与蜂巢跨设备升级**：修复长任务/安装/切回前台时引擎误重启与切换主机旧内容残留，提升手机与电脑跨设备识别与 Agent 自动发现；完整延续问问百宝箱、自我进化中枢、6 国语言与永久 \`.p12\` 签名。
 
           ### English
 
-          - **Skydive Background Preview & App Picker**: Syncs \`${RUNTIME_BASE_TAG}\` so you can search and pick an app for the background screen, watch it live in a draggable, resizable, minimizable floating window (with in-page fallback), and get notified if the app fails to open on the background display.
-          - **Skydive Permissions, Voice Defaults & Connections**: Manage all five control-permission switches on the Skydive home screen with automatic persistence (allowing control of WenWenAi Pro also lets the assistant tap Stop and Confirm), default new users to main screen with voice enabled, refresh accessibility and Shizuku status live, drop the hardcoded version header, and clarify 403 handshake errors.
-          - **Clean WenWenAi Pro Experience & Direct OTA**: Continues Skydive Lab, multi-instance Hive, 6-locale UI, WenWen Studio workflows, self-evolution hub, zero telemetry, and permanent \`cn.wenwenai.pro\` \`.p12\` signing.
+          - **Frosted Glass Dialogs & Notices**: Syncs \`${RUNTIME_BASE_TAG}\` with unified frosted-glass dialogs, non-intrusive floating notices above the composer, tap-outside dismissal, and redesigned Android native prompt cards.
+          - **Wide Tables, File Previews & Concise Copy**: Side-scrolling tables/code blocks no longer pull the sidebar; full-page previews for chat and Hive outputs (HTML, large files, Word/PPT text); streamlined copy across settings, update, and diagnostics.
+          - **Engine Stability & Cross-Device Hive**: Prevents spurious local engine restarts, fixes stale host/chat state and auto-reconnects running engines, improves Hive device recognition and agent discovery, while preserving WenWen Studio, Self-Evolution Hub, 6-locale UI, zero telemetry, and permanent \`cn.wenwenai.pro\` signing.
           EOF
           rm -rf dist
           python3 tooling/release_assets.py --version "${VER}" --notes /tmp/pro-release-notes.md --delta-from 0 --out dist

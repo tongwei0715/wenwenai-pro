@@ -6,7 +6,7 @@ import '../l10n/l10n.dart';
 /// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
 /// override it with `--dart-define=DSH_APP_VERSION=1.2.0+7`.
 abstract final class AppInfo {
-  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.3.3+1');
+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.4.0+1');
 
   /// "1.0.0 (1)" for display.
   static String get displayVersion {
@@ -33,6 +33,14 @@ abstract final class AppInfo {
   static const officialRepo = 'tongwei0715/wenwenai-pro';
   static const officialRepoHost = 'github.com/$officialRepo';
   static const officialRepoUrl = 'https://github.com/$officialRepo';
+  static const contributorsUrl = '$officialRepoUrl/graphs/contributors';
+
+  /// Link to this project's own licensing terms.
+  static String projectLicenseUrl(String language) {
+    final readme = language == 'zh' ? 'README.md' : 'README.en.md';
+    return '$officialRepoUrl/blob/main/$readme';
+  }
+
   static const officialWebsiteHost = 'wenwenai.cn';
   static const officialWebsiteUrl = 'https://wenwenai.cn';
 
@@ -50,6 +58,7 @@ abstract final class AppInfo {
   static const remoteConsole = 'https://dsh.r2049.cn/app';
 
   /// Remote relay bridge identifier.
+  static const remotePluginPackage = 'ds-harness-remote';
   static const remoteProject = 'WenWen Remote Bridge';
   static const remoteProjectUrl = 'https://wenwenai.cn';
 }

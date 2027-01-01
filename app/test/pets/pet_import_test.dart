@@ -154,7 +154,7 @@ void main() {
     final overlay = _Overlay();
     final container = await open(tester, () => file, overlay: overlay);
     expect(find.text('导入'), findsOneWidget);
-    expect(find.textContaining('导入你自己的像素宠物'), findsOneWidget);
+    expect(find.textContaining('含 pack.json 和序列帧 PNG'), findsOneWidget);
     expect(find.text('问问Ai 原创伴侣'), findsNothing);
     expect(find.text('钛金电光机甲'), findsNothing);
     expect(find.text('赤金战甲 Mark-W'), findsNothing);

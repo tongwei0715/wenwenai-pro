@@ -17,11 +17,11 @@
   "slimWhaleIslandDetail": "独一无二、只属于你的 3D 小岛",
   "slimCommunityDetail": "论坛和交流群",
   "slimStepTitle": "要精简一点吗？",
-  "slimStepMessage": "问问Ai 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。",
+  "slimStepMessage": "用不上的先收起来，以后在 设置 › 界面 里改。",
   "slimStepFull": "完整",
   "slimStepFullDetail": "所有功能都在",
   "slimStepSlimDetail": "挑掉用不上的功能",
   "slimPickTitle": "哪些用不上？",
-  "slimPickMessage": "勾上的会先收起来，数据都留着，随时能在 设置 › 界面 里打开。",
+  "slimPickMessage": "勾上的先收起来，数据都保留。",
   "slimPickConfirm": "收起所选"
 }

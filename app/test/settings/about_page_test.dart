@@ -110,6 +110,29 @@ void main() {
     }
   }
 
+  testWidgets('project links use Pro README license and contributors URL', (tester) async {
+    const repo = 'https://github.com/tongwei0715/wenwenai-pro';
+    for (final (locale, target) in [
+      (AppLocale.zhCN, 'README.md'),
+      (AppLocale.en, 'README.en.md'),
+      (AppLocale.ja, 'README.en.md'),
+    ]) {
+      await pump(tester, locale: locale);
+      final lic = find.byKey(const ValueKey('about-project-license'));
+      await tester.ensureVisible(lic);
+      await tester.tap(lic);
+      await tester.pumpAndSettle();
+      expect(opened.removeLast(), Uri.parse('$repo/blob/main/$target'));
+      final contrib = find.byKey(const ValueKey('about-contributors'));
+      await tester.ensureVisible(contrib);
+      await tester.tap(contrib);
+      await tester.pumpAndSettle();
+      expect(opened.removeLast(), Uri.parse('$repo/graphs/contributors'));
+    }
+    expect(opened, isEmpty);
+    expect(store.writes, isEmpty);
+  });
+
   testWidgets('tapping official website opens wenwenai.cn or falls back to clipboard', (tester) async {
     String? copied;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(

@@ -2,6 +2,22 @@
 
 存放从 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) 滚动移出的早期记录（`DEVELOPMENT_LOG.md` 只保留最近 10 条）。
 
+## 2026-12-18 · v2.1.2 新增雾蓝毛玻璃新版本精致弹窗、15 分钟静默快检与侧边栏轻提醒
+
+- **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `feat/update-popup-v212`（基线 `9a1f57608`）
+- **解决了什么问题**：① 在 Layer 1 隔离层新增雾蓝毛玻璃居中新版本弹窗 [wenwen_update_dialog.dart](app/lib/ui/wenwen/wenwen_update_dialog.dart)（含双气泡 Logo、四芒星✦流光、单枚金属质感版本胶囊、Markdown 自动提取 3 条精简亮点、「稍后 / 立即升级」及查看完整安装选项）；② 将 Android 端自动检测周期从 24 小时提速为「冷启动 6 秒后 + 切回前台满 15 分钟静默快检」，同时对同一版本点「稍后」保留 24 小时弹窗冷却（出现更新版本立即提示、输入或处于二级页时延迟补弹，鸿蒙保留原 24h 契约）；③ 在侧边栏左下角「设置」圆钮叠加强调整体尺寸零改动的克制小蓝点（`identity-settings-update-dot`），并在「设置 › 关于 问问Ai Pro」加入「预览新版本弹窗」入口。
+- **新发现了什么问题**：无（测试排查确认 `WenWenSparkle(spinning: true)` 与 `MetalBadge` 的循环帧受 `AppMotion.reduced` 门控，开启系统减少动画或使用默认 `goldenApp` 时自动定格静止帧，不会阻塞 `pumpAndSettle`）。
+- **解决思路与修改文件**：
+  - 弹窗与状态：`app/lib/ui/wenwen/wenwen_update_dialog.dart`、`app/lib/ui/update/update_launch_check.dart`、`app/lib/state/update_state.dart`（新增 `foregroundCheckInterval` / `failureRetryInterval` 15 分钟与 `sameVersionPromptCooldown` 24 小时、`deferLatestPrompt`）、`app/lib/ui/shell/sessions_drawer.dart`、`app/lib/ui/settings/about_page.dart`。
+  - 词库与版本：`app/lib/l10n/parts/{wenwen,update}_{zh,en}.arb`（及合并产物 `app_{zh,en}.arb`、`gen/`）、`app/pubspec.yaml`（`2.1.2+1`）、`app/lib/state/app_info.dart`、`docs/guide/{,harmony/}README.md`（及 `guide_sync.py` 产物）。
+  - 测试与发布：新增 `app/test/ui/wenwen/wenwen_update_dialog_test.dart`，更新 `app/test/update/{update_state_test,update_launch_check_test}.dart` 与 `app/test/settings/index/index_sync_test.dart`，升级 `.github/workflows/{ci,build-apk}.yml` 与 `AI_DEV_HANDOFF.md`、`DEVELOPMENT_LOG.md`、`DEVELOPMENT_LOG_ARCHIVE.md`（滚动维持 10 条）。
+- **具体实现与验证结果**：
+  - 在 Orca 子工作树 `/Users/stark-tw/orca/workspaces/wenwenai-pro/update-popup-v212` 运行全套文档/品牌/生成链门禁、`flutter analyze --no-pub` 与定向 Flutter 回归（含更新状态、启动检测、新弹窗、关于页、抽屉几何及 `arch/` 架构导入检查）后合入 `main` 并触发云端 `.p12` 正式版 `v2.1.2` 发版与官网 OTA 同步。
+- **下一棒 Agent 接力指引**：
+  - 未完成事项：真机从 `v2.1.1` OTA 升级到 `v2.1.2` 后，后续再发 `v2.1.3+` 时会在前台自动体验新弹窗（当前 `v2.1.2` 可直接在「设置 › 关于 问问Ai Pro › 预览新版本弹窗」查看效果）。
+  - 严禁触碰的逻辑：不要改变 `isAutoCheckDue()` 顶层函数默认签名与 `AppUpdateController.autoCheckIfDue()` 零参签名（`ohos_notice_contract_test.dart` 与 `FakeUpdate` 依赖此契约）；保持 `_RoundButton` 外层 `GlassSurface` 44×44 几何尺寸不变。
+  - 注意事项：`WenWenUpdateDialog` 严格限制单页最多 1 枚 `MetalBadge`，颜色与图标全部走 `Theme`/`DshColors`/`AppIcons`。
+
 ## 2026-12-18 · v2.1.1 彻底清除 Agent 预设/插件清单/分享配置「伙伴」残留、清洗提示文案并加固防呆门禁
 
 - **执行 Agent / 分支与节点**：Antigravity（主力） · 分支 `fix/remove-companion-presets-v211` → 合入 `main`（基线 `7a18ee551`）

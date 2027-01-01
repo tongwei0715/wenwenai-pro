@@ -72,7 +72,7 @@ void main() {
       expect(slim.shows(SlimFeature.pets), isTrue);
       expect(slim.shows(SlimFeature.whaleIsland), isFalse);
       expect(slim.shows(SlimFeature.community), isTrue);
-      expect(slim.modes, [AppMode.work]);
+      expect(slim.modes, [AppMode.work, AppMode.bots]);
     });
 
     test('kept across launches, in the order it lists them; an unknown name is let go', () async {
@@ -90,7 +90,7 @@ void main() {
       expect(next.shows(SlimFeature.tavern), isFalse);
       expect(next.shows(SlimFeature.pets), isFalse);
       expect(next.shows(SlimFeature.community), isTrue);
-      expect(next.modes, [AppMode.work]);
+      expect(next.modes, [AppMode.work, AppMode.bots]);
     });
 
     test('one switch at a time leaves the rest as they are', () async {
@@ -138,7 +138,12 @@ void main() {
   });
 
   group('模式', () {
-    testWidgets('a launch into 酒馆 put away opens 工作', (tester) async {
+    test('putting the optional modes away keeps only work in the switcher', () {
+    const slim = SlimModeState(hidden: {SlimFeature.companion, SlimFeature.tavern, SlimFeature.botMode});
+    expect(slim.modes, [AppMode.work]);
+  });
+
+  testWidgets('a launch into 酒馆 put away opens 工作', (tester) async {
       SharedPreferences.setMockInitialValues({
         AppModeController.key: 'tavern',
         SlimModeController.key: ['tavern'],
@@ -152,7 +157,7 @@ void main() {
     testWidgets('the sheet leaves out what is put away, startup choice included', (tester) async {
       SharedPreferences.setMockInitialValues({
         AppModeController.key: 'tavern',
-        SlimModeController.key: ['tavern'],
+        SlimModeController.key: ['tavern', 'botMode'],
       });
       await tester.pumpWidget(
         _app(
